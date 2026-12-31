@@ -116,3 +116,60 @@
 | [MDN, mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode) | Overprint | Read |
 
 <!-- light-depth-texture:end -->
+
+
+<!-- component-states:start -->
+
+## Component states
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [GOV.UK Design System, Confirmation pages](https://design-system.service.gov.uk/patterns/confirmation-pages/) | Success with a next step | Read |
+| [W3C, ARIA patterns, Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | Indeterminate checkbox | Read |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Disabled with a reason | Read |
+| [W3C, WCAG 2.2, Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Drop target | Read |
+| [W3C, WCAG 2.2, Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) | Helpful error | Read |
+| [W3C, WCAG 2.2, Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) | Focus ring | Read |
+
+<!-- component-states:end -->
+
+
+<!-- ui-patterns:start -->
+
+## UI patterns
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [IBM Carbon, Notification](https://carbondesignsystem.com/components/notification/usage/) | Toast | Read |
+| [W3C, ARIA patterns, Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) | Breadcrumb | Read |
+| [W3C, ARIA patterns, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | Typeahead | Read |
+| [W3C, ARIA patterns, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | Modal dialog | Read |
+| [W3C, WCAG 2.2, Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) | Tooltip | Read |
+| [W3C, WCAG 2.2, Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | Sticky header | Read |
+
+<!-- ui-patterns:end -->
+
+
+<!-- critique:start -->
+
+## Critique
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Deceptive Patterns, Confirmshaming](https://www.deceptive.design/types/confirmshaming) | Confirmshaming | Excerpt |
+| [Don Norman, Signifiers, not affordances](https://jnd.org/signifiers-not-affordances/) | Signifier | Excerpt |
+| [NN/g, Banner Blindness: Old and New Findings](https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/) | Banner blindness | Excerpt |
+| [W3C, WCAG 2.2, Reading Level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html) | Reading level | Read |
+
+<!-- critique:end -->
+
+<!-- imagery-and-icons:start -->
+
+## Imagery and icons
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [EU Data Visualisation Guide, Chart junk and data ink](https://data.europa.eu/apps/data-visualisation-guide/chart-junk-and-data-ink-origins) | Data-ink ratio | Excerpt |
+| [MDN, object-position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position) | Focal crop | Read |
+
+<!-- imagery-and-icons:end -->

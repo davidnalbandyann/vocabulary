@@ -1,0 +1,254 @@
+# Interaction states | interaction-states | 270
+bad: Three states that look the same
+good: Each state answers the finger or mouse
+scene: The same button in three moments
+L: the second and third button.
+I: The set of looks a control has while it waits, is pointed at, and is pushed.
+W: Design all of them for every button, link, and row. Touch screens have no hover, so never hide anything there.
+R: hover 8% darker, pressed 12 to 16% darker and 1 px lower or 2% smaller.
+P: Give every button resting, hover (8% darker), pressed (14% darker, scale 0.98), focus, disabled, and loading states.
+N: *active* (the CSS word for pressed), *feedback* (showing that something was noticed), *state layer* (a see-through color on top)
+<style>.p{height:100%;padding:34px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;font-size:14px}.btn{width:100%;height:56px;font-size:17px;border-radius:12px;margin-bottom:12px}.good .h{background:#1a36ad;box-shadow:0 6px 14px #1a36ad55}.good .a{background:#10257f;transform:translateY(2px) scale(.96);box-shadow:inset 0 3px 7px #0006}.c{position:relative}.c svg{position:absolute;right:16px;top:32px}</style>
+<div class="p"><div><span class="btn">Book berth</span>Waiting</div><div class="c"><span class="btn h">Book berth</span>Pointed at<svg width="26" height="32" viewBox="0 0 26 32"><path fill="#111" stroke="#fff" stroke-width="2" d="M2 2v24l6-6 5 10 5-2-5-10h9z"/></svg></div><div class="c"><span class="btn a">Book berth</span>Pushed<svg width="26" height="32" viewBox="0 0 26 32"><path fill="#111" stroke="#fff" stroke-width="2" d="M2 2v24l6-6 5 10 5-2-5-10h9z"/></svg></div></div>
+
+# Focus ring | focus-ring | 290
+bad: Outline removed: keyboard users are lost
+good: 3 px ring with a gap: "you are here"
+scene: A ticket form controlled with the keyboard
+L: which field will receive your typing.
+I: A clear outline around the element the keyboard currently controls.
+W: Show it for everyone who uses the Tab key. Never remove it without a better one.
+S: WCAG's strictest level asks for an indicator at least as large as a 2 px outline, with 3:1 contrast to the look without focus ([[W:focus-appearance|Focus Appearance]]).
+R: 2 to 3 px thick with a 2 px gap, in a color that works on all backgrounds.
+P: Add a focus ring with :focus-visible: 3 px solid #1d4ed8, offset 2 px, on all controls. On dark areas use white.
+N: *focus-visible* (shows the ring only when it's useful), *tab order* (the order of the Tab key), *focus trap* (keeping focus inside a dialog)
+<style>.p{height:100%;padding:28px}.r{display:flex;gap:14px;margin-bottom:18px}.r>div{flex:1}.good .on{outline:3px solid #1d4ed8;outline-offset:2px}.bad .btn{outline:0}</style>
+<div class="p"><div class="r"><div><div class="lab">From</div><div class="inp">Split</div></div><div><div class="lab">To</div><div class="inp on">Hvar</div></div></div><div class="r"><div><div class="lab">Date</div><div class="inp">9 July</div></div><div><div class="lab">Travelers</div><div class="inp">2</div></div></div><span class="btn">Find ferries</span></div>
+
+# Indeterminate checkbox | indeterminate-checkbox | 300
+bad: Parent empty, though two are chosen
+good: A dash says "some of them"
+scene: A list of folders to back up
+L: the box beside “Voyages”.
+I: A third look of a checkbox, a dash, which means that only some of the items below are chosen.
+W: Use it for “select all” boxes in lists, tables, and folder trees.
+S: for screen readers the state is aria-checked set to mixed ([[A:checkbox|Checkbox pattern]]).
+R: a click on the dash should choose everything. A second click clears everything.
+P: Add an indeterminate state to the parent checkbox when some but not all children are checked. Clicking it selects all.
+N: *tri-state* (another name), *select all* (the usual parent box), *mixed* (the accessibility word)
+<style>.p{height:100%;padding:26px 30px;font-size:18px}.r{display:flex;gap:12px;align-items:center;margin-bottom:15px}.r+.r{margin-left:34px}.x{width:26px;height:26px;border-radius:7px;border:2px solid #7b8294;color:#fff;display:grid;place-items:center;font-size:19px;font-weight:800;line-height:0}.on{background:#2447d8;border-color:#2447d8}.good .m{background:#2447d8;border-color:#2447d8}.good .m:after{content:"";width:13px;height:3.5px;border-radius:2px;background:#fff}</style>
+<div class="p"><div class="r b"><span class="x m"></span>Voyages, 5 GB</div><div class="r"><span class="x on">✓</span>Bergen</div><div class="r"><span class="x on">✓</span>Lofoten</div><div class="r"><span class="x"></span>Shetland</div></div>
+
+# Skeleton screen | skeleton-screen | 340
+bad: A spinner on an empty page
+good: The page's shape appears first
+scene: A news feed while it loads
+L: how much you already know about the page.
+I: Pale placeholder shapes shown where text and pictures will appear.
+W: Use it when the layout is known and loading takes more than about half a second. For quick actions show nothing, for long tasks a progress bar.
+R: match the real sizes, so nothing jumps. Move a soft shine across them every 1.5 s.
+P: Show a skeleton with the exact sizes of the final cards: round avatar, two text bars at 60% and 90% width, and one image block, with a slow shimmer.
+N: *spinner* (a turning circle), *layout shift* (content that jumps), *perceived performance* (how fast it feels)
+<style>.p{height:100%;padding:24px}.s{display:grid;place-items:center;height:100%}.s i{width:46px;height:46px;border-radius:50%;border:5px solid #d8dce5;border-top-color:#2447d8}.good .s,.bad .k{display:none}.k{margin-bottom:22px}.k div{display:flex;gap:12px;align-items:center;margin-bottom:12px}.k i{display:block;background:linear-gradient(100deg,#e3e6ed 30%,#f4f6fa 48%,#e3e6ed 66%);border-radius:6px;height:14px}.k .o{width:44px;height:44px;border-radius:50%}.k .q{height:84px;border-radius:12px}</style>
+<div class="p"><div class="s"><i></i></div><div class="k"><div><i class="o"></i><span style="flex:1"><i style="width:44%;margin-bottom:8px"></i><i style="width:28%;height:11px"></i></span></div><i class="q"></i></div><div class="k"><div><i class="o"></i><span style="flex:1"><i style="width:56%;margin-bottom:8px"></i><i style="width:22%;height:11px"></i></span></div><i class="q"></i></div></div>
+
+# Determinate progress | determinate-progress | 260
+bad: "Please wait": for how long?
+good: Percent, size, and time left
+scene: A map download
+L: whether you could decide to make tea.
+I: A progress display that shows how much is done and how much is left.
+W: Use it when a task takes more than a few seconds and you can measure it.
+R: for tasks over 10 s, show time left. Round it: “about 2 minutes”, not “1:47”.
+P: Show a determinate progress bar with percent, "312 of 480 MB", "about 2 minutes left", and a Cancel button.
+N: *indeterminate* (progress of unknown length), *optimistic UI* (showing the result before it's done), *stepper* (progress in named steps)
+<style>.p{height:100%;background:#0f2b33;color:#fff;padding:36px 30px;font-size:16px}.p h3{font-size:22px;margin-bottom:20px}.t{height:14px;border-radius:7px;background:#ffffff26;overflow:hidden}.t i{display:block;height:100%;border-radius:7px;background:#4fe0b5}.bad .t i{width:100%;background:repeating-linear-gradient(115deg,#4fe0b5 0 14px,#39b893 14px 28px)}.good .t i{width:65%}.d{display:flex;justify-content:space-between;margin-top:14px;color:#c6e4e0}</style>
+<div class="p"><h3>Sea chart, North Coast</h3><div class="t"><i></i></div><div class="d">{{<span>Please wait…</span>|<span>65%, 312 of 480 MB</span><span>about 2 minutes left</span>}}</div></div>
+
+# Loading button | loading-button | 260
+bad: Nothing changes: people press again
+good: Same width, spinner, new words
+scene: A donation form right after the button was pressed
+L: the button.
+I: A button that shows it's working and can't be pressed twice.
+W: Use it for every action that needs the network and takes over about 0.3 s.
+R: keep the width, so nothing jumps. Change the words to say what's happening.
+P: On press, lock the button's width, disable it, show a 16 px spinner and "Sending €25…", then a check mark for 1 s.
+N: *double submit* (sending the same thing twice), *optimistic UI* (acting as if it worked), *idempotency* (the backend side of this problem)
+<style>.p{height:100%;padding:28px}.g{display:flex;gap:10px;margin:14px 0 22px}.g div{flex:1;text-align:center;padding:14px 0;border-radius:10px;border:1.5px solid #c6cad4;font-weight:650;font-size:18px}.g .on{border-color:#0b7a4b;background:#e3f6ec;color:#085c38}.btn{width:100%;height:54px;background:#0b7a4b;font-size:18px}.good .btn{background:#5d8f78}.sp{width:20px;height:20px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff}</style>
+<div class="p"><h3>Help repaint the lighthouse</h3><div class="g"><div>€10</div><div class="on">€25</div><div>€50</div></div><span class="btn">{{Give €25|<i class="sp"></i>Sending €25…}}</span></div>
+
+# Disabled with a reason | disabled-with-reason | 280
+bad: A gray button and no explanation
+good: Says exactly what's missing
+scene: A form for a boat license
+L: whether you know what to do next.
+I: Telling people why a control can't be used and how to change that.
+W: Use it whenever a button is disabled. Often it's better to leave it active and show what's missing after pressing.
+S: a disabled control isn't required to meet contrast rules, which makes explaining it even more important ([[W:contrast-minimum|Contrast (Minimum)]]).
+R: put the reason right beside the button, in normal contrast.
+P: Beside the disabled button write what's missing: "Add your birth date to continue". Enable the button as soon as it's filled in.
+N: *read-only* (can be seen and copied, not changed), *hidden* (not shown at all), *inline validation* (checking while people fill in)
+<style>.p{height:100%;padding:28px}.btn{background:#d9dce4;color:#8b91a0;margin-top:22px}.n{color:#8a3a00;font-size:15.5px;margin-left:14px;font-weight:550}.bad .n{display:none}.good .miss{border:2px solid #c4640a}</style>
+<div class="p"><div class="f" style="gap:14px"><div class="w1"><div class="lab">Full name</div><div class="inp">Noor Haddad</div></div><div class="w1"><div class="lab">Birth date</div><div class="inp miss" style="color:#8b91a0">DD.MM.YYYY</div></div></div><div style="margin-top:16px" class="lab">Boat length</div><div class="inp">11 meters</div><div class="f ac"><span class="btn">Continue</span><span class="n" style="margin-top:22px">Add your birth date to continue</span></div></div>
+
+# Helpful error | helpful-error | 260
+bad: Red text that blames
+good: What's wrong and how to fix it
+scene: An email field in a booking form
+L: the text below the field.
+I: An error text beside the field that says what went wrong and how to repair it.
+W: Use it for every field that can fail.
+S: errors must be described to the user in text ([[W:error-identification|Error Identification]]).
+R: one sentence, no “invalid”, no “oops”. Keep what the person typed.
+P: Write errors as problem plus repair, such as "The address is missing its ending, for example .com". Place it under the field with an icon.
+N: *inline error* (shown at the field), *error summary* (a list at the top), *blame-free wording* (never "you failed")
+<style>.p{height:100%;padding:34px 30px}.inp{height:52px;font-size:18px;border:2px solid #c42b1c}.e{margin-top:10px;color:#a4160b;font-size:16px;font-weight:550;display:flex;gap:9px;align-items:center}.e i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#c42b1c;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.bad .e i{display:none}</style>
+<div class="p"><div class="lab" style="font-size:16px">Email for your ticket</div><div class="inp">{{&nbsp;|noor.haddad@harbor}}</div><div class="e"><i>!</i>{{ERROR: invalid input!!|The ending is missing, for example .com or .org}}</div></div>
+
+# Selected versus focused | selected-vs-focused | 290
+bad: One look for both: what will be deleted?
+good: Fill means chosen, ring means "here"
+scene: A list of messages in which two are chosen
+L: how many messages are chosen.
+I: Giving “this is chosen” and “the keyboard is here” two looks that can appear together.
+W: Use it in lists, tables, calendars, and grids.
+R: fill plus check mark for chosen, ring for focus.
+P: Use a blue fill and a check mark for selected rows and a 3 px ring for the focused row. Both must work together.
+N: *current* (the page or item you're on), *multi-select* (choosing several), *roving tabindex* (moving focus with arrow keys)
+<style>.p{height:100%;padding:18px;display:grid;gap:8px;align-content:start}.r{height:52px;border-radius:10px;background:#f1f3f7;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:16px}.r i{width:22px;height:22px;border-radius:6px;border:2px solid #8b91a0;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:14px}.bad .r i{display:none}.bad .s,.bad .fo{background:#cddbff}.good .s{background:#cddbff}.good .s i{background:#2447d8;border-color:#2447d8}.good .fo{outline:3px solid #111;outline-offset:1px}</style>
+<div class="p"><div class="r s"><i>✓</i>Berth 14 is yours</div><div class="r"><i></i>Gale warning, Friday</div><div class="r s"><i>✓</i>Rope invoice</div><div class="r fo"><i></i>Photos from the regatta</div></div>
+
+# Toggle clarity | toggle-clarity | 270
+bad: Color only: is gray on or off?
+good: Position, color, check, and a word
+scene: Settings of an alarm clock app
+L: whether you could tell on from off in a black-and-white print.
+I: Making a switch show its state in more than one way.
+W: Use it for settings that take effect at once. With a Save button, use checkboxes.
+R: name the setting, not the action: “Snooze”, not “Turn on snooze”.
+P: Design switches with four signs of the on state: knob at the right, filled track, check mark on the knob, and the word On.
+N: *switch* (another name), *checkbox* (for choices saved later), *use of color* (why color alone isn't enough)
+<style>.p{height:100%;padding:22px 28px}.r{display:flex;align-items:center;justify-content:space-between;height:66px;border-bottom:1px solid #e4e7ed;font-size:18px}.t{display:flex;align-items:center;gap:12px;font-size:15px;color:#4b5160}.t i{width:58px;height:34px;border-radius:17px;position:relative;display:block}.t i:after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 15px/26px Inter;text-align:center}.bad .t b{display:none}.bad .t i{background:#8fa3b8}.bad .t i:after{left:16px}.bad .on i{background:#a3a08f}.good .t i{background:#9aa1b0}.good .on i{background:#0b7a4b}.good .on i:after{left:28px;content:"✓";color:#0b7a4b}.t b{font-weight:600}</style>
+<div class="p"><div class="r">Snooze<span class="t on"><b>On</b><i></i></span></div><div class="r">Rising volume<span class="t"><b>Off</b><i></i></span></div><div class="r">Bird sounds<span class="t on"><b>On</b><i></i></span></div></div>
+
+# Drop target | drop-target | 325
+flags: clip
+bad: Where will it land?
+good: A marked gap at the new place
+scene: A list being sorted by dragging
+L: the space between the rows.
+I: A clear mark that shows where a dragged item will land.
+W: Use it for sorting, file upload, and moving cards.
+S: everything that works by dragging must also work with simple clicks ([[W:dragging-movements|Dragging Movements]]).
+R: lift the item with a shadow, leave a dashed gap of the same size, and mark the place with a 3 px line.
+P: While dragging, tilt the row by 2 degrees with a large shadow, open a dashed gap at the landing place, and add Move up and Move down buttons.
+N: *drag handle* (the dots you grab), *ghost* (the see-through copy), *dropzone* (an area that accepts files)
+<style>.p{height:100%;padding:18px 26px;position:relative;background:#f3f4f8}.r{height:50px;border-radius:10px;background:#fff;border:1px solid #dfe2e9;display:flex;align-items:center;gap:12px;padding:0 14px;margin-bottom:8px;font-size:16px}.r:before{content:"⠿";color:#8b91a0}.gap{height:50px;border-radius:10px;border:2.5px dashed #2447d8;background:#dfe7ff;margin-bottom:8px}.bad .gap{display:none}.dr{position:absolute;left:58px;right:-4px;top:134px;opacity:.96}.good .dr{transform:rotate(2.5deg);box-shadow:0 18px 30px #1b255044;border-color:#2447d8}.bad .dr{opacity:.55;top:104px}</style>
+<div class="p"><div class="r">Untie the bow line</div><div class="r">Start the engine</div><div class="gap"></div><div class="r">Wave to the harbor master</div><div class="r">Set the autopilot</div><div class="r dr">Pull in the fenders</div></div>
+
+# Undo instead of confirm | undo-over-confirm | 300
+bad: "Are you sure?" every single time
+good: Done at once, with a way back
+scene: A photo app after pressing delete
+L: how many clicks a normal delete needs.
+I: Doing the action at once and offering a short time to take it back, instead of asking first.
+W: Use it for actions that can be reversed, such as delete, archive, and move. Ask first only if there's no way back.
+R: keep Undo visible for 5 to 10 s, and keep the item in a trash for 30 days.
+P: Delete at once and show "3 photos deleted. Undo" for 8 s. Keep them in the trash for 30 days. No confirmation dialog.
+N: *toast* (the small message), *soft delete* (hidden, not removed), *destructive action* (one that removes things)
+<style>.g{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.g img{width:100%;height:148px}.m{position:absolute;inset:0;background:#0009;display:grid;place-items:center}.m .card{width:330px;font-size:16px}.t{position:absolute;left:24px;right:24px;bottom:22px;background:#17191f;color:#fff;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;font-size:17px;box-shadow:0 10px 24px #0006}.t b{color:#8fb4ff}.good .m,.bad .t{display:none}</style>
+<div class="g"><img src="photos/lake.jpg"><img src="photos/castle.jpg"><img src="photos/rover.jpg"><img src="photos/vase.jpg"><img src="photos/rock.jpg"><img src="photos/lake-dusk.jpg"></div><div class="m"><div class="card"><b>Are you sure?</b><p style="margin:8px 0 16px">Do you really want to delete 3 photos?</p><span class="btn o">No</span> <span class="btn">Yes</span></div></div><div class="t"><span>3 photos deleted</span><b>Undo</b></div>
+
+# Destructive action | destructive-action | 280
+bad: Delete is the big inviting one
+good: Delete is red, named, and set apart
+scene: A dialog about deleting a boat log
+L: which button a hurried person would press.
+I: Making actions that remove things look different and harder to press by mistake.
+W: Use it for deleting, resetting, and leaving. Name what will be lost.
+R: use the verb and the thing on the button, such as “Delete log”, never “OK”. The safe choice gets the focus first.
+P: Style the delete button in red with the label "Delete log", place it apart from Keep, and focus Keep first. Say what is lost.
+N: *confirmation dialog* (asking first), *typed confirmation* (typing the name to go on), *undo* (often better than asking)
+<style>.p{height:100%;background:#5a6376;display:grid;place-items:center}.k{width:390px;padding:24px;font-size:16px;line-height:23px}.k h3{font-size:21px;margin-bottom:8px}.r{display:flex;gap:10px;margin-top:22px}.bad .d{background:#2447d8;order:2;flex:1}.bad .s{background:none;color:#8b91a0;box-shadow:none}.good .r{justify-content:space-between}.good .d{background:#fff;color:#b3190d;box-shadow:inset 0 0 0 1.5px #b3190d}.good .s{background:#16181d;color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 5px #7fa0ff}</style>
+<div class="p"><div class="card k"><h3>{{Delete?|Delete the log of the Marit?}}</h3>{{This action can’t be undone.|214 entries and 38 photos will be gone for good.}}<div class="r"><span class="btn o s">{{Cancel|Keep the log}}</span><span class="btn d">{{OK|Delete log}}</span></div></div></div>
+
+# Current page marker | current-page-marker | 250
+bad: Which page am I on?
+good: Bar, weight, and color mark the place
+scene: The side menu of a harbor app
+L: the menu.
+I: A clear sign in the menu that shows the page you're on.
+W: Use it in every menu, tab bar, and step list.
+R: use at least two signs, such as a bar and bold text. For screen readers add aria-current="page".
+P: Mark the current menu item with a 4 px bar on the left, bold text, and a pale fill, and set aria-current="page".
+N: *selected* (chosen by the user), *breadcrumb* (the path to the page), *wayfinding* (helping people know where they are)
+<style>.p{height:100%;display:flex}.n{width:180px;background:#112a3a;color:#c9dbe6;padding:18px 0;font-size:16px}.n div{padding:10px 20px}.good .on{background:#1f4a63;color:#fff;font-weight:700;box-shadow:inset 5px 0 0 #ffc53d}.c{padding:24px;flex:1}</style>
+<div class="p"><div class="n"><div>Arrivals</div><div>Berths</div><div class="on">Fuel</div><div>Crew</div><div>Bills</div></div><div class="c"><h3>Diesel, pump 2</h3><p class="mu" style="margin-top:6px">1,240 liters left</p><div class="t" style="height:12px;background:#e3e7ee;border-radius:6px;margin-top:18px"><i style="display:block;width:41%;height:100%;background:#0f7f8f;border-radius:6px"></i></div></div></div>
+
+# Unread state | unread-state | 280
+bad: Bold everywhere: what's new?
+good: Dot and weight only on new ones
+scene: A message list
+L: which two messages are new.
+I: Marking what a person hasn't seen yet and clearing the mark once they have.
+W: Use it for messages, news, and tasks.
+R: a dot of 8 to 10 px plus a heavier title. Clear it when the item was really seen for about 1 s.
+P: Mark unread messages with a 9 px blue dot and weight 700. Read ones use weight 400 and gray text.
+N: *badge* (a small number on an icon), *mark as read* (clearing by hand), *notification fatigue* (when everything is marked)
+<style>.p{height:100%;padding:8px 22px}.r{display:grid;grid-template-columns:20px 1fr auto;align-items:center;height:64px;border-bottom:1px solid #e6e8ee;font-size:16.5px}.r i{width:10px;height:10px;border-radius:50%}.r span:last-child{font-size:14px;color:#6b7280}.bad .r{font-weight:700}.good .n{font-weight:700}.good .n i{background:#2f62f0}.good .r:not(.n){color:#565d6b}</style>
+<div class="p"><div class="r n"><i></i><span>Gale warning for Friday</span><span>09:40</span></div><div class="r"><i></i><span>Your rope has shipped</span><span>08:15</span></div><div class="r n"><i></i><span>Tomasz sent a poem</span><span>07:58</span></div><div class="r"><i></i><span>Crew list for July</span><span>Mon</span></div></div>
+
+# Offline state | offline-state | 300
+bad: A dead end with an error code
+good: Old data, its age, and what still works
+scene: A tide app without a network
+L: whether the app is still useful.
+I: Showing what's stored on the device, how old it is, and what can't be done right now.
+W: Use it for maps, tickets, notes, and everything used outdoors or underground.
+R: say the age of the data, keep saved things usable, and send changes later by yourself.
+P: When offline, show the stored tides with a gray bar "Offline, from 07:30", keep notes editable, and sync them when the network returns.
+N: *cache* (the stored copy), *stale data* (data that may be old), *sync* (matching both sides later)
+<style>.p{height:100%;background:#eef4f6}.bad .p{display:grid;place-items:center;text-align:center;background:#fff}.good .b0{background:#3d4654;color:#fff;padding:12px 22px;font-size:15.5px;font-weight:550}.bd{padding:18px 22px}.r{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #cfdde2;font-size:18px;font-variant-numeric:tabular-nums}</style>
+<div class="p">{{<div><div style="font-size:54px">⚠</div><h3>Network Error (-1009)</h3><p class="mu" style="margin-top:6px">Something went wrong.</p><span class="btn" style="margin-top:16px">Retry</span></div>|<div class="b0">Offline. Tides from 07:30 today, still valid until Sunday</div><div class="bd"><h3>North pier</h3><div class="r"><span>High</span><b>11:52</b><span>3.1 m</span></div><div class="r"><span>Low</span><b>18:07</b><span>0.4 m</span></div><p style="margin:14px 0 0" class="mu">Your 2 new notes will be sent when you’re back online.</p></div>}}</div>
+
+# Long content state | long-content-state | 270
+flags: clip
+bad: Real names break the layout
+good: Cut with …, or wrapped to two lines
+scene: Contact cards with long names
+L: the edges of the cards.
+I: Designing for text that is much longer than in the mock-up.
+W: Test every card, button, and table with the longest real data and with German.
+R: plan for 2 to 3 times the length for short labels. Cut in the middle for file names, at the end for titles.
+P: Test with a 48-character name. Let titles wrap to 2 lines and then cut with an ellipsis. Show the full text on focus and hover.
+N: *truncation* (cutting with …), *line clamp* (a limit of lines), *text expansion* (translations getting longer)
+<style>.p{height:100%;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:#f2f4f8;align-content:start}.k{background:#fff;border:1px solid #dfe2e9;border-radius:12px;padding:14px;height:172px;font-size:15px}.k h4{font-size:19px;line-height:23px;margin:10px 0 4px}.bad h4,.bad .k p{white-space:nowrap}.good h4{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.good .k p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
+<div class="p"><div class="k"><span class="av">MW</span><h4>Maximiliane Wolkenstein-Habersaat</h4><p class="mu">Wasserstraßen­verwaltungsamt Nord</p></div><div class="k"><span class="av" style="background:#0b7a4b">JO</span><h4>Jo Ek</h4><p class="mu">Diver</p></div></div>
+
+# Partial failure | partial-failure | 300
+bad: "Upload failed": all of it?
+good: 2 of 3 done, one with a way out
+scene: Three files being uploaded
+L: whether you know what to do about each file.
+I: Showing which parts of a task worked, which didn't, and how to repeat only the rest.
+W: Use it for uploads, bulk changes, and payments with several steps.
+R: say the numbers first, then list the failed items with a reason and a retry button.
+P: After the upload show "2 of 3 files uploaded", and mark the failed one with its reason and its own Try again button.
+N: *bulk action* (one action for many items), *retry* (trying again), *rollback* (undoing everything instead)
+<style>.p{height:100%;padding:24px 26px}.r{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e6e8ee;font-size:16px}.r i{font-style:normal;width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;background:#0b7a4b}.r.x i{background:#c42b1c}.r small{display:block;color:#a4160b;font-size:14px}.r .btn{margin-left:auto;height:36px;padding:0 13px}.big{background:#fde4e1;color:#8c1a12;border-radius:12px;padding:26px;font-size:20px;font-weight:650;text-align:center}</style>
+<div class="p">{{<div class="big">Upload failed.<br>Please try again later.</div>|<h3 style="margin-bottom:8px">2 of 3 files uploaded</h3><div class="r"><i>✓</i>Chart 12.pdf</div><div class="r"><i>✓</i>Engine.csv</div><div class="r x"><i>!</i><span>Regatta.mov<small>4.2 GB, the limit is 2 GB</small></span><span class="btn o">Use a link</span></div>}}</div>
+
+# Success with a next step | success-next-step | 335
+bad: "Success!" and then?
+good: What happened, proof, what comes next
+scene: The page after booking a ferry
+L: what questions stay open.
+I: A final screen that confirms the result, gives proof, and shows what happens next.
+W: Use it after paying, booking, sending, and signing up.
+S: GOV.UK's confirmation page asks for a reference number and details of what happens next ([[K:patterns/confirmation-pages|Confirmation pages]]).
+R: put the result in the title, a number to copy, and 1 to 3 next steps.
+P: Confirmation screen: "Your seats to Hvar are booked", reference HV-7731, a calendar button, and when to be at the pier.
+N: *confirmation* (proof that it worked), *receipt* (the document), *peak-end rule* (people remember the ending)
+<style>.p{height:100%;padding:28px}.bad .p{display:grid;place-items:center;text-align:center}.ok{width:44px;height:44px;border-radius:50%;background:#0b7a4b;color:#fff;font-size:24px;display:grid;place-items:center;font-weight:800}.good h3{font-size:25px;margin:12px 0 4px}.bx{background:#eef6f1;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:16px;line-height:25px}</style>
+<div class="p">{{<div><div class="ok" style="margin:0 auto 12px">✓</div><h3>Success!</h3></div>|<div class="ok">✓</div><h3>Your seats to Hvar are booked</h3><span class="mu">Booking HV-7731, sent to noor@harbor.example</span><div class="bx"><b>Thursday, 07:45</b><br>Be at pier 3 with your passport.<br>Breakfast is on board, coffee is free.</div><span class="btn">Add to calendar</span> <span class="btn o">Show ticket</span>}}</div>

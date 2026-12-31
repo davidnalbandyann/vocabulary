@@ -1,0 +1,256 @@
+# Toast | toast | 300
+bad: A dialog stops you for good news
+good: A small note that leaves by itself
+scene: A drawing app after saving
+L: whether you can go on drawing.
+I: A short message that appears at the edge of the screen and disappears again.
+W: Use it for small results that need no answer. Never use it for errors people must act on.
+S: Carbon describes toasts as non-modal, time-based messages that disappear after a few seconds ([[B:components/notification/usage|Notification]]).
+R: show it for 4 to 8 s, longer with more text or a button, with one line and at most one action.
+P: Confirm saving with a toast at the bottom center for 5 s, one line, with an Undo action. Announce it with role="status".
+N: *snackbar* (Google's name), *banner* (a message that stays), *status message* (the accessibility word)
+<style>.p{height:100%;background:#fbf6ea}.p svg{position:absolute;inset:0}.m{position:absolute;inset:0;background:#0008;display:grid;place-items:center}.m .card{width:280px;text-align:center;font-size:17px;padding:24px}.t{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#17191f;color:#fff;border-radius:10px;padding:13px 18px;font-size:16px;white-space:nowrap}.t b{color:#9cc0ff;margin-left:22px}.good .m,.bad .t{display:none}</style>
+<div class="p"><svg viewBox="0 0 476 300" fill="none" stroke-width="7" stroke-linecap="round"><path stroke="#1d6f74" d="M40 220q60-90 130-40t130-30 130 20"/><path stroke="#ef5b3c" d="M250 130V50l80 70z"/><path stroke="#2b2b3b" d="M210 150h130l-20 34h-88z"/><circle cx="90" cy="70" r="28" stroke="#f3b61f"/></svg><div class="m"><div class="card"><b>Saved</b><p style="margin:8px 0 16px">Your drawing was saved successfully.</p><span class="btn">OK</span></div></div><div class="t">Drawing saved<b>Rename</b></div></div>
+
+# Modal dialog | modal-dialog | 330
+bad: Floats in the page: what's active?
+good: Page dimmed, one task in front
+scene: Renaming a playlist
+L: the page behind the box.
+I: A box on top of the page that must be answered or closed before anything else can be used.
+W: Use it for one short task or an important question. Don't use it for long forms or advertising.
+S: keyboard focus moves into the dialog and stays there until it closes, and Escape closes it ([[A:dialog-modal|Dialog (Modal) pattern]]).
+R: 400 to 560 px wide, page dimmed by 40 to 60%, at most 2 buttons.
+P: Open a 440 px modal with a 50% black backdrop, focus the name field, close on Escape and backdrop click, and return focus to the button.
+N: *backdrop* (the dark layer), *non-modal* (the page stays usable), *lightbox* (a modal for pictures)
+<style>.p{height:100%;padding:18px 22px;font-size:16px}.l div{padding:11px 0;border-bottom:1px solid #e4e7ed}.bd{position:absolute;inset:0}.good .bd{background:#0b0d1599}.m{position:absolute;left:70px;right:70px;top:74px;background:#fff;border-radius:14px;padding:20px}.bad .m{border:1px solid #ccd0da;border-radius:4px;left:120px;right:20px;top:88px}.good .m{box-shadow:0 24px 60px #0008}.m .r{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}</style>
+<div class="p"><h3>Playlists</h3><div class="l"><div>Engine room</div><div>Slow harbor</div><div>For the night watch</div><div>Songs about rope</div><div>Fog</div></div></div><div class="bd"></div><div class="m"><h3 style="margin-bottom:12px">Rename playlist</h3><div class="inp">Slow harbor</div><div class="r"><span class="btn o">Cancel</span><span class="btn">Rename</span></div></div>
+
+# Bottom sheet | bottom-sheet | 440
+bad: A tiny menu at the far top corner
+good: A panel from below, under the thumb
+scene: Sharing a photo on a phone
+L: the distance between the thumb and the choices.
+I: A panel that slides up from the bottom edge of a phone screen.
+W: Use it for short lists of actions, filters, and details of a thing on a map.
+R: leave part of the page visible, show a small handle, round the top corners by 16 to 28 px, and use rows of 48 to 56 px.
+P: Show the share actions in a bottom sheet: 24 px top radius, grab handle, 52 px rows, closes by swiping down, tapping outside, or Back.
+N: *action sheet* (a sheet with only actions), *drawer* (a panel from the side), *detent* (a height where the sheet stops)
+<style>.pair-panel{background:#d5dbe6!important}.phone{height:400px;top:18px;border-radius:34px;background:url(photos/lake.jpg) center/cover}.me{position:absolute;right:12px;top:44px;background:#fff;border-radius:8px;padding:4px 0;font-size:12.5px;box-shadow:0 6px 18px #0005}.me div{padding:5px 12px}.sh{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 18px;font-size:16px;font-weight:550}.sh i{display:block;width:40px;height:5px;border-radius:3px;background:#c3c8d3;margin:0 auto 8px}.sh div{height:46px;display:flex;align-items:center;gap:12px}.good .me,.bad .sh{display:none}.good .phone:before{content:"";position:absolute;inset:0;background:#0006}</style>
+<div class="phone"><div class="me"><div>Send</div><div>Copy link</div><div>Print</div><div>Delete</div></div><div class="sh"><i></i><div>➤ Send to someone</div><div>⎘ Copy link</div><div>⎙ Print</div><div style="color:#b3190d">✕ Delete photo</div></div></div>
+
+# Command palette | command-palette | 330
+bad: Search five menus for one command
+good: Press ⌘K, type "pdf", done
+scene: A writing app
+L: the number of steps to reach “Export as PDF”.
+I: A search box over the page that finds and runs any command or page by typing.
+W: Use it for tools people use every day. It adds to menus and doesn't replace them.
+R: open with ⌘K or Ctrl+K, show results in under 100 ms, list recent commands first, and show each shortcut.
+P: Add a command palette on ⌘K: fuzzy search over commands and pages, recent first, arrow keys and Enter, with shortcuts at the right.
+N: *fuzzy search* (finds words with missing letters), *shortcut* (a key combination), *launcher* (the same idea for a whole computer)
+<style>.p{height:100%;background:#eceff5;padding:16px;font-size:14px}.mb{display:flex;gap:16px;background:#fff;padding:9px 14px;border-radius:8px;font-weight:550}.dd{position:absolute;background:#fff;border-radius:8px;box-shadow:0 10px 24px #0003;padding:6px 0;width:150px}.dd div{padding:6px 14px}.dd .on{background:#dfe7ff}.pa{position:absolute;left:44px;right:44px;top:54px;background:#fff;border-radius:16px;box-shadow:0 26px 60px #1b255066;overflow:hidden;font-size:16px}.pa .q{padding:16px 18px;font-size:20px;border-bottom:1px solid #e4e7ed}.pa .q i{border-left:2px solid #2447d8;margin-left:1px}.pa div{padding:12px 18px;display:flex;justify-content:space-between}.pa .on{background:#dfe7ff}.pa span{color:#6b7280;font-size:14px}.good .dd,.bad .pa{display:none}</style>
+<div class="p"><div class="mb"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Tools</span></div><div class="dd" style="left:18px;top:58px"><div>New</div><div>Open…</div><div>Save a copy</div><div class="on">Share and export ›</div><div>Page setup</div><div>Print…</div></div><div class="dd" style="left:166px;top:138px"><div>Send a link</div><div class="on">Export ›</div><div>Email</div></div><div class="dd" style="left:314px;top:172px;width:140px"><div>Word</div><div class="on">PDF</div><div>Plain text</div></div><div class="pa"><div class="q"><b style="font-weight:500">pdf<i></i></b></div><div class="on">Export as PDF<span>⇧⌘E</span></div><div>Import from PDF<span></span></div><div>Settings: PDF paper size<span></span></div></div></div>
+
+# Segmented control | segmented-control | 260
+bad: A hidden list for three options
+good: All three visible, one tap
+scene: A tide chart with a time range
+L: how many options you see without tapping.
+I: A row of 2 to 5 joined buttons of which exactly one is active.
+W: Use it to switch the view or range of the same content. For more options use a select list or tabs.
+R: 2 to 5 options, 1 or 2 words each, equal widths, 36 to 44 px high.
+P: Replace the range dropdown with a segmented control: Day, Week, Month, with equal widths and a white sliding thumb.
+N: *tabs* (switch between different content), *radio group* (the same choice in a form), *content switcher* (Carbon's name)
+<style>.p{height:100%;padding:24px;background:#eaf3f5}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sg{display:flex;background:#cfdfe4;border-radius:11px;padding:3px}.sg span{width:70px;text-align:center;padding:8px 0;font-weight:600;font-size:15px}.sg .on{background:#fff;border-radius:9px;box-shadow:0 2px 5px #0003}.bad .sg,.good .inp{display:none}</style>
+<div class="p"><div class="h"><h3>North pier</h3><div class="inp">Week ⌄</div><div class="sg"><span>Day</span><span class="on">Week</span><span>Month</span></div></div><svg width="428" height="150" viewBox="0 0 428 150" fill="none"><path fill="#7cc3cc" d="M0 150V80q30-60 61 0t61 0 61 0 61 0 61 0 61 0 62 0v70z"/><path stroke="#0f6f7f" stroke-width="4" d="M0 80q30-60 61 0t61 0 61 0 61 0 61 0 61 0 62 0"/></svg></div>
+
+# Stepper | stepper | 330
+bad: How long is this going to take?
+good: Step 2 of 4, with names
+scene: Registering a boat
+L: whether you know what's behind you and ahead.
+I: A row of numbered steps that shows where you are in a longer task.
+W: Use it for tasks with 3 to 6 fixed steps. Let people go back without losing anything.
+R: name each step in 1 or 2 words. On phones shorten it to “Step 2 of 4: Engine”.
+P: Add a stepper with 4 named steps. Finished steps show a check and can be opened again, the current one is filled, and later ones are outlined.
+N: *progress indicator* (Carbon's name), *wizard* (a task split into pages), *number input* (sometimes also called stepper)
+<style>.p{height:100%;padding:26px}.s{display:flex;justify-content:space-between;position:relative;margin-bottom:24px;font-size:14px;text-align:center}.s:before{content:"";position:absolute;left:30px;right:30px;top:15px;height:3px;background:#ccd2de}.s div{position:relative;width:74px;font-weight:550}.s i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;margin:0 auto 6px;background:#fff;border:2.5px solid #aab1c0;font-weight:700}.s .d i{background:#0b7a4b;border-color:#0b7a4b;color:#fff}.s .on i{background:#2447d8;border-color:#2447d8;color:#fff}.bad .s{display:none}</style>
+<div class="p"><div class="s"><div class="d"><i>✓</i>Boat</div><div class="on"><i>2</i>Engine</div><div><i>3</i>Owner</div><div><i>4</i>Payment</div></div><div class="lab">Engine type</div><div class="inp">Diesel, inboard</div><div class="lab" style="margin-top:14px">Power</div><div class="inp">42 kW</div><span class="btn" style="margin-top:18px">Next</span></div>
+
+# Breadcrumb | breadcrumb | 240
+bad: Only a Back link: back to what?
+good: The whole path, each part a link
+scene: A spare parts shop
+L: the line above the title.
+I: A line of links that shows where a page sits in the structure.
+W: Use it for sites with 3 or more levels, such as shops and docs.
+S: it's a list of links to the parent pages, in order ([[A:breadcrumb|Breadcrumb pattern]]).
+R: 13 to 14 px, above the title. On phones show only the parent, with a back arrow.
+P: Add a breadcrumb above the title: Home / Engine / Cooling / Water pumps, all but the last as links.
+N: *back link* (one step back), *hierarchy* (levels of pages), *wayfinding* (knowing where you are)
+<style>.p{height:100%;padding:24px;display:flex;gap:18px}.p img{width:140px;height:150px;border-radius:10px}.bc{font-size:14.5px;color:#5b6170;margin-bottom:10px;white-space:nowrap}.bc a{color:#2447d8;text-decoration:underline}.p h3{font-size:23px;line-height:27px;margin-bottom:6px}</style>
+<div class="p"><img src="photos/gear.jpg"><div><div class="bc">{{<a>‹ Back</a>|<a>Home</a> / <a>Engine</a> / <a>Cooling</a> / Pump gears}}</div><h3>Pump gear, brass, 80 mm</h3><p class="mu">Fits Marlin D2 to D4. In stock, 14 left.</p><span class="btn" style="margin-top:16px">Add for €57</span></div></div>
+
+# Typeahead | typeahead | 300
+bad: Type it perfectly or find nothing
+good: Suggestions after two letters, match in bold
+scene: Searching for a port
+L: the list under the field.
+I: A field that suggests matching entries while you type.
+W: Use it for places, names, products, and lists of more than about 15 options.
+S: the accessible version is called a combobox, with arrow keys to move through the list ([[A:combobox|Combobox pattern]]).
+R: start after 1 or 2 letters, wait 150 to 250 ms, show 5 to 8 results, and forgive typing mistakes.
+P: Add typeahead to the port field: from 2 letters, 200 ms debounce, 6 results, bold match, country at the right, tolerant of accents.
+N: *autocomplete* (another name), *combobox* (field plus list), *debounce* (waiting for a pause in typing)
+<style>.p{height:100%;padding:26px 30px}.inp{height:50px;font-size:18px;border-width:2px;border-color:#2447d8}.d{margin-top:6px;border-radius:12px;box-shadow:0 12px 30px #0003;overflow:hidden;font-size:16.5px}.d div{padding:12px 15px;display:flex;justify-content:space-between}.d .on{background:#e3eaff}.d span{color:#6b7280;font-size:14.5px}.e{margin-top:12px;color:#5b6170;font-size:16px}</style>
+<div class="p"><div class="lab">Port</div><div class="inp">{{Malmo|mal}}</div>{{<div class="e">No results for “Malmo”. Check the spelling.</div>|<div class="d"><div class="on"><i style="font-style:normal"><b>Mal</b>mö</i><span>Sweden</span></div><div><i style="font-style:normal"><b>Mál</b>aga</i><span>Spain</span></div><div><i style="font-style:normal"><b>Mal</b>lorca, Palma</i><span>Spain</span></div></div>}}</div>
+
+# Faceted search | faceted-search | 340
+bad: One long list, no way in
+good: Filters with counts, chosen ones on top
+scene: A used-boat market
+L: the numbers beside the filters and the chips at the top.
+I: Narrowing a list by several properties at once, each with the number of results.
+W: Use it for shops, archives, and any list of over about 50 items.
+R: show 4 to 7 properties, sort values by count, never offer a value with 0 results, and show chosen filters as removable chips.
+P: Add faceted filters for type, length, and price with live counts. Show active filters as chips with × and a Clear all link.
+N: *filter* (one condition), *sort* (only changes the order), *chip* (a small removable tag)
+<style>.p{height:100%;display:flex;font-size:14.5px}.f0{width:166px;background:#f3f5f9;padding:18px 16px;line-height:26px}.f0 b{display:block;margin-top:8px}.f0 span{float:right;color:#6b7280}.l{flex:1;padding:16px}.ch{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.ch span{background:#dfe7ff;color:#1b338f;border-radius:20px;padding:4px 11px;font-weight:600;font-size:13.5px}.r{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e6e8ee}.r img{width:58px;height:44px;border-radius:6px}.bad .f0,.bad .ch{display:none}</style>
+<div class="p"><div class="f0"><b style="margin:0">Type</b>☑ Sailboat <span>38</span><br>☐ Motorboat <span>21</span><br>☐ Rowboat <span>9</span><b>Length</b>☐ to 8 m <span>17</span><br>☑ 8 to 12 m <span>16</span><br>☐ over 12 m <span>5</span></div><div class="l"><div class="ch"><span>Sailboat ×</span><span>8 to 12 m ×</span></div><div class="mu">{{1,204 boats|16 boats}}</div><div class="r"><img src="photos/lake.jpg"><div><b>Marit, 11 m</b><br>€38,000</div></div><div class="r"><img src="photos/lake-dusk.jpg"><div><b>Second Wind, 9 m</b><br>€21,500</div></div><div class="r"><img src="photos/rock.jpg"><div><b>Odile, 10 m</b><br>€27,900</div></div></div></div>
+
+# Load more with count | load-more | 350
+flags: nofit
+bad: Endless list: footer never reached
+good: 24 shown, a button, and a count
+scene: The end of a photo list
+L: whether you know how much is left.
+I: Loading more items on request, with a count of how many you've seen.
+W: Use it for shops and search results, where people compare and come back. Endless loading fits only feeds.
+R: 20 to 40 items per step. Going back must return to the same place.
+P: Show 24 items, then a "Show 24 more" button with "24 of 186". Keep the scroll position when coming back.
+N: *infinite scroll* (loads by itself), *pagination* (numbered pages), *scroll restoration* (coming back to the same place)
+<style>.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px 14px 0}.g img{width:100%;height:84px;border-radius:6px}.e{text-align:center;padding:18px;font-size:15.5px}.ft{position:absolute;left:0;right:0;bottom:0;background:#10232e;color:#cfe0ea;padding:13px 20px;font-size:14px;display:flex;justify-content:space-between}.bad .ft{display:none}.bad .sp{margin:22px auto;width:36px;height:36px;border-radius:50%;border:4px solid #d8dce5;border-top-color:#2447d8}</style>
+<div class="g"><img src="photos/lake.jpg"><img src="photos/castle.jpg"><img src="photos/door.jpg"><img src="photos/rock.jpg"><img src="photos/vase.jpg"><img src="photos/rover.jpg"><img src="photos/gear.jpg"><img src="photos/wheel.jpg"></div><div class="e">{{<div class="sp"></div>|<div class="mu" style="margin-bottom:10px">24 of 186 pictures</div><span class="btn o">Show 24 more</span>}}</div><div class="ft"><span>Opening hours</span><span>Contact</span><span>Imprint</span></div>
+
+# Tooltip | tooltip | 260
+bad: Strange icons without names
+good: Name and shortcut on hover and focus
+scene: The toolbar of a drawing app
+L: the third icon.
+I: A small label that appears when you point at or focus a control.
+W: Use it to name icon buttons. Never put needed information or links in it, because touch screens can't show it.
+S: content shown on hover must be dismissible, hoverable, and stay until the person leaves ([[W:content-on-hover-or-focus|Content on Hover or Focus]]).
+R: delay of 300 to 700 ms, then none for the neighbors, 1 to 5 words, 12 to 13 px.
+P: Add tooltips to all icon buttons: name plus shortcut, 500 ms delay, shown on hover and keyboard focus, closed with Escape.
+N: *popover* (a larger box with content), *toggletip* (opens with a click), *accessible name* (what a screen reader says)
+<style>.p{height:100%;background:#eef0f5;padding:50px 30px}.b0{display:flex;gap:8px;background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 18px #0002;position:relative}.b0 div{flex:1;height:60px;border-radius:9px;display:grid;place-items:center}.b0 .on{background:#e1e8ff}.tt{position:absolute;left:112px;top:94px;background:#17191f;color:#fff;border-radius:8px;padding:9px 14px;font-size:16.5px;font-weight:550;white-space:nowrap}.tt:before{content:"";position:absolute;left:46px;top:-7px;border:8px solid #0000;border-top:0;border-bottom-color:#17191f}.tt span{color:#a8b0c2;margin-left:12px}.bad .tt{display:none}</style>
+<div class="p"><div class="b0"><div><svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 26L20 4l6 6L10 26z" fill="none" stroke="#222" stroke-width="2.4"/></svg></div><div><svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 20q6-18 12-6t10-8" fill="none" stroke="#222" stroke-width="2.4"/></svg></div><div class="on"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1b338f" stroke-width="2.4"><circle cx="11" cy="15" r="8"/><circle cx="19" cy="15" r="8"/></svg></div><div><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#222" stroke-width="2.4"><path d="M15 3v24M9 9L4 15l5 6zM21 9l5 6-5 6z"/></svg></div><div><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#222" stroke-width="2.4"><path d="M4 8h16v16H4zM10 8V4h16v16h-6"/></svg></div></div><div class="tt" style="left:180px;top:140px">Cut out the overlap <span>⇧X</span></div></div>
+
+# Inline edit | inline-edit | 280
+bad: A separate page to change one word
+good: Click the text and type
+scene: The name of a boat in its profile
+L: where the change happens.
+I: Changing a value right where it's shown.
+W: Use it for titles, notes, and table cells. For several fields that belong together use a form.
+R: show a pencil or a frame on hover, save with Enter or when leaving, cancel with Escape.
+P: Make the boat name editable in place: click turns it into a field of the same size, Enter saves, Escape cancels, with a short "Saved" note.
+N: *edit in place* (another name), *autosave* (saving by itself), *read-only* (can't be changed)
+<style>.p{height:100%;padding:24px}.p img{width:100%;height:130px;border-radius:12px;margin-bottom:16px}.good .n{display:inline-flex;align-items:center;font:700 28px/36px var(--bri);border:2.5px solid #2447d8;border-radius:9px;padding:3px 10px;margin-left:-12px}.good .n i{border-left:2px solid #2447d8;height:28px;margin-left:2px}.bad .p img{display:none}</style>
+<div class="p"><img src="photos/lake.jpg">{{<h3>Edit boat</h3><div class="lab" style="margin-top:14px">Boat name</div><div class="inp">Second Wind</div><div class="lab" style="margin-top:14px">Confirm boat name</div><div class="inp">Second Wind</div><div style="margin-top:18px"><span class="btn">Submit</span> <span class="btn o">Back to boat</span></div>|<div class="n">Second Wind<i></i></div><p class="mu" style="margin-top:6px">Enter to save, Esc to cancel</p>}}</div>
+
+# Coach mark | coach-mark | 330
+bad: Seven-page tour before you start
+good: One hint, exactly when it helps
+scene: A map app used for the first time
+L: how much must be read before the first use.
+I: A small hint that points at one control at the moment it becomes useful.
+W: Use it for one hidden or new feature at a time. Fix the design first if everything needs a hint.
+R: one at a time, at most 15 words, shown once, easy to close.
+P: Don't show a tour. Show one coach mark at the ruler tool the first time someone zooms in: "Drag to measure a distance", with Got it.
+N: *onboarding* (the first use as a whole), *empty state* (another place to teach), *progressive disclosure* (showing things when needed)
+<style>.p{height:100%;background:#a9d3dd;position:relative;overflow:hidden}.p>svg{position:absolute;inset:0}.tl{position:absolute;right:16px;top:20px;display:grid;gap:8px}.tl div{width:50px;height:50px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:23px;box-shadow:0 3px 8px #0003}.good .tl div:nth-child(2){box-shadow:0 0 0 4px #ffc53d}.cm{position:absolute;right:84px;top:74px;background:#17191f;color:#fff;border-radius:12px;padding:13px 16px;font-size:16px;width:210px}.cm:after{content:"";position:absolute;right:-9px;top:20px;border:10px solid #0000;border-right:0;border-left-color:#17191f}.cm b{color:#ffc53d;display:block;margin-top:8px}.tour{position:absolute;inset:26px 40px;background:#fff;border-radius:16px;padding:24px;text-align:center;font-size:15.5px;line-height:22px;box-shadow:0 0 0 400px #0007}.dt{display:flex;gap:7px;justify-content:center;margin:14px 0}.dt i{width:9px;height:9px;border-radius:50%;background:#cdd2dd}.dt i:first-child{background:#2447d8}.bad .cm,.good .tour{display:none}</style>
+<div class="p"><svg viewBox="0 0 476 330"><path fill="#e9dcae" d="M0 210q90-60 150 0t150 10 176-60v170H0z"/><path fill="#b9cf8f" d="M0 260q120-60 220 0t256-40v110H0z"/><path stroke="#d9543a" stroke-width="4" stroke-dasharray="10 8" fill="none" d="M60 60q120 10 150 90t160 90"/><circle cx="60" cy="60" r="8" fill="#d9543a"/><circle cx="370" cy="240" r="8" fill="#d9543a"/></svg><div class="tl"><div>＋</div><div>📏</div><div>◎</div></div><div class="cm">Drag along the coast to measure a distance<b>Got it</b></div><div class="tour"><h3 style="margin-bottom:8px">Welcome to Charts! (1 of 7)</h3>Charts is the best way to plan your trips. In this tour you’ll learn about layers, routes, pins, depth lines, weather, sharing, and account settings.<div class="dt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="btn">Next</span></div></div>
+
+# Sticky header | sticky-header | 330
+flags: clip nofit
+bad: Scrolled down: which column is which?
+good: Column names stay in view
+scene: The middle of a long table
+L: the top row.
+I: A row or bar that stays visible at the top while the rest scrolls.
+W: Use it for table headings, filters, and section names. Keep it low on small screens.
+S: focused elements must not be completely hidden behind it ([[W:focus-not-obscured-minimum|Focus Not Obscured]]).
+R: 40 to 64 px high, at most 15% of the screen, with a thin shadow once content scrolls below.
+P: Keep the table header sticky at the top with a thin shadow, and set scroll-padding-top, so focused rows aren't hidden.
+N: *sticky* (stays while its section is visible), *fixed* (always stays), *scroll padding* (space kept for the header)
+<style>.p{height:100%;font-size:15.5px;font-variant-numeric:tabular-nums;overflow:hidden}.r{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;padding:0 20px;height:42px;align-items:center;border-bottom:1px solid #e6e8ee}.hd{background:#fff;font-weight:700;box-shadow:0 4px 10px #0002;position:relative;z-index:1;height:48px}.bad .hd{display:none}.bad .bd{margin-top:-16px}.good .bd{margin-top:-16px}</style>
+<div class="p"><div class="r hd"><span>Port</span><span>High, m</span><span>Low, m</span><span>Swell, m</span></div><div class="bd" id="x"></div></div>
+<script>each(p=>p.querySelector('#x').innerHTML='Bergen,1.4,0.3,0.9|Brest,7.1,1.2,1.8|Cadiz,3.2,0.6,1.1|Cork,4.0,0.5,1.3|Gdansk,0.6,0.5,0.4|Lisbon,3.8,0.6,2.0|Oslo,0.4,0.2,0.1|Porto,3.5,0.7,2.2|Split,0.3,0.1,0.3'.split('|').map(r=>'<div class="r">'+r.split(',').map(x=>`<span>${x}</span>`).join('')+'</div>').join(''))</script>
+
+# Split button | split-button | 260
+bad: Three equal buttons for one job
+good: The usual choice, plus a small arrow
+scene: The end of a document editor
+L: how fast you find the usual way to send.
+I: A button with one main action and a small part that opens similar actions.
+W: Use it when about 80% of people want the same version of an action.
+R: 2 to 5 further choices. Both parts need a touch area of at least 24 px, better 44 px.
+P: Merge the three send buttons into a split button: "Send now" as the main part, with an arrow for "Send tomorrow at 8" and "Pick a time".
+N: *menu button* (opens only a menu), *overflow menu* (the ⋯ menu), *default action* (what most people want)
+<style>.p{height:100%;padding:26px;background:#f1f3f8}.k{height:84px;font-size:16px;margin-bottom:18px;color:#4b5160}.bad .r{display:flex;gap:8px}.bad .btn{font-size:14px;padding:0 12px}.good .r{position:relative}.sp{display:inline-flex;border-radius:9px;overflow:hidden}.sp .btn{border-radius:0;height:46px;font-size:17px}.sp .btn+.btn{border-left:1px solid #ffffff66;padding:0 13px}.mn{position:absolute;left:108px;top:-58px;background:#fff;border-radius:10px;box-shadow:0 12px 28px #0004;font-size:15.5px;padding:6px 0}.mn div{padding:8px 16px}</style>
+<div class="p"><div class="card k">Dear Odile, the north wall is standing again. Come and see it before the swallows do.</div><div class="r">{{<span class="btn">Send now</span><span class="btn">Send tomorrow at 8</span><span class="btn">Send at another time</span>|<div class="sp"><span class="btn">Send now</span><span class="btn">⌄</span></div><div class="mn" style="left:170px;top:0"><div>Tomorrow at 8:00</div><div>Pick a time…</div></div>}}</div></div>
+
+# Bulk action bar | bulk-action-bar | 300
+flags: nofit
+bad: Delete one by one, 3 times
+good: Choose several, act once
+scene: A list of receipts
+L: the bar at the bottom.
+I: A bar that appears once several items are chosen and offers actions for all of them.
+W: Use it for lists in which people often change many things at once.
+R: show the number chosen, 2 to 4 actions, and a way to clear the choice.
+P: When rows are checked, show a bar at the bottom: "3 selected", Export, Delete, and a × to clear. Support Shift+click for ranges.
+N: *multi-select* (choosing several), *batch* (Carbon's word), *partial failure* (what to show if some fail)
+<style>.p{height:100%;padding:8px 22px}.r{display:flex;align-items:center;gap:12px;height:48px;border-bottom:1px solid #e6e8ee;font-size:16px}.r i{width:22px;height:22px;border-radius:6px;border:2px solid #8b91a0;color:#fff;font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center}.r u{margin-left:auto;text-decoration:none;color:#b3190d}.bad .r i,.bad .bar,.good .r u{display:none}.good .on{background:#eaf0ff;margin:0 -22px;padding:0 22px}.good .on i{background:#2447d8;border-color:#2447d8}.bar{position:absolute;left:22px;right:22px;bottom:14px;background:#17191f;color:#fff;border-radius:12px;height:52px;display:flex;align-items:center;gap:22px;padding:0 18px;font-weight:600}.bar span:first-child{margin-right:auto}</style>
+<div class="p"><div class="r on"><i>✓</i>Fuel, 4 June, €212<u>Delete</u></div><div class="r"><i></i>Rope, 9 June, €48<u>Delete</u></div><div class="r on"><i>✓</i>Fuel, 11 June, €198<u>Delete</u></div><div class="r on"><i>✓</i>Fuel, 20 June, €240<u>Delete</u></div><div class="bar"><span>3 selected</span><span>Export</span><span>Delete</span><span>×</span></div></div>
+
+# Input mask | input-mask | 250
+bad: One box: spaces? dashes? how many digits?
+good: Shape shown, spaces added for you
+scene: A card number field
+L: whether the field tells you the format.
+I: A field that shows the format and puts in spaces while you type.
+W: Use it only for fixed formats, such as card numbers. Names, addresses, and phone numbers vary too much.
+R: accept pasted text in every format, and remove spaces before saving.
+P: Format the card number in groups of 4 while typing, show the missing digits in gray, open the number keyboard, and accept pasting.
+N: *placeholder* (gray example text), *input mode* (which keyboard opens), *format hint* (a line of text above the field)
+<style>.p{height:100%;padding:34px 30px;background:#f3f5fa}.inp{height:58px;font:550 23px var(--mono);letter-spacing:-.01em}.p u{text-decoration:none;color:#a9afbd}.p i{border-left:2px solid #2447d8;height:28px}.good .inp{border:2px solid #2447d8}.h{font-size:14.5px;margin-top:10px}.p em{font-style:normal;color:#fff;background:#1d2f6f;border-radius:5px;font:700 13px Inter;padding:5px 8px;margin-left:auto}</style>
+<div class="p"><div class="lab" style="font-size:16px">Card number</div><div class="inp">{{42731889|4273 1889 <i></i><u>0000 0000</u><em>CARD</em>}}</div><div class="h mu">{{Enter a valid number|16 digits on the front of your card}}</div></div>
+
+# Testimonial anatomy | testimonial-anatomy | 260
+bad: "Great product!" by Anna K.
+good: Full name, job, and a number
+scene: A customer quote on a product page
+L: how much you believe each quote.
+I: A customer quote built from a real result, a full name, a role, and a face.
+W: Use it beside the claim it supports, not on a separate page. Use only real quotes with permission.
+R: 15 to 35 words, one number, and one detail only a real customer would know.
+P: Write testimonials with one measurable result, full name, job, and place. Put each next to the feature it proves.
+N: *social proof* (trust through others), *case study* (the long version), *logo wall* (weaker proof)
+<style>.p{height:100%;padding:30px;background:#fdf1e4}.q{font:500 24px/32px var(--fra);color:#3a1c0d}.w{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:15.5px}.av{width:48px;height:48px;font-size:17px;background:#b5491c}.bad .av{background:#c9ccd4}</style>
+<div class="p"><div class="q">{{“Great product! Love it! Highly recommended!!”|“We cut morning checks from 50 minutes to 12. The night crew now drinks its coffee warm.”}}</div><div class="w"><span class="av">{{&nbsp;|RD}}</span><div>{{Anna K.|<b>Runa Dahl</b><br>Harbor master, Port of Tananger}}</div></div></div>
+
+# Comparison table | comparison-table | 330
+bad: Three walls of text to compare
+good: One question per row, marks aligned
+scene: Three ferry tickets
+L: how fast you can answer “Which one lets me take a bike?”
+I: A table with options as columns and one property per row.
+W: Use it for 2 to 4 options that people really compare.
+R: 5 to 9 rows, the most important first, words where a check mark isn't enough, and the same unit in a row.
+P: Compare the three tickets in a table: 5 rows sorted by importance, check marks with words, and the recommended column lightly tinted.
+N: *feature matrix* (another name), *anchor* (the option others are compared with), *parity row* (a row in which all are the same, which you can drop)
+<style>.p{height:100%;padding:22px;font-size:14.5px}.t{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr}.t>*{padding:10px 8px;border-bottom:1px solid #e4e7ed;text-align:center}.t>:nth-child(4n+1){text-align:left;color:#4b5160}.t>:nth-child(4n+3){background:#eaf0ff}.t b{font-size:16px}.y{color:#0b7a4b;font-weight:700}.no{color:#8b91a0}.x{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px;line-height:18px}.x b{display:block;font-size:16px;margin-bottom:6px}</style>
+<div class="p">{{<div class="x"><div class="card"><b>Deck</b>With Deck you travel in the open air for €19. A small bag is included. You can’t bring a bike, but changing your ticket costs only €10, and meals can be bought on board.</div><div class="card"><b>Cabin</b>Cabin is €48 and comes with a bed. Bikes travel free, changes are free until the day before, and breakfast is part of the price.</div><div class="card"><b>Captain</b>For €120 you get a window bed, all meals, free changes at any time, and space for a bike or a kayak.</div></div>|<div class="t"><b></b><b>Deck</b><b>Cabin</b><b>Captain</b><span>Price</span><span>€19</span><span>€48</span><span>€120</span><span>Bed</span><span class="no">no</span><span class="y">✓ bunk</span><span class="y">✓ window</span><span>Bike</span><span class="no">no</span><span class="y">✓ free</span><span class="y">✓ free</span><span>Meals</span><span class="no">buy</span><span>breakfast</span><span>all</span><span>Change</span><span>€10</span><span>free, day before</span><span>free, always</span></div>}}</div>

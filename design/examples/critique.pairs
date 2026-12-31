@@ -1,0 +1,160 @@
+# Alignment break | alignment-break | 300
+bad: Seven left edges
+good: Two left edges
+scene: A conference badge page
+L: count the vertical lines where things begin.
+I: A place where an element misses the edge that others share.
+W: Look for it first in every review, because it's the fastest flaw to fix. Lay a ruler on every left edge.
+R: at most 2 or 3 vertical start lines per screen. Something is either exactly on a line or clearly away from it.
+P: List every distinct left edge on this page. Then reduce them to two: 24 px and 120 px.
+N: *edge* (a line things share), *grid break* (leaving the line on purpose), *optical alignment* (fixing by eye)
+<style>.p{height:100%;padding:28px 30px;font-size:16px;line-height:23px}.p img{width:72px;height:72px;border-radius:12px;float:left;margin-right:18px}.p h3{font-size:25px;line-height:30px}.x{clear:both;padding-top:18px}.x div{padding:7px 0}.bad h3{margin-left:112px}.bad .s{padding-left:98px}.bad .x div:nth-child(1){padding-left:13px}.bad .x div:nth-child(2){padding-left:34px}.bad .x div:nth-child(3){padding-left:5px}.bad .btn{margin-left:22px}.good .x{padding-left:90px}</style>
+<div class="p"><img src="photos/rock.jpg"><h3>Stone &amp; Sound</h3><div class="s mu">Annual meeting, day 2</div><div class="x"><div>09:00 Singing rocks</div><div>11:00 Quarry walk, bring boots</div><div>16:00 Closing concert</div><span class="btn" style="margin-top:10px">Show badge</span></div></div>
+
+# Orphaned control | orphaned-control | 260
+bad: Which list does "Add" belong to?
+good: The button sits inside its list
+scene: Two lists on a trip page
+L: the distance between the button and its list.
+I: A control placed so far from what it changes that people can't tell what it does.
+W: Look for it in toolbars, floating buttons, and links at the bottom of pages.
+R: within about 24 px of the thing it changes, or inside the same frame.
+P: Move every Add button into the header of the list it changes, and name it: "Add stop", "Add guest".
+N: *proximity* (near things belong together), *mapping* (control and effect match), *common region* (one frame for both)
+<style>.p{height:100%;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15.5px;align-content:start;position:relative}.k{background:#f3f5f9;border-radius:12px;padding:14px;height:176px}.k b{display:flex;justify-content:space-between;margin-bottom:8px}.k b i{font-style:normal;color:#2447d8}.k div{padding:6px 0}.bad i{display:none}.bad .btn{position:absolute;right:22px;top:206px}.good .btn{display:none}</style>
+<div class="p"><div class="k"><b>Stops <i>+ Add stop</i></b><div>Bergen</div><div>Lofoten</div><div>Tromsø</div></div><div class="k"><b>Guests <i>+ Add guest</i></b><div>Noor</div><div>Tomasz</div></div><span class="btn">+ Add</span></div>
+
+# Near-duplicate styles | near-duplicate-styles | 280
+bad: Four grays, four radii, three blues
+good: One gray, one radius, one blue
+scene: Settings tiles from three designers
+L: the corners, the blues, and the grays.
+I: Values that are almost the same but not quite, which makes a design look careless.
+W: Search for it before a release: list all colors, sizes, radii, and shadows in use.
+R: two values closer than about 10% should become one.
+P: Audit this page: list every distinct color, radius, font size, and shadow, and merge all that differ by less than 10%.
+N: *design debt* (small flaws that add up), *token* (one named value), *drift* (copies that slowly change)
+<style>.p{height:100%;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}.p div{padding:15px;height:104px;background:#f1f3f7;border-radius:12px}.p b{display:block;font-size:17px;margin-bottom:3px}.p u{text-decoration:none;color:#2447d8;font-weight:600;display:block;margin-top:6px}.bad .p div:nth-child(1){background:#f4f2f0;border-radius:4px}.bad .p div:nth-child(1) b{font-size:16px}.bad .p div:nth-child(2){background:#e8eaed;border-radius:18px}.bad .p div:nth-child(2) u{color:#3b82f6;font-weight:500}.bad .p div:nth-child(2) b{font-size:18.5px;font-weight:600}.bad .p div:nth-child(3){background:#eff1f8;border-radius:9px;padding:19px 13px}.bad .p div:nth-child(3) u{color:#1a56c4}.bad .p div:nth-child(4){background:#f0f0f0;border-radius:14px;box-shadow:0 2px 5px #0003}.bad .p div:nth-child(4) b{font-weight:800;font-size:16px}</style>
+<div class="p"><div><b>Alarms</b>2 active<u>Change</u></div><div><b>Units</b>Meters, knots<u>Change</u></div><div><b>Language</b>English<u>Change</u></div><div><b>Backup</b>Every night<u>Change</u></div></div>
+
+# Signifier | signifier | 270
+bad: Plain text: can I press this?
+good: Shape, color, and underline say yes
+scene: A lending library page
+L: point at everything that can be pressed.
+I: A visible sign that tells people where they can act.
+W: Check it for links in text, cards, icons, and things that can be swiped.
+S: Don Norman asks designers to provide signifiers instead of talking about affordances ([[X:https://jnd.org/signifiers-not-affordances/|Don Norman, Signifiers, not affordances]]).
+R: links get color plus underline, buttons a filled or outlined shape, and hidden rows a cut-off item.
+P: Mark every clickable thing with at least one visible sign without hover: underline, button shape, or arrow. Remove those signs from everything else.
+N: *affordance* (what a thing lets you do), *false affordance* (looks clickable but isn't), *feedback* (what happens after)
+<style>.p{height:100%;padding:28px;font-size:17px;line-height:26px}.p h3{font-size:23px;margin-bottom:8px}.good a{color:#1b46cf;text-decoration:underline;text-underline-offset:3px}.good .r{margin-top:20px;display:flex;gap:10px}.bad .btn{background:none!important;color:#16181d;box-shadow:none;padding:0;font-weight:400;font-size:17px;height:auto;margin-right:22px}.bad .r{margin-top:20px}</style>
+<div class="p"><h3>The Heron Knows</h3>By <a>Ilse Brandt</a>, first published in 1987. Two copies are at the <a>Harbor branch</a>. Also available as an <a>audiobook</a>, read by the author.<div class="r"><span class="btn">Reserve</span><span class="btn o">Save for later</span></div></div>
+
+# Confirmshaming | confirmshaming | 280
+bad: "No thanks, I hate saving money"
+good: A plain, equal "No thanks"
+scene: A newsletter box
+L: the words of the second choice.
+I: Wording the “no” so that people feel guilty for choosing it.
+W: Name it in reviews and remove it. It wins clicks and loses trust.
+S: it's listed among deceptive patterns collected by Harry Brignull ([[X:https://www.deceptive.design/types/confirmshaming|Deceptive Patterns, Confirmshaming]]).
+R: yes and no use the same neutral tone, and no is as easy to find as yes.
+P: Rewrite the decline button without guilt: "No thanks". Same size as the accept button, outline style.
+N: *deceptive pattern* (tricks against the user), *nudge* (an honest push), *consent* (a free choice)
+<style>.p{height:100%;background:#3e4a5e;display:grid;place-items:center}.k{width:370px;text-align:center;padding:26px;font-size:16px;line-height:23px}.k h3{font-size:23px;line-height:28px;margin-bottom:6px}.r{margin-top:18px;display:flex;gap:10px;justify-content:center}.bad .r{flex-direction:column;align-items:center}.bad .btn.o{background:none;box-shadow:none;color:#9aa0ad;font-weight:400;font-size:13px;height:20px}</style>
+<div class="p"><div class="card k"><h3>One letter a month</h3>Tides, recipes, and a poem. 10% off your first order.<div class="r"><span class="btn">Send it to me</span><span class="btn o">{{No thanks, I hate saving money|No thanks}}</span></div></div></div>
+
+# Subtraction | subtraction | 330
+bad: Borders, badges, icons, shadows, colors
+good: Removed until something was missed
+scene: A profile card
+L: what's gone, and whether you miss it.
+I: Removing elements one by one until the design gets worse, then putting the last one back.
+W: Do it near the end of every design.
+R: try to remove 30% of the lines, colors, and words.
+P: Remove one element at a time from this card: borders, icons, badges, extra text. Stop when a needed fact disappears. List what you removed.
+N: *visual noise* (extras that distract), *data-ink ratio* (the same idea for charts), *minimalism* (a style that lives from this)
+<style>.p{height:100%;background:#eef0f5;display:grid;place-items:center}.k{width:350px;font-size:15.5px;background:#fff;padding:22px;border-radius:16px}.k img{width:76px;height:76px;border-radius:50%}.h{display:flex;gap:14px;align-items:center}.h h3{font-size:21px}.bad .k{border:3px double #2447d8;box-shadow:0 8px 20px #0005;background:linear-gradient(135deg,#fff,#e5ecff)}.bad img{border:4px solid #ffb300;box-shadow:0 0 0 3px #e0418f}.good .x{display:none}.x{display:inline-block;background:#ffe08a;border:1px solid #c69000;border-radius:20px;font-size:12px;padding:1px 9px;margin:3px 3px 0 0}.bad .f1{border:1px dashed #999;padding:8px;background:#f7f9ff}.f1{margin:14px 0}.bad .btn{border:2px solid #000;box-shadow:0 4px 0 #0008}</style>
+<div class="p"><div class="k"><div class="h"><img src="photos/lantern.jpg"><div><h3>{{⭐ Aud Hansen ✔|Aud Hansen}}</h3><div class="mu">{{📍 Location: Tananger 🇳🇴|Keeper in Tananger}}</div><span class="x">PRO</span><span class="x">TOP 5%</span><span class="x">🔥 41 days</span></div></div><div class="f1">{{👣 Total steps climbed so far: 214 per day!|Climbs 214 steps every evening.}}</div><span class="btn">{{✉ Click here to write to Aud →|Write to Aud}}</span></div></div>
+
+# Tone mismatch | tone-mismatch | 280
+bad: Party style for a hospital bill
+good: Calm type, quiet color
+scene: A letter about a hospital bill
+L: what the letter makes you feel before you read it.
+I: A look or wording that doesn't fit the situation the reader is in.
+W: Check every message for the worst moment in which someone may read it.
+R: name the reader's feeling in one word, such as worried, and test whether type, color, and words respect it.
+P: The reader is worried and tired. Use a quiet serif, dark blue on white, no exclamation marks, the amount first, and one phone number.
+N: *tone* (how something is said), *voice* (the steady character of a brand), *register* (formal or casual)
+<style>.p{height:100%;padding:28px 30px}.bad .p{background:#ffde3b;font-family:var(--bri);color:#d61c6b}.bad h3{font-size:36px;line-height:36px;font-weight:800;transform:rotate(-3deg);margin-bottom:16px}.bad p{font-size:17px;font-weight:600}.bad .btn{background:#d61c6b;border-radius:30px;margin-top:16px}.good .p{background:#fff;font-family:var(--src);color:#1d2c42}.good h3{font-size:25px;line-height:31px;font-weight:600;margin-bottom:10px}.good p{font-size:17px;line-height:26px}.good .btn{background:#1f4a78;margin-top:16px}</style>
+<div class="p"><h3>{{Woohoo, your bill is here! 🎉|Your bill for 3 to 9 March: €140}}</h3><p>{{Time to pay up, superstar! Smash that button and be done with it!|Your insurance has paid the rest. You have 30 days, and we can split it into parts. Call us at any time: 555 0144.}}</p><span class="btn">{{Let’s gooo!|See the details}}</span></div>
+
+# Happy path bias | happy-path-bias | 300
+bad: Designed only for perfect data
+good: Works with 0, 1, and 1,000 too
+scene: A row of statistic tiles with real numbers
+L: the tiles with very large and with missing numbers.
+I: Designing only for the case in which everything is there and fits.
+W: Ask in every review: what if it's empty, one, very many, very long, late, or wrong?
+R: check at least 6 cases: empty, one, many, long text, error, and loading.
+P: Show this screen in 6 states: empty, one item, 1,000 items, longest name, error, and loading.
+N: *edge case* (a rare situation), *empty state* (nothing there yet), *stress test* (trying extreme content)
+<style>.p{height:100%;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#eaf1f3}.k{background:#fff;border-radius:12px;padding:15px 16px;overflow:hidden;white-space:nowrap;font-size:15px}.k b{display:block;font-size:44px;line-height:52px;letter-spacing:-.02em}.good .k b{font-size:36px}.good .k small{font-size:14.5px;color:#5b6170;white-space:normal}</style>
+<div class="p"><div class="k">Visitors<b>{{1204883.5|1.2 M}}</b></div><div class="k">Rating<b>{{NaN|–}}</b>{{|<small>Shown after 5 reviews</small>}}</div><div class="k">{{1 Boats|1 boat}}<b>{{1|Marit}}</b></div><div class="k">Next tour<b>{{undefined|None}}</b>{{|<small>Starts again on 4 April</small>}}</div></div>
+
+# Premature polish | premature-polish | 370
+bad: Perfect shadows on a confusing order
+good: Rough sketch, right order
+scene: Two drafts of a ticket page
+L: which draft would help a traveler sooner.
+I: Working on fine details before the structure is right.
+W: Point it out in early reviews: first content and order, then layout, then color and detail.
+R: give feedback in this order: goal, content, order, layout, style, detail.
+P: Show me 3 rough gray versions that differ in content order only. No colors, shadows, or final text yet.
+N: *fidelity* (how finished a draft looks), *wireframe* (a rough plan), *bikeshedding* (long talks about small things)
+<style>.p{height:100%;padding:26px}.bad .p{background:linear-gradient(135deg,#6a3df0,#e0418f)}.bad .k{background:#fffffff2;border-radius:20px;padding:20px;box-shadow:0 20px 40px #0005;font-size:14.5px}.bad .k h3{font:600 23px var(--fra);margin-bottom:8px}.bad .k div{padding:8px 0;border-top:1px solid #eee}.good .p{background:#fbfaf5;font-family:var(--cav);font-size:23px;color:#222}.good .k>*{border:2.5px solid #333;border-radius:9px 14px 7px 12px;padding:6px 14px;margin-bottom:10px}.good .k h3{font-size:33px;font-weight:700}.good .go{background:#333;color:#fff;text-align:center}</style>
+<div class="p"><div class="k">{{<h3>Welcome aboard, dear traveler</h3><div>About our company and its history</div><div>Terms of travel, 14 pages</div><div>Rate our app</div><div>Your train: platform 9, 20:40</div><span class="btn" style="background:#6a3df0;border-radius:20px">Learn more</span>|<h3>20:40, platform 9</h3><div>Coach 7, bed 22, lower</div><div>Leaves in 34 min, walk 6 min</div><div class="go">Show ticket</div><div style="border-style:dashed">food, terms, help…</div>}}</div></div>
+
+# Darling | darling | 300
+bad: The beautiful clock hides the time
+good: The time first, the idea stays small
+scene: A clock widget
+L: how long you need to read the time.
+I: A detail the designer loves but that hurts the purpose.
+W: Ask “Would anyone miss it?” about the part you're most proud of.
+R: test with 5 people. If 2 of them stumble over it, cut it or make it smaller.
+P: Name the most decorative element on this screen, say what it costs the reader, and show the design without it.
+N: *premature polish* (detail too early), *form follows function* (use before looks), *subtraction* (removing to improve)
+<style>.p{height:100%;background:#101426;color:#fff;display:grid;place-items:center;text-align:center}.t{font:300 96px/96px var(--flex);font-variant-numeric:tabular-nums}</style>
+<div class="p">{{<svg width="250" height="250" viewBox="0 0 250 250"><g id="o" fill="none"></g></svg>|<div><svg width="96" height="26" viewBox="0 0 96 26"><g fill="#ff8a5c"><circle cx="13" cy="13" r="9"/><circle cx="48" cy="13" r="6" fill="#7aa7ff"/><circle cx="78" cy="13" r="3.4" fill="#6fe3b4"/></g></svg><div class="t">10:08</div><p style="color:#a8b0cc;font-size:17px;margin-top:8px">Friday, 6 June</p></div>}}</div>
+<script>const o=document.querySelector('#o');if(o){let h='';for(let r=0;r<9;r++)h+=`<circle cx="125" cy="125" r="${28+r*11}" stroke="#ffffff22"/>`;for(let i=0;i<46;i++){const a=i*2.4,r=28+(i%9)*11;h+=`<circle cx="${125+r*Math.cos(a)}" cy="${125+r*Math.sin(a)}" r="${3+i%4*2}" fill="${['#ff8a5c','#7aa7ff','#6fe3b4','#ffd84d'][i%4]}"/>`}o.innerHTML=h+'<circle cx="125" cy="125" r="16" fill="#fff3d6"/>'}</script>
+
+# Reading level | reading-level | 280
+bad: 38-word sentence, legal words
+good: Short sentences, everyday words
+scene: The rule for canceling a ticket
+L: how often you must read it to answer: do I get my money back?
+I: How many years of school a text requires.
+W: Check it for everything people must understand quickly: rules, errors, health, and money.
+S: WCAG's strictest level asks for a simpler version if a text needs more than lower secondary education ([[W:reading-level|Reading Level]]).
+R: 15 to 20 words per sentence, one idea each, and a reading level of about grade 8.
+P: Rewrite this rule at a grade 7 reading level: sentences under 15 words, "you" and "we", no legal terms, the answer first.
+N: *plain language* (writing for quick understanding), *front-loading* (answer first), *jargon* (words only insiders know)
+<style>.p{height:100%;padding:28px 30px;font-size:17.5px;line-height:27px}.p h3{font-size:21px;margin-bottom:8px}</style>
+<div class="p"><h3>{{Cancellation provisions|Can I cancel?}}</h3>{{Reimbursement of the remuneration paid shall be effected solely insofar as notification of withdrawal is received by the carrier no later than twenty-four hours prior to the scheduled time of departure, notwithstanding any administrative fees that may apply.|Yes. Cancel at least 24 hours before you leave, and you get your money back. We keep €4 for the bank fees.<br><br>Later than that, we can’t refund you. You can still give your ticket to a friend.}}</div>
+
+# Banner blindness | banner-blindness | 300
+bad: Key news dressed as an ad: skipped
+good: Same news, part of the content
+scene: A swimming pool website
+L: whether you noticed that the pool is closed.
+I: People ignore everything that looks like advertising, even if it's important.
+W: Watch for it when something bright and boxed gets no clicks.
+S: in eye-tracking studies people read the text and barely looked at the ads, and they ignore ads anywhere on the page ([[X:https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/|NN/g, Banner Blindness: Old and New Findings]]).
+R: important news goes into the main column, in the page's normal style, above the thing it affects.
+P: Move the closing notice out of the colored banner. Make it the first line above the opening hours, in body text with a warning icon.
+N: *selective attention* (seeing only what we look for), *inline alert* (a message in the content), *ad-like styling* (what triggers it)
+<style>.p{height:100%;display:flex;gap:16px;padding:22px;font-size:16px}.m{flex:1}.m h3{font-size:23px;margin-bottom:10px}.m div{padding:8px 0;border-bottom:1px solid #e4e7ed;display:flex;justify-content:space-between}.ad{width:136px;background:linear-gradient(160deg,#ff3d81,#ff9a3d);color:#fff;border-radius:10px;padding:14px;text-align:center;font-weight:800;font-size:18px;line-height:22px}.ad .btn{height:32px;font-size:13px;padding:0 10px;background:#fff;color:#d61c6b;margin-top:12px}.good .ad{display:none}.w{background:#fff3d6;border:0!important;border-radius:9px;padding:11px 13px!important;margin-bottom:8px;font-weight:600;color:#6b4300;display:block!important}</style>
+<div class="p"><div class="m"><h3>Seawater pool</h3>{{|<div class="w">⚠ Closed on Tuesday, 8 July, for cleaning</div>}}<div><span>Monday to Friday</span><span>6:30 to 21:00</span></div><div><span>Weekend</span><span>8:00 to 20:00</span></div><div><span>Sauna</span><span>from 14:00</span></div></div><div class="ad">CLOSED TUESDAY! ★ BIG CLEAN ★<br><span class="btn">More!</span></div></div>
