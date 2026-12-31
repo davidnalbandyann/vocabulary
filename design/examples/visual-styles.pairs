@@ -1,0 +1,254 @@
+# Swiss style | swiss-style | 440
+flags: clip
+bad: Centered, decorated, three fonts
+good: Grid, one sans, huge scale, one red
+scene: A concert poster for a chamber orchestra
+L: the straight left edges and the empty space.
+I: A poster style from the 1950s built on a strict grid, one sans serif typeface, flush left text, and a lot of space.
+W: Use it for culture, museums, transport, and reports that should look exact and timeless.
+R: one typeface, 2 or 3 sizes, 1 strong color, flush left.
+P: Design a Swiss style poster: 4-column grid, one grotesque typeface in two sizes, flush left, black and red on white, 60% empty.
+N: *International Typographic Style* (its other name), *grotesque* (an early sans serif), *grid* (the structure behind it)
+<style>.p{height:100%;position:relative;padding:26px}.good .p{background:#f4f2ee;color:#111;font-family:"Inter Variable"}.good h2{font-size:74px;line-height:66px;font-weight:700;letter-spacing:-.055em}.good .d{position:absolute;left:141px;bottom:26px;font-size:15px;line-height:20px;font-weight:550}.good .n{position:absolute;left:26px;bottom:26px;font-size:15px;line-height:20px;font-weight:550}.good .c{position:absolute;right:-70px;bottom:44px;width:230px;height:230px;border-radius:50%;background:#e3261b}.pair-panel{overflow:hidden}.bad .p{background:#fdf6d8;text-align:center;border:12px double #b98b2f;color:#5b2333}.bad h2{font:700 46px/48px var(--cav);color:#a3245b}.bad .d{font:italic 19px/26px var(--gar);margin-top:18px}.bad .n{font:700 23px/28px var(--fra);margin-top:16px}.bad .c{width:90px;height:90px;border-radius:50%;margin:16px auto;background:conic-gradient(#e3b341,#a3245b,#e3b341,#a3245b,#e3b341)}</style>
+<div class="p"><h2>Kammer<br>orchester<br>Basel</h2><div class="c"></div><div class="n">14 Mai<br>20:00</div><div class="d">Bartók, Ligeti, Kurtág<br>Stadtcasino, Grosser Saal</div></div>
+
+# Neobrutalism | neobrutalism | 380
+bad: Half-hearted: thin lines, soft shadow
+good: Thick lines, hard shadow, loud color
+scene: A tool for making stickers
+L: the shadows. On the right they have no blur at all.
+I: A web style with thick black lines, flat loud colors, and hard shadows.
+W: Use it for young, playful, or creative products. Avoid it for hospitals, banks, and long reading.
+R: 2 to 4 px black borders, hard shadows of 4 to 8 px with no blur, 3 or 4 flat colors.
+P: Use a neobrutalist style: 3 px black borders, 6 px hard black shadows without blur, yellow, pink, and mint fills, bold grotesque type.
+N: *brutalism* (raw concrete buildings, and raw web pages), *flat design* (no depth), *hard shadow* (a shadow without blur)
+<style>.p{height:100%;padding:28px;font-family:var(--bri)}.bad .p{background:#fbf7e8}.good .p{background:#ffe14d}.k{background:#fff;padding:20px}.k h3{font-size:30px;line-height:32px;font-weight:800;letter-spacing:-.02em}.k p{margin:8px 0 16px}.r{display:flex;gap:12px}.r span{padding:10px 16px;font-weight:700}.bad .k{border:1px solid #d6d2c2;border-radius:10px;box-shadow:0 4px 14px #0002}.bad .r span{border:1px solid #ccc;border-radius:8px;background:#fdeef4}.bad .r span+span{background:#e8f8f1}.good .k{border:3px solid #000;box-shadow:8px 8px 0 #000}.good .r span{border:3px solid #000;box-shadow:4px 4px 0 #000;background:#ff7ab8}.good .r span+span{background:#6fe3b4}.s{display:flex;gap:16px;margin-top:26px}.s div{width:86px;height:86px;display:grid;place-items:center;font-size:44px;font-weight:900}.bad .s div{background:#fff;border:1px solid #ddd;border-radius:10px}.good .s div{border:3px solid #000;box-shadow:5px 5px 0 #000;background:#7aa7ff}.good .s div:nth-child(2){background:#ff8d4d;border-radius:50%}.good .s div:nth-child(3){background:#fff}.good .s div:nth-child(4){background:#ff7ab8}</style>
+<div class="p"><div class="k"><h3>Stick it anywhere</h3><p>Draw it, cut it, get 50 by Friday.</p><div class="r"><span>Make a sticker</span><span>Steal an idea</span></div></div><div class="s"><div>★</div><div>☻</div><div>?!</div><div>♥</div></div></div>
+
+# Glassmorphism | glassmorphism | 350
+bad: White boxes hide the colorful scene
+good: Panes of glass let color through
+scene: A music app over colorful shapes
+L: the colors shining through the panels.
+I: A style of see-through blurred panels with light edges over colorful backgrounds.
+W: Use it for a few floating parts, such as players and menus. Keep long text off it.
+R: blur 20 px, white at 15 to 30%, 1 px light border, over a colorful background. Check text contrast.
+P: Use glass panels: backdrop blur 24 px, white at 18%, a 1 px white border at 40%, over large soft color shapes.
+N: *frosted glass* (the effect itself), *neumorphism* (another soft style), *aurora background* (soft color clouds)
+<style>.p{height:100%;background:radial-gradient(circle at 18% 22%,#ff5fa2 0 90px,#0000 91px),radial-gradient(circle at 84% 70%,#ffc23d 0 110px,#0000 111px),radial-gradient(circle at 62% 8%,#36d6ff 0 60px,#0000 61px),#5a35e0;display:grid;place-items:center;color:#fff}.k{width:360px;border-radius:26px;padding:22px}.k h3{font:650 25px/29px var(--bri)}.bar{height:6px;border-radius:3px;margin:20px 0 8px;background:#ffffff4d;overflow:hidden}.bar:before{content:"";display:block;width:38%;height:100%;background:#fff}.bad .k{background:#fff;color:#1b1b2b}.bad .bar{background:#ddd}.bad .bar:before{background:#5a35e0}.good .k{background:#ffffff30;backdrop-filter:blur(22px) saturate(1.3);border:1px solid #ffffff73;box-shadow:0 24px 50px #1b064a55}.r{display:flex;justify-content:space-between;font-size:14px}</style>
+<div class="p"><div class="k"><h3>Salt on the Radio</h3><div>The Night Ferries</div><div class="bar"></div><div class="r"><span>2:11</span><span>5:47</span></div><div class="r" style="justify-content:center;gap:34px;font-size:27px;margin-top:8px"><span>⏮</span><span>⏸</span><span>⏭</span></div></div></div>
+
+# Skeuomorphism | skeuomorphism | 350
+bad: Flat icon and slider: any app
+good: Wood, brass, and a real needle
+scene: A tuner app that looks like a real device
+L: how the right one tells you what it does before you read anything.
+I: Making a digital thing look like the real object it replaces.
+W: Use it for instruments, toys, and tools people know from real life. It dates quickly.
+R: copy the parts that explain the use, such as knobs and needles. Skip stitching that explains nothing.
+P: Design the tuner as a skeuomorphic brass meter: paper dial, thin needle, glass reflection, and a wooden case.
+N: *affordance* (a look that shows the use), *flat design* (the reaction against it), *metaphor* (a familiar thing used to explain a new one)
+<style>.pair-panel svg{position:absolute;inset:0}.bad .g,.good .bd{display:none}</style>
+<svg viewBox="0 0 476 350" width="476" height="350"><defs><linearGradient id="w{{0|1}}" x2="1" y2=".3"><stop stop-color="#6d3a1c"/><stop offset=".3" stop-color="#8f5128"/><stop offset=".5" stop-color="#7a4220"/><stop offset=".8" stop-color="#99592e"/><stop offset="1" stop-color="#6b371a"/></linearGradient><linearGradient id="br{{0|1}}" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".4" stop-color="#c5923a"/><stop offset=".6" stop-color="#8a5c17"/><stop offset="1" stop-color="#f1cf7a"/></linearGradient><radialGradient id="pa{{0|1}}" cy=".9"><stop stop-color="#fffbe9"/><stop offset="1" stop-color="#e5d3a4"/></radialGradient><filter id="ds{{0|1}}"><feDropShadow dy="4" stdDeviation="4" flood-opacity=".55"/></filter></defs><g class="bd"><path fill="#eef1f7" d="M0 0h476v350H0z"/><text x="238" y="120" text-anchor="middle" font-size="70" font-weight="700" fill="#2447d8" font-family="Inter Variable">A</text><path stroke="#c3cad9" stroke-width="8" stroke-linecap="round" d="M88 190h300"/><circle cx="262" cy="190" r="14" fill="#2447d8"/><text x="238" y="250" text-anchor="middle" font-size="18" fill="#555" font-family="Inter Variable">442 Hz, slightly high</text></g><g class="g"><path fill="url(#w{{0|1}})" d="M0 0h476v350H0z"/><path d="M0 40q200 26 476-10M0 120q180-20 476 14M0 220q240 30 476-14M0 310q200-24 476 8" stroke="#4d2510" stroke-width="2" opacity=".45" fill="none"/><rect x="58" y="34" width="360" height="222" rx="22" fill="url(#br{{0|1}})" filter="url(#ds{{0|1}})"/><rect x="74" y="50" width="328" height="190" rx="12" fill="url(#pa{{0|1}})"/><path d="M110 190A150 150 0 0 1 366 190" stroke="#2b1a0c" stroke-width="3" fill="none"/><path d="M110 190l14 9M145 148l11 13M190 122l6 16M238 114v18M286 122l-6 16M331 148l-11 13M366 190l-14 9" stroke="#2b1a0c" stroke-width="3"/><path d="M286 122A150 150 0 0 1 366 190" stroke="#c42a1c" stroke-width="7" fill="none"/><text x="238" y="176" text-anchor="middle" font-size="44" font-weight="600" fill="#2b1a0c" font-family="Libre Caslon Text">A</text><path d="M238 262L262 118" stroke="#a3160c" stroke-width="3.5" filter="url(#ds{{0|1}})"/><path fill="#fff" opacity=".28" d="M74 62q0-12 12-12h180L128 240H86q-12 0-12-12z"/><circle cx="238" cy="290" r="36" fill="url(#br{{0|1}})" filter="url(#ds{{0|1}})"/><path d="M238 290v-30" stroke="#3d2408" stroke-width="5" stroke-linecap="round"/></g></svg>
+
+# Neumorphism | neumorphism | 320
+bad: Only soft shadows: what is a button?
+good: Soft shape plus color and icon contrast
+scene: A smart home remote
+L: whether you can find what is on and what can be pressed.
+I: A style in which controls look pushed out of the background by one light and one dark shadow.
+W: Use it for a few large controls. Always add color or contrast for states.
+S: parts of a control people need to see must have a contrast of at least 3:1 ([[W:non-text-contrast|Non-text Contrast]]).
+R: shadows at ±8 px with 16 px blur, one lighter and one darker than the background.
+P: Use soft neumorphic keys, but fill the active one with solid blue, use dark icons, and add text labels.
+N: *soft UI* (another name), *embossing* (raising a shape), *affordance* (seeing that it can be pressed)
+<style>.p{height:100%;background:#e4e8ef;padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-content:start}.p div{height:112px;border-radius:24px;background:#e4e8ef;box-shadow:8px 8px 16px #b9c0cd,-8px -8px 16px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px}.p span{font-size:14px;font-weight:600}.bad .p div{color:#ccd2dd}.bad .p .on{box-shadow:inset 6px 6px 12px #c3cad6,inset -6px -6px 12px #fff}.good .p div{color:#273147}.good .on{background:#2f62f0!important;color:#fff!important;box-shadow:inset 0 3px 8px #0b2a8a,8px 8px 16px #b9c0cd,-8px -8px 16px #fff!important}</style>
+<div class="p"><div class="on">☀<span>Lights</span></div><div>♨<span>Heating</span></div><div>♫<span>Music</span></div><div>⌂<span>Doors</span></div><div class="on">☂<span>Awning</span></div><div>☾<span>Night</span></div></div>
+
+# Bauhaus | bauhaus | 400
+bad: Shapes sprinkled as decoration
+good: Few shapes build one figure
+scene: A poster for a theater workshop
+L: how three basic shapes make a face and a body.
+I: The style of a German design school from 1919 to 1933: circles, squares, and triangles, basic colors, and use before decoration.
+W: Use it for art, education, architecture, and posters.
+R: 3 basic shapes, red, yellow, blue, and black on a cream background, and one geometric sans serif.
+P: Make a Bauhaus poster: a figure built only from circles, a square, and triangles in red, yellow, blue, and black on cream, text turned 90° at the edge.
+N: *constructivism* (its Russian relative), *De Stijl* (its Dutch relative), *geometric sans* (letters built from circles and lines)
+<style>.pair-panel{background:#f1e6cf!important}.pair-panel svg{position:absolute;inset:0}.bad .g,.good .bd{display:none}</style>
+<svg viewBox="0 0 476 400" width="476" height="400" font-family="DM Sans Variable" font-weight="700"><g class="bd"><g opacity=".9"><circle cx="60" cy="60" r="20" fill="#d6281f"/><path fill="#1f4aa8" d="M120 40h34v34h-34z"/><path fill="#f2b51d" d="M200 80l20-40 20 40z"/><circle cx="300" cy="50" r="14" fill="#1a1a1a"/><path fill="#d6281f" d="M360 34h26v26h-26zM420 90l16-30 16 30z"/><circle cx="70" cy="330" r="26" fill="#f2b51d"/><path fill="#1a1a1a" d="M140 320h22v22h-22zM330 350l24-44 24 44z"/><circle cx="420" cy="320" r="20" fill="#1f4aa8"/><path fill="#1f4aa8" d="M30 180l14-26 14 26z"/><circle cx="440" cy="200" r="12" fill="#d6281f"/><path fill="#f2b51d" d="M230 330h30v30h-30z"/></g><text x="238" y="200" text-anchor="middle" font-size="36">Theater Workshop</text><text x="238" y="236" text-anchor="middle" font-size="19" font-weight="500">Masks, light, and movement</text></g><g class="g"><path fill="#1f4aa8" d="M150 210h180v190H150z"/><circle cx="240" cy="130" r="100" fill="#d6281f"/><path fill="#f1e6cf" d="M240 30a100 100 0 0 1 0 200z"/><path fill="#1a1a1a" d="M240 96l46 74h-46z"/><circle cx="204" cy="112" r="17" fill="#f2b51d"/><circle cx="280" cy="92" r="9" fill="#1a1a1a"/><path fill="#1a1a1a" d="M204 188h72v11h-72z"/><path fill="#f2b51d" d="M330 210l90 190h-90zM150 210v190H60z"/><path fill="#1a1a1a" d="M240 260h90v90h-90z"/><circle cx="195" cy="305" r="30" fill="#f1e6cf"/><text transform="translate(46 380) rotate(-90)" font-size="42">theater</text><text transform="translate(452 30) rotate(90)" font-size="21">workshop, 3 to 7 may</text></g></svg>
+
+# Art Deco | art-deco | 400
+bad: Gold swirls: just "fancy"
+good: Fans, steps, and strict symmetry
+scene: A hotel bar menu cover
+L: the rays and stepped lines that meet in the middle.
+I: The glamorous style of the 1920s and 1930s with fans, steps, sunbursts, and gold on dark.
+W: Use it for bars, hotels, cinemas, jewelry, and party invitations.
+R: strict symmetry, thin repeated lines, one metal color on black, green, or deep blue, and tall narrow capitals.
+P: Design an Art Deco cover: mirrored gold sunburst and stepped frame on deep green, tall thin capitals, equal line weights.
+N: *Art Nouveau* (the curvy style before it), *streamline moderne* (its smooth later form), *sunburst* (rays from one point)
+<style>.pair-panel{background:#0c2b26!important}.pair-panel svg{position:absolute;inset:0}.bad .g,.good .bd{display:none}</style>
+<svg viewBox="0 0 476 400" width="476" height="400" fill="none" stroke="#d9b25f"><g class="bd" stroke-width="4"><path d="M40 60q60-50 90 10t80 0q30-50 80 0t130-20M50 330q50 50 100 0t90 10q50 40 90-10t100 20"/><path d="M70 120q-50 60 0 120t20 80M410 100q40 50 0 120t-10 90"/><text x="238" y="190" text-anchor="middle" font-family="Caveat Variable" font-size="62" stroke="none" fill="#f0c96a">The Aurelia</text><text x="238" y="240" text-anchor="middle" font-family="Caveat Variable" font-size="32" stroke="none" fill="#f0c96a">Fancy drinks and more</text></g><g class="g" stroke-width="2.5"><path id="ry" d=""/><path d="M22 22h432v356H22zM32 60V32h28M416 32h28v28M444 340v28h-28M60 368H32v-28"/><path d="M118 236h240v96H118z" fill="#0c2b26"/><path d="M106 224h264v120H106zM94 212h288v144H94z"/><path d="M178 212a60 60 0 0 1 120 0z" fill="#d9b25f"/><path d="M198 212a40 40 0 0 1 80 0z" fill="#0c2b26"/><path d="M218 212a20 20 0 0 1 40 0z" fill="#d9b25f"/><text x="238" y="292" text-anchor="middle" font-family="Oswald Variable" font-weight="300" font-size="46" letter-spacing="7" stroke="none" fill="#f3dca4">AURELIA</text><text x="238" y="318" text-anchor="middle" font-family="Oswald Variable" font-weight="300" font-size="14" letter-spacing="3.6" stroke="none" fill="#f3dca4">COCKTAILS SINCE 1927</text></g></svg>
+<script>each((p,g)=>{let d='';for(let i=0;i<=24;i++){const a=Math.PI*(1+i/24);const r=i%2?152:186;d+=`M${238+70*Math.cos(a)} ${212+70*Math.sin(a)}L${238+r*Math.cos(a)} ${212+Math.min(r,176)*Math.sin(a)}`}p.querySelector('#ry').setAttribute('d',d)})</script>
+
+# Art Nouveau | art-nouveau | 400
+bad: Straight frame around a flower
+good: The stem grows into the frame
+scene: A label for a flower soap
+L: the frame. On the right it grows out of the plant.
+I: The style of around 1900 in which frames, letters, and pictures grow like plants.
+W: Use it for soap, tea, wine, perfume, and book covers.
+R: long S-curves that swell and thin out, muted greens and golds, dark outlines, no straight lines.
+P: Design an Art Nouveau label: a lily whose stem curves into an asymmetrical frame, whiplash lines, olive, gold, and cream, with a dark outline.
+N: *whiplash line* (its typical S-curve), *Jugendstil* (the German name), *Arts and Crafts* (its earlier relative)
+<style>.pair-panel{background:#f0e6c6!important}.pair-panel svg{position:absolute;inset:0}.bad .g,.good .bd{display:none}</style>
+<svg viewBox="0 0 476 400" width="476" height="400"><g class="bd"><rect x="40" y="30" width="396" height="340" fill="none" stroke="#4a5a2c" stroke-width="4"/><path d="M238 200V120" stroke="#6d7f3a" stroke-width="6"/><path d="M238 130c-30-20-34-60-20-80 16 14 24 30 20 80 6-50 14-66 34-78 10 26-4 60-34 78z" fill="#f7f0dc" stroke="#4a3a1c" stroke-width="3"/><text x="238" y="270" text-anchor="middle" font-size="44" font-family="Inter Variable" font-weight="600" fill="#4a5a2c">Lily Soap</text><text x="238" y="306" text-anchor="middle" font-size="18" font-family="Inter Variable" fill="#4a5a2c">Hand-cut in Nancy</text></g><g class="g" stroke-linecap="round" stroke-linejoin="round"><g fill="none"><g id="wh" stroke="#3c4a1f" stroke-width="13"><path d="M96 390C20 300 10 150 70 80c50-56 150-70 210-30M96 390c120 14 260 10 330-40 50-50 36-150-6-190"/></g><g stroke="#93a24a" stroke-width="7"><path d="M96 390C20 300 10 150 70 80c50-56 150-70 210-30M96 390c120 14 260 10 330-40 50-50 36-150-6-190"/></g><path d="M420 330c-50 10-80-20-60-44 14-14 34 0 24 14M150 384c10-40 60-50 70-18 2 16-18 20-22 8" stroke="#3c4a1f" stroke-width="6"/></g><g fill="#fbf3d9" stroke="#3a2a12" stroke-width="4"><path d="M330 130C250 130 220 90 226 40c40-2 86 24 104 90z"/><path d="M330 130c-34-60-20-104 26-122 34 28 30 74-26 122z"/><path d="M330 130c4-70 50-100 104-84 8 46-34 86-104 84z"/><path d="M330 130c-60 18-104 0-116-36 40-14 90-4 116 36z" fill="#efdca0"/></g><path d="M330 130c-10-26-4-50 10-66M330 130c14-20 34-30 52-32M330 130c-24-14-44-20-62-18" stroke="#c98a1e" stroke-width="4" fill="none"/><path d="M330 130q30 90-20 130" stroke="#3c4a1f" stroke-width="12" fill="none"/><path d="M330 130q30 90-20 130" stroke="#93a24a" stroke-width="6" fill="none"/><text x="84" y="236" font-family="Fraunces Variable" font-weight="650" font-size="82" fill="#7a2f1d" style="font-variation-settings:'SOFT' 100,'WONK' 1">Lily</text><text x="112" y="300" font-family="Fraunces Variable" font-weight="650" font-size="66" fill="#7a2f1d" style="font-variation-settings:'SOFT' 100,'WONK' 1">Soap</text><text x="140" y="336" font-family="Fraunces Variable" font-style="italic" font-size="19" fill="#4a3a1c">Hand-cut in Nancy</text></g></svg>
+
+# Memphis | memphis-style | 340
+bad: Polite pastels in a row
+good: Clashing shapes, squiggles, and stripes
+scene: A party invitation from the 1980s
+L: how many patterns meet, and how freely they're turned.
+I: A loud 1980s style of clashing colors, squiggles, stripes, and simple shapes that break good taste on purpose.
+W: Use it for parties, kids, music, and fun brands. Keep the text itself calm.
+R: 4 or 5 bright colors plus black and white patterns, shapes turned at random angles, a lot of overlap.
+P: Design a Memphis style invitation: black squiggles, dotted and striped shapes in pink, yellow, turquoise, and orange, tilted, with one calm text block.
+N: *postmodernism* (its wider movement), *terrazzo* (a speckled pattern), *kitsch* (happy bad taste)
+<style>.pair-panel{background:#fff!important}.pair-panel svg{position:absolute;inset:0}.bad .g,.good .bd{display:none}</style>
+<svg viewBox="0 0 476 340" width="476" height="340"><defs><pattern id="s{{0|1}}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#111" d="M0 0h6v12H0z"/><path fill="#fff" d="M6 0h6v12H6z"/></pattern><pattern id="d{{0|1}}" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#ffd62e" d="M0 0h16v16H0z"/><circle cx="8" cy="8" r="3.4" fill="#111"/></pattern></defs><g class="bd"><path fill="#fdf3f6" d="M0 0h476v340H0z"/><circle cx="90" cy="70" r="30" fill="#f7c6d6"/><path fill="#c6e6e4" d="M180 40h60v60h-60z"/><path fill="#fbe7b2" d="M300 100l34-60 34 60z"/><circle cx="410" cy="70" r="26" fill="#d9d0f0"/></g><g class="g"><path fill="#19c5c1" d="M0 0h476v340H0z"/><path fill="#ff5c9e" d="M-20 210L160-20l90 60L60 300z"/><circle cx="400" cy="70" r="78" fill="url(#d{{0|1}})"/><path fill="url(#s{{0|1}})" d="M300 380l120-190 90 60v130z"/><path fill="#ff8a1f" d="M20 340l40-110 100 90z"/><path fill="#6b3df0" d="M230-10l90 24-24 80-90-24z"/><g fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 60l22-26 22 26 22-26 22 26 22-26M310 320q14-30 28 0t28 0 28 0 28 0"/></g><g fill="#fff"><path transform="rotate(24 190 300)" d="M180 280h14v44h-14z"/><circle cx="446" cy="196" r="13"/></g></g><path fill="#fff" stroke="{{none|#111}}" stroke-width="6" d="M98 122h280v124H98z"/><text x="238" y="176" text-anchor="middle" font-family="Archivo Variable" font-weight="900" font-size="34" letter-spacing="-1">ROLLER DISCO</text><text x="238" y="214" text-anchor="middle" font-family="Archivo Variable" font-weight="600" font-size="16.5">Saturday 20:00, skates included</text></svg>
+
+# Flat design | flat-design | 300
+bad: Gradients, gloss, and bevels everywhere
+good: Plain color areas, clear shapes
+scene: Four app icons
+L: how fast you recognize each icon at this size.
+I: A style without shadows, gloss, or texture, using only plain color and shape.
+W: Use it for icons, signs, and small sizes. Add another hint, such as color, for things that can be pressed.
+R: 2 to 4 flat colors per icon and no gradients. Shapes must read at 24 px.
+P: Redraw the four icons flat: one background color, one white shape, one accent, no shadow or gloss.
+N: *skeuomorphism* (the opposite), *flat 2.0* (flat with a little shadow), *pictogram* (a sign made of simple shapes)
+<style>.p{height:100%;background:#eef1f6;display:flex;gap:16px;align-items:center;justify-content:center}.p div{width:94px;height:94px;border-radius:22px;display:grid;place-items:center;position:relative}.p span{position:absolute;top:106px;font-size:14px;font-weight:550}.p svg{width:60px;height:60px}.bad .p div{border:2px solid #0006;box-shadow:0 8px 14px #0008,inset 0 0 14px #0009,inset 0 4px 3px #fffb}.bad .p div:after{content:"";position:absolute;inset:3px 3px 46px;border-radius:18px 18px 50% 50%;background:linear-gradient(#fffd,#fff2)}.bad .p svg{filter:drop-shadow(0 3px 2px #000a) drop-shadow(0 -1px 0 #fff)}.a{background:#2f80ed}.b1{background:#eb5757}.c1{background:#27ae60}.d1{background:#f2a516}.bad .a{background:linear-gradient(#9fd0ff,#003f9e)}.bad .b1{background:linear-gradient(#ffb3a6,#8f0000)}.bad .c1{background:linear-gradient(#b8ffb8,#005f20)}.bad .d1{background:linear-gradient(#ffe9a0,#a85a00)}</style>
+<div class="p"><div class="a"><svg viewBox="0 0 60 60"><path fill="#fff" d="M6 14h48v34H6z"/><path fill="none" stroke="#1b4f99" stroke-width="4" d="M8 16l22 18 22-18"/></svg><span>Mail</span></div><div class="b1"><svg viewBox="0 0 60 60"><path fill="#fff" d="M8 12h44v40H8z"/><path fill="#8c2323" d="M8 12h44v11H8z"/><path fill="#eb5757" d="M32 32h12v12H32z"/></svg><span>Dates</span></div><div class="c1"><svg viewBox="0 0 60 60"><path fill="#fff" d="M8 10l15-4 15 6 14-4v42l-14 4-15-6-15 4z"/><path fill="#17683a" d="M30 16a9 9 0 0 1 9 9c0 7-9 16-9 16s-9-9-9-16a9 9 0 0 1 9-9z"/></svg><span>Maps</span></div><div class="d1"><svg viewBox="0 0 60 60"><path fill="#fff" d="M12 6h30l8 8v40H12z"/><path stroke="#a86c00" stroke-width="4" d="M20 22h20M20 32h22M20 42h14"/></svg><span>Notes</span></div></div>
+
+# Y2K aesthetic | y2k | 330
+bad: Modern flat card with a pink accent
+good: Chrome, bubbles, and icy blue
+scene: A promo for a music player
+L: the shiny chrome letters and the glassy blobs.
+I: The shiny, hopeful look of around 2000: chrome, bubbles, see-through plastic, and icy blues.
+W: Use it for music, fashion, and nostalgia. Keep small text plain.
+R: silver gradients with a sharp dark line in the middle, round shapes, blue, silver, and pink.
+P: Create a Y2K promo: liquid chrome title with a hard horizon line, glossy blue bubbles, star sparkles, and icy gradients.
+N: *Frutiger Aero* (its later style with grass and glass), *vaporwave* (1990s irony), *chrome text* (its signature)
+<style>.p{height:100%;position:relative;overflow:hidden;padding:30px}.bad .p{background:#fff;color:#1a1a1a}.bad h2{font:700 54px/56px "Inter Variable";letter-spacing:-.03em}.bad p{margin-top:12px;font-size:17px}.bad .bb,.bad .st{display:none}.bad .btn{margin-top:20px;background:#e0418f}.good .p{background:radial-gradient(120% 90% at 30% 0,#f4fbff,#a9d2f5 45%,#5a8fe0 80%,#b39bf0)}.good h2{font:italic 900 88px/76px var(--arc);letter-spacing:-.05em;background:linear-gradient(#fff 8%,#8ea9c9 36%,#2b3b5c 49%,#e8f3ff 52%,#9fb4d4 74%,#fff);-webkit-background-clip:text;color:#0000;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 6px 8px #17346a88);font-stretch:125%;padding-right:12px}.good p{color:#0d2a63;font-weight:650;font-size:17px;margin-top:10px}.good .btn{margin-top:18px;border-radius:30px;background:linear-gradient(#cfeaff,#3f8df0 48%,#1762cf 52%,#7cc4ff);box-shadow:0 4px 10px #0b2f7a88,inset 0 1px 0 #fff}.bb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 9%,#ffffff55 14%,#9fd2ff33 45%,#2f6fd8aa 88%,#d5eaff);box-shadow:0 10px 20px #1b3f8a55}.st{position:absolute;color:#fff;font-size:50px;text-shadow:0 0 12px #fff}</style>
+<div class="p"><i class="bb" style="width:120px;height:120px;right:22px;top:14px"></i><i class="bb" style="width:64px;height:64px;right:130px;bottom:30px"></i><i class="bb" style="width:92px;height:92px;right:22px;bottom:50px"></i><b class="st" style="right:128px;top:26px">✦</b><h2>Liquid<br>Audio</h2><p>2,000 songs, one shiny pebble</p><span class="btn">Pre-order</span></div>
+
+# Risograph look | risograph | 360
+bad: Clean digital colors
+good: Two inks, grain, and a slight shift
+scene: A zine cover with a plant
+L: the grain inside the colors, and the thin gap where the inks don't meet.
+I: The look of a cheap ink duplicator: few bright inks, grain, and colors slightly out of place.
+W: Use it for zines, events, and illustrations that should feel handmade.
+R: 2 or 3 inks, such as fluorescent pink and blue, with 1 to 3 px of shift and visible grain.
+P: Give the cover a risograph look: fluorescent pink and medium blue only, multiply overlaps, 2 px misregistration, grainy fills on off-white paper.
+N: *misregistration* (inks out of place), *overprint* (inks mixing), *zine* (a small self-made magazine)
+<style>.pair-panel{background:#f5efe0!important}.pair-panel svg{position:absolute;inset:0}.good .i{mix-blend-mode:multiply}</style>
+<svg viewBox="0 0 476 360" width="476" height="360"><defs><filter id="gr{{0|1}}" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="{{4|4}}"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 {{9|4.6}}"/><feComposite in2="SourceGraphic" operator="in" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs><g class="i" fill="{{#f2789f|#ff48a0}}" filter="url(#gr{{0|1}})"><circle cx="250" cy="150" r="112"/><path d="M150 262h190l-22 98H172z"/></g><g class="i" fill="{{#2f8f5a|#1666b8}}" filter="url(#gr{{0|1}})" transform="{{translate(0 0)|translate(6 -5)}}"><path d="M240 262C236 200 200 160 130 150c10 60 50 96 110 112zM246 262c-10-80 10-140 70-180 24 70-10 140-70 180zM244 262c-34-70-40-130-10-190 40 50 40 120 10 190z"/><path d="M150 262h190v20H150z"/><text x="22" y="66" font-family="Archivo Variable" font-weight="900" font-size="46">PLANT</text><text x="22" y="108" font-family="Archivo Variable" font-weight="900" font-size="46">ZINE</text><text x="374" y="340" font-family="Archivo Variable" font-weight="800" font-size="26">No. 7</text></g></svg>
+
+# Pixel art | pixel-art | 320
+bad: Mixed pixel sizes and blurry edges
+good: One pixel size, hard edges
+scene: A small ghost game character with a score
+L: the size of the squares. On the right they're all the same.
+I: Pictures built from visible squares placed one by one, on one fixed grid.
+W: Use it for games, badges, and a retro mood.
+R: draw at 16 × 16 or 32 × 32, scale only by whole numbers, and turn off smoothing.
+P: Draw the ghost as 16 × 16 pixel art with 5 colors, scaled exactly 12× with nearest neighbor. Text uses the same pixel size.
+N: *nearest neighbor* (scaling without blur), *mixel* (mixed pixel sizes, a mistake), *palette* (the fixed set of colors)
+<style>.pair-panel{background:#1b1038!important}canvas{position:absolute;inset:0;width:476px;height:320px}.good canvas{image-rendering:pixelated}</style>
+<canvas></canvas>
+<script>const G=['0000001111000000','0000112222110000','0001222222221000','0012222222222100','0012233223322100','0122233223322210','0122233223322210','0122222222222210','0122442222442210','0122222332222210','0122223333222210','0122222332222210','0122222222222210','0122212222122210','0121101221011210','0010000110000100'],C={1:'#5a3fa8',2:'#efe9ff',3:'#2a1658',4:'#ff8fb3'};each((p,g)=>{const c=p.querySelector('canvas'),x=c.getContext('2d');if(g){c.width=119;c.height=80;G.forEach((r,y)=>[...r].forEach((v,i)=>{if(C[v]){x.fillStyle=C[v];x.fillRect(8+i*3,18+y*3,3,3)}}));const T={B:'110101110101110',O:'111101101101111',U:'101101101101111',H:'101101111101101',9:'111101111001111',4:'101101111001001',2:'111001111100111','!':'010010010000010'};const w=(s,X,Y,k,col)=>{x.fillStyle=col;[...s].forEach((ch,n)=>[...(T[ch]||'')].forEach((b,i)=>b=='1'&&x.fillRect(X+n*4*k+(i%3)*k,Y+(i/3|0)*k,k,k)))};w('BOO!',64,22,3,'#ffd84d');w('9424',64,50,3,'#7ff0d2')}else{c.width=952;c.height=640;x.filter='blur(3px)';G.forEach((r,y)=>[...r].forEach((v,i)=>{if(C[v]){x.fillStyle=C[v];x.fillRect(90+i*22,130+y*22,23,23)}}));x.filter='none';for(let i=0;i<40;i++){x.fillStyle=['#fff','#ff8fb3','#8d6fe0'][i%3];x.fillRect(110+(i*71)%320,150+(i*47)%320,7,7)}x.font='700 96px "Fraunces Variable"';x.fillStyle='#ffd84d';x.fillText('BOO!',540,280);x.font='64px VT323';x.fillStyle='#7ff0d2';x.fillText('9424',548,400)}})</script>
+
+# Terminal aesthetic | terminal-aesthetic | 330
+bad: Green handwriting on black: a costume
+good: Fixed grid, one font, frames of lines
+scene: A server status page
+L: the columns. On the right every character stands exactly under another.
+I: A look borrowed from text-only computer screens: one fixed-width font on a strict grid of characters.
+W: Use it for developer tools, status pages, and games about hackers.
+R: one monospaced font and one size, 80 characters wide, 2 or 3 colors, and frames drawn with line characters.
+P: Use a terminal look: JetBrains Mono 14/20, everything on the character grid, box-drawing frames, amber for warnings only.
+N: *monospaced* (all characters equally wide), *TUI* (an app that runs in a terminal), *box-drawing characters* (signs such as ─ and ┐)
+<style>.p{height:100%;padding:24px;white-space:pre}.bad .p{background:#000;color:#00ff2a;font:20px/33px var(--cav);white-space:pre-line;text-shadow:0 0 8px #0f0}.good .p{background:#10151c;color:#b8c7d6;font:14.4px/21px var(--mono)}.good b{color:#6fe3a5;font-weight:500}.good i{color:#ffb84d;font-style:normal}.good u{color:#fff;text-decoration:none}</style>
+<div class="p">{{Server Status!!!
+harbor-api ... ok
+tide-worker ... ok
+mail ... slow (412 ms)
+backup ... ok, 03:10
+Uptime: 41 days 6 hours
+> _|┌─ <u>servers</u> ────────────────────────────┐
+│ NAME          STATE     LATENCY      │
+│ harbor-api    <b>* ok</b>        18 ms      │
+│ tide-worker   <b>* ok</b>        22 ms      │
+│ mail          <i>! slow</i>     412 ms      │
+│ backup        <b>* ok</b>        31 ms      │
+├──────────────────────────────────────┤
+│ up 41d 06h    load ###.......        │
+└──────────────────────────────────────┘
+<u>$</u> tail -f mail.log_}}</div>
+
+# Editorial style | editorial-style | 440
+bad: Web boxes: photo, title, text, button
+good: Magazine page: scale, columns, details
+scene: A story about a lighthouse keeper
+L: the huge title, the small caption, and the letter that starts the text.
+I: Making a web page look like a well-set magazine page.
+W: Use it for stories, portfolios, fashion, and food.
+R: a very large serif title, 2 or 3 columns, captions, thin lines, and pictures of different sizes.
+P: Lay out the story in an editorial style: 84 px high-contrast serif title crossing the photo, a narrow text column with a drop cap, a caption, and thin rules.
+N: *longform* (long reading pieces), *spread* (two facing pages), *art direction* (a design made for one story)
+<style>.p{height:100%;position:relative}.bad .p{background:#f4f5f7;padding:24px;font-size:15px}.bad .im{height:150px;border-radius:12px;margin-bottom:14px}.bad h2{font-size:22px;margin-bottom:6px}.bad .cp{display:none}.bad .btn{margin-top:14px}.im{background:url(photos/lantern.jpg) 50% 40%/cover}.good .p{background:#efe8dc;color:#1d1714}.good .im{position:absolute;right:24px;top:24px;width:226px;height:292px}.good h2{position:absolute;left:22px;top:30px;font:400 96px/84px var(--pla);letter-spacing:-.03em;width:440px;background:linear-gradient(90deg,#8d1d1d 204px,#ffe9cf 204px);-webkit-background-clip:text;color:#0000}.good p{position:absolute;left:24px;top:270px;width:184px;font:15px/21px var(--gar)}.good p:first-letter{font:600 60px/46px var(--pla);float:left;padding:5px 6px 0 0;color:#8d1d1d}.good .cp{position:absolute;right:24px;top:324px;width:226px;font:italic 13.5px/18px var(--gar);border-top:1px solid #1d1714;padding-top:6px}.good .btn{display:none}</style>
+<div class="p"><div class="im"></div><h2>The last<br>{{lamp|lamp}}</h2><p>Every evening at dusk Aud climbs 214 steps with a can of oil she no longer needs. The light has been electric since 1968. She says the stairs would miss her.</p><div class="cp">Aud Hansen in the lamp room, February. Photograph by Ama Osei</div><span class="btn">Read more</span></div>
+
+# Maximalism | maximalism | 380
+bad: Random stuff: clutter without a plan
+good: Rich layers, one palette, one frame
+scene: A label for a chili chocolate
+L: whether the many things share colors and symmetry.
+I: A rich, layered style that fills the space with pattern and detail, but follows strict rules underneath.
+W: Use it for food, fashion, games, and gifts. It needs one calm spot for the name.
+R: limit it to 4 or 5 colors, mirror the layout, and keep 15 to 20% calm.
+P: Design a maximalist label: mirrored chilies, leaves, and suns in red, pink, gold, and green, filling every corner, with one calm oval for the name.
+N: *horror vacui* (the wish to fill every space), *ornament* (decoration), *minimalism* (the opposite)
+<style>.pair-panel svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 380" width="476" height="380"></svg>
+<script>each((p,g)=>{const s=p.querySelector('svg');let h='';if(g){h+='<path fill="#7c0f2b" d="M0 0h476v380H0z"/>';let q='';const ch=(x,y,r,k,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path fill="${c}" d="M0 0c22 4 30 34 14 70-8 18-22 30-34 34 10-34-6-70 2-96z"/><path fill="#5fae4b" d="M-14 2q10-16 26-2l-4 8q-10-8-20 0zM0-6q-2-14 8-20l5 4q-9 6-6 17z"/></g>`,sun=(x,y,r)=>{let a='';for(let i=0;i<16;i++)a+=`<path fill="${i%2?'#ffc53d':'#ff6f91'}" transform="translate(${x} ${y}) rotate(${i*22.5})" d="M-${r*.17} -${r*.62}L0 -${r}L${r*.17} -${r*.62}z"/>`;return a+`<circle cx="${x}" cy="${y}" r="${r*.55}" fill="#ffc53d"/><circle cx="${x}" cy="${y}" r="${r*.34}" fill="#e8344e"/>`},lf=(x,y,r,k)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path fill="#2f8f5a" d="M0 0q26-40 0-90-26 50 0 90z"/><path stroke="#bfe08a" stroke-width="3" d="M0 0v-76M0-20l12-14M0-20l-12-14M0-42l11-14M0-42l-11-14"/></g>`;for(let i=0;i<9;i++)q+=lf(238-i*30,380-(i%2)*24,-i*9,.9);q+=sun(52,52,58)+sun(150,14,36)+sun(28,190,34)+sun(108,330,40);q+=ch(150,70,34,1,'#ff3b30')+ch(96,120,60,1.1,'#ff6f91')+ch(66,226,30,1,'#ff3b30')+ch(206,44,10,.8,'#ff6f91')+ch(170,262,40,.9,'#ff3b30')+ch(232,290,4,.8,'#ffc53d');for(let i=0;i<60;i++)q+=`<circle cx="${(i*83)%232}" cy="${(i*131)%380}" r="${2+i%3}" fill="${['#ffc53d','#ffd9e2','#ff6f91'][i%3]}"/>`;h+=q+`<g transform="matrix(-1 0 0 1 476 0)">${q}</g>`;h+='<ellipse cx="238" cy="190" rx="132" ry="84" fill="#ffc53d"/><ellipse cx="238" cy="190" rx="122" ry="75" fill="#fff1d6"/>'}else{h+='<path fill="#cfd8dc" d="M0 0h476v380H0z"/>';const E=['🌶','🍫','⭐','🔥','🌵','💃','🎉','🥑','☀','💥','🎸','🍀'];const c=['#7e57c2','#26a69a','#ff7043','#42a5f5','#d4e157','#8d6e63'];for(let i=0;i<26;i++){const x=(i*97)%440,y=(i*151)%350;h+=i%2?`<rect x="${x}" y="${y}" width="${30+i*3%50}" height="${20+i*7%40}" fill="${c[i%6]}" transform="rotate(${i*37%70-35} ${x} ${y})"/>`:`<path fill="${c[(i+2)%6]}" transform="translate(${x} ${y}) scale(${.5+i%4*.3})" d="${['M0 20q20-40 50-10-10 40-50 10z','M0 0l40 10-20 36z','M20 0l6 14h15l-12 9 5 15-14-9-14 9 5-15-12-9h15z'][i%3]}"/>`}}h+=`<text x="238" y="194" text-anchor="middle" font-family="Fraunces Variable" font-weight="800" font-size="50" fill="${g?'#7c0f2b':'#d50000'}">Diablita</text><text x="238" y="224" text-anchor="middle" font-family="DM Sans Variable" font-weight="600" font-size="16" fill="${g?'#7c0f2b':'#1a237e'}">chili chocolate, 72%</text>`;s.innerHTML=h})</script>
+
+# Vaporwave | vaporwave | 340
+bad: Purple gradient with a sun: generic
+good: Grid floor, striped sun, palm shadows
+scene: An album cover
+L: the striped sun and the grid that runs to the horizon.
+I: An ironic look back at the 1980s and 1990s: pink and turquoise, grid floors, old computers, and classical statues.
+W: Use it for music, streams, and jokes about nostalgia. It's well known, so add something of your own.
+R: pink, violet, and turquoise, a perspective grid, a sun cut by stripes, and wide-spaced text.
+P: Create a vaporwave cover: sun with horizontal cuts, turquoise perspective grid, violet sky, palm silhouettes, and a wide-spaced title.
+N: *synthwave* (its darker, faster relative), *outrun* (the version with cars), *Y2K* (the shiny style of 2000)
+<style>.pair-panel svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 340" width="476" height="340"></svg>
+<script>each((p,g)=>{let h=`<defs><linearGradient id="a${+g}" x2="0" y2="1"><stop stop-color="${g?'#241052':'#7b3fe4'}"/><stop offset="1" stop-color="${g?'#ff4fa3':'#ff9ecb'}"/></linearGradient><linearGradient id="b${+g}" x2="0" y2="1"><stop stop-color="#ffe066"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><path fill="url(#a${+g})" d="M0 0h476v340H0z"/>`;if(!g)h+='<circle cx="238" cy="150" r="70" fill="#ffd27a"/><text x="238" y="280" text-anchor="middle" fill="#fff" font-size="34" font-family="Inter Variable" font-weight="600">Mall at Midnight</text>';else{h+='<clipPath id="cs"><circle cx="238" cy="140" r="105"/></clipPath><circle cx="238" cy="140" r="104" fill="url(#b1)"/>';for(let i=0;i<7;i++)h+=`<rect clip-path="url(#cs)" x="120" y="${130+i*16}" width="236" height="${2+i*1.5}" fill="${['#8f2d80','#a1347f','#b03a85','#be3f8c','#cc4493','#da4999','#e84d9e'][i]}"/>`;h+='<path fill="#160a35" d="M0 216h476v124H0z"/><g stroke="#29f0e6" stroke-width="2">';for(let i=-14;i<=14;i++)h+=`<path d="M${238+i*18} 216L${238+i*78} 340"/>`;for(let i=0;i<8;i++){const y=216+124*Math.pow(i/8,1.9);h+=`<path d="M0 ${y}h476"/>`}h+='</g>';const pm=(x,k,f)=>`<g transform="translate(${x} 220) scale(${f*k} ${k})" fill="#160a35"><path d="M-5 0Q8-60-4-130l8-2Q18-60 7 0z"/><path d="M0-130q-50-26-74 14 34-18 74-14zM0-130q-20-46-62-40 40 8 62 40zM0-130q40-46 74-14-40-10-74 14zM0-130q10-46 48-50-30 20-48 50zM0-130q40-6 54 34-24-26-54-34z"/></g>`;h+=pm(66,1.25,1)+pm(420,1.05,-1)+'<text x="244" y="306" text-anchor="middle" fill="#fff" font-size="25" letter-spacing="8" font-family="Archivo Variable" font-weight="800" stroke="#160a35" stroke-width="6" paint-order="stroke">MALL AT MIDNIGHT</text>'}p.querySelector('svg').innerHTML=h})</script>
+
+# Collage | collage | 360
+bad: Rectangles side by side
+good: Cut shapes, torn edges, wrong sizes
+scene: A festival poster made from old pictures
+L: the cut edges and how things stand in front of each other.
+I: Building a picture from cut-out parts of other pictures and papers.
+W: Use it for culture, music, magazines, and social posts. Use only pictures you may use.
+R: 3 to 6 parts, one much too large, visible paper edges, and small hard shadows.
+P: Make a paper collage: an oversized cut-out wheel as the sun over a cut mountain, torn colored paper, white cut edges, small hard shadows.
+N: *photomontage* (collage with photos), *cut-out* (a thing without its background), *surrealism* (the art movement that loved it)
+<style>.p{height:100%;position:relative;overflow:hidden;background:#e9d9b8}.p>*{position:absolute}.bad .p{background:#fff}.bad .w{left:20px;top:20px;width:212px;height:150px;background:url(photos/wheel.jpg) center/cover}.bad .m{left:244px;top:20px;width:212px;height:150px;background:url(photos/lake.jpg) center/cover}.bad .r{left:20px;top:182px;width:212px;height:150px;background:url(photos/radio.jpg) center/cover}.bad .o,.bad .o2{display:none}.bad h2{left:250px;top:200px;font:700 34px/38px "Inter Variable"}.good .o{left:-20px;top:-20px;width:560px;height:230px;background:#ef5b3c;clip-path:polygon(0 0,100% 0,100% 74%,92% 78%,84% 73%,74% 81%,63% 76%,52% 84%,40% 78%,29% 86%,17% 80%,8% 85%,0 80%)}.good .o2{left:0;right:0;bottom:0;height:120px;background:#1d6f74;clip-path:polygon(0 24%,9% 16%,20% 26%,33% 14%,45% 25%,58% 15%,70% 24%,83% 12%,92% 21%,100% 13%,100% 100%,0 100%)}.wrap{filter:drop-shadow(0 0 0 #fff) drop-shadow(5px 6px 0 #0005)}.good .w{left:170px;top:14px;width:216px;height:216px;border-radius:50%;background:#fff url(photos/wheel.jpg) 50% 45%/300px;border:7px solid #fff;box-shadow:5px 6px 0 #0005}.good .m{left:-10px;top:120px;width:500px;height:190px;filter:drop-shadow(0 -5px 0 #fff) drop-shadow(4px 5px 0 #0005)}.good .m:before{content:"";position:absolute;inset:0;background:url(photos/lake.jpg) 50% 20%/520px;clip-path:polygon(0 62%,8% 40%,15% 52%,25% 12%,33% 36%,41% 20%,50% 46%,60% 30%,69% 56%,78% 34%,88% 60%,100% 44%,100% 100%,0 100%)}.good .r{right:20px;bottom:14px;width:150px;height:140px;background:url(photos/radio-cut.png) center/contain no-repeat;filter:drop-shadow(0 0 1px #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(5px 6px 0 #0005)}.good h2{left:20px;bottom:18px;font:900 42px/38px var(--arc);background:#fff8e4;padding:8px 12px;transform:rotate(-4deg);box-shadow:4px 4px 0 #0004}</style>
+<div class="p"><div class="o"></div><div class="w"></div><div class="m"></div><div class="o2"></div><div class="r"></div><h2>Radio<br>Mountain</h2></div>

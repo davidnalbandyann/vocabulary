@@ -1,0 +1,279 @@
+# Layered shadow | layered-shadow | 340
+bad: One dark blurry shadow: looks dirty
+good: Four soft layers: like real light
+scene: A concert ticket floating on a pale background
+L: the edge of the shadow. On the right it's dark at the card and fades far out.
+I: A shadow made of several soft layers of growing size instead of one.
+W: Use it for cards, dialogs, and pictures of products on light backgrounds.
+R: 3 to 5 layers. Double the distance and blur each time, and keep each layer at 5 to 10% opacity.
+P: Use a layered shadow: 1/2, 4/8, 12/24, and 32/64 px (offset/blur), each at 7% opacity, tinted dark blue.
+N: *ambient shadow* (soft, from all around), *key shadow* (from one lamp), *elevation* (how high something seems to float)
+<style>.p{height:100%;background:#dfe5f1;display:grid;place-items:center}.k{width:330px;height:190px;background:#fff;border-radius:18px;padding:24px;font:600 34px/38px var(--fra);color:#1c2340}.k small{display:block;font:15px/22px var(--dm);margin-top:16px;color:#555f7d}.bad .k{box-shadow:0 0 26px 6px #0009}.good .k{box-shadow:0 1px 2px #1c234014,0 4px 8px #1c234014,0 12px 24px #1c23401a,0 34px 60px #1c234030}</style>
+<div class="p"><div class="k">Music for<br>two boats<small>Sunday 16:00, meet at pier 3<br>Bring a blanket</small></div></div>
+
+# Tinted shadow | tinted-shadow | 300
+bad: Black shadow: gray smudge on yellow
+good: Shadow in dark orange: clean and glowing
+scene: A yellow sign-up card
+L: the color of the shadow.
+I: A shadow colored with a dark version of the background instead of black.
+W: Use it on every colored background.
+R: take the background's hue, drop lightness to 25 to 35%, and use 25 to 40% opacity.
+P: Color the shadow with a dark shade of the background, #a35200 at 40%, and never use black on color.
+N: *multiply* (the blend mode that does this), *color bleed* (light picking up color from a surface), *tinted neutrals* (the same idea for grays)
+<style>.p{height:100%;background:#ffc42e;display:grid;place-items:center}.k{width:320px;background:#fff8e6;border-radius:20px;padding:26px;font:700 27px/31px var(--bri);color:#4a2600}.bad .k{box-shadow:0 22px 34px #000a}.good .k{box-shadow:0 22px 34px #b0560099}.k .btn{background:#e4572e;margin-top:16px;font-family:var(--bri)}</style>
+<div class="p"><div class="k">Honey club:<br>one jar a month<br><span class="btn">Join the hive</span></div></div>
+
+# Consistent light source | consistent-light-source | 300
+bad: Light from four directions: fake
+good: Light always from the top left
+scene: Four round control knobs on a panel
+L: the bright side and the shadow of every knob.
+I: Letting all shadows and highlights on a page come from one lamp.
+W: Use it for icons, illustrations, and any interface with depth.
+R: light from the top or top left, at 30 to 45°. All shadows fall to the opposite side.
+P: Light everything from the top left at 45°: highlights at the top left edge, shadows to the bottom right, no exceptions.
+N: *key light* (the main lamp), *drop shadow* (shadow on the surface behind), *highlight* (the bright spot)
+<style>.p{height:100%;background:#d8cfc2;display:flex;align-items:center;justify-content:space-around;padding:0 14px}.k{width:92px;height:92px;border-radius:50%;--x:-1;--y:-1;background:radial-gradient(circle at calc(50% + var(--x)*26%) calc(50% + var(--y)*26%),#fff,#c0703c 42%,#6e3110);box-shadow:calc(var(--x)*-12px) calc(var(--y)*-12px) 18px #3a1a08aa;position:relative}.k:after{content:attr(t);position:absolute;top:116px;left:0;right:0;text-align:center;font:600 15px var(--dm);color:#3a2618}.bad .k:nth-child(2){--x:1;--y:1}.bad .k:nth-child(3){--x:1;--y:-1}.bad .k:nth-child(4){--x:-1;--y:1}</style>
+<div class="p"><div class="k" t="Drive"></div><div class="k" t="Tone"></div><div class="k" t="Echo"></div><div class="k" t="Volume"></div></div>
+
+# Contact shadow | contact-shadow | 320
+bad: No contact: the vase floats
+good: Thin dark line where it touches
+scene: A vase standing on a table in a shop picture
+L: the line where the vase meets the table.
+I: The small, dark, sharp shadow exactly where an object touches a surface.
+W: Use it for every cut-out product photo and 3D object that should stand on something.
+R: 2 to 6 px high, 50 to 70% dark, plus a wide soft shadow around it.
+P: Ground the vase with two shadows: a 4 px dark contact shadow under the foot and a wide soft one falling to the right.
+N: *ambient occlusion* (darkening in corners), *cast shadow* (the long shadow away from the light), *grounding* (making a thing stand)
+<style>.pair-panel svg{position:absolute;inset:0}.bad .s{display:none}</style>
+<svg viewBox="0 0 476 320" width="476" height="320"><defs><linearGradient id="v{{0|1}}"><stop offset="0" stop-color="#f7faf8"/><stop offset=".35" stop-color="#8fc0b4"/><stop offset="1" stop-color="#235a51"/></linearGradient><filter id="b{{0|1}}"><feGaussianBlur stdDeviation="9"/></filter><filter id="c{{0|1}}"><feGaussianBlur stdDeviation="1.6"/></filter></defs><path fill="#f3e3d6" d="M0 0h476v216H0z"/><path fill="#e3c8b2" d="M0 216h476v104H0z"/><g class="s"><path d="M210 262h70l110-26q30-10-10-12H262z" fill="#6b3b22" opacity=".55" filter="url(#b{{0|1}})"/><ellipse cx="238" cy="261" rx="42" ry="6" fill="#2c1206" opacity=".85" filter="url(#c{{0|1}})"/></g><path fill="url(#v{{0|1}})" d="M214 70h48q-6 22 2 40c44 30 50 92 12 152h-76c-38-60-32-122 12-152q8-18 2-40z"/><ellipse cx="238" cy="70" rx="24" ry="6" fill="#143a33"/><path stroke="#5b7d3a" stroke-width="4" fill="none" d="M236 70C230 40 246 20 268 8M240 70q-12-30-34-44"/><circle cx="270" cy="12" r="13" fill="#e9704b"/><circle cx="204" cy="26" r="11" fill="#e9704b"/></svg>
+
+# Specular highlight | specular-highlight | 300
+bad: No bright spot: dull and dry
+good: Small sharp highlight: wet and shiny
+scene: Three cherries
+L: the white spots on the cherries.
+I: The small bright reflection of a lamp or window on a shiny surface.
+W: Use it for glass, metal, wet things, eyes, and glossy icons.
+R: the smoother the surface, the smaller and sharper the spot. It is white or the color of the lamp.
+P: Add one small sharp window-shaped highlight at the upper left of each cherry, plus a soft reflected light at the lower right.
+N: *gloss* (how sharp reflections are), *diffuse* (soft light with no reflection), *catchlight* (the highlight in an eye)
+<style>.p{height:100%;background:#f7efe4;display:grid;place-items:center}.bad .h{display:none}</style>
+<div class="p"><svg width="400" height="270" viewBox="0 0 400 270"><defs><radialGradient id="ch{{0|1}}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#d8202f"/><stop offset=".6" stop-color="#8d0a19"/><stop offset="1" stop-color="#3d0309"/></radialGradient></defs><path d="M120 170Q170 60 270 26M210 180Q220 90 270 26M300 160Q300 70 270 26" stroke="#5c7a2c" stroke-width="6" fill="none"/><path d="M270 26q60-30 100 8-50 26-100-8z" fill="#6d9434"/><g fill="url(#ch{{0|1}})"><circle cx="118" cy="190" r="56"/><circle cx="302" cy="186" r="56"/><circle cx="210" cy="204" r="60"/></g><g class="h"><g fill="#fff"><path d="M88 158q8-14 24-16l2 14q-12 2-18 12zM180 168q8-14 26-18l2 16q-14 2-20 12zM272 152q8-14 24-16l2 14q-12 2-18 12z"/></g><g fill="none" stroke="#ff8f8f" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M136 236q22-8 30-28M232 254q24-8 32-30M320 232q22-8 30-28"/></g></g></svg></div>
+
+# Bevel highlight | bevel-highlight | 280
+bad: Flat fill: a sticker
+good: 1 px light top edge: a real key
+scene: Dark buttons on a dark music player
+L: the thin bright line along the top of each button.
+I: A thin light line on the upper edge of an element, as if light caught it.
+W: Use it on dark interfaces, where shadows can hardly be seen.
+R: 1 px, white at 10 to 20%, only on the edges that face the light.
+P: Give raised dark buttons an inset 1 px top highlight of white at 16%, and a 1 px black line below.
+N: *inner shadow* (shadow inside the edge), *bevel* (a slanted edge), *elevation* (raised surfaces)
+<style>.p{height:100%;background:linear-gradient(#23252d,#17181e);color:#fff;padding:30px;text-align:center}.p h3{font:600 23px var(--bri)}.r{display:flex;gap:16px;justify-content:center;margin-top:30px;align-items:center}.r div{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-size:27px;background:#30333e}.good .r div{background:linear-gradient(#444959,#2b2e38);box-shadow:inset 0 1.5px 0 #ffffff59,inset 0 -1px 0 #0006,0 8px 16px #0008,0 1px 2px #000}</style>
+<div class="p"><h3>The Heron Knows</h3><div style="color:#9ea3b3;margin-top:4px">The Night Ferries</div><div class="r"><div>⏮</div><div>⏸</div><div>⏭</div></div></div>
+
+# Inner shadow | inner-shadow | 290
+bad: Field and button look the same
+good: Fields are pressed in, the button stands out
+scene: A login form on a tablet
+L: the top edge inside the fields.
+I: A shadow drawn inside an element, so it looks cut into the surface.
+W: Use it for input fields, slots, tracks, and pressed buttons.
+R: offset 1 to 3 px down, blur 2 to 5 px, 10 to 18% dark.
+P: Make inputs look recessed with an inner shadow, 0 2px 4px at 15% black. Buttons get an outer shadow instead.
+N: *recessed* (pushed in), *raised* (standing out), *affordance* (a look that tells what you can do)
+<style>.p{height:100%;background:#d9dee8;padding:30px 60px}.i{height:50px;border-radius:12px;display:flex;align-items:center;padding:0 16px;margin-bottom:14px;font-size:16px;color:#566}.i.b1{justify-content:center;font-weight:650}.bad .i{background:#e9edf4;box-shadow:0 1px 3px #0003}.good .i{background:#c9d0dd;box-shadow:inset 0 3px 6px #1c263f55,0 1px 0 #fff}.good .b1{background:linear-gradient(#fff,#e8edf6);color:#1b2d5e;box-shadow:0 6px 12px #1c263f44,0 1px 2px #1c263f44,inset 0 1px 0 #fff}.p h3{margin-bottom:16px;font-size:20px}</style>
+<div class="p"><h3>Harbor pilot login</h3><div class="i">ilse.brandt</div><div class="i">••••••••••</div><div class="i b1">Come aboard</div></div>
+
+# Haze layers | haze-layers | 300
+bad: All hills equally dark: a flat wall
+good: Farther hills are paler: kilometers deep
+scene: A mountain wallpaper made of paper layers
+L: how far away the last hill seems.
+I: Making layers paler and bluer the farther back they are, to show depth in flat graphics.
+W: Use it for backgrounds, covers, and maps.
+R: move each layer 12 to 20% closer to the color of the sky. Use 4 to 6 layers.
+P: Draw 5 hill layers. The nearest is #12263f, and each one behind is mixed 18% more with the sky color.
+N: *aerial perspective* (the same effect in nature), *parallax* (layers moving at different speeds), *overlap* (another sign of depth)
+<style>.pair-panel svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300" width="476" height="300"><path fill="#f7cfa6" d="M0 0h476v300H0z"/><circle cx="330" cy="86" r="34" fill="#fff3df"/><path fill="{{#1c3350|#dfb5a2}}" d="M0 130l70-46 60 34 74-66 80 70 60-30 132 60v148H0z"/><path fill="{{#1a304c|#b48f97}}" d="M0 164l90-48 70 40 84-56 90 60 142-50v190H0z"/><path fill="{{#182c48|#7c6d88}}" d="M0 190l60-20 110 30 90-50 100 56 116-36v130H0z"/><path fill="{{#152942|#475075}}" d="M0 228l120-40 100 36 96-28 160 30v74H0z"/><path fill="#12263f" d="M0 262q90-34 190-10t286-20v68H0z"/></svg>
+
+# Frosted glass | frosted-glass | 330
+bad: Clear glass: text over busy photo
+good: Blur 20 px and tint: text is calm
+scene: A weather card lying on a photo
+L: what you see behind the text.
+I: A see-through panel that blurs what's behind it.
+W: Use it for bars, menus, and cards over photos or scrolling content.
+S: CSS does it with backdrop-filter: blur() ([[M:Web/CSS/Reference/Properties/backdrop-filter|backdrop-filter]]).
+R: blur 16 to 30 px, white tint of 50 to 75%, and a 1 px light border. Check contrast over the brightest and darkest photos.
+P: Use a frosted panel: backdrop blur 20 px, white at 55%, and a 1 px border of white at 60%, with dark text.
+N: *acrylic* (Microsoft's name), *vibrancy* (Apple's name), *scrim* (a dark layer without blur)
+<style>.p{height:100%;background:url(photos/lake.jpg) center/cover;display:grid;place-items:center}.k{width:330px;border-radius:22px;padding:22px 24px;color:#0f2036;border:1px solid #fff9}.bad .k{background:#ffffff1c}.good .k{background:#ffffff8f;backdrop-filter:blur(20px) saturate(1.4)}.k h3{font:300 70px/70px var(--flex)}.k p{font-size:16px;font-weight:550}</style>
+<div class="p"><div class="k"><p>Orrin Lake hut</p><h3>14°</h3><p>Clear until Friday, wind from the west<br>Water 9°, sunset 21:12</p></div></div>
+
+# Paper grain | paper-grain | 300
+flags: clip nofit
+bad: Perfectly smooth: a file
+good: Fine grain and fibers: a printed page
+scene: An invitation card
+L: the surface of the paper.
+I: A fine irregular texture that makes a flat color look like paper.
+W: Use it for invitations, book covers, food, and craft brands. Keep it off small text.
+R: noise at 4 to 8% opacity, with grains of 1 to 2 px. If you notice it first, it's too strong.
+P: Add paper grain over the background: monochrome noise at 6%, plus a few faint fibers, blended with multiply.
+N: *film grain* (the version for photos), *noise* (random dots), *letterpress* (print pressed into paper)
+<style>.p{height:100%;background:#eadfc8;color:#4b2a1d;text-align:center;padding:48px 30px;position:relative}.p h2{font:500 46px/48px var(--gar);font-style:italic}.p p{font:17px/25px var(--gar);margin-top:16px}canvas{position:absolute;inset:0;mix-blend-mode:multiply}.bad canvas{display:none}</style>
+<div class="p"><h2>Mirela &amp; Tomasz</h2><p>ask for the pleasure of your company<br>on the last ferry of the summer</p><canvas width="952" height="600" style="width:476px;height:300px"></canvas></div>
+<script>each((p,g)=>{const c=p.querySelector('canvas'),x=c.getContext('2d'),W=952,H=600,d=x.createImageData(W,H);let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;const lo=[];for(let i=0;i<120*76;i++)lo.push(R());for(let y=0;y<H;y++)for(let i=0;i<W;i++){const a=lo[(y>>3)*120+(i>>3)],v=255-R()*22-a*9,o=(y*W+i)*4;d.data[o]=v;d.data[o+1]=v-2;d.data[o+2]=v-7;d.data[o+3]=255}x.putImageData(d,0,0);for(let i=0;i<60;i++){x.strokeStyle=`rgba(${R()>.5?'110,70,40':'255,250,235'},${.15+R()*.25})`;x.lineWidth=1+R()*1.4;const a=R()*W,b=R()*H;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+R()*50-25,b+R()*30-15,a+R()*70-35,b+R()*40-20);x.stroke()}})</script>
+
+# Letterpress | letterpress | 280
+bad: Ink lies on top of the card
+good: Letters pressed into thick paper
+scene: A business card for a clockmaker
+L: the edges of the letters: dark at the top, light at the bottom.
+I: The look of letters pressed into thick paper, with a shadow at one edge and light at the other.
+W: Use it for stationery, luxury, and craft. In apps it reads as old-fashioned.
+R: a dark inner line at the top of 1 px and a light line below of 1 px. The paper must have texture.
+P: Render the name as letterpress: pressed 1 mm deep into thick cotton paper, light from the top left, no gloss.
+N: *deboss* (pressed in), *emboss* (pushed out), *blind deboss* (pressed without ink)
+<style>.pair-panel{background:#6c5a4b!important}.k{position:absolute;inset:42px 58px;background:#efe7d8;border-radius:3px;text-align:center;padding:38px 10px;box-shadow:0 14px 24px #0006;font-family:var(--cal);color:#3b3a55}.k h2{font-weight:400;font-size:50px;line-height:54px}.k p{margin-top:12px;font-size:16px;letter-spacing:.06em}.good .k{background:#efe7d8 repeating-radial-gradient(circle at 20% 130%,#0000 0 2px,#b9a78212 2px 3px)}.good .k h2{color:#5a5a7c;text-shadow:0 2px 0 #fffef8,0 3px 2px #fffc,0 -1.2px 0 #1b1b3e}.good .k p{color:#55557a;text-shadow:0 1.3px 0 #fffef8}</style>
+<div class="k"><h2>O. Lindqvist</h2><p>Clocks mended, slowly</p></div>
+
+# Halftone | halftone | 320
+bad: Smooth shades: an ordinary photo
+good: Dots of different sizes make the tones
+scene: A concert poster with a portrait-like picture of a figure
+L: the dots. Large ones make dark areas, small ones light areas.
+I: Showing shades with dots of different sizes in a single ink.
+W: Use it for posters, comics, and a printed feel.
+R: dots of 4 to 8 px on screens, in a grid turned by 45°.
+P: Turn the photo into a halftone: black dots on yellow paper, grid 6 px, angle 45°, with contrast raised by 30%.
+N: *screen angle* (how the dot grid is turned), *moiré* (unwanted patterns), *stipple* (hand-placed dots)
+<style>.pair-panel{background:#ffd23c!important}canvas{position:absolute;inset:0;width:476px;height:320px}.pair-panel img{display:none}.t{position:absolute;left:24px;bottom:18px;font:900 40px/36px var(--arc);letter-spacing:-.03em;color:#111;background:#ffd23c;padding:6px 10px}</style>
+<canvas width="952" height="640"></canvas><img src="photos/goblet.jpg" hidden><div class="t">GOLDEN<br>CUP TOUR</div>
+<script>addEventListener('load',()=>each((p,g)=>{const im=p.querySelector('img'),c=p.querySelector('canvas'),x=c.getContext('2d');const t=document.createElement('canvas');t.width=952;t.height=640;const y=t.getContext('2d',{willReadFrequently:true});y.drawImage(im,0,40,714,480,0,0,952,640);const d=y.getImageData(0,0,952,640).data,L=(a,b)=>{a=Math.max(0,Math.min(951,a|0));b=Math.max(0,Math.min(639,b|0));const o=(b*952+a)*4;return Math.min(1,Math.max(0,((d[o]*.35+d[o+1]*.5+d[o+2]*.15)/255-.08)*1.45))};if(!g){const q=x.createImageData(952,640);for(let i=0;i<952*640;i++){const v=L(i%952,i/952|0);q.data[i*4]=20+235*v;q.data[i*4+1]=20+190*v;q.data[i*4+2]=20+40*v;q.data[i*4+3]=255}x.putImageData(q,0,0)}else{x.fillStyle='#ffd23c';x.fillRect(0,0,952,640);x.fillStyle='#14110a';const s=13;for(let j=-60;j<90;j++)for(let i=-60;i<90;i++){const u=(i-j)*s*.7071+300,v=(i+j)*s*.7071+100;if(u<-9||v<-9||u>960||v>650)continue;const r=Math.sqrt(1-L(u,v))*s*.72;if(r>.6){x.beginPath();x.arc(u,v,r,0,7);x.fill()}}}}))</script>
+
+# Overprint | overprint | 300
+bad: Colors just cover each other
+good: Inks mix where they overlap
+scene: A two-color poster of fish
+L: the places where the shapes cross. A third color appears for free.
+I: Printing one see-through ink on top of another, so they mix where they overlap.
+W: Use it for posters, covers, and playful logos with 2 or 3 colors.
+S: on screens, the blend mode multiply gives the same look ([[M:Web/CSS/Reference/Properties/mix-blend-mode|mix-blend-mode]]).
+R: choose two inks whose mix is dark enough for text, such as pink and teal.
+P: Draw the fish in pink and teal, both set to multiply, so their overlap becomes a dark blue third color.
+N: *multiply* (the blend mode), *spot color* (a premixed ink), *misregistration* (inks slightly out of place)
+<style>.pair-panel{background:#fbf4e6!important}.pair-panel svg{position:absolute;inset:0}.good g{mix-blend-mode:multiply}</style>
+<svg viewBox="0 0 476 300" width="476" height="300"><g fill="#ff5a8a"><path d="M30 120Q140 20 270 110l70-50v130l-70-50Q140 230 30 120z"/><path d="M200 230q70-60 150 0l40-30v66l-40-28q-80 54-150-8z"/></g><g fill="#12a6a0"><path d="M446 178Q330 70 200 168l-72-56v136l72-52q130 90 246-18z"/><path d="M50 224q60-50 130 0l34-26v58l-34-24q-70 46-130-8z"/><circle cx="100" cy="106" r="13"/></g><g fill="#fbf4e6"><circle cx="392" cy="166" r="9"/></g></svg>
+
+# Ordered dithering | ordered-dithering | 300
+bad: Four colors, hard bands
+good: Four colors, dots fake the rest
+scene: A moonlit sea in an old handheld game style
+L: the sky and the glow around the moon.
+I: Mixing dots of a few colors in a pattern, so the eye sees colors that aren't there.
+W: Use it for a retro look, tiny files, and screens with few colors.
+R: use a 4 × 4 or 8 × 8 pattern, with pixels large enough to see.
+P: Reduce the picture to 4 greens with 4 × 4 Bayer dithering at 3× pixel size.
+N: *Bayer matrix* (the usual regular pattern), *error diffusion* (an irregular method), *posterization* (no dots at all)
+<style>.pair-panel{background:#0f380f!important}canvas{position:absolute;inset:0;width:476px;height:300px;image-rendering:pixelated}</style>
+<canvas width="159" height="100"></canvas>
+<script>each((p,g)=>{const x=p.querySelector('canvas').getContext('2d'),d=x.createImageData(159,100),P=[[15,56,15],[48,98,48],[139,172,15],[202,220,159]],B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let y=0;y<100;y++)for(let i=0;i<159;i++){const r=Math.hypot(i-108,y-30);let v=r<14?1:.62*Math.exp(-(r-14)/34)+.08+y*.0012;if(y>62){const w=Math.sin(y*1.7+i*.12)*.5+.5;v=.05+.75*Math.exp(-Math.abs(i-108)/(7+(y-62)*.55))*(.35+.65*w)+.14*(y-62)/38}if(y>52&&y<=62&&(i<58)&&y>62-Math.sin(i/58*3.1)*12)v=0;const t=g?(B[(y%4)*4+i%4]+.5)/16-.5:0,k=Math.max(0,Math.min(3,Math.round(v*3+t))),o=(y*159+i)*4;[d.data[o],d.data[o+1],d.data[o+2]]=P[k];d.data[o+3]=255}x.putImageData(d,0,0)})</script>
+
+# Iridescence | iridescence | 280
+bad: Rainbow stripes: a flag
+good: Hue shifts with the curve: a shell
+scene: A membership card with a shiny surface
+L: how the colors bend and fade into each other.
+I: Colors that change with the viewing angle, as on soap bubbles, shells, and oil.
+W: Use it as a small accent on cards, badges, and backgrounds.
+R: keep it pale: lightness 80 to 92%, and 3 or 4 hues in soft patches.
+P: Give the card an iridescent film: soft patches of pale pink, mint, and lilac that follow a curved light, with a thin white shine.
+N: *holographic* (strong rainbow foil), *pearlescent* (a soft shimmer), *thin-film interference* (the physics behind it)
+<style>.p{height:100%;background:#1a1a24;display:grid;place-items:center}.k{width:350px;height:210px;border-radius:20px;padding:22px;position:relative;overflow:hidden;color:#232037;font:650 24px var(--bri)}.k b{position:absolute;left:22px;bottom:20px;font:500 19px var(--mono)}.bad .k{background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet)}.good .k{background:radial-gradient(60% 90% at 15% 10%,#ffd1ea,#0000 70%),radial-gradient(60% 80% at 85% 20%,#bff5e8,#0000 70%),radial-gradient(70% 90% at 70% 100%,#cdb9ff,#0000 70%),radial-gradient(60% 80% at 20% 100%,#fff2b8,#0000 70%),#dcecff;box-shadow:inset 0 0 0 1px #fff9,0 20px 40px #0008}.good .k:after{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(112deg,#0000 44%,#ffffffb8 49%,#ffffff30 52%,#0000 58%);border-radius:50%}</style>
+<div class="p"><div class="k">Pearl Divers Club<b>0214 7788</b></div></div>
+
+# Translucency | translucency | 300
+bad: Solid leaf: like painted metal
+good: Light passes through: alive
+scene: A leaf held against the sun
+L: the brightness inside the leaf and its veins.
+I: Letting some light pass through a material, so it glows from inside.
+W: Use it for leaves, wax, skin, paper lamps, and ice.
+R: thin parts are brighter and more saturated, thick parts darker.
+P: Light the leaf from behind. Thin areas glow yellow-green, and the veins and stem stay darker.
+N: *subsurface scattering* (light spreading inside), *transparency* (seeing clearly through), *backlight* (the lamp position)
+<style>.p{height:100%;background:radial-gradient(circle at 70% 24%,#fffbe0,#cfe8b0 34%,#6fa069);display:grid;place-items:center}</style>
+<div class="p"><svg width="360" height="280" viewBox="0 0 360 280"><defs><radialGradient id="lf{{0|1}}" cx=".68" cy=".3" r=".85"><stop offset="0" stop-color="{{#2d6a34|#e9ff7a}}"/><stop offset=".5" stop-color="{{#2a6231|#8fd43a}}"/><stop offset="1" stop-color="{{#255a2c|#2f7d2b}}"/></radialGradient></defs><path fill="url(#lf{{0|1}})" d="M40 246C40 110 150 20 330 26c4 150-100 240-262 206z"/><g fill="none" stroke="{{#1d4a24|#3f7f1f}}" stroke-linecap="round"><path stroke-width="7" d="M18 268C100 190 190 110 316 38"/><path stroke-width="3.5" d="M88 204q-10-44 8-90M130 168q-10-50 18-100M178 126q-4-40 26-80M224 92q6-30 30-54M88 204q50 24 104 18M130 168q56 20 110 6M178 126q56 18 104-4M224 92q46 12 84-10"/></g></svg></div>
+
+# Glow | glow | 270
+bad: One blurry halo: a smudge
+good: White core, tight glow, wide glow
+scene: A neon sign of a bar
+L: the tube itself. In real neon the middle is almost white.
+I: Light that spreads around a bright object in several rings.
+W: Use it for neon, screens, magic, and power lights on dark backgrounds.
+R: 3 layers: a near-white core, a tight bright glow of 4 to 8 px, and a wide faint one of 30 to 60 px.
+P: Draw neon text with a near-white pink core, a 6 px bright pink glow, and a 40 px faint glow that lights the brick wall behind.
+N: *bloom* (the camera version), *halation* (glow on film), *emissive* (a surface that gives light)
+<style>.p{height:100%;background:linear-gradient(#0009,#0009),url(photos/brick.jpg) center/cover;display:grid;place-items:center;font:500 82px/80px var(--cav)}.bad .p{color:#ff2f8e}.bad b{filter:drop-shadow(0 0 16px #ff2f8e)}.p b{font-weight:600}.good .p{background:radial-gradient(60% 70% at 50% 50%,#ff2f8e66,#0000),linear-gradient(#000a,#000a),url(photos/brick.jpg) center/cover;color:#fff0f7}.good b{text-shadow:0 0 3px #ff9cc9,0 0 8px #ff2f8e,0 0 18px #ff2f8e,0 0 50px #ff2f8ecc,0 0 90px #ff2f8e88}</style>
+<div class="p"><b>open late</b></div>
+
+# Texture contrast | texture-contrast | 300
+bad: Everything smooth plastic
+good: Rough wall, smooth ball
+scene: A shiny ball in front of a wall
+L: how smooth the ball looks beside the wall.
+I: Placing rough next to smooth, so both feel stronger.
+W: Use it in product photos, packaging, and room pictures.
+R: one smooth thing against one rough background. Never make everything textured.
+P: Photograph the polished pearl in front of a rough brick wall, lit from the side, so its smoothness stands out.
+N: *materiality* (how much you feel the material), *raking light* (light that shows roughness), *finish* (matte, satin, or gloss)
+<style>.p{height:100%;display:grid;place-items:center}.bad .p{background:linear-gradient(#a9705a,#86543f)}.good .p{background:linear-gradient(#0002,#0005),url(photos/brick.jpg) center/cover}.p img{height:270px;filter:drop-shadow(14px 16px 14px #0009)}</style>
+<div class="p"><img src="photos/pearl-cut.png"></div>
+
+# Text behind the subject | text-behind-subject | 340
+bad: Text pasted on top of the photo
+good: Text stands behind the peaks
+scene: A mountain magazine cover
+L: the bottoms of the letters.
+I: Placing text between the background and the foreground of a picture, so it becomes part of the scene.
+W: Use it for covers, lock screens, and title frames.
+R: hide at most 15 to 25% of the letters. The word must stay readable.
+P: Put the word ORRIN behind the mountain peaks and in front of the sky, with the peaks covering its lowest 20%.
+N: *overlap* (one thing in front of another), *mask* (what cuts the text), *foreground* (the nearest layer)
+<style>.pair-panel svg{position:absolute;inset:0}.bad .o2,.good .o1{display:none}</style>
+<svg viewBox="0 0 476 340" width="476" height="340"><defs><linearGradient id="sk{{0|1}}" x2="0" y2="1"><stop stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs><path fill="url(#sk{{0|1}})" d="M0 0h476v340H0z"/><text class="o2" x="235" y="158" text-anchor="middle" font-family="Archivo Variable" font-weight="900" font-size="132" letter-spacing="-6" fill="#fff">ORRIN</text><path fill="#5b3a6b" d="M0 214l60-50 40 26 66-68 52 52 34-20 60-52 58 66 40-24 66 60v136H0z"/><path fill="#fff" opacity=".85" d="M166 122l-26 27 14 4 10-8 12 12 10-14zM312 102l-28 24 16 6 12-10 14 14 8-12z"/><path fill="#3a2350" d="M0 270l90-46 90 40 100-50 110 46 86-30v110H0z"/><path fill="#1d1230" d="M0 306q120-40 240-10t236-16v60H0z"/><text class="o1" x="235" y="158" text-anchor="middle" font-family="Archivo Variable" font-weight="900" font-size="132" letter-spacing="-6" fill="#fff">ORRIN</text></svg>
+
+# Isometric projection | isometric-projection | 320
+bad: Mixed angles: boxes from two worlds
+good: One 30° grid: all edges parallel
+scene: Three crates with a flag on a floor tile
+L: the slanted edges. On the right they all run in the same three directions.
+I: Drawing 3D things without perspective, with all edges in three fixed directions.
+W: Use it for diagrams, maps, icons, and games where far things shouldn't shrink.
+R: horizontal edges at 30° left and right, vertical edges straight up, equal scale on all three.
+P: Draw all buildings in true isometric projection: 30° axes, no vanishing point, light from the left, three shades per color.
+N: *axonometric* (the family of such drawings), *2:1 pixel isometry* (the pixel art version), *vanishing point* (what this doesn't have)
+<style>.pair-panel{background:#e6eefc!important}.pair-panel svg{position:absolute;inset:0}.bad .g,.good .bd{display:none}</style>
+<svg viewBox="0 0 476 320" width="476" height="320"><g class="g"><path fill="#c5d4f2" d="M238 120l173 100-173 100L65 220z"/></g><g class="bd"><path fill="#c5d4f2" d="M210 150l200 60-160 90-190-70z"/></g><g class="g"><path fill="#ffb84d" d="M160 116l61 35-61 35-61-35z"/><path fill="#e08a1e" d="M99 151l61 35v70l-61-35z"/><path fill="#b5640a" d="M221 151l-61 35v70l61-35z"/><path fill="#7ad1b4" d="M308 100l61 35-61 35-61-35z"/><path fill="#3f9e80" d="M247 135l61 35v86l-61-35z"/><path fill="#24705a" d="M369 135l-61 35v86l61-35z"/><path fill="#ff8f8f" d="M234 176l43 25-43 25-43-25z"/><path fill="#d95c5c" d="M191 201l43 25v50l-43-25z"/><path fill="#a63a3a" d="M277 201l-43 25v50l43-25z"/><path stroke="#223" stroke-width="4" d="M308 136V44"/><path fill="#2447d8" d="M310 44l52 30-52 24z"/></g><g class="bd"><path fill="#ffb84d" d="M150 120l76 14-50 40-86-24z"/><path fill="#e08a1e" d="M90 150l86 24-4 76-76-30z"/><path fill="#b5640a" d="M226 134l-50 40-4 76 60-46z"/><path fill="#7ad1b4" d="M292 74l66 50-52 26-60-34z"/><path fill="#3f9e80" d="M246 116l60 34 4 92-54-20z"/><path fill="#24705a" d="M358 124l-52 26 4 92 44-46z"/><path fill="#ff8f8f" d="M216 200h64l-12 20h-66z"/><path fill="#d95c5c" d="M202 220h66v56h-66z"/><path fill="#a63a3a" d="M280 200l-12 20v56l22-34z"/><path stroke="#223" stroke-width="4" d="M308 118l-8-80"/><path fill="#2447d8" d="M302 38l60 8-54 44z"/></g></svg>
+
+# Fold shading | fold-shading | 300
+bad: Folds without shade: a flat zigzag
+good: Dark valleys, bright ridges
+scene: A folded paper fan used as a logo
+L: the inner folds.
+I: Darkening the places where surfaces meet and less light arrives.
+W: Use it for folded paper, stacked cards, 3D icons, and product drawings.
+R: 10 to 25% darker in the fold, fading out within 10 to 20% of the width.
+P: Shade each fold: a gradient 22% darker in the valley to 8% lighter on the ridge, with light from the left.
+N: *contact shadow* (the darkest thin line), *ambient light* (light from everywhere), *gradient* (the smooth change)
+<style>.p{height:100%;background:#fdf0ea;display:grid;place-items:center}</style>
+<div class="p"><svg class="fan" width="420" height="250" viewBox="0 0 420 250"></svg></div>
+<script>each((p,g)=>{const n=12,s=p.querySelector('svg');let h='<defs>';const P=(a,r)=>[210+r*Math.cos(a),232+r*Math.sin(a)];let q='';for(let i=0;i<n;i++){const a=Math.PI*(1+(i)/n),b=Math.PI*(1+(i+1)/n),[x1,y1]=P(a,204),[x2,y2]=P(b,204),[x3,y3]=P(b,40),[x4,y4]=P(a,40),id=`f${+g}${i}`,o=i%2;h+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop stop-color="${o?'#8f1f24':'#ff7a5c'}"/><stop offset="1" stop-color="${o?'#d23c34':'#a3252a'}"/></linearGradient>`;q+=`<path d="M${x1} ${y1}L${x2} ${y2} ${x3} ${y3} ${x4} ${y4}z" fill="${g?`url(#${id})`:'#dd4b3e'}" stroke="${g?'none':'#c93f35'}"/>`}s.innerHTML=h+'</defs>'+q+'<circle cx="210" cy="232" r="14" fill="#3a1414"/>'})</script>

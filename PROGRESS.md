@@ -36,17 +36,17 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [ ] 4. Check script written, problems fixed, final counts reported
 - [ ] 5. Skill at `~/.claude/skills/vocabulary/`
 
-## Design (123 terms)
+## Design (162 terms)
 
 - [x] [Layout and grids](design/layout-and-grids.md): 28 terms
 - [x] [Hierarchy and spacing](design/hierarchy-and-spacing.md): 26 terms
 - [x] [Typography](design/typography.md): 37 terms
 - [x] [Color](design/color.md): 26 terms
-- [ ] [Light, depth, and texture](design/light-depth-texture.md): 3 terms (samples only)
+- [x] [Light, depth, and texture](design/light-depth-texture.md): 24 terms
 - [ ] [Imagery and icons](design/imagery-and-icons.md): 1 terms (samples only)
 - [ ] [UI patterns](design/ui-patterns.md): 1 terms (samples only)
 - [ ] [Component states](design/component-states.md): 0 terms
-- [ ] [Visual styles](design/visual-styles.md): 1 terms (samples only)
+- [x] [Visual styles](design/visual-styles.md): 19 terms
 - [ ] [Critique](design/critique.md): 0 terms
 
 ## Motion design (15 terms)

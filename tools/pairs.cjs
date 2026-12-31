@@ -26,7 +26,7 @@ const page = t => {
 };
 async function render(list) {
   const { chromium } = require('playwright-core'), pre = '/opt/pw-browsers/chromium', cache = path.join(root, '.cache/pairs'); fs.mkdirSync(cache, { recursive: true });
-  const browser = await chromium.launch(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : fs.existsSync(pre) ? { executablePath: pre } : { channel: 'chrome' }), q = [...list];
+  const browser = await chromium.launch(Object.assign({ args: ['--allow-file-access-from-files'] }, process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : fs.existsSync(pre) ? { executablePath: pre } : { channel: 'chrome' })), q = [...list];
   await Promise.all([0, 1, 2, 3].map(async () => {
     const pg = await browser.newPage({ viewport: { width: 1000, height: 800 }, deviceScaleFactor: 2 }); let cur; pg.on('pageerror', e => { console.error(cur, e.message); process.exitCode = 1; });
     while (q.length) {

@@ -94,3 +94,25 @@
 | [W3C, WCAG 2.2, Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Semantic color | Read |
 
 <!-- color:end -->
+
+
+<!-- visual-styles:start -->
+
+## Visual styles
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [W3C, WCAG 2.2, Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Neumorphism | Read |
+
+<!-- visual-styles:end -->
+
+<!-- light-depth-texture:start -->
+
+## Light, depth, and texture
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [MDN, backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter) | Frosted glass | Read |
+| [MDN, mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode) | Overprint | Read |
+
+<!-- light-depth-texture:end -->
