@@ -31,7 +31,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 
 - [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
 - [x] Samples approved, then a game dev folder added from the requested list
-- [ ] 2. GitHub repo created and pushed
+- [x] 2. GitHub repo created and pushed
 - [ ] 3. All folders complete
 - [ ] 4. Check script written, problems fixed, final counts reported
 - [ ] 5. Skill at `~/.claude/skills/vocabulary/`
