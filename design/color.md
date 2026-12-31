@@ -49,3 +49,28 @@ Interpolate the gradient in OkLCh with increasing hue, from #1D2BFF to #FFD400, 
 **Neighboring words:** *chroma* (how vivid a color is), *gray dead zone* (the dull middle of a bad gradient), *banding* (visible steps in a gradient)
 
 <sub>[Example source](examples/color/hue-interpolation.html)</sub>
+
+## Bezold effect
+
+![The same patterned rug twice. Bad: black lines make every color look darker. Good: cream lines make the same colors look lighter.](images/color/bezold-effect.png)
+
+**Look at:** any one red diamond. The red is the same color code on both sides. Only the lines between the shapes changed.
+
+**What it is:** An illusion where changing one color in a fine pattern makes all the other colors seem to change too.
+
+**When to use it:** Use it to shift the mood of a pattern, map, chart, or tiled illustration by editing one color. Black is not always wrong. It is wrong here because the rug should feel light.
+
+**Typical value:**
+
+- **Sourced:** Wilhelm von Bezold noticed it while looking for ways to change a rug design by replacing a single color ([Wikipedia](https://en.wikipedia.org/wiki/Bezold_effect)).
+- **Rule of thumb:** it needs small, mixed areas of color. In large blocks the opposite happens, and neighbors push each other apart.
+
+**Prompt phrase:**
+
+```text
+Use the Bezold effect: keep all five fills exactly as they are and change only the linework from black to warm cream #FFF3DF, so the whole pattern reads lighter.
+```
+
+**Neighboring words:** *simultaneous contrast* (large neighboring colors push each other apart), *assimilation* (small neighboring colors blend toward each other), *optical mixing* (tiny dots that blend in the eye)
+
+<sub>[Example source](examples/color/bezold-effect.html)</sub>

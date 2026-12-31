@@ -25,3 +25,28 @@ Render the car pass at 25fps with a 180-degree shutter: true per-frame motion bl
 **Neighboring words:** *strobing* (visible jumps between sharp frames), *smear frame* (a hand-drawn stretch that fakes blur), *locked off* (a camera that doesn't move)
 
 <sub>[Example source](examples/effects/shutter-angle.tsx)</sub>
+
+## Curl noise
+
+![Glowing smoke trails behind an incense label. Bad: the trails run into a few points and disappear. Good: the trails keep swirling and stay spread out.](images/effects/curl-noise.gif)
+
+**Look at:** how much of the frame is still filled at the end of the loop. On the left the smoke has drained away.
+
+**What it is:** A flow made by turning random noise sideways, so particles swirl around like fluid and never pile up.
+
+**When to use it:** Use it for smoke, ink, dust, aurora, and flowing line art when a full fluid simulation is too slow.
+
+**Typical value:**
+
+- **Sourced:** the method takes the curl of a noise field, which gives a flow with no points where particles collect or spread from ([Bridson and others, 2007](https://history.siggraph.org/?p=115355)).
+- **Rule of thumb:** mix one large slow noise with one smaller, weaker one. A single size looks like wallpaper.
+
+**Prompt phrase:**
+
+```text
+Drive 400 particles with 2D curl noise: large swirls about 240 px wide plus weaker 90 px detail, drifting slowly over time. Draw each with a tapering trail. It should read as incense smoke, with no clumps.
+```
+
+**Neighboring words:** *flow field* (a grid of directions to follow), *advection* (being carried by a flow), *domain warping* (bending noise with more noise)
+
+<sub>[Example source](examples/effects/curl-noise.tsx)</sub>

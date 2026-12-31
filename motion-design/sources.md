@@ -17,3 +17,9 @@
 | [Animation Apprentice](https://animationapprentice.blogspot.com/2019/04/what-is-successive-breaking-of-joints.html) | Successive breaking of joints | Excerpt |
 | [Adobe, Dolly zoom shot](https://www.adobe.com/creativecloud/video/production/cinematography/camera-shots-and-angles/dolly-zoom-shot.html) | Dolly zoom | Excerpt |
 | [StudioBinder, Vertigo effect](https://www.studiobinder.com/blog/what-is-the-vertigo-effect/) | Dolly zoom | Excerpt |
+| [BFI, Douglas Trumbull](https://www.bfi.org.uk/news/douglas-trumbull-1942-2022) | Slit-scan | Excerpt |
+| [Craig Reynolds, Flocks, Herds, and Schools (1987)](https://www.cs.toronto.edu/~dt/siggraph97-course/cwr87) | Flocking | Excerpt |
+| [Bridson and others, Curl-noise for procedural fluid flow (2007)](https://history.siggraph.org/?p=115355) | Curl noise | Excerpt |
+| [PremiumBeat, Line boil](https://www.premiumbeat.com/blog/how-to-create-line-boil-animations) | Line boil | Excerpt |
+| [Adobe, Droste effect](https://www.adobe.com/creativecloud/photography/discover/droste-effect.html) | Droste effect | Excerpt |
+| [Wikipedia, Boids](https://en.wikipedia.org/wiki/Boids) | Flocking, short names of the rules (not a primary source) | Excerpt |

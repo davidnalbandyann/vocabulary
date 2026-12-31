@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Error diffusion</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.d{position:absolute;inset:0;background:#c8c4bb;display:grid;place-items:center}
+.k{width:420px;height:462px;background:#f4f1e8;padding:18px;color:#1a1815;position:relative}
+canvas{display:block;width:384px;height:300px;image-rendering:pixelated}
+.k h2{font:750 34px/36px "Bricolage Grotesque Variable";letter-spacing:-.03em;margin-top:14px}
+.k p{font:500 16px/22px "JetBrains Mono",monospace;margin-top:8px}
+</style>
+<pair-sheet height="510" bad="Hard threshold: each dot rounds on its own" good="Error diffusion: each dot passes on its error">
+<template><div class="d"><div class="k"><canvas width="256" height="200"></canvas><h2>Saturn at opposition</h2><p>Hillside Observatory<br>Fri 21:30, bring a coat</p></div></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script>
+<script>
+// The same 256 × 200 grayscale picture, printed with only black dots, as a thermal printer would.
+const W=256,H=200,img=new Float32Array(W*H);let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const cx=134,cy=82,r=46,T=-.32,ct=Math.cos(T),st=Math.sin(T);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ let v=.05+.42*Math.pow(y/H,1.7)+.16*Math.exp(-(((x-cx)**2+(y-cy)**2)/7000));
+ const dx=x-cx,dy=y-cy,u=dx*ct+dy*st,w=-dx*st+dy*ct,d=Math.hypot(u,w),e=Math.hypot(u,w/.27);
+ const ring=e>60&&e<112&&!(e>90&&e<95)?.5+.32*Math.sin(e*.42)+.12*Math.cos(e*1.1):0;
+ if(ring&&w<0)v=Math.max(.12,ring*.92);
+ if(d<r){const z=Math.sqrt(r*r-d*d)/r,l=Math.max(0,(-dx*.62-dy*.5)/r+z*.6);v=.03+l*.95*(1+.09*Math.sin(w*.42+u*.004));if(w>0&&Math.abs(w-e*0)<0);}
+ if(ring&&w>=0)v=ring*(d<r+2?1:.95);
+ if(d<r&&!ring&&w>0&&Math.hypot(u,(w-7)/.27)>60&&Math.hypot(u,(w-7)/.27)<112)v*=.45;
+ const hill=168+10*Math.sin(x*.021+1)+5*Math.sin(x*.06);if(y>hill)v=.22*(1-(y-hill)/60);
+ const ox=x-52,top=hill-3;if((Math.hypot(ox,y-150)<17&&y<=150)||(Math.abs(ox)<17&&y>150&&y<top+6))v=.97-.4*((ox+17)/34);if(Math.abs(ox+3)<2.6&&y>133&&y<150)v=.02;
+ img[y*W+x]=Math.min(1,Math.max(0,v))}
+for(let i=0;i<70;i++){const x=R()*W|0,y=R()*130|0;if(img[y*W+x]<.42)img[y*W+x]=1.6}
+for(const v of['bad','good']){const c=document.querySelector('.'+v+' canvas').getContext('2d'),o=c.createImageData(W,H),a=Float32Array.from(img);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,q=a[i]>=.5?1:0,e=a[i]-q;
+ if(v==='good'){if(x<W-1)a[i+1]+=e*7/16;if(y<H-1){if(x)a[i+W-1]+=e*3/16;a[i+W]+=e*5/16;if(x<W-1)a[i+W+1]+=e/16}}
+ const p=q?[244,241,232]:[26,24,21];o.data.set([...p,255],i*4)}c.putImageData(o,0,0)}
+</script></html>

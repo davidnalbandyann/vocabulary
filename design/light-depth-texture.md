@@ -51,3 +51,28 @@ Light the debossed linen cover with a single hard raking light from the upper le
 **Neighboring words:** *deboss* (pressed in) and *emboss* (raised), *specular* (a mirror-like highlight), *terminator* (the line where light turns to shadow)
 
 <sub>[Example source](examples/light-depth-texture/raking-light.html)</sub>
+
+## Caustics
+
+![A hotel pool seen from above. Bad: evenly tinted water. Good: ripples focus sunlight into a bright net on the pool floor.](images/light-depth-texture/caustics.png)
+
+**Look at:** the pool floor. The ripples and tiles are the same on both sides. Only the right side works out where the bent light lands.
+
+**What it is:** Bright patterns that appear where a curved clear or shiny surface focuses light onto something else.
+
+**When to use it:** Use it for anything with water, glass, crystal, or polished metal. It tells the eye that the material really bends light. Keep it away from small text, because it is high contrast.
+
+**Typical value:**
+
+- **Sourced:** caustics come from light that is reflected or refracted by a curved surface and then gathers on another one ([Chaos](https://www.chaos.com/blog/what-are-caustics-and-how-to-render-them-the-right-way)).
+- **Rule of thumb:** make the lines thin and very bright, and the areas between them darker than the unlit floor. The light in the lines was taken from those areas.
+
+**Prompt phrase:**
+
+```text
+Sunlight through shallow rippled water, casting sharp refractive caustics on the tiled pool floor: a thin, bright, irregular net with darker cells between the lines. Hard sun, no haze.
+```
+
+**Neighboring words:** *refraction* (light bending as it enters a material), *dispersion* (white light splitting into colors), *subsurface scattering* (light glowing inside wax, skin, or milk)
+
+<sub>[Example source](examples/light-depth-texture/caustics.html)</sub>

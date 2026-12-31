@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Bezold effect</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.r{position:absolute;inset:0;background:#e6ddd0;padding:22px 34px}
+.r svg{display:block;width:408px;height:408px;filter:drop-shadow(0 8px 10px rgb(60 40 20/.28))}
+.i{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;font-size:16px}
+.i b{font:500 27px "Newsreader Variable"}
+.bad{--line:#14100f}.good{--line:#fff3df}
+</style>
+<pair-sheet height="506" bad="Black lines: every color looks darker" good="Cream lines: the same colors look lighter">
+<template><div class="r"><svg viewBox="0 0 408 408"></svg><div class="i"><b>Atlas runner</b><span>Hand-knotted wool, $640</span></div></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script>
+<script>
+// Only --line changes. Every colored fill is identical.
+const C=['#c8402f','#2f6f9e','#d98a2b','#3f7f5f','#a83a5c'],n=8,z=408/n;let o='<rect width="408" height="408" fill="#c8402f"/>';
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x*z,Y=y*z,a=Math.abs(x-3.5)+Math.abs(y-3.5),k=C[(a|0)%5],q=C[((a|0)+2)%5],m=C[((a|0)+3)%5];
+o+=`<g transform="translate(${X} ${Y})" stroke="var(--line)" stroke-width="4"><rect width="${z}" height="${z}" fill="${k}"/><path d="M${z/2} 0L${z} ${z/2} ${z/2} ${z} 0 ${z/2}z" fill="${q}"/><rect x="${z*.35}" y="${z*.35}" width="${z*.3}" height="${z*.3}" fill="${m}"/></g>`}
+document.querySelectorAll('.r svg').forEach(s=>s.innerHTML=o);
+</script></html>

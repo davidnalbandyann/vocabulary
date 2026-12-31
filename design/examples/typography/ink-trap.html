@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Ink trap</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.b{position:absolute;inset:0;background:#c99a66 repeating-linear-gradient(90deg,rgb(90 50 20/.07) 0 3px,transparent 3px 9px)}
+.b svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<pair-sheet height="376" bad="No traps: ink floods the inner corners" good="Ink traps: the inner corners stay open">
+<template><div class="b"><svg viewBox="0 0 476 392"><g class="art"></g></svg></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script>
+<script>
+// Letters are polygons. The good version cuts one narrow notch into the ink at every inner corner.
+// Then BOTH go through the same ink spread: blur + low threshold, like flexo printing on cardboard.
+const letters=[
+ [16,[[0,0],[36,0],[66,96],[96,0],[132,0],[132,166],[103,166],[103,62],[78,140],[54,140],[29,62],[29,166],[0,166]]],
+ [176,[[0,0],[30,0],[30,62],[74,0],[112,0],[60,76],[116,166],[79,166],[30,94],[30,166],[0,166]]]];
+// The tighter the corner, the deeper and wider its trap: [depth, mouth, tip width].
+const trapFor=c=>c>.9?[34,38,5]:c>.2?[28,26,4]:[2,8,2];
+const path=p=>'M'+p.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z',unit=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);return[x/l,y/l]};
+const withTraps=p=>path(p.flatMap((v,i)=>{const a=p.at(i-1),b=p[(i+1)%p.length],e=unit(v,a),f=unit(v,b);
+ if((v[0]-a[0])*(b[1]-v[1])-(v[1]-a[1])*(b[0]-v[0])>=0)return[v]; // outer corner: leave it
+ let x=-(e[0]+f[0]),y=-(e[1]+f[1]);const l=Math.hypot(x,y);x/=l;y/=l;const [t,MOUTH,w]=trapFor(e[0]*f[0]+e[1]*f[1]);
+ let n=[-y*w,x*w];if(n[0]*e[0]+n[1]*e[1]<0)n=[-n[0],-n[1]];const at=d=>[v[0]+d[0]*MOUTH,v[1]+d[1]*MOUTH];
+ return[at(e),[v[0]+x*t+n[0],v[1]+y*t+n[1]],[v[0]+x*t-n[0],v[1]+y*t-n[1]],at(f)]}));
+document.querySelectorAll('.pair-panel').forEach(p=>{const v=p.classList.contains('good')?'good':'bad';
+p.querySelector('.art').innerHTML=`<defs><mask id="m-${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="476" height="392">
+${letters.map(([x,q])=>`<g transform="translate(28 34) scale(1.4) translate(${x-16} 0)"><path d="${v==='good'?withTraps(q):path(q)}" fill="#fff"/></g>`).join('')}</mask>
+<filter id="ink-${v}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="8.5"/><feComponentTransfer><feFuncA type="linear" slope="30" intercept="-7.6"/></feComponentTransfer></filter></defs>
+<clipPath id="t-${v}">${letters.map(([x,q])=>`<path transform="translate(28 34) scale(1.4) translate(${x-16} 0)" d="${path(q)}"/>`).join('')}</clipPath>
+<!-- ink outside the intended letter is red, ink inside it is blue -->
+<g filter="url(#ink-${v})"><g mask="url(#m-${v})"><rect width="476" height="392" fill="#e0241b"/></g></g>
+<g clip-path="url(#t-${v})"><g filter="url(#ink-${v})"><g mask="url(#m-${v})"><rect width="476" height="392" fill="#1c3f8f"/></g></g></g>
+<!-- the letter the designer wants, the same in both -->
+<g fill="none" stroke="#ffe9c4" stroke-width="1">${letters.map(([x,q])=>`<g transform="translate(28 34) scale(1.4) translate(${x-16} 0)"><path d="${path(q)}"/></g>`).join('')}</g>
+<g fill="#1c3f8f" font-family="Bricolage Grotesque Variable" font-weight="700" font-size="26"><text x="28" y="318">M+K Dairy, whole milk</text><text x="28" y="350" font-weight="550">12 × 1 L, keep cold</text></g><path d="M424 338v-46m-14 16l14-18 14 18M402 346h44" stroke="#1c3f8f" stroke-width="7" fill="none"/>`;});
+</script></html>

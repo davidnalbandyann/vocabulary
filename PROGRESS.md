@@ -32,30 +32,30 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [ ] 4. Check script written, problems fixed, final counts reported
 - [ ] 5. Skill at `~/.claude/skills/vocabulary/`
 
-## Design (10 terms)
+## Design (15 terms)
 
-- [ ] [Layout and grids](design/layout-and-grids.md): 1 terms (samples only)
+- [ ] [Layout and grids](design/layout-and-grids.md): 2 terms (samples only)
 - [ ] [Hierarchy and spacing](design/hierarchy-and-spacing.md): 1 terms (samples only)
-- [ ] [Typography](design/typography.md): 2 terms (samples only)
-- [ ] [Color](design/color.md): 2 terms (samples only)
-- [ ] [Light, depth, and texture](design/light-depth-texture.md): 2 terms (samples only)
+- [ ] [Typography](design/typography.md): 3 terms (samples only)
+- [ ] [Color](design/color.md): 3 terms (samples only)
+- [ ] [Light, depth, and texture](design/light-depth-texture.md): 3 terms (samples only)
 - [ ] [Imagery and icons](design/imagery-and-icons.md): 1 terms (samples only)
 - [ ] [UI patterns](design/ui-patterns.md): 1 terms (samples only)
 - [ ] [Component states](design/component-states.md): 0 terms
-- [ ] [Visual styles](design/visual-styles.md): 0 terms
+- [ ] [Visual styles](design/visual-styles.md): 1 terms (samples only)
 - [ ] [Critique](design/critique.md): 0 terms
 
-## Motion design (10 terms)
+## Motion design (15 terms)
 
 - [ ] [Timing](motion-design/timing.md): 0 terms
 - [ ] [Easing](motion-design/easing.md): 1 terms (samples only)
 - [ ] [Springs](motion-design/springs.md): 2 terms (samples only)
-- [ ] [Animation principles](motion-design/animation-principles.md): 1 terms (samples only)
-- [ ] [Choreography and stagger](motion-design/choreography-and-stagger.md): 1 terms (samples only)
+- [ ] [Animation principles](motion-design/animation-principles.md): 2 terms (samples only)
+- [ ] [Choreography and stagger](motion-design/choreography-and-stagger.md): 2 terms (samples only)
 - [ ] [Transitions](motion-design/transitions.md): 2 terms (samples only)
-- [ ] [Kinetic type](motion-design/kinetic-type.md): 1 terms (samples only)
-- [ ] [Camera and depth](motion-design/camera-and-depth.md): 1 terms (samples only)
-- [ ] [Effects](motion-design/effects.md): 1 terms (samples only)
+- [ ] [Kinetic type](motion-design/kinetic-type.md): 2 terms (samples only)
+- [ ] [Camera and depth](motion-design/camera-and-depth.md): 2 terms (samples only)
+- [ ] [Effects](motion-design/effects.md): 2 terms (samples only)
 - [ ] [Remotion terms](motion-design/remotion-terms.md): 0 terms
 
 ## Frontend (0 terms)

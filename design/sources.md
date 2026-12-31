@@ -17,3 +17,9 @@
 | [Apple, ConcentricRectangle](https://developer.apple.com/documentation/swiftui/concentricrectangle) | Concentric corners | Excerpt |
 | [Museu Nacional d'Art de Catalunya, glossary](https://www.museunacional.cat/en/glossary_a/raking%20light%20%28examination%20with%29) | Raking light angles | Excerpt |
 | [National Gallery, glossary](https://nationalgallery.org.uk/paintings/glossary/raking-light) | Raking light | Excerpt |
+| [Chaos, Caustics](https://www.chaos.com/blog/what-are-caustics-and-how-to-render-them-the-right-way) | Caustics | Excerpt |
+| [Purdue University, Halftoning notes](https://engineering.purdue.edu/~bouman/ece637/notes/pdf/Halftoning.pdf) | Error diffusion | Excerpt |
+| [Wikipedia, Bezold effect](https://en.wikipedia.org/wiki/Bezold_effect) | Bezold effect (not a primary source, replace if a better one is found) | Excerpt |
+| [Google Fonts Knowledge, Ink trap](https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/glossary/terms/ink_trap/content.md) | Ink trap | Read |
+| [MoMA, Bell Centennial](https://www.moma.org/collection/works/139307) | Ink trap | Excerpt |
+| [TUGboat, page layout canons](https://TUG.org/TUGboat/tb24-1/gonzalez.pdf) | Van de Graaf canon | Excerpt |
