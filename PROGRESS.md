@@ -58,6 +58,26 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [ ] [Effects](motion-design/effects.md): 2 terms (samples only)
 - [ ] [Remotion terms](motion-design/remotion-terms.md): 0 terms
 
+## Game dev (147 terms)
+
+- [x] [Lighting](game-dev/lighting.md): 29 terms
+- [x] [Shadows and occlusion](game-dev/shadows-and-occlusion.md): 19 terms
+- [x] [Reflections](game-dev/reflections.md): 8 terms
+- [x] [Ray tracing](game-dev/ray-tracing.md): 12 terms
+- [x] [Materials and surfaces](game-dev/materials-and-surfaces.md): 28 terms
+- [x] [Geometry and detail](game-dev/geometry-and-detail.md): 21 terms
+- [x] [Atmosphere and sky](game-dev/atmosphere-and-sky.md): 19 terms
+- [x] [Water](game-dev/water.md): 11 terms
+- [ ] [Foliage and nature](game-dev/foliage-and-nature.md): 0 terms
+- [ ] [Post-processing and camera](game-dev/post-processing-and-camera.md): 0 terms
+- [ ] [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md): 0 terms
+- [ ] [Animation and characters](game-dev/animation-and-characters.md): 0 terms
+- [ ] [VFX and physics](game-dev/vfx-and-physics.md): 0 terms
+- [ ] [Game feel](game-dev/game-feel.md): 0 terms
+- [ ] [Audio](game-dev/audio.md): 0 terms
+- [ ] [World building](game-dev/world-building.md): 0 terms
+- [ ] [Performance](game-dev/performance.md): 0 terms
+
 ## Frontend (0 terms)
 
 - [ ] [Semantic HTML and accessibility](frontend/semantic-html-and-accessibility.md): 0 terms
