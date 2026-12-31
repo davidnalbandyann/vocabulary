@@ -4,14 +4,14 @@ import {defineExample, mix, progress, type Variant} from '../../../tools/motion/
 // A real pinhole camera. The dolly is identical in both; only the lens (focal length) differs.
 const W = 476, H = 380, CX = W / 2, CY = 108, EYE = -0.8, FAR = 8, NEAR = 2.2, SIZE = 118; // EYE = camera height, level with her face. SIZE = px per meter at the subject
 const cam = (v: Variant, t: number) => {
-  const d = mix(FAR, NEAR, progress(t, 400, 2200, Easing.bezier(0.45, 0, 0.3, 1)));
+  const d = mix(FAR, NEAR, progress(t, 400, 1900, Easing.bezier(0.45, 0, 0.3, 1)));
   return {d, f: v === 'good' ? SIZE * d : SIZE * FAR};
 };
 const DEPTH = 22, HW = 1.7, UP = 1.95, DN = 1.45;
 export default defineExample({
   bad: 'Plain push-in: she simply gets bigger',
   good: 'Dolly zoom: she stays, the hallway stretches',
-  height: H, duration: 3000, fps: 25,
+  height: H, duration: 2720, fps: 25,
   Scene: ({variant, t}) => {
     const {d, f} = cam(variant, t);
     // z is meters behind the subject; negative is in front of her

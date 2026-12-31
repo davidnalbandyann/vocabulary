@@ -19,7 +19,7 @@
 **Prompt phrase:**
 
 ```text
-Dolly zoom on her realization: dolly in from 8m to 2.2m while widening the lens to keep her exactly the same size in frame, over 2.2 seconds with a slow ease-in-out. The hallway should stretch away behind her.
+Dolly zoom on her realization: dolly in from 8m to 2.2m while widening the lens to keep her exactly the same size in frame, over 1.9 seconds with a slow ease-in-out. The hallway should stretch away behind her.
 ```
 
 **Neighboring words:** *parallax* (near things move more than far ones), *compression* (long lenses flatten depth), *push-in* (a plain move toward the subject)

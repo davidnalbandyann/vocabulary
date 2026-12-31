@@ -23,7 +23,7 @@ const browserExecutable = process.env.BROWSER_PATH || (fs.existsSync(shell) ? sh
     fs.rmSync(dir, { recursive: true });
     const kb = Math.round(fs.statSync(out).size / 1024);
     console.log(path.relative(root, out), `${composition.durationInFrames} frames`, kb + ' KB');
-    if (kb >= 2000) { console.error('TOO LARGE: ' + out); process.exitCode = 1; }
+    if (fs.statSync(out).size >= 2e6) { console.error('TOO LARGE: ' + out); process.exitCode = 1; }
   };
   await Promise.all(Array.from({ length: PARALLEL }, async () => { while (comps.length) await render(comps.shift()); }));
 })().catch(e => { console.error(e); process.exit(1); });
