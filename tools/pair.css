@@ -1,0 +1,12 @@
+/* Shared frame for every still pair. Nothing here differs between bad and good. */
+@import "../node_modules/@fontsource-variable/inter/opsz.css";
+*{box-sizing:border-box;margin:0}
+html{background:#e9eaee}
+body{width:1000px;font-family:"Inter Variable",Inter,system-ui,sans-serif;color:#16181d;-webkit-font-smoothing:antialiased}
+pair-sheet{display:grid;grid-template-columns:repeat(2,476px);gap:16px;padding:14px 16px 16px;width:1000px;background:#e9eaee}
+.pair-label{display:flex;align-items:center;gap:9px;height:26px;margin-bottom:10px;font-size:15px;font-weight:500;color:#3c404a;white-space:nowrap}
+.pair-label b{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;color:#fff;font-weight:650;font-size:14px}
+.pair-label.is-bad b{background:#c0282d}
+.pair-label.is-good b{background:#12753f}
+.pair-panel{position:relative;overflow:hidden;border-radius:10px;background:#fff;outline:1px solid #d3d5dc}
+button{font:inherit;border:0}

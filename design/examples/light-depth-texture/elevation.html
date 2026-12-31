@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Elevation</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.app{padding:20px 24px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h3{font-size:18px;font-weight:650}
+.f{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;height:58px;border-top:1px solid #eceef2;font-size:15px;font-weight:550}
+.f small{display:block;font-size:13px;font-weight:450;color:#5b6170;margin-top:2px}
+.f i{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font:650 11px "Inter Variable";color:#fff}
+.dots{width:32px;height:32px;border-radius:7px;display:grid;place-items:center;color:#5b6170;font-weight:700;letter-spacing:1px}
+.dots.on{background:#eceef2}
+.menu{position:absolute;right:26px;top:103px;width:218px;background:#fff;border-radius:10px;padding:6px;font-size:15px}
+.menu div{height:38px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;border-radius:6px}
+.menu div:first-child{background:#f1f2f5}
+.menu div:last-child{color:#c0282d}
+.menu kbd{font:450 13px "Inter Variable";color:#5b6170}
+.bad  .menu{box-shadow:none}
+.good .menu{box-shadow:0 0 0 1px rgb(20 24 40/.06),0 2px 4px rgb(20 24 40/.08),0 8px 16px rgb(20 24 40/.10),0 20px 40px rgb(20 24 40/.16)}
+</style>
+<pair-sheet height="362" bad="Menu on the same plane as the list" good="Menu raised with layered, soft shadows">
+<template><div class="app"><div class="bar"><h3>Brand assets</h3><small style="font-size:14px;color:#5b6170">5 files</small></div>
+<div class="f"><i style="background:#c2410c">AI</i><div>logo-primary.ai<small>Edited by Tomas, 2 h ago</small></div><div class="dots on">•••</div></div>
+<div class="f"><i style="background:#2447d8">PNG</i><div>app-icon-1024.png<small>Edited by Ines, yesterday</small></div><div class="dots">•••</div></div>
+<div class="f"><i style="background:#7a3bbf">SVG</i><div>pattern-tile.svg<small>Edited by Ines, yesterday</small></div><div class="dots">•••</div></div>
+<div class="f"><i style="background:#b4232a">PDF</i><div>guidelines-v4.pdf<small>Edited by Kofi, 12 May</small></div><div class="dots">•••</div></div>
+<div class="f"><i style="background:#0f766e">TTF</i><div>display-bold.ttf<small>Edited by Kofi, 9 May</small></div><div class="dots">•••</div></div>
+<div class="menu"><div>Rename <kbd>R</kbd></div><div>Copy link <kbd>L</kbd></div><div>Move to… <kbd>M</kbd></div><div>Delete <kbd>Del</kbd></div></div>
+</div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

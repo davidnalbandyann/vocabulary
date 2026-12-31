@@ -1,0 +1,21 @@
+{
+  "name": "vocabulary",
+  "private": true,
+  "description": "A visual vocabulary of precise terms for prompting",
+  "scripts": {
+    "render:stills": "node tools/render-stills.cjs",
+    "render:motion": "node tools/render-motion.cjs",
+    "index": "node tools/build-index.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@remotion/bundler": "^4.0.553",
+    "@remotion/renderer": "^4.0.553",
+    "@types/react": "^19.3.4",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553",
+    "typescript": "^7.1.2"
+  }
+}

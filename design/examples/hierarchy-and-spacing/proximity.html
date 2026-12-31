@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Proximity</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+form{padding:28px 32px}
+h3{font-size:18px;font-weight:650;line-height:24px}
+label{display:block;font-size:14px;font-weight:550;line-height:18px;color:#3c404a}
+.in{height:42px;border:1px solid #b9bdc8;border-radius:8px;padding:0 12px;font-size:15px;line-height:40px}
+.row{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.pay{display:block;width:100%;height:46px;border-radius:8px;background:#2447d8;color:#fff;font-size:15px;font-weight:600}
+/* Same total height. Only the distribution of space changes. */
+.bad  h3,.bad  label,.bad  .in{margin-bottom:17px}
+.good h3{margin-bottom:13px}
+.good label{margin-bottom:6px}
+.good .in{margin-bottom:16px}
+.good .end .in{margin-bottom:44px}
+</style>
+<pair-sheet height="560" bad="17px between everything" good="6px in a field, 16px apart, 44px between groups">
+<template><form>
+<h3>Contact</h3>
+<label>Email</label><div class="in">maya@example.com</div>
+<div class="end"><label>Phone</label><div class="in">+44 7700 900142</div></div>
+<h3>Delivery</h3>
+<label>Address</label><div class="in">18 Calder Street</div>
+<div class="row end"><div><label>City</label><div class="in">Leeds</div></div><div><label>Postcode</label><div class="in">LS2 7EW</div></div></div>
+<button class="pay" type="button">Continue to payment</button>
+</form></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

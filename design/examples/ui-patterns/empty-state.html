@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Empty state</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.app{display:grid;grid-template-columns:118px 1fr;height:100%}
+nav{background:#f5f6f8;border-right:1px solid #e4e6eb;padding:18px 10px;font-size:14px;color:#4a4f5c}
+nav b{display:block;font-size:15px;color:#16181d;padding:0 8px 14px}
+nav span{display:block;padding:8px;border-radius:6px}
+nav .on{background:#e4e6ec;color:#16181d;font-weight:600}
+main{padding:18px 20px;position:relative}
+h3{font-size:19px;font-weight:650;margin-bottom:14px}
+.th{display:grid;grid-template-columns:1.2fr 1fr 1fr;font-size:13px;color:#5b6170;font-weight:550;padding-bottom:9px;border-bottom:1px solid #d9dbe2}
+.th span:last-child{text-align:right}
+.none{font-size:14px;color:#5b6170;padding:12px 0}
+.empty{text-align:center;padding:36px 12px 0}
+.empty h4{font-size:18px;font-weight:650;margin:16px 0 6px}
+.empty p{font-size:15px;line-height:22px;color:#4a4f5c;margin-bottom:18px}
+.empty button{height:42px;padding:0 18px;border-radius:8px;background:#2447d8;color:#fff;font-size:15px;font-weight:600}
+.bad .empty{display:none}
+.good .none{display:none}
+</style>
+<pair-sheet height="388" bad="A dead end: “No data”" good="Says what goes here, why, and what to do next">
+<template><div class="app"><nav><b>Ledgerly</b><span>Home</span><span class="on">Invoices</span><span>Clients</span><span>Expenses</span><span>Reports</span></nav>
+<main><h3>Invoices</h3><div class="th"><span>Client</span><span>Due</span><span>Amount</span></div>
+<div class="none">No data</div>
+<div class="empty"><svg width="72" height="72" viewBox="0 0 72 72" fill="none"><rect x="20" y="8" width="38" height="50" rx="5" fill="#dbe2fb"/><rect x="12" y="14" width="38" height="50" rx="5" fill="#fff" stroke="#2447d8" stroke-width="2.4"/><path d="M20 26h14M20 34h22M20 42h22" stroke="#2447d8" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="56" r="11" fill="#2447d8"/><path d="M50 51v10M45 56h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+<h4>Send your first invoice</h4><p>Clients can pay by card or bank transfer. You’ll see what’s paid and overdue here.</p><button>New invoice</button></div>
+</main></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

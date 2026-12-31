@@ -1,0 +1,57 @@
+# Vocabulary
+
+Precise terms that senior practitioners use, so a prompt can say "ease-out, 300 ms, 50 ms stagger" instead of "make it pop".
+
+## How to use it
+
+1. Open the area that matches what feels wrong.
+2. Scan the bad and good pairs until you recognize your problem.
+3. Copy the prompt phrase and change the specifics to match your work.
+
+Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means common practice with no single authority behind it.
+
+## Index
+
+10 terms so far.
+
+### [Design](design/README.md)
+
+5 terms: [Layout and grids](design/layout-and-grids.md) · [Hierarchy and spacing](design/hierarchy-and-spacing.md) · [Typography](design/typography.md) · [Color](design/color.md) · [Light, depth, and texture](design/light-depth-texture.md) · [Imagery and icons](design/imagery-and-icons.md) · [UI patterns](design/ui-patterns.md) · [Component states](design/component-states.md) · [Visual styles](design/visual-styles.md) · [Critique](design/critique.md)
+
+### [Motion design](motion-design/README.md)
+
+5 terms: [Timing](motion-design/timing.md) · [Easing](motion-design/easing.md) · [Springs](motion-design/springs.md) · [Animation principles](motion-design/animation-principles.md) · [Choreography and stagger](motion-design/choreography-and-stagger.md) · [Transitions](motion-design/transitions.md) · [Kinetic type](motion-design/kinetic-type.md) · [Camera and depth](motion-design/camera-and-depth.md) · [Effects](motion-design/effects.md) · [Remotion terms](motion-design/remotion-terms.md)
+
+### [Frontend](frontend/README.md)
+
+0 terms: [Semantic HTML and accessibility](frontend/semantic-html-and-accessibility.md) · [CSS layout](frontend/css-layout.md) · [Responsive design](frontend/responsive-design.md) · [Components](frontend/components.md) · [State and data fetching](frontend/state-and-data-fetching.md) · [Rendering strategies](frontend/rendering-strategies.md) · [Performance](frontend/performance.md) · [Web animation](frontend/web-animation.md) · [Forms and errors](frontend/forms-and-errors.md) · [Testing](frontend/testing.md)
+
+### [Video content](video-content/README.md)
+
+0 terms: [Hooks](video-content/hooks.md) · [Story structure](video-content/story-structure.md) · [Scripting](video-content/scripting.md) · [Shots and framing](video-content/shots-and-framing.md) · [Lighting](video-content/lighting.md) · [Editing and pacing](video-content/editing-and-pacing.md) · [Sound](video-content/sound.md) · [Color grading](video-content/color-grading.md) · [Platform formats](video-content/platform-formats.md) · [Retention](video-content/retention.md)
+
+### [Backend](backend/README.md)
+
+0 terms: [API design](backend/api-design.md) · [Data modeling](backend/data-modeling.md) · [Databases](backend/databases.md) · [Caching](backend/caching.md) · [Concurrency](backend/concurrency.md) · [Distributed systems](backend/distributed-systems.md) · [Auth and security](backend/auth-and-security.md) · [Reliability and scaling](backend/reliability-and-scaling.md) · [Observability](backend/observability.md) · [Testing and deployment](backend/testing-and-deployment.md)
+
+### [Product](product/README.md)
+
+0 terms: [Discovery](product/discovery.md) · [Problem framing](product/problem-framing.md) · [Strategy](product/strategy.md) · [Prioritization](product/prioritization.md) · [Specs](product/specs.md) · [Metrics and experiments](product/metrics-and-experiments.md) · [Growth](product/growth.md) · [Pricing](product/pricing.md) · [Roadmaps](product/roadmaps.md) · [Stakeholder communication](product/stakeholder-communication.md)
+
+## Rebuilding the images
+
+Still pairs are HTML files and motion pairs are [Remotion](https://www.remotion.dev) scenes. Both draw one piece of content twice, so the term is the only thing that can differ.
+
+```bash
+npm install
+```
+
+```bash
+npm run render:stills -- typography
+```
+
+```bash
+npm run render:motion -- easing
+```
+
+You need Chrome and `ffmpeg`. Set `BROWSER_PATH` if Chrome isn't found. Remotion is free for individuals and small teams; check its license before using it at a larger company.
