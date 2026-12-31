@@ -43,16 +43,16 @@ def ru_casc(sizes, res, blend=0., show=False):
 RUs = lambda: shot('ru-sky', lambda: ruins(power=0), ALL)
 def ru_lit(vis): r = RUs(); nl = np.clip((r['normal']*sun_dir(35, -50)).sum(-1, keepdims=True), 0, 1); return np.where(r['z'] < 1000, r['albedo']*(r['dd']+r['di']+nl*vis[..., None]*np.array([1.5, 1.2, .85])) + (r['gd']+r['gi'])*r['gc'], r['rgb'])
 @still('cascaded-shadow-maps', 'A long temple hall in morning sun', 'One 512 map over 40 m: blurry near shadows', 'Four cascades of 512: sharp near, coarse far')
-def _(g): return view(ru_lit(ru_casc((7, 14, 26, 40), 512)[0] if g else ru_casc((40,), 512)[0]), 1.2)
+def _(g): return inset(view(ru_lit(ru_casc((7, 14, 26, 40), 512)[0] if g else ru_casc((40,), 512)[0]), 1.2), (20, 262, 96, 66), (244, 176), 2.3)
 @still('cascade-blending', 'The seam where a sharp shadow map meets a coarse one', 'Hard switch: a visible line crosses the floor', 'Cascade blending: the change is spread out')
-def _(g): v, k = ru_casc((7, 26, 40, 40), 256, 3.2 if g else 0); o = view(ru_lit(v), 1.2); return draw(o, '' if g else '<path d="M150 292l24 0m-8-6l8 6-8 6" stroke="#fff" stroke-width="3" fill="none"/>')
+def _(g): v, k = ru_casc((7, 26, 40, 40), 256, 3.2 if g else 0); o = view(ru_lit(v), 1.2); return inset(o, (112, 256, 100, 68), (238, 176), 2.3)
 @still('virtual-shadow-map', 'The yard from the sun, split into 32 × 32 pages', 'Regular map: all 1,024 pages are drawn', 'Virtual map: only pages the camera sees')
 def _(g):
     z, uv = base(); im = np.clip((z-z.min())/(np.percentile(z, 98)-z.min()), 0, 1)[..., None]*np.array([.75, .8, .9])*.8+.08; im = fit(im.astype(np.float32), 540, 540); n = 32; s = 540/n; h, *_ = np.histogram2d((uv[1]*n/1024).ravel(), (uv[0]*n/1024).ravel(), bins=n, range=[[0, n], [0, n]]); on = h > 3 if g else np.ones((n, n), bool); m = np.kron(on, np.ones((17, 17)))[..., None]; m = nearest(m, 540, 540); y, x = np.mgrid[0:540, 0:540]; ln = ((x % s < 1) | (y % s < 1))[..., None]
     o = np.where(m > 0, im*np.array([1.05, 1, .8])*1.25, im*.12); o = np.where(ln, np.where(m > 0, np.array([1, .7, .2]), .16), o); c = np.full((540, 714, 3), .06, np.float32); c[:, 87:627] = o; return draw(c, tag(238, 322, f'{int(on.sum()):,} pages rendered', s=15, anchor='middle'))
 @still('ray-traced-shadows', 'A wagon wheel in low sun', 'Shadow map: thin spokes break into fragments', 'Ray-traced: every spoke casts a full shadow')
 def _(g):
-    kw = dict(loc=(-.55, .6, 1.0), target=(.0, 2.9, .28), lens=36); r = shot('yard-wheel', lambda: yard(cam_kw=kw), ALL); z, P = LM(); uv = P(r['pos']+r['normal']*.01); return view(shot('yard-wheel-rt', lambda: yard(4.2, cam_kw=kw))['rgb'] if g else yard_lit(shadow(*low(z, uv, 6), .06), r))
+    kw = dict(loc=(.55, .75, 1.25), target=(.12, 2.75, .22), lens=30); r = shot('yard-wheel2', lambda: yard(cam_kw=kw), ALL); z, P = LM(); uv = P(r['pos']+r['normal']*.01); return view(shot('yard-wheel2-rt', lambda: yard(4.2, cam_kw=kw))['rgb'] if g else yard_lit(shadow(*low(z, uv, 6), .06), r))
 
 @still('distance-field-shadows', 'A 2D cave lit by a lantern', 'Hard cutoff: shadows look like cut paper', 'Distance field: edges soften with distance')
 def _(g):
@@ -65,7 +65,7 @@ def _(g):
 @still('capsule-shadow', 'A traveler standing in open shade', 'No shadow in soft light: the figure floats', 'Capsule shadow: a soft blob anchors the feet')
 def _(g):
     r = Y(); e = shot('yard-empty', lambda: yard(traveler=False), ALL); p = r['pos']; me = (np.abs(r['pos']-e['pos']).sum(-1) > .02) & (np.hypot(p[..., 0]+.45, p[..., 1]-.8) < .6); amb = r['dd']+r['di']; b = e['dd']+e['di']; L = np.where(me[..., None], amb, b)
-    if g: q = np.hypot(p[..., 0]+.45-.10, p[..., 1]-.8-.08); L = np.where(me[..., None], L, L*(1-.78*np.exp(-(q/.42)**2)-0*q)[..., None])
+    if g: q = np.hypot(p[..., 0]+.45-.10, p[..., 1]-.8-.08); L = np.where(me[..., None], L, L*(1-.92*np.exp(-(q/.42)**2)-0*q)[..., None])
     return view(np.where(r['z'] < 1000, np.where(me[..., None], r['albedo'], e['albedo'])*L, r['rgb']), 2.1)
 @anim('texel-snapping', 'A shadow edge while the camera drifts slowly', 'Unsnapped map: the shadow edge crawls', 'Texel snapping: the shadow edge holds still', dur=2., fps=12)
 def _(g, t):

@@ -14,7 +14,7 @@ def parts():
     return r, m['o'], m['h'], m['f']
 @still('screen-space-reflections', 'A rainy alley with neon signs', 'No reflections: a wet street that looks dry', 'SSR: the street mirrors what is on screen')
 def _(g):
-    r, o, h, f = parts(); dry = (r['dd']+r['di'])*r['albedo']; return view(np.where(f[..., None], dry+np.where(h[..., None], blur(o.astype(np.float32), 1.2), .01)*lum(r['gc'])*1.1 if g else dry, r['rgb']), 1.4)
+    r, o, h, f = parts(); dry = (r['dd']+r['di'])*r['albedo']; return view(np.where(f[..., None], dry+np.where(h[..., None], blur(o.astype(np.float32), 1.2), .01)*lum(r['gc'])*2.6 if g else dry, r['rgb']), 1.4)
 @still('hybrid-reflections', 'Neon signs reflected in a puddle, seen from above', 'SSR alone: signs off screen vanish from puddles', 'Hybrid: ray tracing fills in what SSR misses')
 def _(g):
     kw = dict(loc=(0, -.4, 1.9), target=(0, 3.4, .1), lens=26); r = shot('alley-down', lambda: alley(cam_kw=kw, puddle=.56), ALL); o, h, f = ssr(r, kw); dry = (r['dd']+r['di'])*r['albedo']; return view(r['rgb'] if g else np.where(f[..., None], dry+np.where(h[..., None], o, .02)*lum(r['gc']), r['rgb']), 1.3)

@@ -74,10 +74,10 @@ def _(g):
 @still('triplanar-mapping', 'A tall sea rock with a banded stone texture', 'Mapped from above: stretched streaks on the sides', 'Triplanar: three projections, no stretching')
 def _(g):
     def b(tri):
-        reset(); sky(32, 60, .16, False); light('SUN', Vector(sun_dir(38, 50))*30, (0, 0, 0), 4, '#ffe9cc', .5); a, c = cobbles(700, 700, 60, 9); im = b3d.D.images.new('c', 700, 700); px = np.ones((700, 700, 4), np.float32); px[..., :3] = np.clip(c*1.5*(.45+.6*a[..., None]), 0, 1); im.pixels.foreach_set(px.ravel()); im.colorspace_settings.name = 'Non-Color'
+        reset(); sky(32, 60, .16, False); light('SUN', Vector(sun_dir(38, -50))*30, (0, 0, 0), 4, '#ffe9cc', .5); a, c = cobbles(700, 700, 60, 9); im = b3d.D.images.new('c', 700, 700); im.colorspace_settings.name = 'Non-Color'; px = np.ones((700, 700, 4), np.float32); px[..., :3] = np.clip(np.where(a[..., None] < .16, .035, c*2.*(.35+.9*a[..., None])), 0, 1); im.pixels.foreach_set(px.ravel()); im.update()
         def f(n): t = n('ShaderNodeTexImage', {0: _o(n, .55)}, projection='BOX' if tri else 'FLAT', projection_blend=.3 if tri else 0.); t.image = im; return dict(base=t.outputs[0])
         m = mat(nodes=f, rough=.9); r = np.random.default_rng(2); o = lathe((0, 0, 0), [(1.5*(1-.55*z/3.4)*(1+.10*math.sin(z*5)), z) for z in np.linspace(0, 3.2, 90)]+[(.4, 3.36), (1e-3, 3.4)], m, 140); n = len(o.data.vertices); v = np.empty(n*3, np.float32); o.data.vertices.foreach_get('co', v); v = v.reshape(-1, 3); an = np.arctan2(v[:, 1], v[:, 0]); k = 1+.16*np.sin(an*3+v[:, 2])+.08*np.sin(an*7-v[:, 2]*2)+.04*np.sin(an*13+v[:, 2]*7); v[:, :2] *= k[:, None]; o.data.vertices.foreach_set('co', v.ravel()); box((0, 0, .12), (80, 80, .02), mat('#12343c', .05, IOR=1.33, nodes=lambda g: dict(bump=nz(g, 3., 4))), bevel=0); cam((0, -7.2, 2.1), (0, 0, 1.6), 42)
-    return view((shot('tri1', lambda: b(True)) if g else shot('tri0', lambda: b(False)))['rgb'], 1.)
+    return view((shot('tri1c', lambda: b(True)) if g else shot('tri0c', lambda: b(False)))['rgb'], 1.)
 
 TIL = lambda: (lambda a, c: (a, c))(*cobbles(300, 300, 50, 4))
 def leafy(n, seed=1, tile=True):

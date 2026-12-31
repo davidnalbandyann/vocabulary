@@ -12,18 +12,17 @@ def one_light(seed, cache={}):
     """One random lamp out of 40 per pixel: the honest noise of a 1-sample frame."""
     r = RU(); p, c = LG.lights(40, 5); P = r['pos'][::2, ::2]; Nn = r['normal'][::2, ::2]; R = np.random.default_rng(seed); i = R.integers(0, 40, P.shape[:2]); d = p[i]-P; q = (d*d).sum(-1, keepdims=True); L = c[i]*np.clip((d*Nn).sum(-1, keepdims=True), 0, None)/np.sqrt(q)/(q+.05)*np.exp(-q/14)*40; sk = r['z'][::2, ::2] < 1000
     return np.where(sk, r['albedo'][::2, ::2]*L*.55, np.array([.004, .006, .015])).astype(np.float32)
-@anim('temporal-accumulation', 'A temple lit by 40 lamps, 1 random lamp per pixel', 'Each frame starts over: constant sparkle', 'Accumulation: 32 frames blend into one', dur=2.6, fps=12)
-def _(g, t):
-    k = round(t*12); one_light.h = one_light(0) if k == 0 else one_light.h if hasattr(one_light, 'h') else 0
-    x = one_light(k)
-    if g: one_light.h = x if k == 0 else one_light.h+(x-one_light.h)/min(k+1, 32); x = one_light.h
-    return fit(agx(np.minimum(x, 12)), 476, 360)[30:330]
+@still('temporal-accumulation', 'A temple lit by 40 lamps, 1 random lamp per pixel', 'One frame at a time: grain in every picture', 'Accumulation: 32 past frames averaged')
+def _(g):
+    x = one_light(0)
+    for k in range(1, 32 if g else 1): x = x+(one_light(k)-x)/(k+1)
+    return fit(agx(np.minimum(x, 12)*1.5))
 def pano_env(auto):
     def f(): LG.with_env(LG.pano(), 2.4); w = b3d.C.scene.world; w.cycles.sampling_method = 'AUTOMATIC' if auto else 'NONE'
     return f
 @still('importance-sampling', 'A still life lit by a sky photo with a tiny bright sun', 'Random directions: most rays miss the sun', 'Importance sampling: more rays go to the sun')
 def _(g): return agx((shot('is1', lambda: LG.still_life(pano_env(True)), spp=16, denoise=False, clamp=0) if g else shot('is0', lambda: LG.still_life(pano_env(False)), spp=16, denoise=False, clamp=0))['rgb']*.8)
-@still('multiple-importance-sampling', 'Four steel plates under four lights of different size', 'One strategy: large lights turn to noise on shiny steel', 'MIS: two strategies combined, clean everywhere')
+@still('multiple-importance-sampling', 'Four steel plates under four lights of different size', 'One strategy: big lights turn noisy on steel', 'MIS: two strategies combined, clean everywhere')
 def _(g):
     def b():
         reset('#0a0c12', .2); box((0, 2.2, 1), (6, .1, 5), mat('#4a4d55', .9), bevel=0)
@@ -33,7 +32,7 @@ def _(g):
             c = Vector((0, .35-i*.62, .98-i*.26)); n = ((L_-c).normalized()+(E_-c).normalized()).normalized(); o = box(c, (3.9, .56, .03), mat('#c8ccd2', ro, 1.)); o.rotation_euler = (math.atan2(-n.y, n.z), 0, 0)
         cam((0, -4.6, 2.2), (0, .2, 1.05), 40)
     def nee(s): s.cycles.direct_light_sampling_type = 'NEXT_EVENT_ESTIMATION'
-    return agx((shot('mis1b', b, spp=16, denoise=False, clamp=0) if g else shot('mis0b', b, spp=16, denoise=False, clamp=0, setup=nee))['rgb']*1.1)
+    o = agx((shot('mis1b', b, spp=16, denoise=False, clamp=0) if g else shot('mis0b', b, spp=16, denoise=False, clamp=0, setup=nee))['rgb']*1.1); return inset(o, (222, 262, 110, 48), (12, 12), 2.1)
 def blue_noise(n=128, seed=0):
     f = f'{CACHE}/bn{n}.npy'
     if os.path.exists(f): return np.load(f)
@@ -61,12 +60,12 @@ def _(g):
 
 def bvh2d():
     r = np.random.default_rng(6); T = []
-    for cx, cy, n, s in ((95, 105, 22, 34), (210, 215, 24, 38), (345, 110, 26, 40), (400, 255, 14, 26), (80, 265, 14, 26)):
-        for _k in range(n): c = np.array([cx, cy])+r.normal(0, s*.55, 2); T.append(c+r.normal(0, 7, (3, 2)))
+    for cx, cy, n, s in ((80, 70, 110, 58), (190, 60, 90, 50), (70, 180, 90, 46), (240, 180, 26, 26), (300, 290, 120, 60), (410, 270, 104, 56), (330, 130, 20, 22), (190, 300, 40, 40)):
+        for _k in range(n): c = np.array([cx, cy])+r.normal(0, s*.5, 2); T.append(c+r.normal(0, 4.2, (3, 2)))
     T = np.array(T); 
     def build(ix, dep): b = (*T[ix].min((0, 1)), *T[ix].max((0, 1))); return dict(b=b, d=dep, ix=ix) if len(ix) <= 4 else (lambda ax: (lambda o: dict(b=b, d=dep, k=[build(o[:len(o)//2], dep+1), build(o[len(o)//2:], dep+1)]))(ix[np.argsort(T[ix].mean(1)[:, ax])]))(int((b[3]-b[1]) > (b[2]-b[0])))
     return T, build(np.arange(len(T)), 0)
-@still('bvh', 'One ray crossing a field of 100 triangles', 'No BVH: the ray tests all 100 triangles', 'BVH: boxes rule out nearly everything first')
+@still('bvh', 'One ray crossing a field of 600 triangles', 'No BVH: the ray tests all 600 triangles', 'BVH: boxes rule out nearly everything first')
 def _(g):
     T, root = bvh2d(); o = np.array([12., 338.]); e = np.array([464., 22.]); d = e-o
     def hb(b): t0, t1 = 0, 1; t = [((b[a]-o[a])/d[a], (b[a+2]-o[a])/d[a]) for a in (0, 1)]; lo = max(min(x) for x in t); hi = min(max(x) for x in t); return lo <= hi and hi >= 0 and lo <= 1
@@ -96,7 +95,7 @@ for i, barrel in enumerate(barrels):  # 500
 +tlas = build_tlas(instances)
 
 # 1 mesh tree + 500 matrices''')
-@still('ray-query', 'HLSL that asks one question: is this point in shadow?', 'Full pipeline: runs hit shaders to answer yes or no', 'Ray query: stops at the first hit, in place')
+@still('ray-query', 'HLSL that asks one question: is this point in shadow?', 'Full pipeline: runs shaders just to say yes or no', 'Ray query: stops at the first hit, in place')
 def _(g): return code('''RayDesc ray = MakeShadowRay(pos, sunDir);
 Payload p; p.lit = 0;
 
