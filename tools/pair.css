@@ -1,5 +1,7 @@
 /* Shared frame for every still pair. Nothing here differs between bad and good. */
 @import "../node_modules/@fontsource-variable/inter/opsz.css";
+@import "../node_modules/@fontsource-variable/newsreader/opsz.css";
+@import "../node_modules/@fontsource-variable/bricolage-grotesque/opsz.css";
 *{box-sizing:border-box;margin:0}
 html{background:#e9eaee}
 body{width:1000px;font-family:"Inter Variable",Inter,system-ui,sans-serif;color:#16181d;-webkit-font-smoothing:antialiased}

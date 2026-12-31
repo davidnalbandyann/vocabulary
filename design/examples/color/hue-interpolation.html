@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Hue interpolation</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.p{position:absolute;inset:0;padding:34px 34px;color:#fff;font-family:"Bricolage Grotesque Variable"}
+.p h2{font-size:94px;line-height:80px;font-weight:800;letter-spacing:-.045em}
+.p .d{position:absolute;left:34px;right:34px;bottom:28px;display:flex;justify-content:space-between;font-size:19px;line-height:25px;font-weight:650;color:#1c1330}
+.p .d div:last-child{text-align:right}
+/* Same two end colors. Only the route between them changes. */
+.bad  .p{background:linear-gradient(in srgb,#1d2bff 8%,#ffd400 92%)}
+.good .p{background:linear-gradient(in oklch increasing hue,#1d2bff 8%,#ffd400 92%)}
+</style>
+<pair-sheet height="500" bad="in srgb: a straight line through gray" good="in oklch increasing hue: around the wheel">
+<template><div class="p"><h2>Long<br>Light<br>Fest</h2><div class="d"><div>19 to 21 June<br>Harbour Yard</div><div>Three nights<br>No darkness</div></div></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

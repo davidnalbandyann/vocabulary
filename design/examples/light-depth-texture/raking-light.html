@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Raking light</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.s{position:absolute;inset:0;background:#2b2622}
+.s svg{width:100%;height:100%;display:block}
+.bad .rake,.good .front{display:none}
+</style>
+<pair-sheet height="470" bad="Light from the front (85°): a flat print" good="Light from 14°: cloth and lettering stand up">
+<template><div class="s"><svg viewBox="0 0 476 470">
+<defs>
+<!-- One height map: linen weave + pressed-in artwork. diffuseConstant only rebalances exposure. -->
+<filter id="rake" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".035 .75" numOctaves="2" seed="4" result="h"/><feTurbulence type="fractalNoise" baseFrequency=".75 .035" numOctaves="2" seed="9" result="v"/>
+<feComposite in="h" in2="v" operator="arithmetic" k2=".5" k3=".5" result="weave"/>
+<feColorMatrix in="weave" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 0" result="w"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="art"/>
+<feComposite in="w" in2="art" operator="arithmetic" k2=".1" k3="-.42" k4=".6" result="height"/>
+<feDiffuseLighting in="height" surfaceScale="6" diffuseConstant="2.5" lighting-color="#c4553a"><feDistantLight azimuth="215" elevation="14"/></feDiffuseLighting></filter>
+<filter id="front" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".035 .75" numOctaves="2" seed="4" result="h"/><feTurbulence type="fractalNoise" baseFrequency=".75 .035" numOctaves="2" seed="9" result="v"/>
+<feComposite in="h" in2="v" operator="arithmetic" k2=".5" k3=".5" result="weave"/>
+<feColorMatrix in="weave" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 0" result="w"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="art"/>
+<feComposite in="w" in2="art" operator="arithmetic" k2=".1" k3="-.42" k4=".6" result="height"/>
+<feDiffuseLighting in="height" surfaceScale="6" diffuseConstant=".72" lighting-color="#c4553a"><feDistantLight azimuth="215" elevation="85"/></feDiffuseLighting></filter>
+<g id="cover"><rect x="0" y="0" width="476" height="470" fill="none"/>
+<rect x="34" y="32" width="408" height="406" rx="4" fill="none" stroke="#000" stroke-width="5"/>
+<g fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"><circle cx="238" cy="130" r="40"/><path d="M238 66v-10M238 204v-8M174 130h-10M312 130h-10M193 85l-7-7M290 182l-7-7M283 85l7-7M193 175l-7 7"/><path d="M96 238q36-22 71 0t71 0 71 0 71 0"/></g>
+<g text-anchor="middle" font-family="Newsreader Variable" font-weight="700"><text x="238" y="316" font-size="68" letter-spacing="-1">The Salt</text><text x="238" y="376" font-size="68" letter-spacing="-1">Road</text></g></g>
+</defs>
+<g class="rake"><use href="#cover" filter="url(#rake)"/></g><g class="front"><use href="#cover" filter="url(#front)"/></g>
+</svg></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

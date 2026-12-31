@@ -2,7 +2,9 @@
 import React from 'react';
 import {Composition, registerRoot} from 'remotion';
 import '@fontsource-variable/inter/opsz.css';
-import {FPS, PairSheet, frames, sheetHeight, type Example} from './pair';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import {PairSheet, fpsOf, frames, sheetHeight, type Example} from './pair';
 
 const load = (folder: string, ctx: any) =>
   ctx.keys().map((k: string) => ({id: `${folder}/${k.slice(2, -4)}`, e: ctx(k).default as Example}));
@@ -15,7 +17,7 @@ registerRoot(() => (
   <>
     {all.map(({id, e}) => (
       <Composition key={id} id={id.replace(/\//g, '--')} component={() => <PairSheet e={e} />}
-        width={1000} height={sheetHeight(e)} fps={FPS} durationInFrames={frames(e)} />
+        width={1000} height={sheetHeight(e)} fps={fpsOf(e)} durationInFrames={frames(e)} />
     ))}
   </>
 ));

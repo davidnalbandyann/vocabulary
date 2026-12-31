@@ -22,4 +22,6 @@
 Stagger the schedule rows from top to bottom: each fades in and rises 28px over 250ms, starting 50ms after the one before. Finish the whole sequence within 500ms.
 ```
 
+**Neighboring words:** *cascade* (a visible ripple of items), *lead* and *follow* (which part moves first), *overlap*
+
 <sub>[Example source](examples/choreography-and-stagger/stagger.tsx)</sub>

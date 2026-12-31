@@ -1,6 +1,7 @@
 // Renders <folder>/examples/<area>/<term>.html to <folder>/images/<area>/<term>.png at 2x.
 // Usage: npm run render:stills [-- filter]
 const fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
 const { chromium } = require('playwright-core');
 const root = path.join(__dirname, '..');
 const filter = process.argv[2] || '';
@@ -25,6 +26,8 @@ const files = ['design', 'frontend', 'motion-design', 'video-content'].flatMap(f
       [...document.querySelectorAll('.pair-panel, .pair-label')].filter(p => p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1).map(p => p.className));
     if (clipped.length) { console.error(`CLIPPED ${f}: ${clipped}`); process.exitCode = 1; }
     await page.locator('pair-sheet').screenshot({ path: out });
+    // Heavy textures: reduce to a 256-color palette (needs ImageMagick).
+    if (fs.statSync(out).size > 8e5) execFileSync('convert', [out, '-dither', 'None', '-colors', '256', 'PNG8:' + out]);
     console.log(path.relative(root, out), Math.round(fs.statSync(out).size / 1024) + ' KB');
   }
   await browser.close();

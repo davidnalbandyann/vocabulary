@@ -21,4 +21,6 @@
 Add a first-use empty state to the invoices table: a small icon, a positive title, one sentence on what will appear here, and one primary button that creates the first invoice.
 ```
 
+**Neighboring words:** *skeleton screen* (gray shapes while loading), *zero results*, *call to action*
+
 <sub>[Example source](examples/ui-patterns/empty-state.html)</sub>

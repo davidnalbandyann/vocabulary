@@ -12,41 +12,50 @@ Work through the folders in the order below, one area at a time. For each area:
 4. Look at every image. For a GIF, use `tools/contact-sheet.sh` to see its frames. Fix any pair where the difference isn't obvious.
 5. Set the area's first line to `<!-- status: done -->`, run `npm run index`, commit, and push.
 
+## The bar
+
+Write for someone who wants to sound like a world-class specialist. Prefer the word a type director, colorist, cinematographer, or character animator would use over the one every tutorial uses. Lead with terms like *raking light*, *hue interpolation*, *graphic match*, and *velocity handoff*. Include a basic term only when people need it to use the others.
+
+- The term must be real and sourced. Never coin one.
+- Explain it so a beginner understands it on the first read.
+- Make the scene worth looking at: a poster, a rooftop cat, a hotel hallway. Avoid another generic card.
+- End with three neighboring words, each explained in a few words.
+
 Rules: about 300 terms per folder, but never pad. If a term fits two folders, define it once and link to it. GIFs stay under 2 MB; if one is too big, slow the second pass less (`passes: [1, 0.5]`).
 
 ## Steps
 
-- [x] 1. Structure and 10 sample terms
+- [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
 - [ ] Samples approved
 - [ ] 2. GitHub repo created and pushed
 - [ ] 3. All folders complete
 - [ ] 4. Check script written, problems fixed, final counts reported
 - [ ] 5. Skill at `~/.claude/skills/vocabulary/`
 
-## Design (5 terms)
+## Design (10 terms)
 
-- [ ] [Layout and grids](design/layout-and-grids.md): 0 terms
+- [ ] [Layout and grids](design/layout-and-grids.md): 1 terms (samples only)
 - [ ] [Hierarchy and spacing](design/hierarchy-and-spacing.md): 1 terms (samples only)
-- [ ] [Typography](design/typography.md): 1 terms (samples only)
-- [ ] [Color](design/color.md): 1 terms (samples only)
-- [ ] [Light, depth, and texture](design/light-depth-texture.md): 1 terms (samples only)
-- [ ] [Imagery and icons](design/imagery-and-icons.md): 0 terms
+- [ ] [Typography](design/typography.md): 2 terms (samples only)
+- [ ] [Color](design/color.md): 2 terms (samples only)
+- [ ] [Light, depth, and texture](design/light-depth-texture.md): 2 terms (samples only)
+- [ ] [Imagery and icons](design/imagery-and-icons.md): 1 terms (samples only)
 - [ ] [UI patterns](design/ui-patterns.md): 1 terms (samples only)
 - [ ] [Component states](design/component-states.md): 0 terms
 - [ ] [Visual styles](design/visual-styles.md): 0 terms
 - [ ] [Critique](design/critique.md): 0 terms
 
-## Motion design (5 terms)
+## Motion design (10 terms)
 
 - [ ] [Timing](motion-design/timing.md): 0 terms
 - [ ] [Easing](motion-design/easing.md): 1 terms (samples only)
-- [ ] [Springs](motion-design/springs.md): 1 terms (samples only)
-- [ ] [Animation principles](motion-design/animation-principles.md): 0 terms
+- [ ] [Springs](motion-design/springs.md): 2 terms (samples only)
+- [ ] [Animation principles](motion-design/animation-principles.md): 1 terms (samples only)
 - [ ] [Choreography and stagger](motion-design/choreography-and-stagger.md): 1 terms (samples only)
-- [ ] [Transitions](motion-design/transitions.md): 1 terms (samples only)
+- [ ] [Transitions](motion-design/transitions.md): 2 terms (samples only)
 - [ ] [Kinetic type](motion-design/kinetic-type.md): 1 terms (samples only)
-- [ ] [Camera and depth](motion-design/camera-and-depth.md): 0 terms
-- [ ] [Effects](motion-design/effects.md): 0 terms
+- [ ] [Camera and depth](motion-design/camera-and-depth.md): 1 terms (samples only)
+- [ ] [Effects](motion-design/effects.md): 1 terms (samples only)
 - [ ] [Remotion terms](motion-design/remotion-terms.md): 0 terms
 
 ## Frontend (0 terms)

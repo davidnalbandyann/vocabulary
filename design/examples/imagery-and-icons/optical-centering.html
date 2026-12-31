@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Optical centering</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.p{position:absolute;inset:0;background:#0f3d3a;color:#eaf6ef;text-align:center;padding-top:34px}
+.disc{position:relative;width:236px;height:236px;margin:0 auto;border-radius:50%;background:#174f4a;display:grid;place-items:center}
+.disc:before{content:"";position:absolute;inset:20px;border-radius:50%;background:#226560}
+.btn{position:relative;width:156px;height:156px;border-radius:50%;background:#f6d34b;display:grid;place-items:center}
+.btn svg{display:block;width:88px;height:102px}
+h3{font-size:23px;font-weight:650;margin-top:22px}
+p{font-size:15px;color:#b5d6cb;margin-top:5px}
+/* A triangle's center of mass sits 1/3 in from its flat side, so shift by 1/6 of its width */
+.good .btn svg{transform:translateX(calc(88px / 6))}
+</style>
+<pair-sheet height="386" bad="Centered by its bounding box: looks pushed left" good="Centered by its mass: moved right by ⅙ its width">
+<template><div class="p"><div class="disc"><div class="btn"><svg viewBox="0 0 62 72"><path d="M0 0L62 36 0 72z" fill="#0f3d3a"/></svg></div></div><h3>Why bridges hum</h3><p>Field Notes, episode 48, 36 min</p></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

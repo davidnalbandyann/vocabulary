@@ -23,4 +23,6 @@
 Slide the bag panel in from the right over 400ms with a strong ease-out, cubic-bezier(0, 0, 0.2, 1). It should move the moment I tap and settle softly.
 ```
 
+**Neighboring words:** *attack* (how suddenly motion starts), *settle* (the quiet end of a move), *deceleration curve*
+
 <sub>[Example source](examples/easing/ease-out.tsx)</sub>

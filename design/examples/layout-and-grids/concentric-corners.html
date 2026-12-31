@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Concentric corners</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.bg{position:absolute;inset:0;background:linear-gradient(150deg,#2a3b7c,#7a3f86 55%,#e2795a);display:grid;place-items:center}
+.o{width:400px;height:348px;border-radius:64px;background:#14151d;padding:16px;display:grid;grid-template-rows:200px 1fr;gap:14px}
+.art{position:relative;overflow:hidden;background:#f2a65a}
+.art svg{width:100%;height:100%;display:block}
+.pill{position:absolute;right:14px;bottom:14px;height:44px;padding:0 18px;border-radius:22px;background:#14151d;color:#fff;font-size:15px;font-weight:600;line-height:44px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.b{display:flex;flex-direction:column;justify-content:center;padding-left:32px;font-size:15px;color:#c3c6d6}
+.b b{font-size:22px;color:#fff;font-weight:650}
+.b.x{background:#3b3f9c}.b.y{background:#26283a}
+.bad .art,.bad .b{border-radius:14px}
+/* inner = outer 64 minus padding 16 */
+.good .art{border-radius:48px 48px 14px 14px}
+.good .x{border-radius:14px 14px 14px 48px}
+.good .y{border-radius:14px 14px 48px 14px}
+</style>
+<pair-sheet height="404" bad="Inner radius 14px, unrelated to the shell" good="Inner radius 48px = outer 64px − 16px gap">
+<template><div class="bg"><div class="o"><div class="art"><svg viewBox="0 0 368 200" preserveAspectRatio="xMidYMid slice"><rect width="368" height="200" fill="#f5b36b"/><circle cx="250" cy="96" r="46" fill="#fff0cf"/><path d="M0 128q60-40 120-14t120-6 128 12v80H0z" fill="#d9613f"/><path d="M0 158q70-28 150-6t218-10v58H0z" fill="#8c2f45"/><path d="M0 180q100-18 190-2t178-6v28H0z" fill="#4a1d3d"/></svg><div class="pill">Resume</div></div>
+<div class="row"><div class="b x"><b>12.4 km</b>Dune trail</div><div class="b y"><b>1 h 48 m</b>Moving time</div></div></div></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

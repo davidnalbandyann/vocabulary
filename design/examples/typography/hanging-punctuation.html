@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Hanging punctuation</title><link rel="stylesheet" href="../../../tools/pair.css">
+<style>
+.m{position:absolute;inset:0;background:#f6efe2;padding:40px 44px 0 62px;color:#241a12}
+.k{font-size:14px;font-weight:600;color:#a63a1c;margin-bottom:16px}
+q{display:block;quotes:none;font:500 45px/50px "Newsreader Variable";letter-spacing:-.022em}
+.by{border-top:1.5px solid #241a12;margin-top:24px;padding-top:12px;font:450 17px/24px "Newsreader Variable"}
+/* .44em is the advance width of “ in this font. Safari can do this with hanging-punctuation: first */
+.good q{text-indent:-.44em}
+</style>
+<pair-sheet height="424" bad="The quote mark dents the left edge" good="The quote mark hangs outside the edge">
+<template><div class="m"><div class="k">The boatbuilder</div>
+<q>“You don’t fight<br>the grain. You ask<br>it where it wants<br>to go, then you<br>sharpen the plane.”</q>
+<div class="by">Ingrid Solheim, in her Bergen workshop</div></div></template></pair-sheet>
+<script src="../../../tools/pair.js"></script></html>

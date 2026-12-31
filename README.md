@@ -12,15 +12,15 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-10 terms so far.
+20 terms so far.
 
 ### [Design](design/README.md)
 
-5 terms: [Layout and grids](design/layout-and-grids.md) · [Hierarchy and spacing](design/hierarchy-and-spacing.md) · [Typography](design/typography.md) · [Color](design/color.md) · [Light, depth, and texture](design/light-depth-texture.md) · [Imagery and icons](design/imagery-and-icons.md) · [UI patterns](design/ui-patterns.md) · [Component states](design/component-states.md) · [Visual styles](design/visual-styles.md) · [Critique](design/critique.md)
+10 terms: [Layout and grids](design/layout-and-grids.md) · [Hierarchy and spacing](design/hierarchy-and-spacing.md) · [Typography](design/typography.md) · [Color](design/color.md) · [Light, depth, and texture](design/light-depth-texture.md) · [Imagery and icons](design/imagery-and-icons.md) · [UI patterns](design/ui-patterns.md) · [Component states](design/component-states.md) · [Visual styles](design/visual-styles.md) · [Critique](design/critique.md)
 
 ### [Motion design](motion-design/README.md)
 
-5 terms: [Timing](motion-design/timing.md) · [Easing](motion-design/easing.md) · [Springs](motion-design/springs.md) · [Animation principles](motion-design/animation-principles.md) · [Choreography and stagger](motion-design/choreography-and-stagger.md) · [Transitions](motion-design/transitions.md) · [Kinetic type](motion-design/kinetic-type.md) · [Camera and depth](motion-design/camera-and-depth.md) · [Effects](motion-design/effects.md) · [Remotion terms](motion-design/remotion-terms.md)
+10 terms: [Timing](motion-design/timing.md) · [Easing](motion-design/easing.md) · [Springs](motion-design/springs.md) · [Animation principles](motion-design/animation-principles.md) · [Choreography and stagger](motion-design/choreography-and-stagger.md) · [Transitions](motion-design/transitions.md) · [Kinetic type](motion-design/kinetic-type.md) · [Camera and depth](motion-design/camera-and-depth.md) · [Effects](motion-design/effects.md) · [Remotion terms](motion-design/remotion-terms.md)
 
 ### [Frontend](frontend/README.md)
 

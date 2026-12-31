@@ -11,14 +11,16 @@ export type Example = {
   height: number;                     // panel height, px
   duration: number;                   // scene length in ms, holds included
   passes?: number[];                  // playback speeds, e.g. [1, 0.25] = real time, then quarter speed
+  fps?: number;                       // default 50; use 25 when the whole picture moves, to save size
   Scene: React.FC<SceneProps>;
   // Optional read-out below each panel: progress over time
   graph?: {from: number; to: number; max: number; value: (v: Variant, t: number) => number; note: string};
 };
 export const defineExample = (e: Example) => e;
 
+export const fpsOf = (e: Example) => e.fps ?? FPS;
 const passes = (e: Example) => e.passes ?? [1];
-export const frames = (e: Example) => passes(e).reduce((n, s) => n + Math.round((e.duration / s / 1000) * FPS), 0);
+export const frames = (e: Example) => passes(e).reduce((n, s) => n + Math.round((e.duration / s / 1000) * fpsOf(e)), 0);
 export const GRAPH = 92;
 export const sheetHeight = (e: Example) => 50 + e.height + (e.graph ? GRAPH + 8 : 0) + 16;
 
@@ -55,12 +57,12 @@ export const PairSheet: React.FC<{e: Example}> = ({e}) => {
   let speed = 1;
   for (const s of passes(e)) {
     speed = s;
-    const n = Math.round((e.duration / s / 1000) * FPS);
+    const n = Math.round((e.duration / s / 1000) * fpsOf(e));
     if (f < n) break;
     f -= n;
   }
-  const t = (f / FPS) * 1000 * speed;
-  const label = speed === 1 ? 'Real speed' : `${speed === 0.25 ? '¼' : speed === 0.5 ? '½' : speed} speed`;
+  const t = (f / fpsOf(e)) * 1000 * speed;
+  const label = speed === 1 ? 'Real speed' : `${speed === 0.25 ? '¼' : speed === 0.5 ? '½' : speed === 0.125 ? '⅛' : speed} speed`;
   return (
     <div style={{width: 1000, height: sheetHeight(e), background: '#e9eaee', padding: '12px 16px', display: 'grid', gridTemplateColumns: '476px 476px', gap: 16, fontFamily: '"Inter Variable"', color: '#16181d', boxSizing: 'border-box', alignContent: 'start'}}>
       {(['bad', 'good'] as const).map((v) => (
@@ -85,11 +87,14 @@ export const progress = (t: number, start: number, dur: number, ease: (x: number
   ease(Math.min(1, Math.max(0, (t - start) / dur)));
 export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 
-/** Exact solution for a damped spring released from 0 toward 1, at rest. t in ms. */
-export const springAt = (t: number, {stiffness, damping, mass = 1}: {stiffness: number; damping: number; mass?: number}) => {
+/**
+ * Exact solution for a damped spring traveling from 0 to 1. t in ms.
+ * velocity is the starting speed in units per second (1 unit = the whole distance).
+ */
+export const springAt = (t: number, {stiffness, damping, mass = 1, velocity = 0}: {stiffness: number; damping: number; mass?: number; velocity?: number}) => {
   if (t <= 0) return 0;
   const s = t / 1000, w = Math.sqrt(stiffness / mass), z = damping / (2 * Math.sqrt(stiffness * mass));
-  if (z >= 1) return 1 - Math.exp(-w * s) * (1 + w * s); // treated as critically damped
+  if (z >= 1) return 1 - Math.exp(-w * s) * (1 + (w - velocity) * s); // treated as critically damped
   const wd = w * Math.sqrt(1 - z * z);
-  return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + ((z * w) / wd) * Math.sin(wd * s));
+  return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + ((z * w - velocity) / wd) * Math.sin(wd * s));
 };

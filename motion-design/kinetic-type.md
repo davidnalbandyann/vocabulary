@@ -22,4 +22,6 @@
 Reveal the headline line by line with a mask: each line starts fully below its own clipped line box and slides up over 800ms with a strong ease-out, 110ms apart. Don't fade it, and don't clip the descenders.
 ```
 
+**Neighboring words:** *descender* (the tail of g or y), *clipping mask* (a shape that hides what's outside it), *tracking* (spacing across a word)
+
 <sub>[Example source](examples/kinetic-type/mask-reveal.tsx)</sub>

@@ -22,4 +22,6 @@
 Group this form by proximity: 6px from label to input, 16px between fields, and 44px between sections. Don't add dividers.
 ```
 
+**Neighboring words:** *common region* (grouping with a shared background), *vertical rhythm* (repeating spacing steps), *density* (how much fits on screen)
+
 <sub>[Example source](examples/hierarchy-and-spacing/proximity.html)</sub>
