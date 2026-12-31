@@ -171,10 +171,10 @@ def _(g): return terrain(g, 0)[0]
 
 @still('alpha-test-coverage', 'The same tree at 5, 40, and 120 meters', 'Plain mipmaps: far leaves vanish, tree goes bald', 'Preserved coverage: the crown stays full')
 def _(g):
-    r = np.random.default_rng(9); L = ''.join(leaf(x, y, .22, a, '#fff') for x, y, a in [(110+math.cos(q)*k*84, 98+math.sin(q)*k*70, r.uniform(0, 360)) for q, k in zip(r.uniform(0, 6.28, 230), r.random(230)**.5)]); m = svg(L, 672, 672, vw=224)[..., 3]; o = svg(sky2('#a9cbe4', '#f3ead2', 360)+'<path d="M0 262q240-14 476 0v100H0z" fill="#92aa5c"/>', W, H)[..., :3]; base = (m > .5).mean(); x0 = (6, 214, 368); sc = (208, 140, 92)
+    r = np.random.default_rng(9); L = ''.join(leaf(x, y, .15, a, '#fff') for x, y, a in [(110+math.cos(q)*k*84, 98+math.sin(q)*k*70, r.uniform(0, 360)) for q, k in zip(r.uniform(0, 6.28, 230), r.random(230)**.5)]); m = svg(L, 672, 672, vw=224)[..., 3]; o = svg(sky2('#a9cbe4', '#f3ead2', 360)+'<path d="M0 262q240-14 476 0v100H0z" fill="#92aa5c"/>', W, H)[..., :3]; base = (m > .5).mean(); x0 = (4, 206, 350); sc = (208, 158, 124)
     for i, l in enumerate((1, 16, 32)):
         a = m.reshape(672//l, l, 672//l, l).mean((1, 3)); th = .5 if (not g or l == 1) else np.quantile(a, 1-base); a = (a >= max(th, 1e-3)).astype(np.float32); s = int(sc[i]*1.5); a = nearest(a[..., None], s, s); X, Y = int(x0[i]*1.5), int(276*1.5)-s; tr = svg(f'<path d="M104 224Q110 150 106 110L60 70L108 104L112 50L116 104L166 74L118 114Q116 150 124 224Z" fill="#5a4130"/>', s, s, vw=224); p = o[Y:Y+s, X:X+s]; p[:] = over(p, tr); n = nearest(noise(56, 56, 7, 3, 2)[..., None], s, s); p[:] = mix(p, np.array([.25, .44, .18])*(.6+.8*n), a)
-    return draw(o, ''.join(tag(x, 300, t, anchor='middle') for x, t in ((112, '5 m'), (284, '40 m'), (414, '120 m'))))
+    return draw(o, ''.join(tag(x, 300, t, anchor='middle') for x, t in ((108, '5 m'), (285, '40 m, zoomed'), (412, '120 m, zoomed'))))
 
 @still('foliage-normals', 'A round bush in evening sun', 'Leaf card normals: random light and dark flakes', 'Sphere normals: one soft, round volume')
 def _(g):

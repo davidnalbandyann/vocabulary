@@ -1,0 +1,112 @@
+@anti-aliasing-and-upscaling Anti-aliasing and upscaling
+# Supersampling | supersampling
+L: thin wires and edges in the zoom. The right is smooth everywhere.
+I: Drawing the picture larger than the screen and shrinking it.
+W: Use it for screenshots, trailers, and as the reference to compare other methods with.
+S: Godot does it when the 3D scale is above 1.0 ([[G:3d/3d_antialiasing|3D antialiasing]]).
+R: 2× in each direction means 4 times the pixels, so about 4 times the drawing work.
+P: Render trailers at 4× supersampling (2× width and height) and scale down with a good filter.
+N: *SSAA* (the short name), *downsampling* (shrinking a picture), *ground truth* (the correct result you compare with)
+# FXAA | fxaa
+L: edges and text. Both get softer.
+I: A fast filter that finds jagged edges in the finished picture and blurs them.
+W: Use it on weak hardware or when nothing else fits. It can't restore missing thin lines.
+S: Godot says it runs faster than any other kind ([[G:3d/3d_antialiasing|3D antialiasing]]). Unity says it slightly blurs the picture ([[U:Anti-Aliasing|Anti-aliasing in HDRP]]).
+R: it costs well under 1 ms on most GPUs. Run it after tone mapping and before the interface.
+P: Offer FXAA as the low setting. Run it after tone mapping and draw text afterwards, so it stays sharp.
+N: *edge detection* (finding strong changes), *post-process AA* (methods that only see the finished picture), *jaggies* (stair steps on edges)
+# SMAA | smaa
+L: slanted edges. They are smooth, and the texture stays sharp.
+I: A filter that recognizes edge shapes and blends only along them.
+W: Use it when FXAA is too blurry and temporal methods smear too much.
+S: Unity says it is much sharper than FXAA and suits flat, cartoon-like art ([[U:Anti-Aliasing|Anti-aliasing in HDRP]]).
+R: costs a little more than FXAA. It doesn't fix flicker on thin or shiny things.
+P: Use SMAA at high quality for the clean, non-temporal option, with specular anti-aliasing in the materials for shiny surfaces.
+N: *morphological* (based on shapes), *blend weights* (how much each neighbor counts), *shimmer* (flicker while moving)
+# MSAA | msaa
+L: the model edges and the texture inside. Only the edges change.
+I: Taking several samples at object edges, but coloring each object only once per pixel.
+W: Use it for forward rendering, VR, and clean shapes. It doesn't help inside textures or on shiny spots.
+S: Godot recommends 2× or 4×, since 8× is usually too costly ([[G:3d/3d_antialiasing|3D antialiasing]]).
+R: use 4× as the normal setting and 2× on weaker machines.
+P: Use 4× MSAA in the forward renderer, with alpha to coverage for leaves and specular anti-aliasing for metal.
+N: *resolve* (joining the samples into one pixel), *coverage* (how much of a pixel a shape fills), *deferred* (a renderer where MSAA is costly)
+# Temporal anti-aliasing (TAA) | temporal-anti-aliasing
+L: thin lines in the zoom. On the right they are complete and calm.
+I: Smoothing edges by mixing each frame with the ones before it.
+W: Use it for detailed 3D scenes. Watch for trails behind moving things.
+S: Godot warns about ghosting on moving objects ([[G:3d/3d_antialiasing|3D antialiasing]]).
+R: mix in 5 to 10% of the new frame each time, which averages about 10 to 20 frames.
+P: Use TAA with 8 jitter positions, a 10% new-frame weight, neighborhood clamping, and light sharpening afterwards.
+N: *history buffer* (the stored result so far), *ghosting* (trails), *reprojection* (finding where a pixel was last frame)
+# Sub-pixel jitter | sub-pixel-jitter
+L: the sample points. On the right they spread over the whole pixel.
+I: Moving the camera by less than one pixel each frame, so every frame sees slightly different points.
+W: Use it with TAA and temporal upscaling. Remove it from the motion vectors, or everything shakes.
+S: AMD lists correct jitter among the needs of its upscaler ([[X:https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-interpolation/|FSR 3 documentation]]).
+R: use a Halton (2, 3) sequence of 8 to 16 points. Upscaling needs more: 8 times the scale squared.
+P: Jitter the projection by a Halton (2,3) sequence, 8 points at native size and 32 at 2× upscaling, and leave it out of motion vectors.
+N: *Halton sequence* (points that spread evenly), *projection matrix* (where the shift is added), *phase count* (how many positions)
+# Motion vectors | motion-vectors
+L: the colors behind the moving character. They show direction and speed.
+I: A picture that stores how far each pixel moved since the last frame.
+W: Use them for TAA, upscaling, frame generation, and motion blur.
+S: Unity compares each object's position in this frame and the last one ([[U:Motion-Vectors|Motion vectors]]).
+R: include animated characters, wind-blown plants, and scrolling textures. Missing vectors cause trails.
+P: Write per-pixel motion vectors for everything that moves, including skinned characters and wind-bent grass, using last frame's bones and wind time.
+N: *optical flow* (guessing motion from pictures), *velocity buffer* (another name), *previous-frame matrix* (where the object was)
+# History clamping | history-clamping
+L: the area behind the moving object. The trail is gone on the right.
+I: Limiting old colors to what the pixel's neighbors show now, which removes trails.
+W: Use it in every temporal method. Too strict brings flicker back.
+R: use the mean and about 1 to 1.25 standard deviations of the 3 × 3 neighbors, in YCoCg color.
+P: Clip the TAA history to the 3 × 3 neighborhood's mean plus or minus 1.25 standard deviations in YCoCg.
+N: *disocclusion* (an area that was hidden last frame), *variance clipping* (the version with standard deviations), *YCoCg* (brightness and color kept apart)
+# Temporal upscaling | temporal-upscaling
+L: fine lines and texture. Both start from the same small picture.
+I: Building a large, sharp picture from smaller frames over time.
+W: Use it to win speed at 1440p and 4K. DLSS, FSR, XeSS, and TSR are all of this kind.
+S: FSR's modes are 1.5× (Quality), 1.7× (Balanced), 2× (Performance), and 3× (Ultra Performance) per side ([[X:https://gpuopen.com/manuals/fsr_sdk/techniques/super-resolution-upscaler/|FSR upscaler documentation]]).
+R: use 1.5× at 1080p and 1440p, and 2× at 4K.
+P: Render at 1440p and upscale to 4K in the 1.5× quality mode, with jitter, motion vectors, a reactive mask, and mip bias set.
+N: *internal resolution* (the size you draw at), *DLSS* (NVIDIA's version), *TSR* (the version in Unreal Engine)
+# Dynamic resolution | dynamic-resolution
+L: the frame times. The right gets a little softer instead of slower.
+I: Lowering the drawing size for a moment when the scene gets heavy.
+W: Use it to hold a steady frame rate on fixed hardware. It helps only when the GPU is the slow part.
+S: Unity advises keeping the screen percentage above 50% ([[U:Dynamic-Resolution|Dynamic resolution]]).
+R: move between 70 and 100% in small steps, and lower it faster than you raise it.
+P: Keep 60 fps with dynamic resolution between 70% and 100%, aiming for 15 ms of GPU time, dropping fast and rising slowly.
+N: *screen percentage* (the current size), *GPU time* (how long drawing takes), *headroom* (spare time in a frame)
+# Frame generation | frame-generation
+L: the steps between pictures. The right has one extra picture between each pair.
+I: Making extra in-between frames from two real ones, using motion.
+W: Use it when the game already runs well and the screen is 120 Hz or faster. It doesn't make controls react sooner.
+S: AMD's version works from its upscaler's data and optical flow ([[X:https://gpuopen.com/fidelityfx-superresolution-3/|AMD FSR 3]]).
+R: start from at least 60 real fps. Combine it with a low-latency mode.
+P: Offer frame generation as an option above 60 real fps, draw the interface at full rate on top, and turn on the low-latency mode with it.
+N: *interpolation* (making pictures in between), *latency* (delay after input), *optical flow* (motion guessed from pictures)
+# Mip bias | mip-bias
+L: the texture in the zoom. The left is blurry, the right clear.
+I: Telling textures to use a sharper copy than normal, to match the final size and not the drawing size.
+W: Use it with upscaling. Without upscaling a negative bias makes textures shimmer.
+S: AMD lists the correct mip bias as a required step ([[X:https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-interpolation/|FSR 3 documentation]]).
+R: use log2(drawing width ÷ screen width), often minus 1. For 1440p to 4K, that is about -0.6 to -1.6.
+P: Set the texture mip bias to log2(render width / output width) - 1 when upscaling, and leave it out for noise and lookup textures.
+N: *mipmap* (smaller copies of a texture), *anisotropic filtering* (sharper textures at an angle), *shimmer* (flicker from too much detail)
+# Native-resolution UI | native-resolution-ui
+L: the small text. It is only crisp on the right.
+I: Drawing the interface at full screen size after the scene has been upscaled.
+W: Use it whenever the scene is drawn smaller than the screen.
+S: Unity has a page of advice for interfaces in its renderer ([[U:best-practices-for-ui-in-hdrp|UI in HDRP]]).
+R: upscale, then tone map, then draw the interface with no jitter and no film grain.
+P: Upscale the 3D scene first, then draw all text, icons, and markers at native 4K, without jitter, grain, or motion blur.
+N: *compositing* (laying pictures on top of each other), *overlay* (a layer above the scene), *paper white* (the brightness of white in HDR)
+# Reactive mask | reactive-mask
+L: the sparks and smoke. The left smears them away.
+I: A picture that marks see-through or glowing pixels, so the upscaler trusts old frames less there.
+W: Use it for particles, glass, holograms, and moving textures, which have no motion vectors.
+S: AMD's upscaler takes a reactive mask as an input ([[X:https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-interpolation/|FSR 3 documentation]]).
+R: write the particle's alpha, limited to about 0.9.
+P: Write particles, sparks, and glass into the reactive mask using their alpha, at most 0.9, so they don't smear in the upscaler.
+N: *alpha* (how solid a pixel is), *composition mask* (a second mask for reflections), *transparent pass* (where see-through things are drawn)

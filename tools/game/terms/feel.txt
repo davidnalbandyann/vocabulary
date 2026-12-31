@@ -1,0 +1,136 @@
+@game-feel Game feel
+# Hit stop | hit-stop
+L: the moment of contact. The right freezes with a flash of lines, so you feel the hit.
+I: Freezing both fighters for a moment when a hit lands.
+W: Use it for swords, punches, and big impacts. Avoid it for rapid fire.
+R: light hits 0.03 to 0.06 seconds, heavy hits 0.1 to 0.15. Freeze the fighters, not particles or camera.
+P: On a heavy hit, freeze attacker and target for 0.12 seconds, shake the target by 4 px, flash it white, then let it fly.
+N: *hit lag* (the fighting game name), *slow motion* (a longer, softer version), *impact frame* (one drawn frame of contact)
+# Screen shake | screen-shake
+L: the whole picture. The left never stops shaking, the right kicks once and calms down.
+I: Moving the camera quickly and briefly to show force.
+W: Use it for explosions, heavy landings, and big hits. Give players a slider for it.
+S: a well-known method stores a "trauma" value and shakes by its power, so small hits barely move ([[X:https://gdcvault.com/play/1023146/|Squirrel Eiserloh, GDC 2016]]).
+R: use 0.2 to 0.4 seconds with smooth noise, under 2% of screen width, plus a little rotation.
+P: Shake with trauma squared: a cannon adds 0.6, it fades in 0.4 seconds, moves at most 12 px and 1 degree, using smooth noise.
+N: *trauma* (the stored strength), *Perlin noise* (smooth random movement), *kick* (one push in one direction)
+# Camera smoothing | camera-smoothing
+L: the background when the hero stops and turns.
+I: A camera that follows with a small delay instead of being fixed to the player.
+W: Use it for nearly all following cameras. Too much delay hides what is ahead.
+S: Itay Keren's guide has a whole part on smoothing cameras in side-scrollers ([[X:https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers|Scroll Back]]).
+R: catch up about 90% within 0.2 to 0.4 seconds, using a formula that doesn't depend on frame rate.
+P: Smooth the camera with x += (target - x) * (1 - exp(-7 * dt)), and let the player move 40 px before the camera starts.
+N: *dead zone* (an area where the camera doesn't move), *critically damped spring* (follows without overshooting), *lerp* (moving part of the way each step)
+# Camera look-ahead | camera-look-ahead
+L: when the spikes come into view.
+I: Moving the camera in the direction of travel, so the player sees more of what is coming.
+W: Use it for fast side-scrollers, racing, and shooters.
+R: shift by 15 to 25% of the screen and take 0.5 to 1 second to change sides.
+P: Shift the camera 20% of the screen ahead of the hero while running, over 0.7 seconds, and wait 0.3 seconds before changing direction.
+N: *lead* (another name), *framing* (where the hero sits in the picture), *aim offset camera* (shifting toward the aim point)
+# Coyote time | coyote-time
+L: the jump after the edge. The key is pressed just too late on both sides.
+I: A short moment after leaving a ledge in which you can still jump.
+W: Use it in every game with jumping. Players feel it as fairness and don't notice it.
+S: Celeste's designer lists it first among the game's forgiving rules ([[X:https://maddymakesgames.com/articles/celeste_and_forgiveness/|Celeste & Forgiveness]]).
+R: use 0.07 to 0.12 seconds, or 4 to 7 frames at 60 fps.
+P: Allow a jump up to 0.1 seconds after leaving the ground, but not after a jump has already been made.
+N: *grace period* (any short extra chance), *ledge forgiveness* (another name), *jump buffering* (the same help before landing)
+# Jump buffering | jump-buffering
+L: the landing. The key is pressed a moment too early on both sides.
+I: Remembering a button pressed slightly too early and using it as soon as possible.
+W: Use it for jumps, attacks, and dodges.
+S: in Celeste, holding jump shortly before landing makes you jump on the exact frame you land ([[X:https://maddymakesgames.com/articles/celeste_and_forgiveness/|Celeste & Forgiveness]]).
+R: 0.1 to 0.15 seconds for jumps, up to 0.3 for attack chains.
+P: Buffer the jump button for 0.12 seconds and attack inputs for 0.25 seconds. Use the newest one and clear it after use.
+N: *input queue* (several remembered presses), *input window* (when a press counts), *combo* (a chain of attacks)
+# Variable jump height | variable-jump-height
+L: the tap and the long press. On the right they give two different jumps.
+I: A jump that is low after a tap and high when you hold the button.
+W: Use it in platform games. Skip it when all jumps must be equal, as in puzzle games.
+R: when the button is released on the way up, cut the upward speed to 40 to 50%.
+P: When jump is released while rising, cut upward speed to 45%. A tap gives 1 block of height and a full press gives 3.5.
+N: *jump cut* (ending the rise early), *minimum jump* (the lowest possible), *apex* (the highest point)
+# Fall gravity | fall-gravity
+L: the second half of the arc. On the right it is steeper.
+I: Stronger gravity on the way down than on the way up.
+W: Use it to make jumps feel quick and precise. Leave it out for floating or space games.
+S: a GDC 2016 talk by Kyle Pittman builds jumps from height and distance, with separate gravity for rising and falling ([[X:https://gdcvault.com/play/1023148/|Building a Better Jump]]).
+R: use 1.5 to 2 times the gravity when falling, half gravity at the top, and a maximum fall speed.
+P: Reach 3.5 blocks in 0.42 seconds, fall with 1.8 times the gravity, use half gravity near the top, and cap fall speed at 18 blocks per second.
+N: *hang time* (the slow moment at the top), *terminal velocity* (the fastest fall), *floaty* (falls too slowly)
+# Corner correction | corner-correction
+L: the head and the block's corner. The right is moved a little to the side.
+I: Pushing the player slightly sideways when only the edge of the head hits a block.
+W: Use it for jumps and dashes in platform games.
+S: Celeste moves you around a corner when your head just clips it ([[X:https://maddymakesgames.com/articles/celeste_and_forgiveness/|Celeste & Forgiveness]]).
+R: correct up to about 25 to 30% of the character's width.
+P: If the head hits a corner by 4 px or less while rising, move the player sideways past it and keep the upward speed.
+N: *hitbox* (the area that counts as the character), *ledge pop* (lifting a dash onto a ledge), *forgiving collision* (rules that favor the player)
+# Animation canceling | animation-canceling
+L: when the dodge begins. The right starts it during the recovery.
+I: Letting a new action cut off the end of the current animation.
+W: Use it for dodges, blocks, and combos. Heavy weapons can keep a longer lock.
+R: allow it right after the hit frames. Never cancel the wind-up for free, or attacks lose their risk.
+P: Let dodge and block cancel any attack after its hit frames. Moving can cancel only the last 30% of the recovery.
+N: *wind-up* (before the hit), *active frames* (when the hit counts), *recovery* (after the hit)
+# Juice | juice
+L: the coin. The right pops, sparkles, and bumps the counter.
+I: Many small reactions of sound, movement, and light to one simple action.
+W: Use it for actions the player repeats often. Keep the strongest reactions for rare moments.
+S: the idea is best known from the talk Juice It or Lose It ([[X:https://gdcvault.com/play/1016487/|Jonasson and Purho, GDC Europe 2012]]).
+R: give a small action 2 or 3 reactions within 0.1 seconds, and a big one 5 or 6.
+P: On coin pickup: scale pop, 8 sparkles, a rising +10, a counter bump of 35%, and a sound that rises in pitch with each coin in a row.
+N: *feedback* (any answer to an action), *polish* (a vague word for this, so name the reactions), *reward* (what the player gains)
+# Haptics | haptics
+L: the four waves. On the right each event has its own shape.
+I: Vibration designed as carefully as sound.
+W: Use it to support hits, engines, and warnings. Always let players turn it off.
+R: taps 10 to 30 ms, hits 80 to 150 ms with a fast fade, and nothing that runs all the time.
+P: Design rumble per event: footstep 15 ms at 15%, parry two sharp taps, heavy hit 140 ms fading, low health a soft heartbeat.
+N: *rumble* (the simple old kind), *low and high frequency motors* (strong and fine shaking), *adaptive trigger* (a trigger that pushes back)
+# Input latency | input-latency
+L: the total time from press to picture.
+I: The delay between pressing a button and seeing the result.
+W: Measure it in action, rhythm, and shooting games.
+S: Godot notes that it can be reduced but not removed ([[G:rendering/jitter_stutter|Jitter, stutter and input lag]]).
+R: aim for under 100 ms in total, and under 50 ms for shooters. Read input as late in the frame as possible.
+P: Get button-to-picture time under 60 ms: read input just before the game logic, keep one frame in the queue, and start animations on frame 1.
+N: *render queue* (frames waiting to be drawn), *V-sync* (waiting for the screen), *polling rate* (how often the controller is read)
+# Knockback | knockback
+L: the slime after each hit.
+I: Pushing a target away when it is hit.
+W: Use it to show power and to give fighters room. Bosses should resist it.
+R: light hits 0.3 to 0.5 body widths, the last hit of a combo 1.5 to 3. Fast at first, then slowing.
+P: Hits 1 and 2 push 0.4 m, and hit 3 launches the target 1.5 m with a small arc. Speed fades out over 0.25 seconds.
+N: *hit stun* (when the target can't act), *launcher* (a hit that throws upward), *super armor* (not being pushed)
+# Aim assist | aim-assist
+L: the arrow and the target. Both sides aim at the same spot.
+I: Quiet help that bends aim or shots toward a target near the crosshair.
+W: Use it for controllers and touch. Leave it out for a mouse and in competition with mixed input.
+R: help inside a cone of 2 to 5°, slow the stick by 30 to 50% over targets, and fade out with distance.
+P: On controllers, slow the stick by 40% over enemies and bend shots up to 3 degrees. Off for mouse, with a strength slider.
+N: *aim friction* (slowing over a target), *magnetism* (pulling the aim), *bullet magnetism* (bending the shot)
+# Attack telegraph | attack-telegraph
+L: the giant before the strike. The right raises the club, flashes, and marks the ground.
+I: A clear sign that shows an attack is coming and where it will land.
+W: Use it for every enemy attack that can hurt a lot.
+R: 0.4 to 0.6 seconds for normal attacks, 0.8 to 1.2 for heavy ones. Player reaction takes about 0.25 seconds.
+P: The club slam has a 0.8 second wind-up, a red mark on the ground, and a flash with a sound 0.25 seconds before the hit.
+N: *wind-up* (the raising movement), *tell* (any hint), *danger zone* (the marked area)
+# Acceleration curve | acceleration-curve
+L: the start and the end of the green line. Both are steep.
+I: How quickly a character reaches full speed and stops again.
+W: Set it for every character. Quick curves feel exact, slow ones feel heavy or slippery.
+R: precise platform games 0.05 to 0.1 seconds up and down, vehicles 1 second or more, ice 3 to 5 times slower.
+P: Reach full speed in 0.1 seconds and stop in 0.07. When turning around, brake at double strength. In the air use 60% control.
+N: *turn boost* (stronger braking when reversing), *air control* (steering while jumping), *slippery* (stops too slowly)
+# Stick dead zone | stick-dead-zone
+L: the yellow dots. They sit inside the green circle and are ignored.
+I: A small area around the center of a thumbstick that counts as zero.
+W: Use it for every analog stick, since old sticks rarely rest at the exact center.
+S: Godot recommends a circular dead zone over separate ones for each axis ([[G:inputs/controllers_gamepads_joysticks|Controllers]]).
+R: 0.1 to 0.2 inside, and count 0.95 as full. Rescale the rest, so movement starts softly from zero.
+P: Use a circular dead zone of 0.15, rescale 0.15 to 0.95 into 0 to 1, and let players change it in the settings.
+N: *drift* (movement without touch), *response curve* (how the stick turns into speed), *outer dead zone* (the area near the rim)

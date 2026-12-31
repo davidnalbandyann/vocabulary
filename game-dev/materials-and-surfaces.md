@@ -422,7 +422,7 @@ Texture the sea rock with world-space triplanar mapping, blend sharpness 6, so t
 Blend sand into the cobbles by height: sand fills the joints first, then covers low stones, with only the tallest stones showing at the right edge.
 ```
 
-**Neighboring words:** *vertex painting* (brushing the mask onto a mesh), *splat map* (a texture of blend weights), *linear blend* (the plain fade)
+**Neighboring words:** *vertex painting* (brushing the mask onto a mesh), *splat map* (a texture of blend weights), *linear blend* (the plain fade), *vertex color blending* (painting the mix onto the model's points), *layered material* (whole materials stacked with masks)
 
 <sub>[Example source](examples/materials_and_surfaces.py)</sub>
 
@@ -463,7 +463,7 @@ Make a seamless 2 m forest floor texture. All four edges must wrap, with even br
 
 **Typical value:**
 
-- **Sourced:** a well-known version is by Heitz and Neyret, 2018, which blends three hexagon-based samples ([By-example noise paper page](https://eheitzresearch.wordpress.com/722-2/)).
+- **Sourced:** a well-known version is by Heitz and Neyret, 2018, which blends three hexagon-based samples ([By-Example Noise, paper on HAL](https://hal.archives-ouvertes.fr/LJK/hal-01824773v1)).
 - **Rule of thumb:** use it when one texture repeats more than about 5 times in view.
 
 **Prompt phrase:**
@@ -564,7 +564,7 @@ Match texel density across the yard at 512 px per meter. Allow double on the sig
 **Typical value:**
 
 - **Rule of thumb:** wear the edges people grab, kick, or drag. Leave protected edges alone, and break the line with noise.
-- **Sourced:** a curvature mask finds the edges. Substance 3D Painter bakes one for this purpose ([Adobe, Curvature baker](https://helpx.adobe.com/substance-3d-bake/bakers/curvature.html)).
+- **Sourced:** Substance 3D Painter's edge wear uses a curvature map to find the edges ([Adobe, Metal Edge Wear](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/metal-edge-wear)).
 
 **Prompt phrase:**
 
@@ -597,7 +597,7 @@ Wear the green paint to bare steel on the outer corners and handle, 3 to 8 mm wi
 Add brown grime in the crate's inner corners and along the base, driven by an AO mask with noise, roughness 0.9, fading out within 15 cm.
 ```
 
-**Neighboring words:** *cavity* (a small crease), *streaking* (dirt pulled down by rain), *weathering* (all aging effects together)
+**Neighboring words:** *cavity* (a small crease), *streaking* (dirt pulled down by rain), *weathering* (all aging effects together), *procedural material* (a material built from rules and noise)
 
 <sub>[Example source](examples/materials_and_surfaces.py)</sub>
 
@@ -689,7 +689,7 @@ Cover upward faces with snow using world-up masking: full on barrel tops and gro
 **Typical value:**
 
 - **Rule of thumb:** combine three rules, low, shaded, and facing up, then break the edge with noise. Keep it under a third of the surface.
-- **Sourced:** many artists build these masks from the same position, normal, and AO data as dirt ([Adobe, Generators](https://helpx.adobe.com/substance-3d-painter/features/effects/generator.html)).
+- **Sourced:** Substance 3D Painter builds dirt from curvature and AO. The same maps work here ([Adobe, Dirt generator](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/generators/dirt)).
 
 **Prompt phrase:**
 

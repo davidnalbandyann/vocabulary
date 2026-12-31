@@ -38,7 +38,7 @@ Sum 6 Gerstner waves, 8 to 60 m long, within 40 degrees of the wind, total steep
 
 **Typical value:**
 
-- **Sourced:** the usual starting point is Jerry Tessendorf's notes, Simulating Ocean Water ([Tessendorf, course notes](https://people.computing.clemson.edu/~jtessen/reports/papers_files/coursenotes2004.pdf)).
+- **Sourced:** the usual starting point is Jerry Tessendorf's notes, Simulating Ocean Water ([Tessendorf, course notes](https://jtessen.people.clemson.edu/reports/papers_files/coursenotes2004.pdf)).
 - **Rule of thumb:** use a 256 or 512 grid, and layer 2 to 4 tiles of different sizes, for example 400, 60, and 9 m, to hide repeats.
 
 **Prompt phrase:**

@@ -1,4 +1,5 @@
 from flat import *
+import functools
 SK = sky2('#86b4d0', '#f3e6cc', 360)
 def house(x, y, s=1., c='#e8dcc0', r='#a34a35'): return f'<g transform="translate({x:.1f} {y:.1f}) scale({s})">'+rect(-26, -34, 52, 34, c)+path([(-33, -32), (0, -60), (33, -32)], r)+rect(-7, -20, 14, 20, '#5b3b24')+rect(-21, -26, 10, 10, '#ffe08a')+rect(11, -26, 10, 10, '#ffe08a')+'</g>'
 def crate(x, y, s, c='#a8703f'): return rect(x-s/2, y-s, s, s, c, 2)+rect(x-s/2+s*.14, y-s*.86, s*.72, s*.72, 'none', 1, 1, '#7a4d28', s*.08)+line(x-s*.34, y-s*.14, x+s*.34, y-s*.86, '#7a4d28', s*.08)
@@ -9,18 +10,18 @@ def terrain(erode=False, n=256):
     y, x = np.mgrid[0:n, 0:n]/n; h = noise(n, n, 90, 5, 6)*.7+.55*np.exp(-(((x-.55)/.3)**2+((y-.42)/.28)**2)); h = (h-h.min())/np.ptp(h)
     if erode:
         r = np.random.default_rng(2); H_ = h*60
-        for _ in range(26):
+        for _ in range(60):
             P = r.random((3000, 2))*(n-3)+1; V = np.zeros_like(P); w = np.ones(3000); sd = np.zeros(3000)
             for k in range(46):
                 i = P.astype(int); gy, gx = np.gradient(H_) if k % 12 == 0 else (gy, gx); G = np.stack([gy[i[:, 0], i[:, 1]], gx[i[:, 0], i[:, 1]]], 1); V = V*.35-G*.65; l = np.linalg.norm(V, axis=1, keepdims=True)+1e-6; Q = np.clip(P+V/l, 1, n-2); j = Q.astype(int); dh = H_[i[:, 0], i[:, 1]]-H_[j[:, 0], j[:, 1]]; cap = np.maximum(dh, .01)*l[:, 0]*5*w; d = np.where(sd > cap, (sd-cap)*.10, -np.minimum((cap-sd)*.14, np.maximum(dh, 0)*.6)); np.add.at(H_, (i[:, 0], i[:, 1]), d*.55); sd -= d; w *= .975; P = Q
             H_ = H_*.94+ndi.uniform_filter(H_, 3)*.06
         h = H_/60
     return h
-def hill(h, c1=(.36, .47, .24), z=.55):
+def hill(h_, c1=(.36, .47, .24), z=.55):
     """Draws a height map as a 3D view from a low angle, column by column."""
-    n = h.shape[0]; gy, gx = np.gradient(ndi.gaussian_filter(h, .5)*n*.55); nrm = 1/np.sqrt(1+gx**2+gy**2); L = np.clip((gx*.62+gy*-.12+.62)*nrm, 0, 1.2); st = 1-nrm; col = mix(np.array(c1), np.array([.47, .42, .37]), smooth(.10, .32, st)[..., None]); col = mix(col, np.array([.95, .96, .98]), (smooth(.70, .82, h)*smooth(.55, .3, st))[..., None]); col = col*(.32+.95*L[..., None]); im = np.zeros((H, W, 3)); yy = np.linspace(0, 1, H)[:, None, None]; im[:] = mix(np.array([.50, .68, .82]), np.array([.95, .90, .80]), np.clip(yy*1.7, 0, 1)); top = np.full(W, H); X = np.arange(W)
+    h = fit(h_[..., None].astype(np.float32), 512, 512, Image.BICUBIC)[..., 0]; n = 512; gy, gx = np.gradient(ndi.gaussian_filter(h, .5)*n*.55); nrm = 1/np.sqrt(1+gx**2+gy**2); L = np.clip((gx*.62+gy*-.12+.62)*nrm, 0, 1.2); st = 1-nrm; col = mix(np.array(c1), np.array([.47, .42, .37]), smooth(.10, .32, st)[..., None]); col = mix(col, np.array([.95, .96, .98]), (smooth(.70, .82, h)*smooth(.55, .3, st))[..., None]); col = col*(.32+.95*L[..., None]); im = np.zeros((H, W, 3)); yy = np.linspace(0, 1, H)[:, None, None]; im[:] = mix(np.array([.50, .68, .82]), np.array([.95, .90, .80]), np.clip(yy*1.7, 0, 1)); top = np.full(W, H); X = np.arange(W)
     for d in np.linspace(1, 0, 520):
-        iy = d*(n-1); sc = 1/(.75+.75*(1-d)); u = ((X/W-.5)/sc/1.0+.5)*(n-1); ok = (u >= 0) & (u < n-1); hh = ndi.map_coordinates(h, [np.full(W, iy), np.clip(u, 0, n-1)], order=1); C = np.stack([ndi.map_coordinates(col[..., k], [np.full(W, iy), np.clip(u, 0, n-1)], order=1) for k in range(3)], 1); s = (H*(.52+.46*d-.0)-hh*H*.62*sc*z/.55*1.0).astype(int); C = mix(np.array([.74, .80, .84]), C, .45+.55*d)
+        iy = d*(n-1); sc = 1/(.75+.75*(1-d)); u = ((X/W-.5)/sc/1.0+.5)*(n-1); ok = (u >= 0) & (u < n-1); hh = ndi.map_coordinates(h, [np.full(W, iy), np.clip(u, 0, n-1)], order=1); C = np.stack([ndi.map_coordinates(col[..., k], [np.full(W, iy), np.clip(u, 0, n-1)], order=1) for k in range(3)], 1); s = (H*(.50+.56*d)-hh*H*.62*sc*z/.55*float(smooth(1., .82, np.array(d)))).astype(int); C = mix(np.array([.74, .80, .84]), C, .45+.55*d)
         if d == 1: buf = np.full(W, H)
         up_ = np.minimum(buf, H); m = (Y_ := np.arange(H)[:, None]) >= s; m &= Y_ < buf; m &= ok; im = np.where(m[..., None], C[None], im); buf = np.minimum(buf, np.where(ok, s, buf))
     return np.clip(im, 0, 1)
@@ -74,7 +75,7 @@ def _(g):
         for t in np.arange(0, s, 63):
             a = np.array([np.interp(t, [q[0] for q in N], [q[i] for q in N]) for i in (1, 2)]); b = np.array([np.interp(t+58, [q[0] for q in N], [q[i] for q in N]) for i in (1, 2)]); d = (b-a)/max(np.linalg.norm(b-a), 1); th = r.normal(0, .19); d = np.array([d[0]*math.cos(th)-d[1]*math.sin(th), d[0]*math.sin(th)+d[1]*math.cos(th)]); b = a+d*58; o += line(a[0], a[1]+5, b[0], b[1]+5, '#33502a', 6)+line(a[0], a[1]-12, b[0], b[1]-12, '#a9743f', 6)+line(a[0], a[1]-22, b[0], b[1]-22, '#c08a50', 6); L += [tuple(a+d*k) for k in (2, 29, 56)]
     return draw(im, o+''.join(rect(a-3.5, b-32, 7, 38, '#7d5128', 1) for a, b in L))
-@still('road-generation', 'A road from the valley to the pass', 'Straight up the slope: far too steep to drive', 'Cost of slope: the road bends, 8% at most')
+@still('road-generation', 'A road from the valley to the pass', 'Straight up the slope: far too steep to drive', 'Steep ground costs more: the road winds up')
 def _(g):
     n = 180; h = noise(n, n, 90, 21, 3)*.35; yy, xx = np.mgrid[0:n, 0:n]/n; h = h+np.clip(1.15-yy*1.05, 0, 1)*.95+.10*np.sin(xx*9); h = ndi.gaussian_filter(h, 3)*n*.55; a, b = (168, 40), (14, 132)
     if g:
@@ -92,8 +93,8 @@ def _(g):
         while P[-1] != a: P.append(Pv[P[-1]])
         P = np.array(P, float); P = ndi.gaussian_filter1d(P, 1.2, axis=0, mode='nearest')
     else: P = np.linspace(b, a, 60)
-    L = np.clip(.72+(np.gradient(h, axis=1)*.5-np.gradient(h, axis=0)*.12), .4, 1.15); k = (h-h.min())/np.ptp(h); c = mix(np.array([.46, .60, .32]), np.array([.72, .66, .55]), smooth(.45, .8, k)[..., None])*L[..., None]; im = fit(c.astype(np.float32), H, W, Image.BICUBIC); K = fit(h[..., None].astype(np.float32), H, W, Image.BICUBIC)[..., 0]; gm = np.hypot(*np.gradient(K)); im = mix(im, np.array([.36, .30, .22]), (smooth(1.3, .4, abs(((K/5) % 1)-.5)*5/np.maximum(gm, 1e-3))*.0+smooth(1.4, .5, np.minimum(K/5 % 1, 1-K/5 % 1)*5/np.maximum(gm, 1e-3))*.45)[..., None]); Q = [(p[1]*476/n, p[0]*360/n) for p in P]
-    return np.clip(draw(im, path(Q, 'none', '#4a4238', 13)+path(Q, 'none', '#e9d9b0' if g else '#ff7a5e', 8)+house(40*2.64, 172*2, .8)+tag(400, 18, 'the pass', '#22301f', anchor='m')), 0, 1)
+    L = np.clip(.72+(np.gradient(h, axis=1)*.5-np.gradient(h, axis=0)*.12), .4, 1.15); k = (h-h.min())/np.ptp(h); c = mix(np.array([.46, .60, .32]), np.array([.72, .66, .55]), smooth(.45, .8, k)[..., None])*L[..., None]; im = fit(c.astype(np.float32), W, H, Image.BICUBIC); K = fit(h[..., None].astype(np.float32), W, H, Image.BICUBIC)[..., 0]; gm = np.hypot(*np.gradient(K)); im = mix(im, np.array([.36, .30, .22]), (smooth(1.3, .4, abs(((K/5) % 1)-.5)*5/np.maximum(gm, 1e-3))*.0+smooth(1.4, .5, np.minimum(K/5 % 1, 1-K/5 % 1)*5/np.maximum(gm, 1e-3))*.45)[..., None]); Q = [(p[1]*476/n, p[0]*360/n) for p in P]
+    return np.clip(draw(im, path(Q, 'none', '#4a4238', 13)+path(Q, 'none', '#e9d9b0' if g else '#ff7a5e', 8)+house(40*2.64, 172*2, .8)+tag(400, 18, 'the pass', '#22301f', anchor='middle')), 0, 1)
 @still('blockout', 'Testing a jump before the art is made', 'Art first: the gap is too wide, work is wasted', 'Blockout: plain boxes prove the jump works')
 def _(g):
     gap = 118 if g else 214; x1 = 176; x2 = x1+gap; h = joints; P = [(x1-14+142*t, 214-74*math.sin(math.pi*t)) for t in np.linspace(0, 1, 30)]
@@ -101,12 +102,12 @@ def _(g):
         o = rect(0, 0, 476, 360, '#c9d3dc')+''.join(line(x, 0, x, 360, '#b7c3ce', 1) for x in range(0, 480, 24))+''.join(line(0, y, 476, y, '#b7c3ce', 1) for y in range(0, 360, 24)); bx = lambda x, y, w, q, c: rect(x, y, w, q, c)+''.join(line(x+k, y, x+k, y+q, '#fff', 1) for k in range(24, int(w), 24))+''.join(line(x, y+k, x+w, y+k, '#fff', 1) for k in range(24, int(q), 24)); o += bx(-4, 214, x1+4, 150, '#e08a3c')+bx(x2, 214, 480-x2, 150, '#e08a3c')+bx(x2+88, 118, 48, 96, '#4f8fd0')
     else:
         o = SK+ridge(5, 220, 40, '#9fb7ad'); w = lambda x, q: rect(x, 214, q, 150, '#7f7768')+''.join(rect(x+((k % 2)*20)+i*42, 222+k*20, 38, 16, ('#8d8575', '#978f7f', '#847c6d')[(i+k) % 3], 2) for k in range(7) for i in range(int(q//42)))+rect(x, 206, q, 11, '#6d9a4c', 4)+''.join(path([(x+8+i*22, 214), (x+12+i*22, 240+(i*13 % 22)), (x+16+i*22, 214)], '#5c8840') for i in range(int(q//24))); o += w(-4, x1+4)+w(x2, 480-x2)+rect(x2+36, 96, 26, 112, '#a89e8b')+rect(x2+30, 88, 38, 12, '#bdb39f')+tree(60, 210, 88)
-    o += path(P if g else [(162+150*t, 214-74*math.sin(math.pi*t)*1+max(0, t-.86)*500) for t in np.linspace(0, 1.06, 34)], 'none', '#12753f' if g else '#a3262b', 5, 'stroke-dasharray="2 10"')+body(joints(P[14][0], P[14][1]+14, 74, dict(lean=8, th1=62, sh1=-20, th2=-18, sh2=-58, ua1=128, fa1=150)), 74); return svg(o+tag((x1+x2)/2, 316, f'{gap/35:.1f} m gap', '#111820', anchor='m'), W, H)[..., :3]
+    o += path(P if g else [(162+150*t, 214-74*math.sin(math.pi*t)*1+max(0, t-.86)*500) for t in np.linspace(0, 1.06, 34)], 'none', '#12753f' if g else '#a3262b', 5, 'stroke-dasharray="2 10"')+body(joints(P[14][0], P[14][1]+14, 74, dict(lean=8, th1=62, sh1=-20, th2=-18, sh2=-58, ua1=128, fa1=150)), 74); return svg(o+tag((x1+x2)/2, 316, f'{gap/35:.1f} m gap', '#111820', anchor='middle'), W, H)[..., :3]
 @still('landmark', 'Standing at a crossroads in the hills', 'Every direction looks alike', 'One tall tower: always know where to go')
 def _(g):
     o = SK+ridge(6, 196, 36, '#a9c0b4')+ridge(9, 224, 26, '#8fae8c')
     if g: o += path([(318, 214), (324, 70), (356, 70), (362, 214)], '#c9b591')+path([(340, 70), (356, 70), (362, 214), (342, 214)], '#a5916f')+rect(314, 58, 52, 16, '#8f7a5a')+rect(326, 34, 28, 26, '#ffd23f')+path([(318, 34), (340, 6), (362, 34)], '#a34a35')+circ(340, 46, 34, '#ffe9a0', .35)
-    o += ridge(12, 252, 14, '#7f9a55')+path([(190, 360), (222, 300), (120, 262), (128, 256), (236, 284), (330, 250), (340, 254), (262, 300), (300, 360)], '#d6c08d')+pine(40, 300, 90)+pine(438, 306, 110)+pine(96, 262, 46)+pine(404, 262, 50)+body(joints(246, 330, 84, dict(ua1=6, fa1=14)), 84, cape='#c2452d'); return svg(o, W, H)[..., :3]
+    o += ridge(12, 252, 14, '#7f9a55')+path([(190, 360), (222, 300), (120, 262), (128, 256), (236, 284), (330, 250), (340, 254), (262, 300), (300, 360)], '#d6c08d')+pine(40, 300, 90)+pine(438, 306, 110)+pine(96, 262, 46)+pine(404, 262, 50)+body(joints(246, 330, 84, dict(ua1=6, fa1=14)), 84, c=dict(coat='#c2452d')); return svg(o, W, H)[..., :3]
 @still('signposting', 'A climbable wall in a canyon', 'All rock looks the same: where do I climb?', 'Pale worn edges mark the way up')
 def _(g):
     im = np.zeros((H, W, 3)); n = noise(H, W, 60, 7, 5); x, y = grid(); s = noise(H, W, 14, 3, 4); im = mix(np.array([.40, .27, .20]), np.array([.66, .46, .33]), (n*.6+.4*np.clip((np.sin(y/19+n*5)+1)/2, 0, 1))[..., None])*(.75+.5*s[..., None]); L = [(110, 292, 84), (170, 240, 76), (108, 188, 82), (178, 138, 78), (122, 86, 86)]; o = ''.join(path([(a, b), (a+w, b-3), (a+w-6, b+11), (a+8, b+13)], '#e9dcc0' if g else '#9a6e50')+path([(a+8, b+13), (a+w-6, b+11), (a+w-12, b+20), (a+14, b+22)], '#4a3024') for a, b, w in L)
@@ -124,7 +125,7 @@ def _(g):
 def _(g):
     o = rect(0, 0, 476, 270, '#8d7a68')+''.join(rect(((k % 2)*28)-28+i*58, 4+k*26, 54, 22, ('#96836f', '#8a7765', '#9c8975')[(i*2+k) % 3], 2) for k in range(11) for i in range(10))+rect(0, 262, 476, 100, '#5a4a3c')+rect(38, 120, 120, 150, '#5f5048')+path([(34, 122), (62, 40), (134, 40), (162, 122)], '#4d413b')+rect(58, 178, 80, 46, '#1f1714', 4)+path([(64, 224), (74, 194), (84, 212), (96, 184), (108, 212), (120, 196), (132, 224)], '#ff9a3c')+rect(236, 252, 62, 40, '#6b4326')+path([(206, 226), (222, 218), (318, 218), (318, 232), (290, 238), (284, 254), (250, 254), (244, 238)], '#3a414d')+rect(364, 198, 100, 10, '#7a4d28')+rect(372, 208, 8, 66, '#6b4326')+rect(448, 208, 8, 66, '#6b4326')
     if g:
-        o += circ(98, 30, 90, '#1d1512', .28)+rect(210, 64, 140, 7, '#5b3b24')+''.join(line(224+k*22, 68, 224+k*22, 124-(k % 3)*8, '#6b4326', 5)+rect(215+k*22, 120-(k % 3)*8, 19, 11, '#59616e', 2) for k in range(6))+''.join(circ(170+k*9+(k % 3)*4, 268-(k % 4)*6, 7, ('#1f1c1c', '#2d2828')[k % 2]) for k in range(6))+rect(176, 290, 36, 40, '#6b4a2e', 4)+rect(176, 298, 36, 4, '#3a3f49')+f'<ellipse cx="194" cy="291" rx="17" ry="5" fill="#4f8fb0"/>'+line(262, 214, 306, 206, '#8d6239', 6)+rect(248, 206, 18, 13, '#59616e', 2)+path([(228, 217), (246, 213), (252, 218)], '#ff7a2a')+rect(376, 182, 26, 16, '#a8703f', 2)+rect(408, 178, 10, 20, '#c9ced6', 2)+path([(424, 198), (460, 192), (460, 198)], '#c9ced6')+rect(398, 96, 48, 60, '#6b4326', 5)+path([(404, 100), (440, 100), (442, 152), (402, 152)], '#7d5533')+''.join(line(222+k*18, 334-(k*13 % 26), 230+k*18, 330-(k*13 % 26), '#a9b0ba', 3) for k in range(9))+rect(0, 262, 476, 6, '#2a211b', 0, .6)+f'<ellipse cx="250" cy="318" rx="120" ry="16" fill="#3a2e25" fill-opacity=".6"/>'
+        o += ''.join(circ(98+(k*37 % 60)-30, 4+(k*23 % 40), 34, '#1d1512', .10) for k in range(12))+rect(210, 64, 140, 7, '#5b3b24')+''.join(line(224+k*22, 68, 224+k*22, 124-(k % 3)*8, '#6b4326', 5)+rect(215+k*22, 120-(k % 3)*8, 19, 11, '#59616e', 2) for k in range(6))+''.join(circ(170+k*9+(k % 3)*4, 268-(k % 4)*6, 7, ('#1f1c1c', '#2d2828')[k % 2]) for k in range(6))+rect(176, 290, 36, 40, '#6b4a2e', 4)+rect(176, 298, 36, 4, '#3a3f49')+f'<ellipse cx="194" cy="291" rx="17" ry="5" fill="#4f8fb0"/>'+line(262, 214, 306, 206, '#8d6239', 6)+rect(248, 206, 18, 13, '#59616e', 2)+path([(228, 217), (246, 213), (252, 218)], '#ff7a2a')+rect(376, 182, 26, 16, '#a8703f', 2)+rect(408, 178, 10, 20, '#c9ced6', 2)+path([(424, 198), (460, 192), (460, 198)], '#c9ced6')+rect(398, 96, 48, 60, '#6b4326', 5)+path([(404, 100), (440, 100), (442, 152), (402, 152)], '#7d5533')+''.join(line(222+k*18, 334-(k*13 % 26), 230+k*18, 330-(k*13 % 26), '#a9b0ba', 3) for k in range(9))+rect(0, 262, 476, 6, '#2a211b', 0, .6)+f'<ellipse cx="250" cy="318" rx="120" ry="16" fill="#3a2e25" fill-opacity=".6"/>'
     return svg(o, W, H)[..., :3]
 @still('prop-clustering', 'Barrels and crates in a harbor yard', 'Spread evenly: a grid, like a warehouse list', 'Clusters: big, medium, small, then open floor')
 def _(g):
@@ -135,13 +136,13 @@ def _(g):
     return svg(o+''.join(f'<ellipse cx="{x}" cy="{y}" rx="{s*.55:.0f}" ry="{s*.12:.0f}" fill="#4a3f30" fill-opacity=".45"/>'+f(x, y, s) for f, x, y, s in L), W, H)[..., :3]
 @still('value-hierarchy', 'A knight in front of a castle', 'All mid tones: the knight gets lost', 'Dark hero, mid castle, light sky')
 def _(g):
-    a, b, c, d = (('#8d9aa0', '#7f8b8c', '#87918a', '#828d92') if not g else ('#e9e2d0', '#a9b1ad', '#8d9688', '#1d2430')); o = rect(0, 0, 476, 360, a)+rect(250, 90, 190, 180, b)+''.join(rect(250+k*32, 74, 20, 20, b) for k in range(6))+rect(224, 50, 56, 220, b)+rect(410, 36, 60, 236, b)+''.join(rect(224+k*20, 38, 13, 14, b) for k in range(3))+''.join(rect(410+k*22, 24, 14, 14, b) for k in range(3))+ridge(7, 266, 14, c); J = joints(166, 326, 190, dict(ua1=70, fa1=82, ua2=10, fa2=30)); k = dict(coat=d, coat2=d, pants=d, pants2=d, skin=d, hair=d, scarf=d, belt=d, boot=d); 
+    a, b, c, d = (('#8d9aa0', '#7f8b8c', '#87918a', '#828d92') if not g else ('#e9e2d0', '#a9b1ad', '#8d9688', '#1d2430')); o = rect(0, 0, 476, 360, a)+rect(250, 90, 190, 180, b)+''.join(rect(250+k*32, 74, 20, 20, b) for k in range(6))+rect(224, 50, 56, 220, b)+rect(410, 36, 60, 236, b)+''.join(rect(224+k*20, 38, 13, 14, b) for k in range(3))+''.join(rect(410+k*22, 24, 14, 14, b) for k in range(3))+ridge(7, 266, 14, c); J = joints(166, 326, 190, dict(ua1=70, fa1=82, ua2=10, fa2=30)); k = dict(coat=d, coat2=d, leg=d, leg2=d, skin=d, hair=d, scarf=d, belt=d, boot=d); 
     try: B = body(J, 190, c=k)
     except Exception: B = body(J, 190, c=dict(coat=d))
     hd = J['h1']; return svg(o+line(hd[0], hd[1]+90, hd[0], hd[1]-160, d, 7)+path([(hd[0], hd[1]-186), (hd[0]-9, hd[1]-156), (hd[0]+9, hd[1]-156)], d)+path([(hd[0], hd[1]-146), (hd[0]+66, hd[1]-134), (hd[0], hd[1]-108)], d if not g else '#c2452d')+B, W, H)[..., :3]
 @still('silhouette-readability', 'Four enemies as black shapes', 'Same outline four times: which one is which?', 'Four outlines: known at a glance')
 def _(g):
-    o = rect(0, 0, 476, 360, '#e9dcc0')+rect(0, 296, 476, 70, '#cbb88f'); d = '#1d2027'; k = {q: d for q in ('coat', 'coat2', 'pants', 'pants2', 'skin', 'hair', 'scarf', 'belt', 'boot')}; f = lambda x, h, p: body(joints(x, 298, h, p), h, c=k)
+    o = rect(0, 0, 476, 360, '#e9dcc0')+rect(0, 296, 476, 70, '#cbb88f'); d = '#1d2027'; k = {q: d for q in ('coat', 'coat2', 'leg', 'leg2', 'skin', 'hair', 'scarf', 'belt', 'boot')}; f = lambda x, h, p: body(joints(x, 298, h, p), h, c=k)
     if not g: o += ''.join(f(66+i*114, 150, dict(ua1=(20, 34, 10, 28)[i], fa1=(60, 70, 40, 80)[i], ua2=-8))+rect(66+i*114-(24 if i % 2 else 22), 160, 44, 10, d, 3) for i in range(4))
     else:
         o += f(60, 176, dict(ua1=86, fa1=92, ua2=70, fa2=60))+f'<path d="M112 146Q152 200 112 256" stroke="{d}" stroke-width="7" fill="none"/>'+line(112, 146, 112, 256, d, 1.5)+path([(38, 146), (62, 100), (84, 146)], d)
@@ -152,7 +153,7 @@ def _(g):
 @still('scale-reference', 'A stone gate in the desert', 'Nothing to compare: it could be 3 m or 60 m', 'A door, steps, and a traveler: it is huge')
 def _(g):
     o = sky2('#8fb9d2', '#f4dfb8', 360)+ridge(8, 250, 18, '#d9b987')+rect(118, 60, 74, 220, '#b98e5e')+rect(284, 60, 74, 220, '#a87d50')+rect(104, 36, 268, 40, '#c79c6a')+rect(104, 70, 268, 8, '#8f6a42')+rect(0, 276, 476, 90, '#dcb981')+path([(192, 280), (284, 280), (360, 360), (120, 360)], '#cfa970')
-    if g: o += rect(149, 262, 9, 18, '#3a2616', 3)+''.join(rect(146+k*22 % 60, 100+k*26, 5, 7, '#5b3b24') for k in range(6))+''.join(rect(192, 276+k*3, 92, 1.4, '#a07a4c') for k in range(5))+body(joints(236, 300, 21, walk(.1)), 21, cape='#c2452d')+''.join(path([(330+a, 150+b), (336+a, 146+b), (342+a, 150+b)], 'none', '#4a3a2a', 1.4) for a, b in ((0, 0), (14, -10), (28, 2)))+line(306, 276, 306, 262, '#6b4326', 1.6)+path([(306, 262), (316, 265), (306, 268)], '#c2452d')
+    if g: o += rect(149, 262, 9, 18, '#3a2616', 3)+''.join(rect(146+k*22 % 60, 100+k*26, 5, 7, '#5b3b24') for k in range(6))+''.join(rect(192, 276+k*3, 92, 1.4, '#a07a4c') for k in range(5))+body(joints(236, 300, 21, walk(.1)), 21, c=dict(coat='#c2452d'))+''.join(path([(330+a, 150+b), (336+a, 146+b), (342+a, 150+b)], 'none', '#4a3a2a', 1.4) for a, b in ((0, 0), (14, -10), (28, 2)))+line(306, 276, 306, 262, '#6b4326', 1.6)+path([(306, 262), (316, 265), (306, 268)], '#c2452d')
     return svg(o, W, H)[..., :3]
 @still('color-script', 'Five chapters of one adventure', 'Same colors in every chapter: no change of mood', 'Each chapter has its own color and mood')
 def _(g):

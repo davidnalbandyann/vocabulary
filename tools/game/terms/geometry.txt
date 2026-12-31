@@ -1,0 +1,169 @@
+@geometry-and-detail Geometry and detail
+# Level of detail (LOD) | level-of-detail
+L: the smallest urns. On the left their triangle edges pile up into a dark smear.
+I: Swapping an object for simpler versions as it gets smaller on screen.
+W: Use it on every mesh that players can see from far away.
+S: Godot builds these simpler meshes by itself when you import a 3D scene ([[G:3d/mesh_lod|Mesh LOD]]).
+R: use 3 to 5 steps, each with about half the triangles or fewer, and switch by screen size, not distance.
+P: Give the urn four LODs at about 100%, 20%, 5%, and 1% of its triangles. Switch when the change is smaller than one pixel at 1080p.
+N: *popping* (a visible jump between versions), *LOD bias* (a setting that switches earlier or later), *imposter* (a flat picture as the last step)
+# Hierarchical LOD (HLOD) | hlod
+L: the colors. One color is one draw call, and the far village needs only a few.
+I: Replacing a whole group of far objects with one merged, simple mesh.
+W: Use it for towns, forests, and any open world seen from far away.
+S: Godot's docs use this same case: many houses up close become one mesh far away ([[G:3d/visibility_ranges|Visibility ranges]]).
+R: merge areas of about 100 to 250 m, and switch beyond 2 to 3 times that size.
+P: Merge each village block into one HLOD mesh with one baked material, shown beyond 300 m. Load the separate houses only inside that range.
+N: *draw call* (one order to the graphics card), *mesh merging* (joining many meshes), *cluster* (one group of objects)
+# Virtual geometry | virtual-geometry
+L: the size of the colored patches. On the right they look the same size near and far.
+I: Splitting a mesh into small triangle clusters and streaming only the detail each part of the screen needs.
+W: Use it for scans, cliffs, and rich buildings on current consoles and PCs. Leave it off for phones and thin foliage.
+S: Unreal's version is Nanite, which is made for very high triangle counts and switches detail by itself ([[X:https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine|Epic, Nanite Virtualized Geometry]]).
+R: aim for about one triangle per pixel or fewer. More detail than that can't be seen.
+P: Enable virtual geometry on all cliff and temple meshes, with no hand-made LODs. Keep glass, cloth, and leaves on the normal path.
+N: *meshlet* (a cluster of about 64 to 128 triangles), *cluster culling* (skipping hidden clusters), *software rasterizer* (drawing tiny triangles in a compute shader)
+# Mesh simplification | mesh-simplification
+L: the sharp ridges and the outline of the boulder.
+I: Removing triangles while changing the shape as little as possible.
+W: Use it to make LODs, or to turn a sculpt or scan into a game mesh.
+S: Godot uses the meshoptimizer library for this ([[G:3d/mesh_lod|Mesh LOD]]).
+R: set an error limit rather than a triangle count. Protect edges, seams, and the outline.
+P: Decimate the boulder to about 1% with quadric error, preserving hard ridges and the outline. Bake the lost detail into a normal map.
+N: *quadric error* (a measure of how far a surface moved), *decimation* (another name for this), *retopology* (rebuilding a clean mesh by hand)
+# Bevel | bevel
+L: the box corners. On the right each one catches a thin bright line.
+I: Rounding or cutting a sharp corner so it can catch light.
+W: Use it on every hard-surface prop. Nothing real has a perfectly sharp corner.
+R: use 2 to 5 mm on tools and furniture, and 1 to 3 cm on stone and large machines. Go wider if the object is seen from far away.
+S: Blender's Cycles renderer can round edges in the shading alone, without changing the model. You can bake that into a normal map ([[X:https://docs.blender.org/manual/en/4.0/render/shader_nodes/input/bevel.html|Blender, Bevel node]]).
+P: Bevel all hard edges of the radio by 4 mm with 2 segments and weighted normals, so every corner shows a thin highlight from the key light.
+N: *chamfer* (a flat cut corner), *support loop* (extra edges that hold a shape), *edge highlight* (the bright line you get)
+# Weighted normals | weighted-normals
+L: the flat sides. On the left they shade like a pillow.
+I: Shading that lets the largest faces decide which way a surface points.
+W: Use it with bevels on hard-surface models, instead of baking a normal map.
+R: use one bevel segment plus weighted normals. It looks close to a much denser mesh.
+S: Blender has a modifier for this that weighs faces by area or corner angle ([[X:https://docs.blender.org/manual/en/4.3/modeling/modifiers/normals/weighted_normal.html|Blender manual, Weighted Normal]]).
+P: Apply face-area weighted normals after beveling the crate, so large panels shade perfectly flat and only the bevels curve.
+N: *vertex normal* (the direction stored at a point), *face area* (what does the weighting), *shading artifact* (an unwanted smear)
+# Smoothing groups | smoothing-groups
+L: the flat front of the gear and the corners of the teeth.
+I: Marking which edges shade smoothly and which stay sharp.
+W: Use it on any mesh that mixes flat faces and curves.
+R: split edges sharper than about 30° to 40°, and always split where a texture seam runs along a hard edge.
+S: this gear splits at 32°. Nothing else changes.
+P: Set hard edges on the gear where the angle is over 32 degrees: flat front face, crisp tooth corners, smooth inner bore.
+N: *hard edge* (a sharp shading break), *auto smooth* (splitting by angle), *split normal* (two directions at one point)
+# Silhouette detail | silhouette-detail
+L: the rim against the sky. The outline is what players read first.
+I: Spending triangles on the outline of an object before its surface.
+W: Use it when you have a tight triangle budget, on wheels, barrels, faces, and heroes.
+R: use 24 to 32 sides for a wheel that fills a quarter of the screen, and 8 to 12 for a distant one.
+S: both wheels here use a similar triangle budget. The left spends it on rivets.
+P: Spend the wheel's triangles on a round 28-sided rim. Move rivets and wood grain into the normal map.
+N: *outline* (the shape against the background), *triangle budget* (how many you may use), *faceting* (visible straight sides)
+# Kitbashing | kitbashing
+L: the hull. The added parts are pipes, engines, a dish, a wheel, and a barrel used elsewhere.
+I: Building something new from parts of existing models.
+W: Use it for ships, machines, and city blocks, and for quick concept work.
+R: mix large, medium, and small parts at about 60, 30, and 10 percent. Leave some areas plain so the eye can rest.
+S: the word comes from model makers who combined parts from store-bought kits, as on the first Star Wars ships ([[X:https://en.wikipedia.org/wiki/Kitbashing|Wikipedia, Kitbashing]]).
+P: Kitbash the scout ship from engine, pipe, vent, and dish parts. Cluster detail around the engines and keep the front hull plain. Unify it with one worn paint material.
+N: *greeble* (small surface detail that adds scale), *parts library* (the pieces you draw from), *resting area* (a plain zone)
+# Modular kit | modular-kit
+L: the joins and the top line of the wall.
+I: A set of pieces with matching sizes that snap together in many ways.
+W: Use it for buildings, dungeons, roads, and space stations.
+S: Godot's GridMap places such pieces on a 3D grid ([[G:3d/using_gridmaps|Using GridMaps]]).
+R: pick one grid size, often 2, 3, or 4 m, and put each pivot in the same corner. Doors about 2.2 m high.
+P: Build a castle kit on a 2 m grid: wall, corner, gate, and tower. All pivots at the bottom left corner, all edges tile, no gaps when snapped.
+N: *grid snapping* (placing in fixed steps), *footprint* (the ground area of a piece), *tileset* (the 2D version)
+# Pivot point | pivot-point
+L: the hinge side of the door.
+I: The point an object turns and scales around.
+W: Set it before animating or exporting anything: doors, wheels, levers, and modular pieces.
+R: hinge for doors, center for wheels, ground contact for characters and trees.
+S: this door is the same mesh, turned by the same 70°, around two different points.
+P: Move the door's pivot to the hinge edge at floor level, so a 70 degree rotation opens it without leaving the frame.
+N: *origin* (the same thing in Blender), *anchor point* (the 2D word), *local space* (directions measured from the object)
+# Collision proxy | collision-proxy
+L: the doorway. The box on the left blocks it.
+I: A simple invisible shape that physics uses instead of the detailed mesh.
+W: Use one for every solid object. Physics doesn't need to see bricks.
+S: Godot recommends simple shapes such as boxes and capsules for moving objects, since they are the most reliable ([[G:physics/collision_shapes_3d|Collision shapes]]).
+R: use 1 to 5 simple shapes for most props, and leave openings 20 cm wider than the player.
+P: Build the gate's collision from three boxes, leaving a clear 1.4 m doorway. Don't use the render mesh for collision.
+N: *convex hull* (a tight wrap with no dents), *trigger volume* (a shape that only detects), *trimesh* (exact but slow collision)
+# Frustum culling | frustum-culling
+L: the objects outside the light wedge. The wedge is what the camera sees.
+I: Skipping objects outside the camera's view.
+W: Engines do it by default. Help it by splitting very large meshes.
+S: Godot does this on its own for every object ([[G:performance/optimizing_3d_performance|Optimizing 3D performance]]).
+R: split meshes longer than about 50 m, because one visible corner draws the whole thing.
+P: Split the 400 m castle wall into 25 m pieces so frustum culling can skip the parts behind the camera.
+N: *view frustum* (the cut-off pyramid the camera sees), *bounding box* (the simple box that gets tested), *culling* (skipping work)
+# Occlusion culling | occlusion-culling
+L: the shaded area behind the wall. Nothing there needs drawing.
+I: Skipping objects that are fully hidden behind others.
+W: Use it for interiors, streets, and canyons. Open plains gain little.
+S: Godot tests objects against a small picture of the blockers, drawn on the CPU. It works best with many small rooms ([[G:3d/occlusion_culling|Occlusion culling]]).
+R: use big simple boxes inside walls as blockers. They must never be larger than what you see.
+P: Add occluder boxes inside the castle walls and keep, so houses behind them are not drawn when the player stands at the gate.
+N: *Hi-Z* (testing against a shrunken depth picture), *occluder* (the thing that hides), *portal* (a doorway that links two rooms)
+# Distance culling | distance-culling
+L: the dots inside the wedge. Small props drop out first, and houses stay longest.
+I: Not drawing small objects once they are too far away to matter.
+W: Use it for grass, pebbles, cups, and decals.
+S: Godot's visibility ranges can also fade an object out by distance ([[G:3d/visibility_ranges|Visibility ranges]]).
+R: cull an object when it's under about 1% of the screen height, and fade it over the last 10% of that distance.
+P: Cull by size: cups and pebbles at 20 m, crates at 60 m, carts at 120 m, with a dithered fade so nothing pops.
+N: *screen size* (how large it looks), *cull distance volume* (Unreal's area setting), *draw distance* (how far anything is shown)
+# GPU instancing | instancing
+L: the loop against the single draw line.
+I: Drawing many copies of one mesh with a single command.
+W: Use it for trees, grass, rocks, crowds, and bullets.
+S: Godot's MultiMesh can draw up to millions of copies at once, but it's shown or hidden as a whole ([[G:performance/using_multimesh|Optimization using MultiMeshes]]).
+R: split big fields into chunks of about 32 to 64 m so hidden chunks can be skipped.
+P: Draw the 5,000 pines with GPU instancing: one mesh, one material, per-instance transform and tint, in 64 m chunks.
+N: *batching* (joining draws), *instance buffer* (the list of placements), *per-instance data* (color or size for each copy), *hierarchical instanced mesh* (copies grouped so far or hidden groups can be skipped)
+# Indirect draw | indirect-draw
+L: the wait on the left. The right never asks the CPU how many rocks are visible.
+I: Letting the graphics card write its own draw commands.
+W: Use it when the graphics card does the culling, for large open scenes.
+S: DirectX, Vulkan, and WebGPU all have such a command. In WebGPU it's drawIndexedIndirect ([[X:https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/drawIndexedIndirect|MDN, drawIndexedIndirect]]).
+R: consider it above about 10,000 objects. Below that, instancing is simpler.
+P: Move rock culling to a compute shader that writes a visible list and instance count, then draw with drawIndexedIndirect. No CPU readback.
+N: *GPU-driven rendering* (the full approach), *readback* (copying results to the CPU), *compute shader* (general work on the graphics card)
+# Mipmapping | mipmapping
+L: the zoomed square near the horizon. The noise on the left would flicker as you move.
+I: Storing smaller copies of a texture and using them at a distance.
+W: Keep it on for all 3D textures. Turn it off for pixel art and interface images.
+R: a full set costs one third more memory.
+S: each copy is half the width and height of the one before, down to 1 × 1.
+P: Generate mipmaps for the plaza tiles with trilinear filtering, so far tiles settle to a calm average color with no shimmer.
+N: *moiré* (false patterns from fine detail), *trilinear filtering* (blending two copies), *mip bias* (pushing toward sharper or blurrier)
+# Anisotropic filtering | anisotropic-filtering
+L: the zoomed square. The tile lines survive much farther away.
+I: Texture filtering that takes extra samples along the direction a surface tilts away.
+W: Use it on floors, roads, and walls seen along their length.
+R: 8× or 16× on PC and console, 2× to 4× on phones. The cost is low on current hardware.
+S: this example reads 16 samples along the slope, each from a sharper copy of the texture.
+P: Set anisotropic filtering to 16× on ground and road textures so lane lines stay sharp to the horizon.
+N: *grazing angle* (a very flat view), *bilinear filtering* (blending 4 pixels), *texture blur* (what this fixes)
+# Texture streaming | texture-streaming
+L: the label under each painting. The near one gets the memory.
+I: Loading only the texture sizes you need for the current view.
+W: Use it when all textures together don't fit in graphics memory.
+R: a 4× larger width costs 16× the memory, so far objects at small sizes save the most.
+S: Unity can load mipmaps as they're needed and drop them again within a memory budget ([[X:https://docs.unity3d.com/Manual/TextureStreaming.html|Unity manual, Mipmap Streaming]]).
+P: Stream textures with a 1.5 GB pool. Load by on-screen size, preload the next room, and never show a painting the player faces below 1,024 px.
+N: *texture pool* (the memory set aside), *pop-in* (sharp detail arriving late), *virtual texturing* (streaming small tiles, not whole textures)
+# Quad overdraw | quad-overdraw
+L: the orange and red squares. Each is shaded more than once.
+I: Wasted shading along triangle edges, because graphics cards shade pixels in blocks of four.
+W: Look for it when distant or very detailed meshes run slowly.
+S: this example counts every 2 × 2 block touched by each of the 22 triangles.
+R: keep triangles larger than about 10 pixels, and avoid long thin ones.
+P: Reduce quad overdraw: remove sliver triangles, cap discs with compact triangles rather than fans, and use LODs so none falls below 10 pixels.
+N: *quad* (a 2 × 2 pixel block), *sliver triangle* (a long thin one), *helper pixel* (one shaded but thrown away)

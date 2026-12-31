@@ -1,0 +1,163 @@
+@world-building World building
+# World partition | world-partition
+L: the green cells and the memory bar. Only the area near the player is loaded.
+I: Cutting a large world into cells that load and unload as you move.
+W: Use it for open worlds. Small levels can load all at once.
+S: in Unreal Engine, streaming goes by distance, and data layers filter it further ([[X:https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine|Epic, World Partition]]).
+R: cells of 64 to 256 m, loaded 2 to 3 cells ahead. Slowest loading time × top speed must be less than that distance.
+P: Split the 4 × 4 km world into 128 m cells, load within 300 m, show simple versions beyond, and start loading in the direction of travel.
+N: *streaming* (loading while playing), *cell* (one piece of the map), *HLOD* (one simple model for a whole far area)
+# Floating origin | floating-origin
+L: the hull of the ship. Far from zero it breaks into steps.
+I: Moving the whole world back toward zero when the player gets far away.
+W: Use it for flying, sailing, and space games, or use double-precision numbers.
+S: Godot recommends at most 4,096 units for first-person and 8,192 for third-person games with normal precision ([[G:physics/large_world_coordinates|Large world coordinates]]).
+R: shift the world each time the camera is 1 to 4 km from zero. Include particles, trails, and physics.
+P: When the player is 2,048 m from the origin, shift all objects, particles, and physics back in one frame, and keep the true position in 64-bit.
+N: *floating point* (how computers store decimals), *precision* (the smallest step it can store), *camera-relative rendering* (drawing with the camera as zero)
+# Hydraulic erosion | hydraulic-erosion
+L: the slopes. On the right water has cut channels and sharp ridges.
+I: Simulating rain that carries soil downhill and drops it in the valleys.
+W: Use it on every mountain made from noise. Flat land needs little.
+S: droplet methods follow one drop at a time and need hundreds of thousands of them ([[X:https://cs418.cs.illinois.edu/website/text/erosion.html|University of Illinois, Erosion]]).
+R: use 100,000 or more drops for a 512 × 512 map, each running 30 to 60 steps.
+P: Erode the height map with 200,000 droplets of 50 steps, then save flow and soil maps to place rock, gravel, and grass.
+N: *height map* (a picture of heights), *thermal erosion* (loose rock sliding down), *flow map* (where the water ran), *sculpting* (shaping land by hand with brushes)
+# Procedural content generation | procedural-content-generation
+L: the houses. On the right each one stands by the road and faces it.
+I: Building parts of the world from rules instead of placing them by hand.
+W: Use it for forests, villages, and streets. Place the important spots by hand.
+R: let rules do about 80%, and hand work the 20% players remember. Always save the seed.
+P: Generate the village with rules: houses 8 m from the road and facing it, 15 m from water, none on slopes over 12 degrees, seed 5. The square is placed by hand.
+N: *seed* (a number that gives the same result again), *constraint* (a rule that must hold), *mask* (an area where rules are off)
+# Data layers | data-layers
+L: the switches. One level shows both versions.
+I: Groups of objects in one level that can be switched on or off.
+W: Use them for story changes, seasons, and day or night versions.
+S: in Unreal Engine they can be switched while playing, for quests and events ([[X:https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-data-layers-in-unreal-engine|Epic, Data Layers]]).
+R: keep 3 to 10 with clear names. Anything shared belongs in the base.
+P: Put the peaceful market and the attack in two data layers over one base level. Switch them during the cutscene, when the player can't see.
+N: *base layer* (what is always there), *game state* (what has happened so far), *variant* (another version)
+# Level instances | level-instances
+L: the chimneys. On the right one edit changed all six houses.
+I: One saved group of objects placed many times, where every copy follows the original.
+W: Use them for houses, camps, and rooms that repeat.
+S: Unreal Engine lets you place and repeat such a level across the world ([[X:https://dev.epicgames.com/documentation/en-us/unreal-engine/level-instancing-in-unreal-engine|Epic, Level Instancing]]).
+R: turn a group into an instance on its third use, and allow small changes of color and props per copy.
+P: Make the cottage a level instance with 4 roof colors and 3 prop sets, so a fix to the door reaches all 40 cottages.
+N: *prefab* (the same idea in Unity), *override* (a change in one copy only), *nested* (an instance inside another)
+# Spline tool | spline-tool
+L: the fence. The right follows the path with even spacing.
+I: Placing or bending objects along a smooth curve you can edit.
+W: Use it for fences, roads, rivers, pipes, and walls.
+R: one control point per 5 to 15 m. Place posts by real distance along the curve, not by curve steps.
+P: Build the fence on a spline: a post every 2.4 m along its length, rails bent between them, and everything set on the ground.
+N: *control point* (a point you drag), *tangent* (the direction at a point), *arc length* (real distance along a curve)
+# Road generation | road-generation
+L: the lines of equal height. The right road crosses them gently.
+I: Finding a road's route by counting steep ground as more expensive.
+W: Use it for mountain roads, paths, and trails.
+R: roads up to about 8 to 12% steep and footpaths up to 20%. Flatten the ground 2 to 3 m on each side.
+P: Route the road with a cost that rises sharply above 10% slope, allow hairpin turns, then smooth it and cut it into the terrain.
+N: *A\** (a way to find the cheapest route), *grade* (steepness in percent), *switchback* (a sharp turn on a slope)
+# Blockout | blockout
+L: the gap. The right was tested with boxes before anyone made art.
+I: A playable level made of plain boxes, to test sizes and flow.
+W: Use it at the start of every level, until it is fun without art.
+S: Godot names this prototyping as a main use of its simple solid shapes ([[G:3d/csg_tools|CSG tools]]).
+R: draw a 1 m grid on every box. Player 1.8 m, door 2.2 m, corridor at least 2 m.
+P: Block out the level with 1 m grid boxes. Test that every jump can be made with 20% to spare before adding any art.
+N: *greybox* (another name), *metrics* (fixed sizes for doors, jumps, and cover), *art pass* (replacing boxes with final models)
+# Landmark | landmark
+L: the tower. It shows the way without a map.
+I: A tall, unique object that players can see from far away and use to find their way.
+W: Use one main landmark per area, and smaller ones for villages and crossings.
+R: it should be visible from 60 to 70% of the area, at least 3 times taller than what stands around it, with its own shape.
+P: Place one lighthouse visible from most of the island, 4 times taller than the trees, and lead the first path straight toward it.
+N: *weenie* (Walt Disney's word for it), *vista* (a planned wide view), *orientation* (knowing where you are)
+# Signposting | signposting
+L: the pale edges. On the right the way up is easy to find.
+I: Hints built into the world that show where to go and what can be used.
+W: Use it for climbing, exits, and tools. Keep one sign for one meaning.
+R: use one color or shape for one action through the whole game, with light and wear before paint.
+P: Mark climbable ledges with pale, worn edges and scratches, the same in the whole game. Put a torch at each correct turn.
+N: *affordance* (when a thing's look shows its use), *breadcrumbs* (a trail of small rewards), *leading lines* (lines that guide the eye)
+# Environmental storytelling | environmental-storytelling
+L: the camp. On the right you can work out what happened.
+I: Telling a story through things left in a place, not through text.
+W: Use it for past events. Players enjoy putting it together themselves.
+S: a well-known GDC 2010 talk says it works because players join the clues themselves ([[X:https://www.gdcvault.com/play/1012647|Smith and Worch, What Happened Here?]]).
+R: use 3 to 5 clues that show who, what, and in which direction. One clue should surprise.
+P: Show that a bear drove the campers away: torn tent, claw marks at 2 m height, a dropped lantern still lit, and tracks leading into the forest. No text.
+N: *vignette* (one small told scene), *prop* (an object placed for meaning), *implied narrative* (a story you conclude)
+# Set dressing | set-dressing
+L: the workshop. The right has tools, soot, coal, and scraps.
+I: Adding the small objects and marks that make a place look used.
+W: Use it after the layout is fixed. Put the most where players stop.
+R: ask who works here, what they did last, and what gets dirty. 60% large shapes, 30% medium, 10% small.
+P: Dress the forge as if the smith left a minute ago: a hot blade on the anvil, soot above the fire, coal on the floor, tools hung by size.
+N: *hero prop* (the one important object), *wear* (marks of use), *clutter* (small loose things)
+# Prop clustering | prop-clustering
+L: the crates. The right has groups of different sizes and free floor.
+I: Placing objects in uneven groups of large, medium, and small, with empty space between.
+W: Use it for crates, rocks, plants, and furniture.
+R: groups of 3 to 7, touching or overlapping, with at least one group's width of empty floor between them.
+P: Group the harbor props: one big crate, two medium, and three small per cluster, turned 5 to 20 degrees, with clear floor for walking.
+N: *negative space* (empty area), *rule of odds* (groups of 3 or 5 look natural), *visual rest* (a calm area for the eye)
+# Value hierarchy | value-hierarchy
+L: squint at both. Only the right still shows the knight.
+I: Keeping light and dark apart, so the most important thing stands out first.
+W: Check it on every main view by turning the picture gray.
+R: use three groups: background, middle, and subject, each at least 20 to 25% apart in brightness.
+P: Keep three value groups: sky at 85%, castle at 60%, hero at 15%. Check the view in gray at thumbnail size.
+N: *value* (how light or dark), *contrast* (the size of the difference), *squint test* (half closing your eyes to check)
+# Silhouette readability | silhouette-readability
+L: the four black shapes. On the right each has its own outline.
+I: Making characters recognizable by outline alone.
+W: Use it for enemies, classes, and items seen from far away or in motion.
+R: test at 32 to 64 px high in black. Change overall shape and pose before details.
+P: Give the archer, brute, mage, and wolf outlines you can tell apart in black at 48 px: thin and tall, wide and low, cone, and four legs.
+N: *shape language* (round is friendly, pointed is dangerous), *profile* (the side view), *read* (how fast you understand it)
+# Scale reference | scale-reference
+L: the small door and the traveler. They make the gate huge.
+I: Something of known size placed beside a large object, so its size can be felt.
+W: Use it for big buildings, monsters, and views.
+R: use at least two: a person, a door, steps, birds, or trees. Add haze for real distance.
+P: Show the gate is 60 m high: a 2 m door at its foot, a traveler on the path, small windows, birds near the top, and light haze.
+N: *human scale* (sizes that fit people), *aerial perspective* (far things turn pale), *texel density* (how fine textures are per meter)
+# Color script | color-script
+L: the row of chapters. On the right you can feel the story without words.
+I: A row of small pictures that plans the main colors of each part of a story.
+W: Make it before the final art and lighting, for the whole game.
+R: 1 main color, 1 second color, and 1 accent per chapter. Save the strongest contrast for the climax.
+P: Plan five chapters: home gold, forest green, loss blue-gray, fire red and black, return pink and violet. The red appears only once.
+N: *palette* (a chosen set of colors), *mood* (the feeling of a scene), *accent* (a small strong color)
+# Sightline | sightline
+L: the colored wedge. On the right nothing stands in it.
+I: What the player can see from a certain spot, and what blocks it.
+W: Check it at doors, corners, and points where players arrive.
+R: the next goal should be visible within 1 or 2 seconds of entering. In shooting games, few lines should be longer than about 50 m.
+P: From the corner, keep a clear view of the lit gate. Move the wagon to the side and leave the fountain out of the line.
+N: *framing* (using shapes around a goal), *cover* (things to hide behind), *reveal* (the moment something comes into view)
+# Navigation mesh | navigation-mesh
+L: the pale green floor. It stops short of the tables, and the path stays on it.
+I: A simple map of flat shapes that marks where characters can walk.
+W: Use it for walking enemies and companions. Flying ones need another method.
+S: Godot shrinks the mesh by the character's radius, so it has room ([[G:navigation/navigation_using_navigationmeshes|Navigation meshes]]).
+R: radius 0.4 to 0.5 m, step height 0.3 to 0.4 m, and slope up to 45°. Rebuild only the parts that change.
+P: Bake a navmesh for a 0.45 m radius and 45 degree slopes. Doors are links, and mud costs 3 times more than road.
+N: *pathfinding* (finding a route), *agent* (a character that walks), *link* (a jump or ladder between two areas)
+# Lock and key | lock-and-key
+L: the order. The right shows the door before the key.
+I: Showing something closed first and giving the way to open it later.
+W: Use it in dungeons and adventures. A new skill can be the key.
+R: show the lock at least one room earlier, and keep 1 to 3 open locks in the player's mind.
+P: Show the red door in the first hall. The key lies behind two rooms, and a shortcut leads back to the door within 20 seconds.
+N: *gating* (stopping players until they have something), *backtracking* (going back), *shortcut* (a quick way that opens later)
+# Intensity curve | intensity-curve
+L: the peaks and the rests. On the right each peak is higher than the last.
+I: A plan of how tense each minute should be.
+W: Use it for missions, chapters, and whole games.
+R: follow 2 to 4 minutes of tension with 0.5 to 1.5 minutes of calm. The first peak comes early, the highest near 85 to 90%.
+P: Plan a 20 minute mission: small fight at 5, chase at 10, camp at 14, boss at 17 to 18, and a calm last minute.
+N: *beat* (one event), *breather* (a quiet part), *climax* (the highest point)

@@ -130,7 +130,7 @@ def _(g):
     if not g: return view(c*.11, 1., .0)
     e = r['emit']; b = c-e; b = mix(lum(b), b, .35)*np.array([.42, .66, 1.12])*.42; D = np.minimum(dist(r), 900); a = 1-np.exp(-D/330); b = b*(1-a)+a*np.array([.018, .035, .075]); q = np.random.default_rng(2); st = np.zeros((H, W, 3)); X, Y = q.integers(0, W, 700), q.integers(0, 260, 700); st[Y, X] = (.05*(q.random(700)+.001)**-.8)[:, None]*np.array([.8, .9, 1.]); d = np.hypot(x-560, y-62); mo = smooth(25, 23, d)*(.8+.3*noise(H, W, 14, 3, 3)); sky_ = np.array([.014, .028, .062])+blur(np.minimum(st, 2), .6)*.8+mo[..., None]*np.array([1.5, 1.6, 1.7])+np.exp(-d/70)[..., None]*np.array([.03, .05, .09]); return view(np.where(sk, sky_, b+e*1.1), 1.5, .12)
 def blade(x, y, h, b): return f'<path d="M{x-1.6:.1f} {y}Q{x+b*.3:.1f} {y-h*.6:.1f} {x+b:.1f} {y-h*(1-abs(b)/h*.25):.1f}Q{x+b*.35+1.5:.1f} {y-h*.55:.1f} {x+1.8:.1f} {y}z"/>'
-@anim('wind-system', 'A farm on a windy day', 'Every element moves on its own: no wind is felt', 'One wind: gust, flag, smoke, and grass agree', dur=4, fps=15)
+@anim('wind-system', 'A farm on a windy day', 'Every element moves on its own: no wind is felt', 'One wind: gust, flag, smoke, and grass agree', dur=4, fps=10, colors=64)
 def _(g, t):
     T = 4.; w = 2*np.pi/T; gust = lambda x: .55+.45*np.sin(w*t*1-(x/476)*3.0) if g else 0; r = np.random.default_rng(3)
     o = '<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#7fa6c9"/><stop offset="1" stop-color="#e3dccb"/></linearGradient></defs><rect width="476" height="300" fill="url(#s)"/><path d="M0 210q110-46 230-12t246-20v122H0z" fill="#9aa86a"/>'

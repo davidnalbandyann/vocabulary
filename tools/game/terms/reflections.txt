@@ -1,0 +1,65 @@
+@reflections Reflections
+# Screen-space reflections (SSR) | screen-space-reflections
+L: the bottom of the frame. On the right, the sign and windows appear in the wet stones.
+I: Reflections made by reusing the picture already on screen.
+W: Use it for wet streets and polished floors. Pair it with something else for objects outside the frame.
+S: Unity falls back to reflection probes and then the sky where screen data is missing ([[U:reference-screen-space-reflection|Screen Space Reflection]]).
+R: fade it out over the last 10% of the screen edge.
+P: Add screen-space reflections to the wet cobbles, strongest in the puddles, fading at the screen edges and falling back to a reflection probe.
+N: *Hi-Z tracing* (skipping empty space with smaller depth images), *ray hit* (where the reflection is found), *edge fade* (hiding the missing data)
+# Hybrid reflections | hybrid-reflections
+L: the puddles in the center. The signs hang above the frame, so the screen has no picture of them.
+I: Using screen-space reflections where they work and ray tracing where they fail.
+W: Use it for puddles, mirrors, and glass when the reflected object is often off screen.
+S: Unity calls this Mixed tracing: ray march the screen first, then trace rays for what's missing ([[U:Ray-Traced-Reflections|Ray-traced reflections]]).
+R: expect SSR to miss most often on floors viewed from above and on anything facing the camera.
+P: Use hybrid reflections in the alley: screen-space first, hardware ray tracing on a miss, so neon signs above the frame still show in the puddles.
+N: *miss* (a ray that found nothing), *fallback chain* (the order of backup sources), *ray budget* (how many rays you can afford)
+# Reflection probe | reflection-probe
+L: the big chrome globe. On the left it shows bright sky inside a closed room.
+I: A 360° picture taken at one spot in the level, used as the reflection for nearby shiny things.
+W: Place one in every room and at every clear change of light.
+S: a probe that updates once costs far less than one that always updates ([[G:3d/global_illumination/introduction_to_global_illumination|Introduction to global illumination]]).
+R: place it at eye height in the middle of the room, away from walls.
+P: Place a reflection probe at the center of the tavern, 1.6 m high, sized to the walls, so mugs and chrome show warm timber and candle light, not sky.
+N: *cubemap* (a 360° picture stored as six squares), *influence volume* (the area a probe affects), *reflection capture* (Unreal's name)
+# Parallax-corrected cubemap | parallax-corrected-cubemap
+L: the reflections of the side paintings in the floor. They should sit right below the real ones.
+I: Bending a room's 360° reflection to fit the shape of the room, so reflections land in the right place.
+W: Use it in box-shaped rooms and corridors with shiny floors.
+S: Unity does this with a Proxy Volume: the shape that the reflection is projected onto ([[U:Reflection-Proxy-Volume|Reflection Proxy Volume]]).
+R: fit the box to the walls within about 10 cm. In odd-shaped rooms, use several boxes.
+P: Turn on box projection for the gallery probe and fit it to the walls, floor, and ceiling, so each painting's reflection sits directly under it.
+N: *box projection* (Unity's and Godot's name), *proxy volume* (the simple room shape), *infinite cubemap* (one treated as endlessly far away)
+# Planar reflection | planar-reflection
+L: the floor near the doorway wall. On the right you can count the paintings in it.
+I: Drawing the scene a second time from a mirrored camera, for one flat surface.
+W: Use it for a key mirror, a calm lake, or a polished stage. Use it once per view, not everywhere.
+S: Unity provides Planar Reflection Probes for this ([[U:Planar-Reflection-Probe|Planar Reflection Probe]]).
+R: render it at half resolution, and leave out small props.
+P: Give the gallery floor one planar reflection at half resolution, so the paintings show upside down, sharp, and correctly aligned.
+N: *oblique clipping* (cutting away what's below the mirror), *render target* (the texture drawn into), *second pass* (drawing the scene again)
+# Glossy reflections | glossy-reflections
+L: the paintings' reflections. On the right they are clear near the wall and dissolve toward you.
+I: Reflections that get blurrier with surface roughness and with distance from the object.
+W: Use them for waxed wood, stone, and brushed metal. Perfect mirrors are rare in real floors.
+R: use a roughness of 0 to 0.05 for still water, 0.1 to 0.3 for a polished floor, and 0.4 or more for satin.
+S: Filament stores ever blurrier copies of a reflection, one per roughness level ([[F|Image based lights section]]).
+P: Set the gallery floor roughness to 0.22 so reflections stretch vertically and soften with distance from the wall. It must read as waxed stone, not water.
+N: *contact hardening* (sharp where things touch), *roughness* (how scattered the reflection is), *stochastic SSR* (screen reflections with random rays)
+# Fresnel | fresnel
+L: the middle of the ball against its edge. Plastic mirrors the valley only near the outline.
+I: The rule that surfaces reflect more when you look along them than when you look straight at them.
+W: Keep it on for every realistic material. Water, floors, glass, and car paint depend on it.
+S: common non-metals reflect about 4% head on ([[F|Reflectance section]]). All materials approach 100% at a grazing angle.
+R: if a dark floor looks like plastic, the head-on reflection is too strong.
+P: Use physically correct Fresnel on the billiard ball: about 4% reflection where it faces the camera, rising smoothly to a near mirror at the outline.
+N: *F0* (reflection when seen head on), *grazing angle* (looking along the surface), *Schlick* (the common shortcut formula)
+# Specular anti-aliasing | specular-anti-aliasing
+L: the zoomed square. Those lone bright dots would flicker in every frame.
+I: Softening shiny highlights on tiny bumps so they don't sparkle.
+W: Use it when wet rock, hammered metal, or distant armor glitters as the camera moves.
+S: Unity's Geometric Specular AA lowers smoothness where a surface curves sharply, to remove these artifacts ([[U:Geometric-Specular-Anti-Aliasing|Geometric Specular Anti-aliasing]]).
+R: when normal-map detail gets smaller than a pixel, turn it into extra roughness.
+P: Apply specular anti-aliasing to the hammered shield: raise roughness where bumps shrink below one pixel, so it shimmers softly and never sparkles.
+N: *Toksvig* (a method that turns bumps into roughness), *firefly* (a stray bright pixel), *LEAN mapping* (filtering bumps properly)

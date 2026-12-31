@@ -22,17 +22,32 @@ def pano_env(auto):
     return f
 @still('importance-sampling', 'A still life lit by a sky photo with a tiny bright sun', 'Random directions: most rays miss the sun', 'Importance sampling: more rays go to the sun')
 def _(g): return agx((shot('is1', lambda: LG.still_life(pano_env(True)), spp=16, denoise=False, clamp=0) if g else shot('is0', lambda: LG.still_life(pano_env(False)), spp=16, denoise=False, clamp=0))['rgb']*.8)
-@still('multiple-importance-sampling', 'Four steel plates under four lights of different size', 'One strategy: big lights turn noisy on steel', 'MIS: two strategies combined, clean everywhere')
+@still('multiple-importance-sampling', 'Four steel plates under four lights of different size', 'Light sampling only: big lights turn to noise', 'MIS, same ray count: clean on every plate')
 def _(g):
-    def b():
-        reset('#0a0c12', .2); box((0, 2.2, 1), (6, .1, 5), mat('#4a4d55', .9), bevel=0)
-        for i, (x, s, c) in enumerate(((-1.35, .04, '#ff7a5a'), (-.5, .13, '#ffd27a'), (.4, .26, '#8fe0b0'), (1.45, .42, '#7ab0ff'))): o = ball((x, 1.0, 2.1), s, glow(c, 9/(s*s)/3))
-        L_, E_ = Vector((0, 1.0, 2.1)), Vector((0, -4.6, 2.2))
-        for i, ro in enumerate((.05, .12, .22, .36)):
-            c = Vector((0, .35-i*.62, .98-i*.26)); n = ((L_-c).normalized()+(E_-c).normalized()).normalized(); o = box(c, (3.9, .56, .03), mat('#c8ccd2', ro, 1.)); o.rotation_euler = (math.atan2(-n.y, n.z), 0, 0)
-        cam((0, -4.6, 2.2), (0, .2, 1.05), 40)
-    def nee(s): s.cycles.direct_light_sampling_type = 'NEXT_EVENT_ESTIMATION'
-    o = agx((shot('mis1b', b, spp=16, denoise=False, clamp=0) if g else shot('mis0b', b, spp=16, denoise=False, clamp=0, setup=nee))['rgb']*1.1); return inset(o, (222, 262, 110, 48), (12, 12), 2.1)
+    """Veach's plate test, traced here in numpy: GGX steel, sphere lights, 8 rays per light and pixel."""
+    R = np.random.default_rng(4); nrm = lambda v: v/np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9); dot = lambda a, b: (a*b).sum(-1)
+    eye = np.array([0, -4.6, 2.2]); f = nrm(np.array([0, .2, 1.15])-eye); rt = nrm(np.cross(f, [0, 0, 1])); up = np.cross(rt, f); x, y = grid(); t = .47
+    d = nrm(f+rt*((x-W/2)/(W/2)*t)[..., None]-up*((y-H/2)/(W/2)*t)[..., None])
+    LS = [((-1.35, 1, 2.1), .035, (1, .42, .28)), ((-.5, 1, 2.1), .11, (1, .78, .4)), ((.4, 1, 2.1), .24, (.5, .95, .66)), ((1.4, 1, 2.1), .42, (.45, .68, 1))]; LS = [(np.array(c), r, np.array(k)) for c, r, k in LS]
+    out = np.zeros((H, W, 3))+np.array([.006, .008, .014]); zb = np.full((H, W), 1e9)
+    for c, r, k in LS:
+        oc = eye-c; B = dot(d, oc); disc = B*B-(oc@oc-r*r); out[disc > 0] = k*3
+    lc = np.array([0, 1, 2.1])
+    for i, al in enumerate((.02, .06, .14, .28)):
+        c = np.array([0, .35-i*.62, .98-i*.26]); n = nrm(nrm(lc-c)+nrm(eye-c)); T = np.array([1., 0, 0]); Bt = np.cross(n, T); q = dot(d, n); tt = ((c-eye)@n)/q; P = eye+d*tt[..., None]; h = (abs(dot(P-c, T)) < 1.95) & (abs(dot(P-c, Bt)) < .27) & (tt > 0) & (tt < zb)
+        p = P[h]; v = -d[h]; zb[h] = tt[h]; acc = np.zeros_like(p); nv = dot(v, n)
+        def D(nh): return al**2/(np.pi*(nh*nh*(al**2-1)+1)**2)
+        def fr(l):
+            hh = nrm(l+v); nl = dot(l, n); G1 = lambda z: 2*z/(z+np.sqrt(al**2+(1-al**2)*z*z)); return np.where(nl > 0, D(dot(hh, n))*G1(np.clip(nl, 1e-4, 1))*G1(nv)/(4*nv), 0), D(dot(hh, n))*dot(hh, n)/(4*np.maximum(dot(hh, v), 1e-4))
+        for lp, r, k in LS:
+            w = lp-p; dd = np.linalg.norm(w, axis=-1); w = w/dd[:, None]; cm = np.sqrt(1-(r/dd)**2); pl = 1/(2*np.pi*(1-cm)); a = nrm(np.cross(w, [0, 0, 1.])); b = np.cross(w, a); E = k*.05/r**2; N = 4 if g else 8
+            for _ in range(N):
+                u, ph = R.random(len(p)), R.random(len(p))*2*np.pi; ct = 1-u*(1-cm); st = np.sqrt(np.maximum(1-ct*ct, 0)); l = a*(st*np.cos(ph))[:, None]+b*(st*np.sin(ph))[:, None]+w*ct[:, None]; F, pb = fr(l); acc += (F/pl*(pl/(pl+pb) if g else 1)/N)[:, None]*E
+            if g:
+                for _ in range(N):
+                    u, ph = R.random(len(p)), R.random(len(p))*2*np.pi; ct = np.sqrt((1-u)/(1+(al**2-1)*u)); st = np.sqrt(np.maximum(1-ct*ct, 0)); hh = T*(st*np.cos(ph))[:, None]+Bt*(st*np.sin(ph))[:, None]+n*ct[:, None]; l = 2*dot(v, hh)[:, None]*hh-v; hit = dot(l, w) > cm; F, pb = fr(l); acc += np.where(hit, F/np.maximum(pb, 1e-6)*pb/(pl+pb)/N, 0)[:, None]*E
+        out[h] = acc*1.4+np.array([.012, .014, .018])
+    return inset(np.clip(agx(np.minimum(out, 30)), 0, 1), (300, 158, 112, 50), (12, 12), 2.1)
 def blue_noise(n=128, seed=0):
     f = f'{CACHE}/bn{n}.npy'
     if os.path.exists(f): return np.load(f)

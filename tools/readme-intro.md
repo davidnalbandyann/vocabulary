@@ -15,6 +15,8 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 {{INDEX}}
 ## Rebuilding the images
 
+Design and motion design use Node. Game dev uses Python, with Blender for the 3D scenes (see below).
+
 Still pairs are HTML files and motion pairs are [Remotion](https://www.remotion.dev) scenes. Both draw one piece of content twice, so the term is the only thing that can differ.
 
 ```bash
@@ -30,3 +32,13 @@ npm run render:motion -- easing
 ```
 
 You need Chrome and `ffmpeg`. Set `BROWSER_PATH` if Chrome isn't found. Remotion is free for individuals and small teams; check its license before using it at a larger company.
+
+Game dev pictures are made with real algorithms in Python, and with 3D scenes rendered in Blender. The first run takes a while because it renders every scene.
+
+```bash
+uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r tools/game/requirements.txt
+```
+
+```bash
+.venv/bin/python tools/render-game.py hit-stop
+```

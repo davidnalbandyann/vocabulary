@@ -395,7 +395,7 @@ Set the sun 9 degrees above the horizon, raking across the valley from the left,
 Light the cargo bay with three 3.4 m tube area lights. Their reflections should appear as long, slightly broken streaks on the worn concrete, matching the visible tubes.
 ```
 
-**Neighboring words:** *rect light* (a rectangular area light), *softbox* (a studio light behind cloth), *LTC* (fast math for area light highlights)
+**Neighboring words:** *rect light* (a rectangular area light), *softbox* (a studio light behind cloth), *LTC* (fast math for area light highlights), *point light* (shines in all directions from one spot), *spot light* (shines in a cone)
 
 <sub>[Example source](examples/lighting.py)</sub>
 
@@ -587,7 +587,7 @@ Key from hard right. On the left, add a large soft bounce at one quarter of the 
 **Typical value:**
 
 - **Rule of thumb:** put one portal on each opening, sized to fit it, facing the room.
-- **Sourced:** portals help sample the light from outside and cut noise a lot in interiors. They don't help in open outdoor scenes ([Blender manual, Light settings](https://docs.blender.org/manual/en/4.3/render/cycles/light_settings.html)).
+- **Sourced:** portals help sample the light from outside and cut noise a lot in interiors. They don't help in open outdoor scenes ([Blender manual, Light settings](https://docs.blender.org/manual/en/4.5/render/cycles/light_settings.html)).
 
 **Prompt phrase:**
 

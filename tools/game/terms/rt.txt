@@ -1,0 +1,97 @@
+@ray-tracing Ray tracing
+# Path tracing | path-tracing
+L: the ceiling and the floor between the paintings. All light there has bounced.
+I: Following many random light paths through a scene, so shadows, bounces, and reflections all come from one method.
+W: Use it for final images, photo modes, and as a reference to check faster methods against. Real-time use needs a strong graphics card.
+S: Unity's docs note that noise fades as more paths are averaged ([[U:path-tracing-understand|Understand path tracing]]).
+R: use 1 to 4 paths per pixel for real time with a denoiser, and 256 to 4,096 for a still.
+P: Render the gallery with full path tracing at 1,024 samples per pixel and 8 bounces, then use it as the reference image for tuning the real-time version.
+N: *bounce* (one step of a path), *unbiased* (converges to the true result), *ground truth* (the reference image)
+# Denoising | denoising
+L: the wall and table. Both images come from the same six rays per pixel.
+I: Rebuilding a clean picture from a grainy one, using clues such as surface direction and color.
+W: Use it with any ray-traced effect in real time.
+S: Unity pairs its ray-traced shadows with a filter that works across space and time ([[U:Ray-Traced-Shadows|Ray-traced shadows]]).
+R: denoise lighting separately from texture, so the filter doesn't smear texture detail.
+P: Denoise the lantern light at 6 samples per pixel, guided by normals, depth, and base color. Keep wood grain and bottle edges sharp.
+N: *SVGF* (a well-known filter over space and time), *NRD* (NVIDIA's denoiser library), *guide buffer* (extra image that steers the filter)
+# Temporal accumulation | temporal-accumulation
+L: the grain over two seconds. The scene doesn't move, so every new frame should help.
+I: Averaging the current frame with earlier ones to remove noise.
+W: Use it for ray-traced light, soft shadows, and AO. Reset it where the view changes suddenly.
+R: keep 16 to 32 frames of history. More is cleaner, but light changes arrive later.
+S: Unity can also accumulate full frames for very clean stills and video ([[U:Accumulation|Multiframe rendering and accumulation]]).
+P: Accumulate up to 32 frames of lighting. Reuse history by motion, and drop it wherever depth or surface direction no longer match.
+N: *history buffer* (the stored past), *ghosting* (old image trailing behind), *history rejection* (throwing away bad past data)
+# Importance sampling | importance-sampling
+L: the tabletop. Both images use 16 rays per pixel.
+I: Sending more rays where the light is likely to come from.
+W: Use it everywhere rays are random, above all with a bright sun in a sky picture.
+R: ask where most light comes from: bright lights, or the shiny direction. Aim there first.
+S: Blender's world settings call this Multiple Importance for the sky ([[X:https://docs.blender.org/manual/en/4.1/render/cycles/world_settings.html|Blender manual, World Settings]]).
+P: Importance sample the HDRI by brightness so the small sun gets most of the rays. The table must be free of grain at 16 samples per pixel.
+N: *probability density* (how likely each direction is), *variance* (the math word for noise), *cosine sampling* (favoring rays straight out from a surface)
+# Multiple importance sampling (MIS) | multiple-importance-sampling
+L: the large blue light on the top, shiniest plate. Both sides use the same number of rays.
+I: Combining two ways of choosing rays and trusting whichever suits each spot better.
+W: Use it when a scene mixes sharp and rough materials with small and large lights.
+S: it comes from Eric Veach and Leonidas Guibas in 1995. This is our own version of their plate test ([[X:https://graphics.stanford.edu/papers/combine/|Stanford, Optimally Combining Sampling Techniques]]).
+R: combine light sampling with material sampling. Those two cover most scenes.
+P: Use multiple importance sampling between light and material sampling, so both the tiny lamp on the rough plate and the big lamp on the mirror plate come out clean.
+N: *next event estimation* (aiming a ray at a light each bounce), *balance heuristic* (the rule for weighting), *light sampling* (choosing points on lights)
+# Blue noise sampling | blue-noise-sampling
+L: the zoomed square of the soft shadow. Same number of rays, different scatter.
+I: Spreading random samples evenly so the leftover grain is fine and regular.
+W: Use it for soft shadows, fog, AO, and dithering at very low ray counts.
+R: a 128 × 128 repeating blue noise texture is enough. Shift it each frame.
+S: NVIDIA publishes ready-made versions that are also even over time ([[X:https://developer.nvidia.com/blog/rendering-in-real-time-with-spatiotemporal-blue-noise-textures-part-1/|NVIDIA, Spatiotemporal Blue Noise]]).
+P: Drive the soft shadow rays with a tiled 128 px blue noise texture, offset every frame, so 1 ray per pixel looks like fine film grain, not blotches.
+N: *white noise* (fully random), *low-discrepancy sequence* (evenly spread numbers), *dithering* (hiding steps with a pattern)
+# Firefly clamping | firefly-clamping
+L: the lone white dots on the wood and glass.
+I: Limiting how bright a single random ray can be, so it can't leave a white dot.
+W: Use it with glass, chrome, and small bright lamps. Raise the limit if the picture gets dull.
+S: Unity's path tracer has a Maximum Intensity for this and warns that it can darken the image ([[U:reference-path-tracing|Path tracing reference]]).
+R: clamp only bounced light, and start at about 10 times the brightness of white.
+P: Clamp indirect samples to remove the fireflies around the decanter, but leave direct highlights alone so the glass still sparkles.
+N: *outlier* (a sample far from the rest), *caustics* (focused light, a common cause), *energy loss* (light removed by the clamp)
+# Ray offset | ray-offset
+L: the speckled bands on the planets. The rays are hitting the surface they started from.
+I: Starting a ray a tiny distance above the surface, so rounding errors don't make it hit itself.
+W: Use it for every secondary ray, and scale it in large worlds.
+R: scale the offset with distance from the world origin. A fixed 1 mm works near it and fails far away.
+S: this example uses 32-bit numbers 6,000 units from the origin, where the smallest step is about 0.0005 units.
+P: Fix the ray-tracing acne on distant planets: offset ray origins along the surface normal, scaled to floating-point precision, and render relative to the camera.
+N: *self-intersection* (a ray hitting its own surface), *epsilon* (a tiny safety value), *camera-relative rendering* (keeping numbers small)
+# BVH | bvh
+L: the number of tests. Dashed boxes were rejected, along with everything inside them.
+I: Bounding volume hierarchy: nested boxes that let a ray skip most of a scene.
+W: Everything ray-traced uses one. It matters to you when objects are huge, overlapping, or stretched, because their boxes waste time.
+R: tests grow roughly with the logarithm of the triangle count, so ten times the triangles is not ten times the cost.
+S: graphics hardware builds and walks these trees through the DirectX and Vulkan ray-tracing interfaces ([[X:https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html|Microsoft, DirectX Raytracing spec]]).
+P: Speed up the ray tracing: split long diagonal meshes, avoid large overlapping objects, and leave small debris out of the BVH.
+N: *traversal* (walking the tree), *bounding box* (the simple box around a shape), *SAH* (a rule for building good trees)
+# TLAS and BLAS | tlas-and-blas
+L: the highlighted lines. The good version builds the barrel once and moves only its placement.
+I: The two levels of a ray-tracing tree: one tree per mesh (BLAS) and one tree of placed objects (TLAS).
+W: Think in these terms when many copies move. Rigid objects need only a new placement.
+S: the spec calls them bottom-level and top-level acceleration structures ([[X:https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html|Microsoft, DirectX Raytracing spec]]).
+R: rebuild the top level every frame. Refit a mesh tree only when the mesh bends, and rebuild it now and then.
+P: Build one BLAS for the barrel mesh and place 500 instances in the TLAS. Per frame, update only the instance transforms.
+N: *instance* (a placed copy), *refit* (updating boxes without rebuilding), *compaction* (shrinking a tree in memory)
+# Ray query (inline ray tracing) | ray-query
+L: the flags. The good version ends at the first thing in the way.
+I: Tracing a ray directly inside a normal shader, with no separate hit programs.
+W: Use it for yes-or-no questions such as shadows and AO. Use the full pipeline when hits need many different materials.
+S: DirectX adds this with RayQuery and TraceRayInline in shader model 6.5 ([[X:https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html|Microsoft, DirectX Raytracing spec]]).
+R: for shadow rays, always set the accept-first-hit flag.
+P: Write the sun shadow as an inline ray query with ACCEPT_FIRST_HIT_AND_END_SEARCH and CULL_NON_OPAQUE. Return 1 if nothing was hit.
+N: *any-hit shader* (runs on possible hits, such as leaves), *closest-hit shader* (runs on the nearest hit), *payload* (data carried by a ray)
+# Ray-traced refraction | ray-traced-refraction
+L: the red stripes inside the glass. Real glass bends them and turns them around.
+I: Glass or water that truly bends the view behind it.
+W: Use it for bottles, lenses, crystals, and close water. For flat windows, plain transparency is fine.
+S: how much light bends depends on the index of refraction ([[U:understand-refraction|Refraction]]).
+R: use 1.33 for water, 1.5 for glass, and 2.4 for diamond.
+P: Ray trace the decanter as solid glass, index of refraction 1.5, at least 8 bounces, so the striped cloth appears bent and flipped through it.
+N: *index of refraction* (how strongly a material bends light), *total internal reflection* (light trapped inside), *alpha blending* (simple see-through mixing)

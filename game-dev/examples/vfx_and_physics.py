@@ -2,8 +2,6 @@ from flat import *
 import functools
 from animation_and_characters import verlet
 NIGHT = f'<defs>{lg("nt", "#101626", "#2a2f45")}</defs><rect width="476" height="360" fill="url(#nt)"/>'
-def field2(n, xs, ys, rs, al, cols):
-    """Draws soft round sprites in order. Returns premultiplied color and alpha."""
 def puff(n=96, seed=1, det=5):
     y, x = np.mgrid[-1:1:n*1j, -1:1:n*1j]; r = np.hypot(x, y); q = noise(n, n, n/4, seed, det); return np.clip(smooth(1.0, .15, r+(q-.5)*1.1)*1.0, 0, 1).astype(np.float32), (np.clip(.62-.42*y-.2*x+(q-.5)*1.3, .05, 1.2)).astype(np.float32)
 def stamp(im, sp, x, y, s, rot=0, col=(1, 1, 1), a=1., shade=None, add=False):

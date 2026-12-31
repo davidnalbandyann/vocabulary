@@ -114,7 +114,7 @@ Decimate the boulder to about 1% with quadric error, preserving hard ridges and 
 **Typical value:**
 
 - **Rule of thumb:** use 2 to 5 mm on tools and furniture, and 1 to 3 cm on stone and large machines. Go wider if the object is seen from far away.
-- **Sourced:** for things you can't bevel, Unreal can round edges in the material instead ([Epic, Utility material expressions](https://dev.epicgames.com/documentation/en-us/unreal-engine/utility-material-expressions-in-unreal-engine)).
+- **Sourced:** Blender's Cycles renderer can round edges in the shading alone, without changing the model. You can bake that into a normal map ([Blender, Bevel node](https://docs.blender.org/manual/en/4.0/render/shader_nodes/input/bevel.html)).
 
 **Prompt phrase:**
 
@@ -397,7 +397,7 @@ Cull by size: cups and pebbles at 20 m, crates at 60 m, carts at 120 m, with a d
 Draw the 5,000 pines with GPU instancing: one mesh, one material, per-instance transform and tint, in 64 m chunks.
 ```
 
-**Neighboring words:** *batching* (joining draws), *instance buffer* (the list of placements), *per-instance data* (color or size for each copy)
+**Neighboring words:** *batching* (joining draws), *instance buffer* (the list of placements), *per-instance data* (color or size for each copy), *hierarchical instanced mesh* (copies grouped so far or hidden groups can be skipped)
 
 <sub>[Example source](examples/geometry_and_detail.py)</sub>
 

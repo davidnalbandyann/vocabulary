@@ -1,0 +1,181 @@
+@post-processing-and-camera Post-processing and camera
+# HDR rendering | hdr-rendering
+L: the bright parts. The left burns out to flat white, the right keeps its detail.
+I: Calculating light with values far above 1, and fitting them to the screen only at the end.
+W: Use it for any scene with sun, lamps, or fire. Bloom and exposure need it.
+S: Godot describes how it calculates and outputs HDR ([[G:3d/high_dynamic_range|High dynamic range]]).
+R: use 16-bit float textures, or the smaller R11G11B10 format on phones.
+P: Render to 16-bit float HDR buffers. Keep lamps and sky above 1.0 and compress only in the final tone mapping step.
+N: *clipping* (values cut off at white), *dynamic range* (the span from darkest to brightest), *scene-referred* (values that describe light, not the screen)
+# Tone mapping | tone-mapping
+L: the lamps and the wall around them. On the right the bright areas keep their color.
+I: Squeezing a wide range of light into what a screen can show.
+W: Use it on every HDR scene. Leave the interface out, so its colors stay exact.
+S: Unity offers a neutral curve, ACES, and custom curves ([[U:Post-Processing-Tonemapping|Tonemapping]]).
+R: middle gray of 0.18 should land near the middle of the screen's range.
+P: Tone map with a neutral filmic curve. Keep 0.18 gray at the middle, roll off highlights gently, and apply it before the interface.
+N: *rolloff* (how softly bright areas fade to white), *middle gray* (18% gray), *Reinhard* (a simple early curve)
+# Filmic curve | filmic-curve
+L: the graph and the picture. The S shape deepens the shadows and softens the highlights.
+I: A tone curve shaped like an S, with a soft toe in the shadows and a soft shoulder in the highlights.
+W: Use it for a cinematic look. For cartoons, or art that must match exact colors, use a neutral curve.
+S: Unity's custom curve has toe and shoulder controls ([[U:Post-Processing-Tonemapping|Tonemapping]]).
+R: start with a small toe, about 0.2 of the range, and a long shoulder.
+P: Use a filmic curve with a short toe, a straight middle, and a long shoulder, so faces keep contrast and the sky doesn't burn out.
+N: *toe* (the dark end of the curve), *shoulder* (the bright end), *contrast* (how steep the middle is)
+# AgX | agx
+L: the strongest colors. On the left they turn to flat neon. On the right they fade toward white.
+I: A tone mapping method that makes very bright colors pale, as on film.
+W: Use it for neon, fire, and colored lamps. It looks soft, so add a little contrast after it.
+S: Godot lists AgX among its tone mapping choices ([[G:3d/environment_and_post_processing|Environment and post-processing]]).
+R: add about 10 to 20% contrast and saturation after AgX if it feels flat.
+P: Tone map with AgX, then add 15% contrast, so the red and blue neon signs fade toward white instead of turning into flat color.
+N: *hue shift* (a color changing as it gets brighter), *gamut* (the colors a screen can show), *desaturation* (colors losing strength)
+# Auto-exposure | auto-exposure
+L: the picture while walking from the dark gate into the sun.
+I: A camera that brightens or darkens by itself, like an eye getting used to the light.
+W: Use it when players move between inside and outside. Limit it, or dark places stop feeling dark.
+S: Unity can measure with a histogram and set how fast it adapts ([[U:Override-Exposure|Exposure]]).
+R: adapt to brightness in about 0.5 to 1 second and to darkness in 2 to 3 seconds. Limit the range to about 4 stops.
+P: Use histogram auto-exposure limited to EV 6 to 13, 0.7 seconds toward bright and 2.5 seconds toward dark, ignoring the brightest 5%.
+N: *eye adaptation* (another name), *histogram* (a count of how many pixels are how bright), *metering* (choosing which part to measure)
+# Exposure value (EV100) | exposure-value
+L: the three settings and how they change the same place.
+I: One number for how much light a camera expects, where each step of 1 halves or doubles the light.
+W: Use it to set lights and cameras in the same units as real photography.
+S: Unity uses EV100 for all its exposure values ([[U:Override-Exposure|Exposure]]).
+R: sunny day about 15, overcast 12 to 13, lit room 5 to 8, street at night 0 to 4.
+P: Set the outdoor exposure to EV100 14.5 and the tavern interior to EV100 6, with real light units for the sun and lamps.
+N: *stop* (one step of 1), *aperture* (the size of the lens opening), *ISO* (how sensitive the sensor is)
+# Local exposure | local-exposure
+L: the dark room and the bright doorway. The right shows detail in both.
+I: Brightening dark areas and darkening bright ones separately in the same picture.
+W: Use it for dark rooms with bright windows. Too much looks like a phone filter.
+R: reduce highlights by 20 to 40% and lift shadows by 10 to 30%, and keep small-scale contrast.
+P: Add local exposure: highlight contrast 0.7, shadow contrast 0.8, keeping fine detail, so both the room and the garden are readable.
+N: *dodge and burn* (the same idea by hand), *halo* (a bright ring when it is too strong), *bilateral grid* (a way to blur light but keep edges)
+# Bloom | bloom
+L: the glow. The left covers everything in haze, the right only the real light sources.
+I: Light that spreads around very bright things, as in a real lens or eye.
+W: Use it for lamps, sun glints, fire, and magic. Avoid it on plain white walls.
+S: Unity notes that a threshold above 0 breaks energy conservation, so none is needed with realistic light ([[U:Post-Processing-Bloom|Bloom]]).
+R: mix 3 to 8% of a wide blur into the picture. If you can point at the bloom, it is too strong.
+P: Add energy-conserving bloom at 5%, no threshold, built from 6 blur sizes, so only lamps and sun glints glow.
+N: *threshold* (the brightness where it starts), *scatter* (how far it spreads), *halation* (a red-orange glow from film)
+# Lens flare | lens-flare
+L: the spots in line with the sun. The left has a rainbow of circles over the subject.
+I: Ghost shapes and streaks from light bouncing inside a lens.
+W: Use it for a bright light in or near the frame. Fade it when something covers the light.
+R: use 3 to 5 faint shapes at 5 to 15% strength, on a line from the light through the center.
+P: Add a subtle lens flare on the sun: 4 faint ghosts at 10%, on the line through the center, fading in 0.1 seconds when hidden.
+N: *ghost* (one reflected shape), *starburst* (rays around the light), *veiling glare* (haze over the whole picture)
+# Anamorphic flare | anamorphic-flare
+L: the headlights. On the right a thin blue line stretches sideways.
+I: A long horizontal streak from bright lights, as made by wide-screen film lenses.
+W: Use it for headlights, screens, and science fiction. One or two per shot is enough.
+R: make it 5 to 10 times wider than the light and very thin, in pale blue, under 30% strength.
+P: Add thin blue anamorphic streaks to the headlights, 8 times wider than the lamp, 25% strength, only on values above 5.0.
+N: *anamorphic lens* (a lens that squeezes the picture sideways), *streak filter* (a glass filter with lines), *oval bokeh* (the matching stretched blur)
+# Depth of field | depth-of-field
+L: the background. It softens on the right, and the traveler stands out.
+I: Keeping one distance sharp while nearer and farther things blur.
+W: Use it for dialogue, photo modes, and cutscenes. In play, keep it weak, since players look around.
+S: Unity can use the physical camera's focus, or separate near and far ranges ([[U:Post-Processing-Depth-of-Field|Depth of field]]).
+R: for a portrait use 85 mm at f/2.8. In play, blur only what lies beyond about 50 m.
+P: In dialogue, focus on the speaker's near eye with an 85 mm lens at f/2.8, and move focus over 0.4 seconds when the speaker changes.
+N: *focal plane* (the sharp distance), *circle of confusion* (the size of the blur), *rack focus* (moving focus from one thing to another)
+# Bokeh | bokeh
+L: the lights in the back. The left is a soft smear, the right has clear round discs.
+I: The shape that out-of-focus lights take, usually discs or polygons.
+W: Use it when blurred lights are in view, such as a street at night or candles.
+S: Unity links the shape to the physical camera's blades and curvature ([[U:hdrp-camera-component-reference|HDRP camera]]).
+R: use a round disc wide open, and 5 to 9 blades when the lens is closed down.
+P: Use a gather-based bokeh with 7 blades. Blur in HDR before tone mapping, so street lights become bright discs.
+N: *aperture blades* (the parts that shape the opening), *Gaussian blur* (a soft blur without a shape), *cat-eye bokeh* (discs cut at the edges of the frame)
+# Motion blur | motion-blur
+L: the background during a fast turn.
+I: A smear along the path of anything that moves while the picture is being taken.
+W: Use it for fast turns, racing, and 30 fps games. Always give players a way to turn it off.
+S: Unity builds it from the per-pixel motion of the scene ([[U:Post-Processing-Motion-Blur|Motion blur]]).
+R: use a 180° shutter, which is half a frame, and cap the smear at 2 to 3% of screen width.
+P: Add motion blur with a 180 degree shutter and 12 samples, limited to 2.5% of screen width, with an on/off setting.
+N: *velocity buffer* (how far each pixel moved), *tile max* (a trick that lets the smear leave the object), *judder* (visible steps in motion)
+# Per-object motion blur | per-object-motion-blur
+L: the moving object and the street behind it.
+I: Motion blur only on the things that move, while a still background stays sharp.
+W: Use it for swords, wheels, and cars when the camera stands still.
+S: Unity calculates motion for each object first, then for the camera ([[U:Motion-Vectors|Motion vectors]]).
+R: needs motion vectors for every moving model, including animated characters.
+P: Blur moving objects from per-object motion vectors, including skinned characters, and leave the static street sharp.
+N: *camera motion blur* (blur from camera movement only), *skinned mesh* (a model moved by bones), *smear frame* (a drawn version of the same idea)
+# Chromatic aberration | chromatic-aberration
+L: the edges of the picture. The left has colored outlines everywhere.
+I: Thin red and blue edges, from a lens that bends colors by different amounts.
+W: Use it lightly for old cameras, or for a moment when the player is hurt. Keep it off text.
+S: Unity describes it as a lens failing to bring all colors to the same point ([[U:Post-Processing-Chromatic-Aberration|Chromatic aberration]]).
+R: 0 in the center and at most 1 to 2 pixels at the corners.
+P: Add chromatic aberration only toward the corners, 1.5 px at most. Raise it to 6 px for 0.2 seconds when the player is hit.
+N: *fringing* (the colored edges), *lateral* (sideways, toward the corners), *prism* (glass that splits colors)
+# Vignette | vignette
+L: the corners. The left looks like a tunnel, the right just leads your eye inward.
+I: A slight darkening toward the edges of the picture.
+W: Use it to pull the eye to the middle, or to show low health. Avoid it in bright, open scenes.
+S: Unity says it can draw focus to the center ([[U:Post-Processing-Vignette|Vignette]]).
+R: darken the corners by 10 to 25%, fading over the outer 40 to 50%.
+P: Add a soft vignette: corners 15% darker, starting halfway out, and never pure black.
+N: *falloff* (how softly it fades), *cos⁴ law* (why real lenses darken), *edge burn* (the same by hand)
+# Film grain | film-grain
+L: the smooth sky. The left has coarse noise on everything, the right fine grain in the mid tones.
+I: Fine moving noise that looks like photographic film.
+W: Use it for mood and to hide color bands in dark skies.
+S: Unity describes it as the random texture of particles in film ([[U:Post-Processing-Film-Grain|Film grain]]).
+R: use 2 to 5% strength, 1 to 2 px grains, less in white and black areas, changing every frame.
+P: Add 3% film grain, strongest in the mid tones, at 1.5 px and changed every frame, after tone mapping.
+N: *banding* (visible steps in a gradient), *dithering* (noise that hides those steps), *response curve* (where the grain is strong)
+# Lens distortion | lens-distortion
+L: the columns near the edge. The left bends them strongly.
+I: Straight lines that curve because of the lens, outward or inward.
+W: Use it to match filmed footage, for helmet cameras, or to calm a very wide view.
+S: Unity also offers Panini projection for wide views, which keeps vertical lines straight ([[U:Post-Processing-Panini-Projection|Panini projection]]).
+R: keep it under 5% in play. Scale the picture up slightly to hide empty corners.
+P: Add 3% barrel distortion to the helmet camera view and scale it by 1.04, so no black corners show.
+N: *barrel* (lines bow outward), *pincushion* (lines bow inward), *Panini projection* (a gentle way to show a wide view)
+# Sharpening | sharpening
+L: the stone texture. The left has white outlines, the right is just clear.
+I: Raising contrast between neighboring pixels, so fine detail looks crisper.
+W: Use it after temporal anti-aliasing or upscaling, which soften the picture.
+S: Unity warns against its CAS sharpening when the screen percentage is below 50% ([[U:Dynamic-Resolution|Dynamic resolution]]).
+R: start at 0.2 to 0.4 of the scale. White outlines mean it is too strong.
+P: Sharpen with contrast-adaptive sharpening at 0.3, after upscaling and before film grain, with no white halos.
+N: *CAS* (sharpening that is weaker where contrast is already high), *halo* (a false bright outline), *unsharp mask* (the classic method)
+# Focal length | focal-length
+L: the temple behind the traveler. They stay the same size, but the background grows.
+I: How strongly a lens magnifies: short shows a wide view, long shows a narrow one.
+W: Use wide lenses for speed and space, and long ones for faces and to make things loom.
+S: Unity's camera can be set by focal length and sensor size ([[U:hdrp-camera-component-reference|HDRP camera]]).
+R: on a 36 mm sensor use 24 mm for places, 35 to 50 mm for talking, and 85 mm for faces.
+P: Shoot the reveal at 85 mm from far back, so the temple looms behind the traveler. Use 24 mm for the run through the halls.
+N: *field of view* (the same thing as an angle), *compression* (the background looks closer), *dolly zoom* (moving while changing the lens)
+# Color LUT | color-lut
+L: the overall color. The same frame turns from plain to a warm evening.
+I: A small table that replaces every color with another one, holding a complete look.
+W: Use it to apply a finished grade cheaply, or to blend between looks from area to area.
+S: Unity explains how to make one in Photoshop or DaVinci Resolve ([[U:Authoring-LUTs|Authoring LUTs]]).
+R: use a 32 or 33 step cube, and make it after tone mapping is set.
+P: Apply the grade as a 33 × 33 × 33 LUT. Blend from the village LUT to the swamp LUT over 3 seconds at the border.
+N: *grading* (choosing the colors of a picture), *cube file* (a common format), *log space* (a way to store HDR in a LUT)
+# White balance | white-balance
+L: the white cloth. It is orange on the left and white on the right.
+I: Shifting all colors, so white things look white under warm or cool light.
+W: Use it to correct lamp-lit rooms, or on purpose to make a scene feel hot or cold.
+S: in Unity, a higher temperature gives a warmer picture ([[U:Post-Processing-White-Balance|White balance]]).
+R: correct only 50 to 80% of the way, so a candle-lit room still feels warm.
+P: Balance the camera to 4300 K inside the 3000 K tavern, so it stays warm but the tablecloth reads as white.
+N: *color temperature* (warm to cool, in kelvin), *tint* (green to magenta), *neutral* (without a color cast)
+# Post-process order | post-process-order
+L: the lamps. Blurring after tone mapping turns them gray. Blurring before keeps them bright.
+I: The order in which picture effects run, which changes how they look.
+W: Check it when bloom looks dull, grain gets blurred, or the interface glows.
+R: temporal anti-aliasing, depth of field, motion blur, bloom, exposure and tone mapping, LUT, sharpening, grain, then the interface.
+P: Run effects in this order: TAA, depth of field, motion blur, and bloom in HDR, then tone mapping, LUT, and grain. Draw the interface last.
+N: *HDR stage* (before tone mapping), *display stage* (after it), *uber pass* (several effects in one shader)

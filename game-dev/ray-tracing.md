@@ -53,7 +53,7 @@ Denoise the lantern light at 6 samples per pixel, guided by normals, depth, and 
 
 ## Temporal accumulation
 
-![A temple lit by 40 lamps, 1 random lamp per pixel. Bad: Each frame starts over: constant sparkle. Good: Accumulation: 32 frames blend into one.](images/ray-tracing/temporal-accumulation.gif)
+![A temple lit by 40 lamps, 1 random lamp per pixel. Bad: One frame at a time: grain in every picture. Good: Accumulation: 32 past frames averaged.](images/ray-tracing/temporal-accumulation.png)
 
 **Look at:** the grain over two seconds. The scene doesn't move, so every new frame should help.
 
@@ -89,7 +89,7 @@ Accumulate up to 32 frames of lighting. Reuse history by motion, and drop it whe
 **Typical value:**
 
 - **Rule of thumb:** ask where most light comes from: bright lights, or the shiny direction. Aim there first.
-- **Sourced:** Blender's world settings call this Multiple Importance for the sky ([Blender manual, World Settings](https://docs.blender.org/manual/en/4.3/render/cycles/world_settings.html)).
+- **Sourced:** Blender's world settings call this Multiple Importance for the sky ([Blender manual, World Settings](https://docs.blender.org/manual/en/4.1/render/cycles/world_settings.html)).
 
 **Prompt phrase:**
 
@@ -103,9 +103,9 @@ Importance sample the HDRI by brightness so the small sun gets most of the rays.
 
 ## Multiple importance sampling (MIS)
 
-![Four steel plates under four lights of different size. Bad: One strategy: large lights turn to noise on shiny steel. Good: MIS: two strategies combined, clean everywhere.](images/ray-tracing/multiple-importance-sampling.png)
+![Four steel plates under four lights of different size. Bad: Light sampling only: big lights turn to noise. Good: MIS, same ray count: clean on every plate.](images/ray-tracing/multiple-importance-sampling.png)
 
-**Look at:** the large light on the shiniest plate. One method alone can't handle it.
+**Look at:** the large blue light on the top, shiniest plate. Both sides use the same number of rays.
 
 **What it is:** Combining two ways of choosing rays and trusting whichever suits each spot better.
 
@@ -203,7 +203,7 @@ Fix the ray-tracing acne on distant planets: offset ray origins along the surfac
 
 ## BVH
 
-![One ray crossing a field of 100 triangles. Bad: No BVH: the ray tests all 100 triangles. Good: BVH: boxes rule out nearly everything first.](images/ray-tracing/bvh.png)
+![One ray crossing a field of 600 triangles. Bad: No BVH: the ray tests all 600 triangles. Good: BVH: boxes rule out nearly everything first.](images/ray-tracing/bvh.png)
 
 **Look at:** the number of tests. Dashed boxes were rejected, along with everything inside them.
 
@@ -253,7 +253,7 @@ Build one BLAS for the barrel mesh and place 500 instances in the TLAS. Per fram
 
 ## Ray query (inline ray tracing)
 
-![HLSL that asks one question: is this point in shadow?. Bad: Full pipeline: runs hit shaders to answer yes or no. Good: Ray query: stops at the first hit, in place.](images/ray-tracing/ray-query.png)
+![HLSL that asks one question: is this point in shadow?. Bad: Full pipeline: runs shaders just to say yes or no. Good: Ray query: stops at the first hit, in place.](images/ray-tracing/ray-query.png)
 
 **Look at:** the flags. The good version ends at the first thing in the way.
 

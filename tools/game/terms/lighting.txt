@@ -1,0 +1,231 @@
+@lighting Lighting
+# Global illumination (GI) | global-illumination
+L: the barrels and the back wall. Only the window lets light in, so everything you see there is sunlight that bounced.
+I: Light that reaches a surface after bouncing off other surfaces, not straight from a lamp or the sun.
+W: Use it for any realistic interior, cave, or alley. Skip it for flat, stylized games where you want full control of every shadow.
+S: Godot offers it baked (LightmapGI), semi-real-time (VoxelGI, SDFGI), and per screen (SSIL), each with a different cost ([[G:3d/global_illumination/introduction_to_global_illumination|Introduction to global illumination]]).
+R: a still scene can use baked GI. Moving suns, doors, and destruction need real-time GI.
+P: Light the tavern with one sunbeam through the left window and real global illumination, so the floor patch bounces warm light onto the barrels, ceiling beams, and back wall. No hidden fill lights.
+N: *direct light* (straight from the source), *Lumen* (Unreal's hybrid GI), *surfel GI* (GI stored on small surface discs)
+# Color bleeding | color-bleeding
+L: the left side of the urn and the floor by the curtain. The curtain is equally red on both sides.
+I: Colored light that spills from one surface onto its neighbor when light bounces.
+W: Use it to seat an object in its place. Strong colors near white or gray show it best.
+R: the effect is strongest within about one object's width of the colored surface, then fades quickly.
+P: White marble urn next to a saturated red velvet curtain in hard sun. Show clear color bleeding: red bounce light on the shadow side of the marble and on the floor near the hem.
+N: *albedo* (a surface's own color), *indirect diffuse* (soft bounced light), *radiosity* (an early method for computing it)
+# Multi-bounce indirect light | multi-bounce-indirect-light
+L: the ceiling and the right wall. They need a second bounce to receive any light.
+I: Following light through several bounces instead of stopping after the first one.
+W: Use it for interiors with small windows and pale walls. Outdoors, one bounce is often enough.
+S: in Godot's lightmapper, more bounces give brighter, more natural interiors but take longer to bake ([[G:3d/global_illumination/using_lightmap_gi|Using Lightmap GI]]).
+R: use 2 to 4 bounces for most rooms. After that, each one adds very little.
+P: Compute at least 4 light bounces so the ceiling and far corners get soft light from the single window. Don't fake it with a constant ambient color.
+N: *infinite bounce* (reusing last frame's light to keep bouncing), *energy loss* (light absorbed at each hit), *ambient term* (a flat stand-in for bounces)
+# Lightmap texel density | lightmap-texel-density
+L: the shadow edges on the fallen column and the wall. Large squares mean too few light pixels.
+I: How many pixels of baked light cover each meter of a surface.
+W: Set it when light is baked into textures. Give more to surfaces that catch crisp shadows near the player.
+S: a smaller texel size gives more detail, but takes more baking time and memory ([[G:3d/global_illumination/using_lightmap_gi|Using Lightmap GI]]).
+R: start near 10 to 20 texels per meter for floors and walls, 40 or more for close-up props, and 2 to 5 for distant scenery.
+P: Bake lightmaps at 20 texels per meter for the hall floor and walls and 5 for the roof. Keep the density consistent between neighboring pieces so no seam shows.
+N: *baked GI* (bounced light saved ahead of time), *lightmap UV* (the second unwrap that holds it), *shadowmask* (baked shadows for a live light)
+# Light probe | light-probe
+L: the traveler, not the temple. On the left, they glow as if the sun could reach them.
+I: A saved sample of the light at one point in space, used to light moving objects that lightmaps can't cover.
+W: Use probes for characters, doors, and props in a level with baked light. Place extra ones where light changes sharply, such as doorways.
+S: Unity stores this as Adaptive Probe Volumes, which place probes automatically by geometry density ([[U:probevolumes-concept|Adaptive Probe Volumes]]).
+R: one probe every 1 to 3 m where people walk, and denser across shadow edges.
+P: Light the character from probes near their feet and chest, blended as they walk, so they darken when they step out of the sun and into the shade of the wall.
+N: *irradiance volume* (a 3D grid of probes), *DDGI* (probes updated live with ray tracing), *probe relocation* (moving probes out of walls)
+# Light leaking | light-leaking
+L: the floor. The bright lines are sky light coming through gaps between the planks.
+I: A bug where light shows up inside a sealed space because the geometry is too thin or has gaps.
+W: Check for it in dark rooms with a bright outside, along wall bases, and at ceiling corners.
+S: with voxel GI, make walls and floors at least as thick as one voxel ([[G:3d/global_illumination/introduction_to_global_illumination|Introduction to global illumination]]).
+R: make outer walls 20 cm or thicker, overlap corners, and close the outside with simple blocker boxes.
+P: Fix the light leaking along the floor: add a solid blocker slab under the planks, overlap wall corners by 10 cm, and make the outer walls at least 20 cm thick.
+N: *blocker mesh* (an unseen shape that stops light), *shadow leaking* (the opposite: dark stains), *visibility test* (checking that a probe can see the surface)
+# Screen-space GI (SSGI) | screen-space-gi
+L: the shaded wall. The curtain is just off screen to the left, so the screen-only method can't know it's red.
+I: Bounced light worked out only from what is already visible on the screen.
+W: Use it as a cheap detail layer on top of another GI method. Don't rely on it alone, because light changes as the camera turns.
+S: Unity can fall back to reflection probes or the sky when a screen-space ray finds nothing ([[U:reference-screen-space-global-illumination|Screen Space Global Illumination]]).
+P: Use screen-space GI for small contact bounce only, with probe or ray-traced fallback for anything off screen, so the red bounce doesn't pop when the curtain leaves the frame.
+R: if turning the camera changes the room's brightness, too much light depends on the screen.
+N: *ray miss* (a ray that finds nothing), *fallback* (the second-best source used then), *disocclusion* (area newly revealed by movement)
+# Real-time GI | real-time-gi
+L: the walls when the sun patch disappears. Bounced light must leave with its source.
+I: Bounced light that is recalculated while the game runs.
+W: Use it when lights, doors, or walls change during play. For a fixed room, baked light looks better for less cost.
+S: Godot's SDFGI and VoxelGI react to changing lights without baking lightmaps ([[G:3d/global_illumination/introduction_to_global_illumination|Introduction to global illumination]]).
+R: letting GI lag by 0.2 to 0.5 seconds is hard to notice, and it lets the engine spread the work over many frames.
+P: Use real-time GI: when the shutter closes, the sun patch and the bounced light on the walls should fade together within about 0.3 seconds, leaving only the lantern.
+N: *radiance cache* (saved light reused by many rays), *voxel GI* (GI on a grid of cubes), *temporal lag* (light arriving late)
+# Sky light | sky-light
+L: the shadows. The sun is identical on both sides.
+I: Soft light that comes from the whole sky rather than from the sun.
+W: Use it in every outdoor scene on a planet with air. Remove it for the Moon, deep space, or a harsh graphic style.
+S: midday blue sky gives about 20,000 lux, next to about 110,000 lux for bright sun ([[U:Physical-Light-Units|Physical light units]]).
+R: sunny shadows look right when they are roughly 3 stops darker than the lit side and slightly blue.
+P: Add sky light at about one fifth of the sun's strength, cool blue, so the shaded columns keep visible stone detail and the sun side stays warm.
+N: *ambient light* (light with no clear direction), *hemisphere light* (one color from above, one from below), *fill* (light that softens shadows)
+# Skylight occlusion | skylight-occlusion
+L: the wall behind the columns. On the right it gets darker where the sky is blocked.
+I: Darkening places that can't see much of the sky.
+W: Use it for arcades, alleys, forests, and doorways. Without it, covered areas look foggy.
+S: Unity can bake sky occlusion into its probe volumes, so it still works when the sky changes ([[U:probevolumes-skyocclusion|Sky occlusion]]).
+R: a spot that sees half the sky should get about half its light.
+P: Occlude the skylight under the colonnade: the open floor gets full blue sky light, falling to about 20% against the back wall, with no flat ambient color.
+N: *bent normal* (the average open direction at a point), *distance field AO* (large-scale occlusion from a 3D distance map), *sky visibility* (how much sky a point sees)
+# Spherical harmonics (SH) lighting | spherical-harmonics
+L: the two sides of the cloak. The left side catches sunset orange and the top catches blue.
+I: A compact way to store soft light from every direction in a handful of numbers.
+W: Use it for ambient light on characters and small props. It can't hold sharp shadows or crisp reflections.
+S: three bands, or 9 numbers per color, are enough for soft diffuse light ([[F|Spherical harmonics section]]).
+P: Light the character's ambient with second-order spherical harmonics taken from the sunset sky: warm orange from the west, blue from above, dark brown from the ground.
+R: use 4 numbers per color for cheap mobile probes and 9 for hero characters.
+N: *irradiance* (all light arriving at a point), *L1 and L2* (4-number and 9-number versions), *ringing* (dark or negative spots around a strong light)
+# Image-based lighting (IBL) | image-based-lighting
+L: the chrome ball, then the gold cup. Metal has almost no color of its own, so it needs something to reflect.
+I: Lighting a scene with a 360° picture of its surroundings.
+W: Use it for product shots, vehicles, armor, and any scene with metal or glass.
+S: the picture is prefiltered into a blurry version for diffuse light and a set of roughness levels for reflections ([[F|Image based lights section]]).
+R: pick a picture with one bright area and some dark areas. An even one gives flat metal.
+P: Light the gold cup with image-based lighting from an outdoor mountain-lake environment, so it shows a clear horizon line, bright sky above, and dark trees below.
+N: *prefiltered map* (reflections blurred for each roughness), *skybox* (the visible background picture), *reflection capture* (a local version taken inside the level)
+# HDRI environment | hdri-environment
+L: the ground beside the cup and ball. Only the version with the full-power sun casts a shadow.
+I: A 360° photo that keeps true brightness, so its sun can be thousands of times brighter than its sky.
+W: Use it to light a scene from one picture. A normal photo looks similar as a background but can't cast light properly.
+R: a clear-sky HDRI needs about 14 or more stops of range. If shadows look faint, the sun was probably clipped.
+S: Unity's HDRI Sky can set the picture's strength in EV100 or in lux ([[U:hdri-sky-volume-override-reference|HDRI Sky]]).
+P: Light the still life with an unclipped HDRI of a clear valley morning. The sun in the image must be strong enough to cast one crisp shadow to the right.
+N: *clipping* (brightness cut off at white), *stops* (doublings of light), *equirectangular* (the flat, stretched layout of a 360° image)
+# Physical sun and sky | physical-sun-and-sky
+L: the color of the light on the snow and the grass. With a physical sky, a low sun turns everything warm by itself.
+I: A sky computed from how air scatters sunlight, so sun, sky, and haze always match.
+W: Use it for outdoor scenes with changing time or weather. Use a painted sky for stylized worlds.
+S: the sun's color is about 2,000 to 3,000 K at sunrise and 5,000 to 5,400 K at noon ([[F|Color temperature table]]).
+R: only change the sun's height. If you also tint the sky by hand, the two stop agreeing.
+P: Use a physical atmosphere with the sun 7 degrees above the horizon. Let it set the sun color, sky gradient, and haze together, and don't tint any of them by hand.
+N: *Rayleigh scattering* (why the sky is blue), *turbidity* (how dusty the air is), *solar disc* (the visible sun)
+# Time-of-day lighting | time-of-day-lighting
+L: the length of the tree shadows and the shape of the slopes. The land is the same.
+I: Choosing the sun's height and color to suit the mood and show the land's shape.
+W: Pick one hour for every outdoor scene, even in a still image. Low sun gives shape; high sun gives heat and exposure.
+R: golden hour is a sun 4° to 10° up, with shadows 6 to 14 times as long as the object is tall. Noon is above 60°.
+P: Set the sun 9 degrees above the horizon, raking across the valley from the left, so pines cast long shadows over the meadow and every ridge has a lit side and a dark side.
+N: *golden hour* (just after sunrise or before sunset), *blue hour* (sun just below the horizon), *day-night cycle* (the hour moves during play)
+# Area light | area-light
+L: the floor. A long tube should leave a long reflection, not a dot.
+I: A light with real width and height, instead of a single point.
+W: Use it for windows, screens, light tubes, and softboxes, and above all over shiny floors, cars, and skin.
+S: linearly transformed cosines (LTC), from a 2016 paper by Heitz and others, made accurate area lights fast enough for games ([[X:https://history.siggraph.org/?p=102764|SIGGRAPH, Real-time polygonal-light shading]]).
+R: the larger the light and the closer it is, the softer its shadow.
+P: Light the cargo bay with three 3.4 m tube area lights. Their reflections should appear as long, slightly broken streaks on the worn concrete, matching the visible tubes.
+N: *rect light* (a rectangular area light), *softbox* (a studio light behind cloth), *LTC* (fast math for area light highlights), *point light* (shines in all directions from one spot), *spot light* (shines in a cone)
+# IES light profile | ies-light-profile
+L: the shape of each pool of light. Real lamps have a hot center, rings, and faint outer spill.
+I: A measured file that says how strongly a real lamp shines in each direction.
+W: Use it for wall washers, street lamps, car headlights, and any lamp close to a wall.
+S: lamp makers publish these files, so the shape matches a real product, and you don't have to paint it ([[U:IES-Profile|IES light profiles]]).
+R: aim the lamp 20 to 40 cm from the wall to get the classic scalloped edge.
+P: Use IES profiles on the three wall lamps: a narrow hot center, one soft ring, and scalloped spill down the brick. 2,700 K, 30 cm from the wall.
+N: *scallop* (the curved pool on a wall), *candela* (brightness in one direction), *beam angle* (width of the main cone)
+# Light cookie (gobo) | light-cookie
+L: the sunny part of the floor and columns. The leaves themselves never appear in the frame.
+I: A pattern placed in front of a light to shape it, such as leaves, blinds, or a window frame.
+W: Use it to break up empty floors and walls, and to hint at things off screen.
+S: IES files and cookies both work by multiplying the light with a pattern ([[U:IES-Profile|IES light profiles]]).
+R: make the pattern softer the farther the object casting it would be, and keep about half the light.
+P: Add a light cookie to the sun: soft dappled leaf shadows covering about half of the courtyard floor, swaying slowly, as if a large tree stands just outside the frame.
+N: *gobo* (the stage and film word), *dappled light* (sun through leaves), *light function* (a cookie that can animate)
+# Emissive lighting | emissive-lighting
+L: the brick walls and wet ground near the signs. A real neon sign paints everything around it.
+I: Making a glowing surface light its surroundings, not just look bright.
+W: Use it for neon, screens, lava, and magic. A tiny LED can stay a glowing texture with no real light.
+S: baked lightmaps can include emissive surfaces as light sources ([[G:3d/global_illumination/using_lightmap_gi|Using Lightmap GI]]).
+R: if your engine doesn't spread emissive light, place a soft area light of the same color just in front of the sign.
+P: Make the neon signs true light sources: pink from RAMEN on the left wall, cyan from HOTEL on the right, both mixing to purple in the puddles. Signs brighter than white, with a soft bloom.
+N: *bloom* (glow around bright things), *neon spill* (colored light on walls), *mesh light* (a shape that emits light)
+# Practical light | practical-light
+L: where your eye goes first. On the right, the lantern and candle explain the light and pull you in.
+I: A lamp that is visible in the scene and really lights it.
+W: Use it for interiors, streets, and camps. Start with practicals, then add hidden lights only where you need them.
+S: a candle gives about 12.6 lumens, and a ceiling lamp for a normal room 400 to 800 ([[U:Physical-Light-Units|Physical light units]]).
+R: let the brightest practical sit near the thing you want the player to notice.
+P: Light the tavern at night with practicals only: one hanging lantern at the left and one candle on the table. Everything beyond their reach falls into warm darkness.
+N: *key light* (the main light), *hidden fill* (a soft light the viewer can't see), *hotspot* (an area that's too bright)
+# Motivated lighting | motivated-lighting
+L: which side of the cloak is bright. The only lamp in view is on the right.
+I: Lighting that seems to come from a source the viewer can see or guess.
+W: Use it whenever you add extra lights. Match the visible source's side, height, and color.
+R: keep the added light within about 30° of the direction of the visible source.
+S: a flame belongs at about 1,850 to 1,930 K, so a cool white key next to a lantern looks false ([[F|Color temperature table]]).
+P: Motivate the key light from the lantern at frame right: warm 1,900 K, chest height, falling off fast, with the far side of the cloak dropping into shadow.
+N: *key side* (the lit side), *cheat* (moving a light for a better look), *falloff* (how fast light fades)
+# Rim light | rim-light
+L: the outline of the hood and shoulders. The front lighting is the same.
+I: A light from behind that draws a bright edge around a figure.
+W: Use it when a dark character stands in front of a dark background, for bosses, stealth scenes, and key art.
+R: place it behind and above, at 1 to 2 times the brightness of the key, and use a different color.
+S: Unity's Light Anchor tool places lights around a subject by angle, so a rim stays put as the camera moves ([[U:light-anchor|Light Anchor]]).
+P: Add a cool blue rim light from behind left and above, about 1.5 times the key, catching only the hood, shoulder, and pack, so the traveler separates from the dark timber.
+N: *kicker* (a rim from low and to the side), *hair light* (a rim from above), *separation* (subject standing out from the background)
+# Bounce card | bounce-card
+L: the dark side of the face and cloak. It should be darker, not empty.
+I: A pale surface, real or faked with a soft light, that sends some key light back into the shadows.
+W: Use it when shadows hide something important. Leave it out for menace or mystery.
+R: a fill at half the key's brightness looks friendly, a quarter looks dramatic, and a sixteenth looks like film noir.
+S: area lights are the usual digital stand-in, since they light softly from a surface ([[U:reference-light-component|Light component]]).
+P: Key from hard right. On the left, add a large soft bounce at one quarter of the key, slightly warm, with no visible second shadow.
+N: *key-to-fill ratio* (how different the two sides are), *negative fill* (a black card that deepens shadow), *three-point lighting* (key, fill, and rim together)
+# Light portal | light-portal
+L: the speckles on the walls. Both sides used the same number of samples.
+I: A marker on a window that tells the renderer where outside light comes in.
+W: Use it for baking or path tracing rooms lit through small openings. It isn't needed outdoors.
+R: put one portal on each opening, sized to fit it, facing the room.
+S: portals help sample the light from outside and cut noise a lot in interiors. They don't help in open outdoor scenes ([[X:https://docs.blender.org/manual/en/4.5/render/cycles/light_settings.html|Blender manual, Light settings]]).
+P: Place a light portal over the window opening, exactly its size and facing inward, so the bake sends its rays there and the walls come out clean at the same sample count.
+N: *samples per pixel* (rays spent on each pixel), *importance sampling* (aiming rays where light is), *fireflies* (stray bright pixels)
+# Clustered lighting | clustered-lighting
+L: the color. Red means the pixel checks all 200 lamps. Blue and green mean only a few.
+I: Splitting the view into small 3D cells and listing which lights touch each one.
+W: Use it when a scene has dozens or hundreds of small lights. A scene with one sun and two lamps gains nothing.
+S: Godot's Forward+ renderer uses clustered lighting, with a default limit of 512 elements in view, where lights, decals, and probes share the total ([[G:3d/lights_and_shadows|3D lights and shadows]]).
+R: keep each light's reach as short as looks right. Range, not count, is what fills up cells.
+P: Use clustered forward lighting for the 200 lanterns. Give each a 1.7 m radius so the average pixel evaluates fewer than 10 lights.
+N: *tiled lighting* (the same idea with flat screen tiles), *froxel* (one 3D cell of the view), *deferred shading* (lighting done after geometry)
+# ReSTIR | restir
+L: the grain. Each side spends only one shadow ray per pixel on 300 lamps.
+I: A way to choose which light to test by sharing good choices between neighboring pixels and frames.
+W: Use it for ray-traced scenes with hundreds or thousands of lights. For a few lamps, just test them all.
+S: the name means reservoir-based spatiotemporal importance resampling, from Bitterli and others in 2020 ([[X:https://research.nvidia.com/labs/rtr/publication/bitterli2020spatiotemporal|NVIDIA Research, ReSTIR]]).
+R: a common setup tries 32 candidates per pixel, then borrows from about 5 neighbors. This example does that, three times over.
+P: Use ReSTIR for direct light from the 300 lanterns: 32 candidates per pixel, 5 spatial neighbors, and temporal reuse, then a light denoise. One shadow ray per pixel.
+N: *MegaLights* (Unreal's many-light system), *reservoir* (the small record of the best light so far), *stochastic* (based on random picks)
+# Physical light units | physical-light-units
+L: the table and walls. A candle should disappear next to direct sun, not win.
+I: Setting light strength in real units, such as lux for the sun and lumens for lamps.
+W: Use it for realistic games, with auto exposure or a set camera exposure. Skip it for stylized worlds that you balance by eye.
+S: a candle is about 12.57 lumens, a normal ceiling lamp 400 to 800, and bright sun about 110,000 lux ([[U:Physical-Light-Units|Physical light units]]).
+R: if a lamp needs 50,000 lumens to be visible, your exposure is wrong, not the lamp.
+P: Use physical light units: sun 100,000 lux, lantern 400 lumens, candle 12.6 lumens. Expose for the sunlit floor so the candle is only just visible.
+N: *lux* (light landing on a surface), *candela* (light in one direction), *nits* (how bright a screen or surface looks)
+# Color temperature | color-temperature
+L: the flame light against the window light. The contrast between warm and cool gives the picture depth.
+I: How warm or cool a white light is, measured in kelvin. Lower is more orange.
+W: Give every light one. Mix two temperatures in a scene, and let one of them clearly lead.
+S: candle flame 1,850 to 1,930 K, household bulb 2,500 to 2,900 K, noon sun 5,000 to 5,400 K, overcast sky 6,000 to 7,500 K ([[F|Color temperature table]]).
+R: 2,000 K or more between the two lights reads as a clear warm and cool contrast.
+P: Set flames to 1,900 K and the evening window light to 7,000 K, with white balance fixed at 4,500 K so the room reads amber against blue.
+N: *white balance* (which white the camera treats as neutral), *mired* (a unit for even color steps), *gel* (a colored sheet over a lamp)
+# Light function | light-function
+L: the brightness of the walls over time. The flame shape never changes.
+I: A small program that changes a light's strength, color, or pattern over time.
+W: Use it for fire, broken tubes, TV glow, and alarms. Keep strong flashing rare, and offer a setting to turn it off.
+R: build flicker from 3 or 4 slow waves at unrelated speeds, varying brightness by 10% to 30%. Pure random noise looks electrical.
+S: content should not flash more than three times in one second, to protect people with photosensitive epilepsy ([[X:https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html|W3C, Three flashes]]).
+P: Add a light function to the lantern: layered smooth noise between 1 and 6 Hz, brightness varying by about 20%, position drifting 1 cm, so shadows breathe like real fire.
+N: *flicker* (uneven brightness), *strobe* (hard on-off flashing), *animated cookie* (a moving light pattern)

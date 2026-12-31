@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-177 terms so far.
+349 terms so far.
 
 ### [Design](design/README.md)
 
@@ -24,7 +24,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Game dev](game-dev/README.md)
 
-147 terms: [Lighting](game-dev/lighting.md) · [Shadows and occlusion](game-dev/shadows-and-occlusion.md) · [Reflections](game-dev/reflections.md) · [Ray tracing](game-dev/ray-tracing.md) · [Materials and surfaces](game-dev/materials-and-surfaces.md) · [Geometry and detail](game-dev/geometry-and-detail.md) · [Atmosphere and sky](game-dev/atmosphere-and-sky.md) · [Water](game-dev/water.md) · [Foliage and nature](game-dev/foliage-and-nature.md) · [Post-processing and camera](game-dev/post-processing-and-camera.md) · [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md) · [Animation and characters](game-dev/animation-and-characters.md) · [VFX and physics](game-dev/vfx-and-physics.md) · [Game feel](game-dev/game-feel.md) · [Audio](game-dev/audio.md) · [World building](game-dev/world-building.md) · [Performance](game-dev/performance.md)
+319 terms: [Lighting](game-dev/lighting.md) · [Shadows and occlusion](game-dev/shadows-and-occlusion.md) · [Reflections](game-dev/reflections.md) · [Ray tracing](game-dev/ray-tracing.md) · [Materials and surfaces](game-dev/materials-and-surfaces.md) · [Geometry and detail](game-dev/geometry-and-detail.md) · [Atmosphere and sky](game-dev/atmosphere-and-sky.md) · [Water](game-dev/water.md) · [Foliage and nature](game-dev/foliage-and-nature.md) · [Post-processing and camera](game-dev/post-processing-and-camera.md) · [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md) · [Animation and characters](game-dev/animation-and-characters.md) · [VFX and physics](game-dev/vfx-and-physics.md) · [Game feel](game-dev/game-feel.md) · [Audio](game-dev/audio.md) · [World building](game-dev/world-building.md) · [Performance](game-dev/performance.md)
 
 ### [Frontend](frontend/README.md)
 
@@ -44,6 +44,8 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Rebuilding the images
 
+Design and motion design use Node. Game dev uses Python, with Blender for the 3D scenes (see below).
+
 Still pairs are HTML files and motion pairs are [Remotion](https://www.remotion.dev) scenes. Both draw one piece of content twice, so the term is the only thing that can differ.
 
 ```bash
@@ -59,3 +61,13 @@ npm run render:motion -- easing
 ```
 
 You need Chrome and `ffmpeg`. Set `BROWSER_PATH` if Chrome isn't found. Remotion is free for individuals and small teams; check its license before using it at a larger company.
+
+Game dev pictures are made with real algorithms in Python, and with 3D scenes rendered in Blender. The first run takes a while because it renders every scene.
+
+```bash
+uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r tools/game/requirements.txt
+```
+
+```bash
+.venv/bin/python tools/render-game.py hit-stop
+```

@@ -1,0 +1,142 @@
+@vfx-and-physics Effects and physics
+# Particle system | particle-system
+L: the layers. The left has one kind of dot, the right has flames, embers, and smoke.
+I: Many tiny pictures that are born, move, change, and die by rules.
+W: Use it for fire, smoke, dust, rain, and magic.
+S: in Godot, each particle has a lifetime, and curves can change its values over time ([[G:3d/particles/properties|Particle properties]]).
+R: build an effect from 3 to 5 layers. A campfire: flames 0.6 seconds, embers 2 seconds, smoke 4 seconds.
+P: Make a campfire from 4 emitters: flames (0.6 s), embers (2 s, with turbulence), smoke (4 s, growing and fading), and a flickering light.
+N: *emitter* (the source of the particles), *lifetime* (how long one lives), *spawn rate* (how many per second)
+# GPU particles | gpu-particles
+L: the marked lines. The left updates and uploads everything each frame, the right keeps it on the graphics card.
+I: Particles that are moved and drawn on the graphics card, without the processor.
+W: Use them for thousands to millions of particles. Use CPU particles when the game must know where each one is.
+S: Godot says moving the work to the GPU brings a massive gain in speed ([[G:3d/particles/creating_a_3d_particle_system|3D particle system]]).
+R: under about 1,000 simple particles, either way is fine.
+P: Simulate 200,000 snowflakes in a compute shader and draw them straight from the buffer. Collide with the depth buffer.
+N: *compute shader* (a program for general work on the GPU), *dispatch* (starting it), *readback* (sending results to the CPU, which is slow)
+# Flipbook texture | flipbook-texture
+L: the shape of the blast. The left only grows and fades. The right rolls and turns into smoke.
+I: One picture that holds many animation frames, played one after another.
+W: Use it for explosions, smoke, and splashes that would be too slow to simulate live.
+R: use 8 × 8 frames in a 2048 px texture, and blend between frames with motion vectors.
+P: Play an 8 × 8 flipbook of a simulated explosion over 1.2 seconds, with motion-vector blending, a random start angle, and heat from a color ramp.
+N: *sprite sheet* (another name), *frame blending* (mixing two frames), *color ramp* (colors chosen by a value such as heat)
+# Soft particles | soft-particles
+L: the line where the dust meets the floor and the columns.
+I: Particles that fade out where they come close to a solid surface.
+W: Use them for smoke, dust, and fog. Sparks and rain don't need them.
+S: Godot calls this proximity fade ([[G:3d/standard_material_3d|Standard material 3D]]).
+R: fade over 0.3 to 1 m, about a quarter of the particle's size.
+P: Fade dust particles over 0.6 m where they touch scene depth, and also within 1 m of the camera.
+N: *depth fade* (another name), *hard edge* (the cut you want to avoid), *camera fade* (fading near the lens)
+# Particle lighting | particle-lighting
+L: the smoke near the lamp. On the right it is warm on one side and dark on the other.
+I: Smoke and dust that react to the lights and shadows around them.
+W: Use it for smoke, steam, and dust. Fire and sparks make their own light.
+R: use six pre-made light directions for thick smoke, and simple per-particle light for thin dust.
+P: Light the smoke with six-way lightmaps, so it picks up the lamp's warm side and a dark far side, and let it receive shadows.
+N: *six-way lighting* (smoke pictures lit from six sides), *normal map* (fakes roundness on a flat card), *self-shadowing* (smoke that darkens itself)
+# Premultiplied alpha | premultiplied-alpha
+L: the smoke against the sky. The left glows, the right is dark as it should be.
+I: A way to blend that lets one material both add light and cover what is behind.
+W: Use it when fire and smoke share one effect or one texture.
+R: color is multiplied by alpha beforehand. Alpha 0 adds light like fire, alpha 1 covers like smoke.
+P: Use one premultiplied-alpha material for the torch: flames output alpha 0, smoke outputs alpha up to 0.8, and the change follows age.
+N: *additive* (only adds light), *alpha blend* (only covers), *sorting* (drawing far particles first)
+# Ribbon trail | ribbon-trail
+L: the path of the sword. On the right one frame shows the whole swing.
+I: A strip that follows a moving point and fades behind it.
+W: Use it for swords, arrows, tire marks, and dashes.
+S: Godot has ribbon trails for particles ([[G:3d/particles/trails|Particle trails]]).
+R: keep it 0.1 to 0.2 seconds long, brightest at the blade, and only during the strike.
+P: Add a ribbon trail to the sword during the strike frames only: 0.12 seconds long, white at the blade, fading to blue.
+N: *afterimage* (faded copies of a character), *tessellation* (extra points so curves stay smooth), *smear* (stretching the object itself)
+# Attack and decay | attack-and-decay
+L: the first frame. The right is at full strength at once.
+I: How fast an effect reaches full strength, and how slowly it fades away.
+W: Use it for hits, shots, flashes, and explosions. Magic that charges up needs a slow start.
+R: impacts start within 1 or 2 frames, lose most of their strength in 0.1 seconds, and leave a faint tail of 0.3 to 1 second.
+P: Hit spark: full size on frame 1, down to 30% by 0.1 seconds, gone at 0.4 seconds. Smoke stays 1 second longer.
+N: *envelope* (the whole curve), *sustain* (the time it stays strong), *impact frame* (the single strongest frame)
+# Fluid simulation | fluid-simulation
+L: the smoke's edges. The right curls and rolls, the left slides like wallpaper.
+I: Calculating how smoke, fire, or water flows, by moving speed and density through a grid.
+W: Use it live for a small hero effect. Otherwise simulate it beforehand and play it as a flipbook.
+R: a 2D grid of 256 × 256 with 20 to 40 pressure steps runs live. Add some vorticity to keep the curls.
+P: Simulate the chimney smoke on a 128 × 256 2D grid with rising heat and vorticity, so it curls and spreads.
+N: *advection* (carrying things along the flow), *vorticity* (the amount of swirl), *divergence* (flow that appears or vanishes, which must be removed)
+# Voronoi fracture | voronoi-fracture
+L: the pieces. The right has small shards near the hit and big ones far away.
+I: Breaking an object into natural-looking pieces, built around scattered points.
+W: Use it for stone, glass, and concrete. Wood needs long splinters instead.
+R: put 60 to 70% of the points near the hit. Use 30 to 80 pieces, and give the inside its own material.
+P: Pre-break the wall into 60 Voronoi pieces, 65% of them within 1 m of the hit point, with a rough stone material inside.
+N: *cell* (one piece), *cluster* (pieces that hold together until pushed harder), *interior material* (the look of the broken side)
+# Damage states | damage-states
+L: the four crates. On the right you can see how much damage is left to do.
+I: Swapping an object for more broken versions as it takes hits.
+W: Use it for crates, cars, and walls when full physics breaking costs too much.
+R: use 3 or 4 states, for example at 66, 33, and 0% health, and hide each swap with a puff and a sound.
+P: Give the crate 4 states at 100, 66, 33, and 0% health. Each change has splinters and a crack sound, and the last leaves a pile.
+N: *swap* (replacing one model with another), *debris* (loose pieces), *health threshold* (the value that triggers a change)
+# Restitution | restitution
+L: the bounces. On the right the bowling ball stays down and the tennis ball jumps up.
+I: How much speed an object keeps when it bounces, from 0 to 1.
+W: Set it for every material, together with friction and mass.
+R: bowling ball 0.1, wood 0.3 to 0.5, tennis ball 0.7 to 0.75, rubber ball 0.8 to 0.9.
+P: Set bounce by material: iron 0.1, wood 0.4, tennis ball 0.72. The beach ball also gets strong air drag, so it falls slowly.
+N: *friction* (how much surfaces grip), *drag* (air slowing things down), *physics material* (a saved set of these values)
+# Continuous collision detection | continuous-collision
+L: the arrow and the door. On the left no step lands inside the door.
+I: Checking the whole path of a fast object, not only where it is at each step.
+W: Use it for arrows, bullets, and fast balls. It costs more, so not for everything.
+S: Godot calls the problem tunneling, and offers Continuous CD on rigid bodies ([[G:physics/troubleshooting_physics_issues|Troubleshooting physics]]).
+R: turn it on when an object moves more than half its own size per step. For bullets, use a ray instead.
+P: Use continuous collision for arrows. For bullets, cast a ray from the last to the current position in every physics step.
+N: *tunneling* (passing through a wall), *sweep test* (checking along the path), *raycast* (checking along a line)
+# Fixed timestep | fixed-timestep
+L: the two jump arcs. On the right both computers jump the same.
+I: Running physics in equal steps of time, no matter how fast the picture is drawn.
+W: Use it for all physics and movement rules. Never tie a jump to the frame rate.
+S: Godot's physics runs 60 steps per second by default ([[G:physics/physics_introduction|Physics introduction]]). The classic explanation is Glenn Fiedler's article ([[X:https://gafferongames.com/post/fix_your_timestep/|Fix Your Timestep]]).
+R: use 50 or 60 steps per second, 120 for racing, and at most 4 or 5 catch-up steps per frame.
+P: Run physics at a fixed 60 Hz with an accumulator, interpolate the drawing between steps, and allow at most 5 steps per frame.
+N: *delta time* (the time since the last frame), *interpolation* (drawing between two steps), *accumulator* (saved-up time not yet simulated)
+# Vehicle suspension | suspension
+L: the body of the truck. The wheels jump, the body stays calm.
+I: Springs and dampers between the wheels and the body of a vehicle.
+W: Use it for all cars and trucks. Most games use a ray or a sphere per wheel.
+R: a natural frequency of 1 to 1.5 Hz feels like a family car, 2 to 3 Hz like a sports car. Damping is 0.3 to 0.5 of critical.
+P: Give the pickup soft suspension: 1.3 Hz springs, 25 cm of travel, and damping of 0.35, so the wheels follow the bumps and the body barely moves.
+N: *damper* (the part that calms the spring), *travel* (how far a wheel can move), *raycast wheel* (a wheel tested with a line)
+# Center of mass | center-of-mass
+L: the black and white mark. A low one keeps the van from tipping over.
+I: The point where an object's weight balances.
+W: Set it by hand for vehicles, tall objects, and thrown weapons.
+S: in Godot, moving a body's shapes also changes its center of mass ([[G:physics/rigid_body|Rigid body]]).
+R: for arcade cars place it at or slightly below the height of the axles.
+P: Lower the van's center of mass to axle height, 10 cm forward of the middle, so it leans in turns but doesn't roll over.
+N: *inertia* (how hard it is to turn something), *rollover* (tipping onto the side), *downforce* (air pushing a car down)
+# Soft body | soft-body
+L: the slime when it lands. The right squashes, wobbles, and settles.
+I: An object that changes shape when pushed and then returns.
+W: Use it for slimes, jelly, balloons, and cushions. One or two on screen is plenty.
+S: Godot says soft bodies work more reliably with Jolt Physics than with its own engine ([[G:physics/soft_body|Soft body]]).
+R: in 2D, 16 to 24 points with inner pressure are enough. In 3D, simulate a simple cage around the model.
+P: Make the slime a soft body: 22 points on a ring with stiff edges and inner pressure, settling within 1 second after landing.
+N: *pressure* (what keeps the volume), *shape matching* (pulling back to the original form), *cage* (a simple shell that moves the model)
+# Surface impact effects | surface-impact-effects
+L: the three impacts. On the right you can tell the material without the label.
+I: Choosing the spark, dust, mark, and sound from the material that was hit.
+W: Use it for shots, steps, tires, and swords.
+R: start with 6 surfaces: stone, metal, wood, dirt, water, and body. Give each particles, a decal, and a sound.
+P: Pick impact effects by surface type: wood gives splinters, metal gives sparks, water gives a splash, each with its own sound and mark.
+N: *physical material* (a label on a surface), *decal* (a mark laid on a surface), *lookup table* (a list that maps one to the other)
+# Screen overlay effect | screen-overlay-effect
+L: the middle of the picture. The right keeps it clear.
+I: Frost, rain, or blood drawn on the screen itself, as if on a lens.
+W: Use it for weather and low health. Always leave the center clear.
+R: keep the middle 60% free, use at most 50% strength at the edges, and offer a way to turn it off.
+P: Add frost at the screen edges when the player is cold, growing over 5 seconds, never covering the middle 60%.
+N: *vignette* (dark edges), *lens drops* (water on the camera), *full-screen pass* (a shader over the whole picture)

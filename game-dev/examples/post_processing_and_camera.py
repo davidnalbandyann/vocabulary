@@ -99,17 +99,6 @@ def _(g):
     tr = lambda s: '<g transform="translate(%.1f 0)">' % (-s)+''.join(rect(-420+i*300, 148, 292, 106, '#1f6f5c', 12)+rect(-420+i*300, 206, 292, 12, '#f2c23d')+''.join(rect(-402+i*300+k*46, 164, 32, 32, '#d8ecf2', 4) for k in range(6)) for i in range(4))+'</g>'
     n = 22 if g else 1; x = sum(lin(svg(bg+tr(i/n*130), W, H)[..., :3]) for i in range(n))/n; J = joints(236, 292, 128, dict(lean=42, head=-34, th1=62, sh1=-12, th2=28, sh2=-34, ua1=52, fa1=70, ua2=58, fa2=74)); o = rect(0, 254, 476, 110, '#5d626b')+rect(0, 254, 476, 8, '#8b9099')+''.join(circ(c, 306, 33, 'none', 1, '#15171b', 5)+''.join(line(c, 306, c+31*math.cos(k*.785), 306+31*math.sin(k*.785), '#8a919c', 1) for k in range(8)) for c in (186, 300))+path([(186, 306), (232, 306), (284, 262), (218, 262), (186, 306)], 'none', '#e2572b', 5)+path([(232, 306), (214, 252)], 'none', '#e2572b', 5)+path([(300, 306), (280, 246), (292, 240)], 'none', '#e2572b', 5)+rect(202, 246, 26, 6, '#15171b', 3); J = {k: v+np.array([216-236, 246-J['hip'][1]]) if False else v for k, v in J.items()}; d = np.array([216., 244.])-J['hip']; J = {k: v+d for k, v in J.items()}; J['h1'] = np.array([290., 240.]); J['e1'] = ik2(J['ch'], J['h1'], 22, 22, 1)[0]; J['h2'] = np.array([288., 240.]); J['e2'] = J['e1']; J['f1'] = np.array([240., 318.]); J['k1'] = ik2(J['hip'], J['f1'], 42, 42, -1)[0]; J['f2'] = np.array([224., 294.]); J['k2'] = ik2(J['hip'], J['f2'], 36, 36, -1)[0]
     return draw(srgb(x), o+body(J, 128))
-@still('shutter-angle', 'A swinging sword, one frame', '360 degrees: the blade smears into a fan', '180 degrees: natural film blur, shape readable')
-def _(g):
-    bg = svg('<defs>'+lg('q', '#2b3346', '#7a5a4a')+'</defs><rect width="476" height="360" fill="url(#q)"/><path d="M0 300h476v60H0z" fill="#2a211e"/>', W, H)[..., :3]; n = 130; a0, a1 = (-60, 10) if g else (-130, 12); X = 0
-    sw = lambda a: f'<g transform="translate(206 172) rotate({a})"><path d="M0-6H16V6H0z" fill="#6b4a2a"/><rect x="16" y="-18" width="8" height="36" rx="3" fill="#d6a83c"/><path d="M24-7H190L212 0L190 7H24z" fill="#e9f0f6"/><path d="M24 0H206" stroke="#9fb0bf" stroke-width="2"/></g>'
-    for i in range(n): X = X+lin(over(bg, svg(sw(a0+(a1-a0)*i/(n-1)), W, H)))
-    J = joints(170, 306, 210, dict(lean=6, ua1=88, fa1=92, ua2=40, fa2=80, th1=26, sh1=8, th2=-24, sh2=-30)); J['h1'] = np.array([206., 172.]); J['h2'] = np.array([200., 176.]); J['e1'] = ik2(J['ch'], J['h1'], 34, 34, -1)[0]; J['e2'] = ik2(J['ch'], J['h2'], 34, 34, -1)[0]
-    return draw(srgb(X/n), body(J, 210, c=dict(coat='#4a5d7a', coat2='#33435a', scarf='#c2452d')))
-
-def ca(x, amt):
-    X, Y = grid(); u, v = (X-W/2)/(W/2), (Y-H/2)/(W/2); r2 = u*u+v*v; return np.stack([sample(x[..., c:c+1], X+u*r2*k*amt, Y+v*r2*k*amt)[..., 0] for c, k in ((0, 1), (1, 0), (2, -1))], -1)
-def crisp(): return view(LG.RU()['rgb'], 1.25)
 @still('chromatic-aberration', 'A temple view with a game menu', 'Strong, over the text: hurts to read', 'Faint, corners only, drawn under the text')
 def _(g):
     ui = rect(22, 214, 190, 122, '#0f141d', 10, .86)+''.join(txt(44, 250+i*30, t, 19, '#fff' if i == 0 else '#b9c3d2', w=700 if i == 0 else 500) for i, t in enumerate(('Continue', 'Load game', 'Settings')))+rect(30, 236, 5, 19, '#f0b429', 2); x = crisp(); return draw(ca(x, 3.), ui) if g else ca(draw(x, ui), 22) if False else np.stack([np.roll(draw(x, ui)[..., c], s, 1) for c, s in ((0, 7), (1, 0), (2, -7))], -1)

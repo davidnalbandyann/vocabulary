@@ -1,0 +1,137 @@
+@audio Audio
+# Spatial audio | spatial-audio
+L: the two bars. On the right the ear closer to the wolf gets more sound.
+I: Sound placed at a point in the world, so you hear its direction and distance.
+W: Use it for anything with a position. Keep music and the narrator plain stereo.
+S: Steam Audio places a source by applying head-based filters to it ([[X:https://valvesoftware.github.io/steam-audio/doc/unity/guide.html|Steam Audio, Unity guide]]).
+R: use mono files for 3D sources. Widen the sound when the source is near, so it doesn't jump between ears.
+P: Place the wolf's growl as a mono 3D source, with full volume up to 2 m, direction filters, and a wider spread within 3 m.
+N: *panning* (moving sound left and right), *listener* (the ears, usually at the camera), *spread* (how wide a source sounds)
+# HRTF | hrtf
+L: the curves for front and behind. On the right they differ, so the ear can tell.
+I: Filters that copy how your head and ears change a sound from each direction.
+W: Use it for headphones and VR. Turn it off for loudspeakers.
+S: Steam Audio can load custom HRTFs from SOFA files ([[X:https://valvesoftware.github.io/steam-audio/doc/unity/guide.html|Steam Audio, Unity guide]]).
+R: use it for the 8 to 16 most important sounds. The rest can be panned.
+P: Use HRTF for footsteps, voices, and shots when headphones are on. Use plain panning for loudspeakers, with a setting to choose.
+N: *binaural* (sound made for two ears), *SOFA* (a file format for HRTFs), *externalization* (hearing sound outside your head)
+# Sound occlusion | sound-occlusion
+L: the right end of the bars. Behind the wall the high notes are gone.
+I: Making a sound quieter and duller when something solid fully blocks it.
+W: Use it for walls, closed doors, and floors.
+S: Steam Audio also models a partly hidden source and sound passing through the wall ([[X:https://partner.steamgames.com/doc/features/steam_audio|Steamworks, Steam Audio]]).
+R: a wooden door: -6 dB and a low-pass at about 2 kHz. A stone wall: -15 to -20 dB at about 500 Hz. Fade over 0.2 seconds.
+P: Occlude the band behind the stone wall: -16 dB and a 600 Hz low-pass. When the door opens, fade to clear over 0.3 seconds.
+N: *low-pass filter* (lets only low notes through), *transmission* (sound going through a wall), *portal* (an opening sound travels through)
+# Sound obstruction | sound-obstruction
+L: the green lines. The echo still reaches you around the pillar.
+I: Dulling only the direct sound when an object stands between you and it in the same room.
+W: Use it for pillars, crates, and vehicles. For a separate room use occlusion.
+R: direct path -3 to -6 dB with a gentle low-pass. Leave the room's echo unchanged.
+P: When a pillar blocks the guard's voice, lower only the direct sound by 5 dB with a 3 kHz low-pass, and leave the reverb as it is.
+N: *occlusion* (direct sound and echo are both blocked), *diffraction* (sound bending around corners), *dry and wet* (direct sound and echo)
+# Distance attenuation | distance-attenuation
+L: the two curves. The right drops fast near the source and slowly far away.
+I: How a sound gets quieter as you move away from it.
+W: Set it for every 3D sound. Give important sounds a longer reach than real life.
+S: in decibels, every 6 dB doubles or halves the amplitude ([[G:audio/audio_buses|Audio buses]]).
+R: -6 dB for each doubling of distance, from a full-volume radius of 1 to 3 m, fading to zero at the far limit.
+P: Give the waterfall full volume within 4 m, -6 dB per doubling, a fade to silence between 40 and 60 m, and less treble far away.
+N: *inverse square law* (the physics behind it), *rolloff* (the shape of the curve), *air absorption* (high notes fading over distance)
+# Reverb zone | reverb-zone
+L: the tails after the clap. On the right each place has its own.
+I: An area that gives its own echo to every sound inside it.
+W: Use it for each kind of place: hall, cave, forest, small room.
+S: Godot can send sounds inside an area to that area's reverb bus ([[G:audio/audio_streams|Audio streams]]).
+R: closet 0.2 seconds, living room 0.4 to 0.6, large hall 2 to 3, cathedral 5 or more. Blend over 1 to 2 m at doors.
+P: Create reverb zones: hut 0.4 s, yard 0.3 s and very faint, cave 3 s with 40 ms before the first echo. Cross-fade over 1 second.
+N: *RT60* (the time until an echo drops by 60 dB), *pre-delay* (the gap before it starts), *send* (how much sound goes into the reverb)
+# Convolution reverb | convolution-reverb
+L: the echo of one clap. The right is dense, like a real building.
+I: Reverb made from a recording of how a real place answers a short sound.
+W: Use it for a few main places. It costs more than a calculated reverb.
+S: Steam Audio offers convolution, parametric, and hybrid reverb ([[X:https://valvesoftware.github.io/steam-audio/doc/unity/reverb.html|Steam Audio, Reverb]]).
+R: shorten recordings to 1 to 3 seconds, and calculate the late tail for longer ones.
+P: Use a convolution reverb with a cathedral impulse response, cut at 2.5 seconds, with a cheap calculated tail after that.
+N: *impulse response* (the recording of the room), *parametric reverb* (made by formulas), *early reflections* (the first clear echoes)
+# Ambisonics | ambisonics
+L: the stream after turning. On the right it stays in its real place.
+I: Sound recorded from all directions at once, which can turn with your view.
+W: Use it for background sounds in VR and first-person games.
+S: Steam Audio can rotate these clips to match where the listener looks ([[X:https://valvesoftware.github.io/steam-audio/doc/unity/ambisonic-source.html|Steam Audio, Ambisonic Source]]).
+R: first order (4 channels) is enough for wind and forest. Third order (16 channels) gives clearer directions.
+P: Play a first-order ambisonic forest bed that stays fixed to the world as the player turns, and add single birds as 3D sources.
+N: *sound field* (all sound around one point), *order* (how exact the directions are), *bed* (a quiet constant background)
+# Procedural audio | procedural-audio
+L: the lines of the engine sound. On the right they rise and fall with the speed.
+I: Sound calculated while the game runs instead of played from a file.
+W: Use it for engines, wind, rain, and machines that change all the time. Record voices and unique sounds.
+R: give it 2 to 4 inputs from the game, such as engine speed and load, updated every frame and smoothed over 20 to 50 ms.
+P: Build the engine sound live from 10 harmonics of the firing rate. Engine speed sets the pitch, load sets the roughness, and changes are smoothed over 30 ms.
+N: *synthesis* (making sound from formulas), *granular synthesis* (building sound from tiny slices), *harmonic* (a multiple of the base pitch)
+# Adaptive music | adaptive-music
+L: the layers. On the right they enter with danger and leave after it.
+I: Music that changes with what happens in the game.
+W: Use it where calm and danger mix. Fixed scenes can use fixed music.
+R: use 3 to 5 layers recorded at one tempo. Fade in over 1 to 2 seconds and out over 4 to 8, so it doesn't jump back and forth.
+P: Score exploration and combat with 4 synced layers: strings always, bass at 30% danger, drums at 50%, brass at 80%. Hold each for at least 8 seconds.
+N: *vertical layering* (adding tracks on top), *horizontal sequencing* (changing sections), *stinger* (a short musical accent)
+# Beat-synced transition | beat-synced-transition
+L: the beat markers. On the right the new music starts on a strong line.
+I: Waiting for a musical point, such as the next bar, before changing the music.
+W: Use it for every change of music. Only sudden shocks should cut at once.
+R: wait for the next bar (about 2 seconds at 120 beats per minute), or the next beat when it is urgent. Cover the wait with a sound effect.
+P: When the boss appears, play a cymbal at once, change to the boss theme on the next bar, and fill the gap with a 1-beat drum fill.
+N: *bar* (a group of beats, often 4), *tempo* (beats per minute), *exit cue* (the point where music may end)
+# Ducking | ducking
+L: the music and guns under the voice. The right leaves room for the words.
+I: Lowering some sounds for a moment so a more important one can be heard.
+W: Use it for speech over music, and for a loud blast over everything else.
+S: Godot does it with a sidechained compressor, and calls it very common in games ([[G:audio/audio_effects|Audio effects]]).
+R: lower music by 6 to 9 dB within 0.1 seconds and bring it back over 0.5 to 1 second.
+P: Duck music by 8 dB and effects by 5 dB during speech, in 0.08 seconds and out over 0.7. Never duck enemy warning sounds.
+N: *sidechain* (one sound controlling another's volume), *mix snapshot* (a saved set of volumes), *priority* (what must always be heard)
+# Footstep surface detection | footstep-surface-detection
+L: the three step sounds. On the right they fit the floor.
+I: Checking what is under the foot and playing the matching step sound.
+W: Use it for players and enemies. In stealth games it also tells how loud a step is.
+R: use 6 to 8 surfaces with 5 to 10 recordings each, started by the animation when the foot lands.
+P: On each foot contact event, trace down, read the surface, and play one of 8 matching steps. Volume follows speed.
+N: *animation event* (a marker that triggers something), *foley* (recorded everyday sounds), *physical material* (the label on a surface)
+# Sound variation | sound-variation
+L: the shapes and labels. On the right no two neighbors are the same.
+I: Changing a repeated sound a little each time, so it doesn't sound like a machine.
+W: Use it for steps, shots, hits, and interface clicks.
+S: Godot's randomizer picks a file and shifts its pitch and volume ([[G:audio/audio_streams|Audio streams]]).
+R: use 5 or more recordings, pitch ±3 to 6%, volume ±1 to 2 dB, and never the same file twice in a row.
+P: Use 6 recordings per surface, random pitch within 5%, volume within 2 dB, and no direct repeats.
+N: *machine-gun effect* (the unnatural repetition), *round robin* (playing files in turn), *pitch shift* (making it higher or lower)
+# Doppler effect | doppler-effect
+L: the pitch line as the motorcycle passes.
+I: A sound that is higher while it comes toward you and lower while it moves away.
+W: Use it for cars, arrows, and aircraft. Leave it off for music and speech.
+R: a car at 100 km/h goes up about 9% and down about 7%. Limit extreme values, and smooth the speed used.
+P: Apply Doppler to vehicles and arrows at 100% strength, limited to 0.7 to 1.4 times pitch, using speeds smoothed over 0.1 seconds.
+N: *speed of sound* (about 343 m per second), *flyby* (the sound of something passing), *relative speed* (how fast you approach each other)
+# Ambient soundscape | ambient-soundscape
+L: the rows. The left repeats every 10 seconds, the right never does.
+I: A quiet constant background with single sounds that appear now and then.
+W: Use it in every place. Change it with time of day, weather, and danger.
+R: one bed of 60 to 120 seconds at low volume, plus 4 to 8 kinds of single sounds every 5 to 30 seconds.
+P: Harbor: a 90 second wave bed at -30 dB, gulls every 8 to 20 seconds, ropes every 5 to 15, and a bell every 60 to 120, placed around the player.
+N: *one-shot* (a sound played once), *room tone* (the quiet sound of a place), *loop* (a sound that repeats)
+# Voice limiting | voice-limiting
+L: the green circles. Only the nearest arrows make a sound.
+I: Setting how many sounds may play at once, and which ones win.
+W: Use it for crowds, arrows, and explosions.
+R: 32 to 64 sounds in total on phones and 64 to 128 on computers. For one kind of sound, 4 to 8.
+P: Allow at most 6 arrow impacts at once. Keep the nearest and loudest, fade the others out in 30 ms, and never drop speech.
+N: *voice stealing* (a new sound replaces an old one), *virtual voice* (a sound that keeps time silently), *clipping* (distortion when it is too loud)
+# Loudness target | loudness-target
+L: the green band. On the right all talk sits at one level, and the blast rises above it.
+I: One agreed overall volume for the game, so players don't have to reach for the remote.
+W: Set it early, and measure over 30 minutes of normal play.
+S: Audiokinetic gives PlayStation's advice as -24 LUFS, plus or minus 2, over at least 30 minutes ([[X:https://audiokinetic.com/en/mastering-a-game-with-wwise-part1|Mastering a Game with Wwise]]).
+R: for phones and handhelds use -16 to -18 LUFS. Keep peaks below -1 dBTP.
+P: Mix to -24 LUFS over 30 minutes of play with peaks below -1 dBTP. Offer a night mode with a smaller range.
+N: *LUFS* (a unit for loudness as people hear it), *true peak* (the real highest point), *dynamic range* (quiet compared with loud)

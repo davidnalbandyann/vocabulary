@@ -1,0 +1,116 @@
+@foliage-and-nature Foliage and nature
+# Vertex wind | vertex-wind
+L: the tops and the bases. On the right the base stays still and gusts roll across the field.
+I: Moving plants by shifting their points in the shader, more at the top and not at all at the root.
+W: Use it for grass, bushes, and far trees. It costs little because nothing is simulated.
+R: bend grows with height squared. Add a slow gust about 10 to 20 m wide, plus a small fast flutter.
+P: Sway the grass in the vertex shader: bend grows with height squared, 15 m gusts moving at 4 m per second, and a random offset per plant.
+N: *gust map* (moving noise that shows where the wind blows), *phase offset* (a delay per plant), *flutter* (tiny fast shaking)
+# Pivot Painter | pivot-painter
+L: the branches. On the right each one turns around the point where it joins the trunk.
+I: Storing each branch's joint position in the model, so a shader can turn every branch around its own joint.
+W: Use it for trees seen up close in wind. Far trees can use simple bending.
+R: use three levels: the trunk turns 1 to 2°, branches 5 to 8°, and leaves up to 20°.
+P: Bake each branch's pivot and direction into a texture. Rotate trunk, branches, and leaves in the shader, each level adding to its parent.
+N: *pivot* (the point something turns around), *hierarchy* (parts that follow their parent), *bake* (calculate once and store)
+# Grass clumping | grass-clumping
+L: the outline of the grass. On the right blades form tufts instead of an even carpet.
+I: Letting nearby blades share a height, direction, and color, so grass grows in tufts.
+W: Use it for any meadow. Skip it for a mown lawn.
+R: make clumps 0.5 to 1.5 m wide, and let blades follow their clump by about 50 to 70%.
+P: Group grass blades into 1 m clumps with Voronoi noise. Blades share 60% of their clump's height, lean, and color.
+N: *Voronoi* (cells around scattered points), *blade variation* (random height and width), *tuft* (a small bunch)
+# Grass interaction | grass-interaction
+L: the grass at the walker's feet and the trail behind.
+I: Grass that bends away from characters and slowly stands up again.
+W: Use it where the player walks through tall grass. Hidden enemies can use it to give themselves away.
+R: bend within about 0.5 m of the body, and let grass rise over 1 to 3 seconds.
+P: Draw characters into a small top-down texture that follows the player. Grass bends away from it within 0.5 m and recovers over 2 seconds.
+N: *interaction map* (a texture of who stands where), *trail* (the pressed path), *recovery time* (how long it takes to stand up)
+# Octahedral impostor | octahedral-impostor
+L: the far tree as the view turns. The flat card on the left shows the same side from everywhere.
+I: A flat card that picks the right picture of an object from photos taken all around it.
+W: Use it for far trees and rocks. Up close the flatness shows, so switch to the real model.
+R: store 8 × 8 to 12 × 12 views in one 2048 px texture, with normals and depth for lighting.
+P: Replace trees past 80 m with octahedral impostors: 12 × 12 views with color, normals, and depth, blending the three nearest views.
+N: *billboard* (a card that always faces you), *atlas* (many pictures in one texture), *parallax* (near parts shift more than far parts)
+# Foliage translucency | foliage-translucency
+L: the leaves between you and the sun. On the right they glow yellow-green.
+I: Sunlight that passes through thin leaves and lights the side facing you.
+W: Use it for leaves, grass, petals, and thin cloth lit from behind.
+S: Unity's diffusion profile has a transmission setting with a tint and a thickness ([[U:diffusion-profile-reference|Diffusion profile]]).
+R: use about 30 to 50% of the front light, with a warmer and more yellow color than the leaf.
+P: Give leaves two-sided shading with 40% transmitted light, tinted yellow-green, reduced by a thickness map along the veins.
+N: *transmission* (light passing through), *thickness map* (where a leaf is thick), *backlighting* (light from behind the subject)
+# Alpha to coverage | alpha-to-coverage
+L: the edges of the leaves in the zoomed boxes.
+I: A way to give cut-out textures smooth edges by using the extra samples of MSAA.
+W: Use it for leaves, fences, and hair cards when MSAA is on. It does nothing without MSAA.
+S: Unity turns it on by itself for cut-out materials when MSAA is on ([[U:Alpha-Clipping|Alpha clipping]]).
+R: use 4× MSAA, and sharpen the alpha so the soft edge is about 1 pixel wide.
+P: Use alpha to coverage with 4× MSAA for all foliage, and sharpen the alpha to a one-pixel edge.
+N: *alpha test* (keep or drop each pixel), *MSAA* (several edge samples per pixel), *cutout* (a shape cut by a texture)
+# Dithered LOD transition | dithered-lod-transition
+L: the tree at the moment it changes. The left one pops, the right one dissolves.
+I: Changing between detailed and simple models by fading them through a fine dot pattern.
+W: Use it for trees, rocks, and buildings whose swap is visible.
+S: Godot can also fade between levels, but with real transparency, which it says costs speed. A dot pattern avoids that ([[G:3d/visibility_ranges|Visibility ranges]]).
+R: fade over 0.3 to 0.5 seconds, or over about 10% of the switch distance.
+P: Cross-fade tree LODs with a blue-noise dither over 0.4 seconds, and let temporal anti-aliasing smooth the dots.
+N: *popping* (a visible jump between models), *hysteresis* (a gap that stops flickering back and forth), *dither* (a dot pattern that fakes a mix)
+# Poisson disk scattering | poisson-disk-scattering
+L: the spacing. The left has clumps and holes. The right looks natural.
+I: Placing things at random, but never closer together than a set distance.
+W: Use it for trees, rocks, and flowers. It keeps trunks from growing into each other.
+R: set the smallest distance to about 1 to 1.5 times the tree crown's radius.
+P: Scatter trees with Poisson disk sampling, at least 4 m apart, with the distance growing to 9 m near the edge of the forest.
+N: *white noise* (fully random points), *jittered grid* (a grid with small random moves), *density map* (a picture that says where more grows)
+# Biome rules | biome-rules
+L: where each plant grows. On the right, reeds follow the water and pines follow the height.
+I: Rules that choose plants from height, slope, water, and sun, as nature does.
+W: Use them for landscapes too big to plant by hand.
+R: start with 4 inputs: height, slope, distance to water, and sun side. No trees on slopes above about 40°.
+P: Place plants by rule: reeds within 3 m of water, broadleaf trees below 400 m, pines above, and only grass on slopes over 35 degrees.
+N: *slope mask* (where the ground is steep), *ecotone* (the mixed zone between two biomes), *tree line* (the height where trees stop)
+# Ground cover | ground-cover
+L: the floor of the forest. The left is bare, the right has ferns, leaves, and twigs.
+I: Low plants and litter that hide the bare ground between big objects.
+W: Use it wherever the camera is near the ground. Thin it out on paths, so they stay easy to read.
+R: use three layers: grass or moss, then leaves and twigs, then ferns. Draw them only within about 30 to 50 m.
+P: Cover the forest floor in three layers: moss, fallen leaves, and ferns under the trees. Fade it out at 40 m and keep the path clear.
+N: *understory* (plants between the ground and the trees), *leaf litter* (fallen leaves), *detail mesh* (a tiny model drawn many times)
+# Debris scattering | debris-scattering
+L: the stones. On the right big rocks have smaller ones around them.
+I: Placing small stones and rubble where they would really fall and collect.
+W: Use it below cliffs, beside walls, and along paths and rivers.
+R: for each large rock use about 5 medium and 20 small ones, closer to it and on the downhill side.
+P: Scatter debris around each boulder: 5 medium and 20 small stones, denser downhill, each sunk 10 to 30% into the ground.
+N: *talus* (stones piled under a cliff), *size distribution* (how many of each size), *sinking* (pushing objects slightly into the ground)
+# Terrain blending | terrain-blending
+L: the line where the rock meets the ground. It disappears on the right.
+I: Mixing the ground's color and normals into the bottom of objects, so they seem to grow out of it.
+W: Use it for rocks, walls, and roots. Engines often do it by drawing the terrain into a texture first.
+R: blend over the lowest 20 to 50 cm, and break the edge with noise.
+P: Blend the terrain's color and normals into the lowest 40 cm of each rock, with a noisy edge, using a runtime virtual texture.
+N: *runtime virtual texture* (a texture of the ground made while playing), *contact line* (where two objects meet), *skirt* (extra geometry that hides a seam)
+# Landscape layers | landscape-layers
+L: the borders between grass, rock, and dirt.
+I: Painting the ground from several materials that blend by height and slope.
+W: Use them for any outdoor ground. Each extra layer in one place costs more to draw.
+R: use 4 to 8 layers per map, and at most 3 or 4 that overlap in one spot.
+P: Build the terrain from 5 layers: grass, dirt, gravel, rock, and snow. Rock appears on slopes over 40 degrees, with height-based blending.
+N: *splat map* (a texture that says how much of each layer), *slope blend* (choose by steepness), *macro variation* (large color changes that hide tiling)
+# Alpha test coverage | alpha-test-coverage
+L: the far trees. The left ones go bald, the right ones keep their leaves.
+I: Adjusting smaller copies of a leaf texture, so the same share of it stays solid.
+W: Use it for all leaf, grass, and fence textures. Without it, trees get thinner with distance.
+R: measure the solid share at full size, then scale each smaller copy's alpha until it matches within 1%.
+P: Preserve alpha test coverage in the mipmaps for a cutoff of 0.5, so far trees stay as dense as near ones.
+N: *mipmap* (smaller copies of a texture), *cutoff* (the alpha value where pixels disappear), *hashed alpha* (a noisy cutoff that keeps density)
+# Foliage normals | foliage-normals
+L: the light on the crown. The left flickers leaf by leaf, the right has one bright side.
+I: Pointing leaf normals outward from the crown, so a tree is lit like one soft, round shape.
+W: Use it for tree crowns and bushes. Keep some leaf detail, or the tree looks like a ball.
+R: copy normals from a sphere or a smooth hull, mixed about 70 to 80% with 20 to 30% of the leaf's own.
+P: Transfer normals from a smooth hull to the leaf cards, 75% hull and 25% leaf, so each crown has one clear light side and one shadow side.
+N: *normal transfer* (copying normals from another model), *hull* (a simple shape around the crown), *leaf card* (a flat piece with leaf pictures)

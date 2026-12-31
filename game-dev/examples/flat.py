@@ -42,7 +42,7 @@ def body(J, h=150, face=1, c=dict(), cape=None, eye=True):
     if cape: o += path([J['ch']]+cape+[J['ch']+np.array([0, h*.03])], '#7a1f2b')
     o += L('hip', 'k1', k['leg'], w*1.25)+L('k1', 'f1', k['leg'], w*1.05)+foot('f1', k['boot'])
     d = J['ch']-J['hip']; u = d/np.linalg.norm(d); n = np.array([-u[1], u[0]]); a, b = J['hip']-u*h*.03, J['ch']+u*h*.02
-    o += path([a+n*w*.85, b+n*w*1.0, b-n*w*1.0, a-n*w*.85], k['coat'], k['coat'], w*.45)+path([J['hip']+n*w*1.0, J['hip']-n*w*1.0], 'none', '#e0a13a', w*.3)
+    o += path([a+n*w*.85, b+n*w*1.0, b-n*w*1.0, a-n*w*.85], k['coat'], k['coat'], w*.45)+path([J['hip']+n*w*1.0, J['hip']-n*w*1.0], 'none', k.get('belt', '#e0a13a'), w*.3)
     H = J['hd']; r = h*.075; o += line(*J['ch'], *H, k['skin'], w*.7)+circ(*H, r, k['skin'])+f'<path d="M{H[0]+r*.75*face:.1f} {H[1]-r*.55:.1f}A{r*1.08:.1f} {r*1.08:.1f} 0 1 {0 if face>0 else 1} {H[0]-r*.55*face:.1f} {H[1]+r*.75:.1f}Q{H[0]-r*.25*face:.1f} {H[1]-r*.3:.1f} {H[0]+r*.75*face:.1f} {H[1]-r*.55:.1f}Z" fill="{k["hair"]}"/>'
     if eye: o += circ(H[0]+r*.48*face, H[1]+r*.02, r*.13, '#1b1410')
     o += path([J['ch']+n*w*.7, J['ch']-n*w*.7], 'none', k['scarf'], w*.62)

@@ -12,6 +12,10 @@ Work through the folders in the order below, one area at a time. For each area:
 4. Look at every image. For a GIF, use `tools/contact-sheet.sh` to see its frames. Fix any pair where the difference isn't obvious.
 5. Set the area's first line to `<!-- status: done -->`, run `npm run index`, commit, and push.
 
+For game dev, the text lives in `tools/game/terms/<area>.txt` and the example code in `game-dev/examples/<area>.py`. Render with `.venv/bin/python tools/render-game.py <term>`, then run `.venv/bin/python tools/game/terms.py tools/game/terms/<area>.txt`. Don't edit the game dev area files by hand, because that command rewrites them.
+
+Run `npm run check` before every commit. It finds duplicates, broken links, missing pictures, and missing parts of a term.
+
 ## The bar
 
 Write for someone who wants to sound like a world-class specialist. Prefer the word a type director, colorist, cinematographer, or character animator would use over the one every tutorial uses. Lead with terms like *raking light*, *hue interpolation*, *graphic match*, and *velocity handoff*. Include a basic term only when people need it to use the others.
@@ -26,7 +30,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 ## Steps
 
 - [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
-- [ ] Samples approved
+- [x] Samples approved, then a game dev folder added from the requested list
 - [ ] 2. GitHub repo created and pushed
 - [ ] 3. All folders complete
 - [ ] 4. Check script written, problems fixed, final counts reported
@@ -58,7 +62,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [ ] [Effects](motion-design/effects.md): 2 terms (samples only)
 - [ ] [Remotion terms](motion-design/remotion-terms.md): 0 terms
 
-## Game dev (147 terms)
+## Game dev (319 terms)
 
 - [x] [Lighting](game-dev/lighting.md): 29 terms
 - [x] [Shadows and occlusion](game-dev/shadows-and-occlusion.md): 19 terms
@@ -68,15 +72,15 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Geometry and detail](game-dev/geometry-and-detail.md): 21 terms
 - [x] [Atmosphere and sky](game-dev/atmosphere-and-sky.md): 19 terms
 - [x] [Water](game-dev/water.md): 11 terms
-- [ ] [Foliage and nature](game-dev/foliage-and-nature.md): 0 terms
-- [ ] [Post-processing and camera](game-dev/post-processing-and-camera.md): 0 terms
-- [ ] [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md): 0 terms
-- [ ] [Animation and characters](game-dev/animation-and-characters.md): 0 terms
-- [ ] [VFX and physics](game-dev/vfx-and-physics.md): 0 terms
-- [ ] [Game feel](game-dev/game-feel.md): 0 terms
-- [ ] [Audio](game-dev/audio.md): 0 terms
-- [ ] [World building](game-dev/world-building.md): 0 terms
-- [ ] [Performance](game-dev/performance.md): 0 terms
+- [x] [Foliage and nature](game-dev/foliage-and-nature.md): 16 terms
+- [x] [Post-processing and camera](game-dev/post-processing-and-camera.md): 23 terms
+- [x] [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md): 14 terms
+- [x] [Animation and characters](game-dev/animation-and-characters.md): 24 terms
+- [x] [VFX and physics](game-dev/vfx-and-physics.md): 19 terms
+- [x] [Game feel](game-dev/game-feel.md): 18 terms
+- [x] [Audio](game-dev/audio.md): 18 terms
+- [x] [World building](game-dev/world-building.md): 22 terms
+- [x] [Performance](game-dev/performance.md): 18 terms
 
 ## Frontend (0 terms)
 

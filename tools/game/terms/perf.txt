@@ -1,0 +1,140 @@
+@performance Performance
+# Frame budget | frame-budget
+L: the white marks. On the right each part stays inside its limit.
+I: The time one frame may take, shared out between the parts of the game.
+W: Set it at the start of the project and check it every week.
+R: 60 fps gives 16.7 ms, 30 fps 33.3, 120 fps 8.3. Plan to use only about 85 to 90%.
+P: Target 60 fps on Steam Deck with 14.5 ms of GPU time: shadows 3.2, objects 4.4, lighting 3.2, effects 2.4, post 1.3. Warn in the build when a part goes over.
+N: *headroom* (time left over), *target hardware* (the weakest machine you support), *over budget* (too slow)
+# CPU-bound and GPU-bound | cpu-bound-gpu-bound
+L: the longer bar in each box. Only shortening that one helps.
+I: Which part finishes last, the processor or the graphics card, and so sets your speed.
+W: Find out first, before you optimize anything.
+S: Godot's advice is to find the bottleneck, the slowest part, and work on that ([[G:performance/cpu_optimization|CPU optimization]]).
+R: halve the resolution. If the frame rate stays the same, the CPU is the limit.
+P: Measure CPU and GPU time separately in the market scene and tell me which one is the limit before you suggest any fix.
+N: *bottleneck* (the slowest part), *frame time* (milliseconds per frame), *main thread* (the core that runs the game's logic)
+# GPU profiling | gpu-profiling
+L: the red row. One group of objects costs almost half the frame.
+I: Measuring how long each drawing step takes on the graphics card.
+W: Use it before and after every change, on the real target device.
+S: Godot suggests external GPU profilers next to its own ([[G:performance/general_optimization|General optimization]]).
+R: measure the same view 3 times in a finished build. Start with any pass above 20% of the frame.
+P: Capture the frame in RenderDoc or PIX, list every pass over 0.5 ms with its cost, and suggest one fix for the largest.
+N: *pass* (one drawing step), *capture* (a saved frame to study), *marker* (a name that shows up in the tool)
+# Draw call batching | draw-call-batching
+L: the number of orders. The picture stays the same.
+I: Joining many small drawing orders into a few large ones.
+W: Use it when the CPU is the limit and many objects share a material.
+S: Godot explains that batching also cuts costly state changes ([[G:performance/gpu_optimization|GPU optimization]]).
+R: share materials, use one texture atlas, and use instancing for more than about 20 equal objects.
+P: Reduce the market from 4,000 to under 800 draw calls: share materials between props, and use instancing for crates, barrels, and grass.
+N: *draw call* (one order to draw), *instancing* (many copies in one order), *state change* (switching material or texture)
+# Overdraw | overdraw
+L: the white area. Those pixels are painted again and again.
+I: Painting the same pixel several times in one frame.
+W: Look for it in smoke, leaves, and the interface, above all on phones.
+S: Godot advises using as few see-through objects as possible ([[G:performance/optimizing_3d_performance|Optimizing 3D performance]]).
+R: aim for 2 to 3 times on average, and at most 6 to 8 in thick smoke.
+P: Cut smoke overdraw to 4 times at most: fewer and tighter cards, half resolution, and no empty corners in the texture.
+N: *fill rate* (how many pixels can be painted), *see-through sorting* (drawing far things first), *tight mesh* (a card cut close to its shape)
+# Depth prepass | depth-prepass
+L: the houses in the back. On the right only their visible parts are colored.
+I: Drawing only distances first, so hidden surfaces are never colored.
+W: Use it when materials are costly and many objects overlap.
+S: Godot does this by default in its Forward+ and Mobile renderers ([[G:performance/optimizing_3d_performance|Optimizing 3D performance]]).
+R: it helps when objects cover each other more than about twice. Leave out tiny objects.
+P: Add a depth prepass for large solid objects, then shade with an equal-depth test, so every pixel is colored once.
+N: *early-Z* (the card skipping hidden pixels), *Z-buffer* (a picture of distances), *occlusion* (one thing hiding another)
+# Async compute | async-compute
+L: the second row. On the right it is used during the shadows.
+I: Running calculations on the graphics card at the same time as drawing.
+W: Use it beside shadow and depth drawing, which leave the calculation units free.
+R: expect to save 5 to 15% of the frame. Too much of it slows the drawing it runs beside, so measure.
+P: Move ambient occlusion and fog to the async compute queue during shadow drawing, and show me the time of both queues before and after.
+N: *queue* (a line of work for the GPU), *barrier* (a point where one waits for another), *utilization* (how busy the units are)
+# Shader precompilation | shader-precompilation
+L: the red spikes. On the right they are gone.
+I: Building all the small graphics programs before play, not at first use.
+W: Use it on PC and phones. Consoles can ship them finished.
+S: Unreal Engine works out which ones may be needed at load time, and calls it PSO precaching ([[X:https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine|Epic, PSO precaching]]). Godot uses ubershaders and pipeline precompilation ([[G:performance/pipeline_compilations|Pipeline compilations]]).
+R: show progress when it takes longer than about 10 seconds, and keep the result until the driver changes.
+P: Compile all pipelines during loading with a progress bar, save the cache, and use a general shader if one is still missing, so nothing stops the game.
+N: *PSO* (a complete drawing setup), *ubershader* (one large shader that covers all cases), *hitch* (a short freeze)
+# Frame pacing | frame-pacing
+L: the width of the boxes. The right shows each picture equally long.
+I: Showing frames at even intervals, not just enough of them.
+W: Check it when a game feels rough although the frame rate looks fine.
+S: Godot explains the difference between jitter and stutter ([[G:rendering/jitter_stutter|Jitter, stutter and input lag]]).
+R: a steady 30 is better than 35 to 55 going up and down. Aim for changes under 2 ms.
+P: Lock to 30 fps with even 33.3 ms frames on 60 Hz screens. Show a graph of time between frames, not the average.
+N: *stutter* (a visible stop), *V-sync* (waiting for the screen), *variable refresh rate* (a screen that waits for the game)
+# 1% low | one-percent-low
+L: the spikes in the graph. The average hides them.
+I: The frame rate during the slowest 1% of frames.
+W: Report it together with the average.
+R: it should stay above 60 to 70% of the average. Look for single freezes over 50 ms too.
+P: Report the average, 1% low, and longest frame for a 60 second run through the market, and list what happened in each freeze.
+N: *percentile* (a value that a share of results stay under), *spike* (one slow frame), *frame time graph* (every frame as a bar)
+# Variable rate shading | variable-rate-shading
+L: the colors. Red areas get full detail, green ones far less.
+I: Coloring some areas of the picture more coarsely, where you won't notice.
+W: Use it for VR edges, motion blur, dark areas, and fog.
+S: Godot can control it with a density map ([[G:3d/variable_rate_shading|Variable rate shading]]).
+R: full detail in the middle and on edges, 2 × 2 near the border, 4 × 4 only in strong blur. Edges of shapes stay sharp.
+P: Use full-rate shading in the central 50%, 2 × 2 around it, and 4 × 4 at the borders while driving fast. Keep the car and text at full rate.
+N: *foveated rendering* (detail where the eye looks), *shading rate* (pixels per color sample), *density map* (a picture of the rates)
+# Object pooling | object-pooling
+L: the saw teeth. Each drop is a cleanup that freezes the game.
+I: Making objects once and using them again, instead of creating and deleting them.
+W: Use it for bullets, effects, sounds, and enemies that come and go often.
+S: Unity's manual says pooling reduces garbage collection and CPU load ([[X:https://docs.unity.com/en-us/engine/6000.6/manual/analysis/performance-memory/managed-memory/optimizing-code-managed-memory/reusable-code|Unity, Pooling and reusing objects]]).
+R: size the pool for the busiest moment plus 20%. Reset every value when an object goes back.
+P: Pool 200 bullets and 60 impact effects, reset them on return, and create no new memory during fights.
+N: *garbage collection* (automatic cleanup of memory), *allocation* (asking for new memory), *warm-up* (filling the pool while loading)
+# Data-oriented design | data-oriented-design
+L: the green cells. On the right every loaded cell is used.
+I: Arranging data the way the processor reads it: the same kind of value side by side.
+W: Use it for thousands of similar things, such as enemies, bullets, or particles. Not for menus.
+S: Godot explains that speed can depend strongly on whether data is already in the CPU's cache ([[G:performance/cpu_optimization|CPU optimization]]).
+R: a cache line is 64 bytes on most processors. Expect it to be several times faster for large simple loops.
+P: Store positions, speeds, and health of 10,000 enemies in separate arrays, and update them in one straight loop without pointers.
+N: *cache line* (the block a CPU loads at once), *struct of arrays* (one list per value), *ECS* (a way to build games on this idea)
+# Job system | job-system
+L: the eight rows. The right uses all of them.
+I: Splitting work into small tasks that all processor cores share.
+W: Use it for animation, culling, physics, and many characters.
+S: Godot has a page on splitting work over threads ([[G:performance/using_multiple_threads|Using multiple threads]]).
+R: tasks of 0.05 to 0.5 ms. Smaller ones cost more to hand out than they save.
+P: Split animation and culling into jobs of 64 characters each, with no shared writing, and let the main thread help while it waits.
+N: *thread* (one line of work), *race condition* (two tasks changing the same data), *worker* (a thread that takes tasks)
+# Time slicing | time-slicing
+L: the red bar. On the right it is spread out over ten small ones.
+I: Spreading heavy work over several frames.
+W: Use it for path search, AI decisions, and loading. Not for what must happen at once.
+R: give it 0.5 to 2 ms per frame. Nearby characters come first, and far ones may wait 0.2 to 0.5 seconds.
+P: Limit path searches to 1 ms per frame in a queue. Enemies within 15 m come first, and the others keep their old path until it is their turn.
+N: *amortize* (spread a cost over time), *staggered update* (each group has its own frame), *priority queue* (the most important first)
+# Render graph | render-graph
+L: the memory rows. On the right two textures use the space of finished ones.
+I: Describing all drawing steps and what they need, so the engine plans memory and order itself.
+W: Use it for renderers with about 10 or more steps.
+S: made well known by DICE's Frostbite talk at GDC 2017, which lists large savings in GPU memory ([[X:https://gdcvault.com/play/1024612/FrameGraph-Extensible-Rendering-Architecture-in|FrameGraph]]). Google's Filament uses one too ([[X:https://google.github.io/filament/notes/framegraph.html|Filament, FrameGraph]]).
+R: declare what each step reads and writes. Steps whose result nobody reads are then left out by themselves.
+P: Build a render graph: each pass declares its inputs and outputs, short-lived textures share memory, and unused passes are removed.
+N: *transient resource* (a texture needed only briefly), *aliasing* (two textures using the same memory), *pass culling* (leaving out unused steps)
+# Bindless resources | bindless-resources
+L: the marked lines. The right has no texture changes between objects.
+I: Putting all textures in one big table, so shaders pick them by number.
+W: Use it with GPU-driven drawing and ray tracing. Older phones may not support it.
+R: one table with thousands of entries. Mark the index as non-uniform when it changes within one draw.
+P: Put all material textures in one bindless table, store a material number per object, and draw the scene with a few indirect calls.
+N: *descriptor* (a small note that tells where a texture is), *material ID* (the number of a material), *indirect draw* (drawing orders made by the GPU)
+# Streaming pool | streaming-pool
+L: the line. On the right it stops at the limit.
+I: A fixed amount of memory for textures, in which old ones make room for new ones.
+W: Use it in all large games. Set it by the graphics card's memory.
+S: with a budget set, Godot lowers texture detail until everything fits ([[G:rendering/texture_streaming|Texture streaming]]).
+R: use 40 to 60% of video memory for it, and keep a low version of every texture loaded.
+P: Limit the texture pool to 3 GB on 8 GB cards. Drop the ones unused longest, always keep a 64 px version, and warn at 90%.
+N: *VRAM* (memory of the graphics card), *eviction* (removing old data), *residency* (what is loaded right now)
