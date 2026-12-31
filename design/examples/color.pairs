@@ -1,0 +1,307 @@
+# 60-30-10 | sixty-thirty-ten | 360
+bad: Three colors in equal parts: they fight
+good: 60% sand, 30% blue, 10% orange
+scene: A living room corner drawn as flat shapes
+L: how much area each color takes.
+I: Dividing a palette into a main color, a supporting color, and a small accent.
+W: Use it for rooms, posters, slides, and interfaces. In apps the 60% is usually neutral.
+R: 60, 30, and 10 percent of the area. The accent marks only what matters.
+P: Use sand for 60% of the area, deep blue for 30%, and orange for at most 10%, only on the lamp and one cushion.
+N: *accent color* (the small strong one), *dominant color* (the largest one), *palette* (all colors used)
+<style>.pair-panel svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 360" width="476" height="360"><path fill="{{#e9762b|#efe2cb}}" d="M0 0h476v250H0z"/><path fill="{{#efe2cb|#dfcdae}}" d="M0 250h476v110H0z"/><path fill="{{#efe2cb|#fbf3e2}}" d="M44 34h120v130H44z"/><path fill="#1d4468" d="M54 44h100v110H54z"/><circle cx="116" cy="84" r="17" fill="{{#e9762b|#efe2cb}}"/><rect x="66" y="196" width="270" height="78" rx="16" fill="#1d4468"/><rect x="50" y="222" width="34" height="84" rx="12" fill="{{#e9762b|#17395a}}"/><rect x="318" y="222" width="34" height="84" rx="12" fill="{{#e9762b|#17395a}}"/><rect x="82" y="254" width="238" height="48" rx="10" fill="{{#efe2cb|#265480}}"/><rect x="98" y="206" width="58" height="56" rx="10" fill="#e9762b" transform="rotate(-8 127 234)"/><path stroke="{{#1d4468|#7b6242}}" stroke-width="6" d="M414 316V150"/><path fill="#e9762b" stroke="{{#1d4468|none}}" stroke-width="4" d="M392 96h44l20 60h-84z"/><path fill="{{#1d4468|#7b6242}}" d="M388 312h52v8h-52z"/><path fill="{{#1d4468|#c9b28c}}" d="M30 312h330v14H30z"/></svg>
+
+# Accent color | accent-color | 380
+bad: Accent on everything: means nothing
+good: Accent only on the next step
+scene: A course page
+L: where the pink is. On the right it answers "what do I do next?"
+I: One strong color saved for the most important thing.
+W: Use it for the main action, the current item, and links, and never for decoration.
+R: at most 10% of the area, with a contrast of 3:1 or more to its surroundings.
+P: Use pink #d6246e only for the main button and the current lesson. Everything else stays gray, black, and white.
+N: *brand color* (may or may not be the accent), *semantic color* (a color with fixed meaning), *isolation effect* (why it works)
+<style>.p{height:100%;padding:26px}.p h3{font-size:24px;margin-bottom:6px}.r{display:flex;justify-content:space-between;padding:11px 12px;border-radius:8px;font-size:15.5px;margin-bottom:6px;background:#f1f2f5}.btn{margin-top:12px;background:#d6246e}.bad h3,.bad .mu{color:#d6246e}.bad .r{background:#fbdbe8;color:#a81453;border-left:5px solid #d6246e}.good .on{background:#fbdbe8;color:#8f1048;font-weight:650}</style>
+<div class="p"><h3>Repairing clocks, week 3</h3><p class="mu" style="margin-bottom:14px">Four short lessons</p><div class="r"><span>Cleaning the wheels</span><span>Done</span></div><div class="r"><span>Oiling the pivots</span><span>Done</span></div><div class="r on"><span>Setting the beat</span><span>12 min</span></div><div class="r"><span>A clock that stops at noon</span><span>9 min</span></div><span class="btn">Continue lesson</span></div>
+
+# Semantic color | semantic-color | 300
+bad: Red for success, green for danger
+good: Colors match what people expect
+scene: Three status messages
+L: read only the colors, not the words.
+I: Colors with a fixed meaning, such as red for errors and green for success.
+W: Use it for states and alerts. Always add an icon or word, because about 1 in 12 men can't tell red from green well.
+S: color must not be the only way to show information ([[W:use-of-color|Use of Color]]).
+R: red for errors, amber for warnings, green for success, blue for information. Never use them as decoration.
+P: Define semantic colors: danger, warning, success, and info, each with a background, border, and text shade, always with an icon.
+N: *status* (the state of something), *color blindness* (why icons are needed), *token* (a named value such as color-danger)
+<style>.p{height:100%;padding:26px;display:grid;gap:14px;align-content:start}.m{display:flex;gap:13px;border-radius:10px;padding:14px 16px;font-size:16px;font-weight:550;align-items:center}.m i{font-style:normal;width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.gr{background:#dcf5e6;color:#0a5230}.gr i{background:#12834f}.re{background:#fde2e0;color:#8c1a12}.re i{background:#cf3226}.am{background:#fff0cf;color:#6b4300}.am i{background:#c67c00}</style>
+<div class="p"><div class="m {{re|gr}}"><i>✓</i>Payment received. Your seat is booked.</div><div class="m {{gr|re}}"><i>✕</i>Card declined. Nothing was charged.</div><div class="m {{gr|am}}"><i>!</i>Your pass ends in 3 days.</div></div>
+
+# Simultaneous contrast | simultaneous-contrast | 280
+bad: Same gray twice, but they look different
+good: Gray adjusted: now they look the same
+scene: Two gray birds, one on orange and one on blue
+L: the two birds. On the left both are exactly #8d8d8d, but one looks bluish and one looks warm.
+I: A color seems to shift toward the opposite of the color around it.
+W: Check it for icons and text on colored backgrounds and for product colors.
+R: correct by eye with small shifts of hue and lightness, 2 to 5 steps. Trust your eyes, not the color picker.
+P: Adjust the gray icon separately for each background, so it looks equally neutral on orange and on blue.
+N: *Bezold effect* (one color changes the look of a pattern), *successive contrast* (afterimages), *color constancy* (seeing the same color in different light)
+<style>.p{display:grid;grid-template-columns:1fr 1fr;height:100%}.p div{display:grid;place-items:center}.p div:first-child{background:#f07818}.p div:last-child{background:#1c49b8}</style>
+<div class="p"><div><svg width="170" height="150" viewBox="0 0 170 150"><path fill="{{#8d8d8d|#9a8778}}" d="M12 52C34 20 78 22 92 48l54-26-22 40c4 42-30 60-62 58l-14 22h-8l8-24C22 108 14 84 26 66z"/><circle cx="46" cy="52" r="5" fill="#111"/></svg></div><div><svg width="170" height="150" viewBox="0 0 170 150"><path fill="{{#8d8d8d|#7f8a9e}}" d="M12 52C34 20 78 22 92 48l54-26-22 40c4 42-30 60-62 58l-14 22h-8l8-24C22 108 14 84 26 66z"/><circle cx="46" cy="52" r="5" fill="#111"/></svg></div></div>
+
+# Chromostereopsis | chromostereopsis | 260
+bad: Red on blue: the letters seem to swim
+good: One color made pale: letters stand still
+scene: A club night poster
+L: the edges of the letters. Pure red and pure blue seem to lie at different depths.
+I: An unsteady depth effect that appears when pure red and pure blue touch.
+W: Avoid it for text and lines. Use it on purpose only for art and posters.
+R: never put saturated red, blue, or green directly on each other. Make one of them very light, very dark, or gray.
+P: Don't put red text on blue. Use the pale pink #ffd9de on the blue instead, or separate the colors with white.
+N: *color vibration* (edges that shimmer), *saturation* (how pure a color is), *equiluminance* (colors equally bright)
+<style>.p{height:100%;background:#0a16ff;padding:34px 30px;font:900 84px/76px var(--arc);letter-spacing:-.03em}.bad .p{color:#ff0014}.good .p{color:#ffd9de}.p small{display:block;font-size:20px;line-height:26px;letter-spacing:0;margin-top:16px;font-weight:700}</style>
+<div class="p">BASS<br>MENT<small>Every Friday below the fish market</small></div>
+
+# Tinted neutrals | tinted-neutrals | 340
+bad: Pure grays: cold and lifeless
+good: Grays with a drop of the brand's brown
+scene: A coffee roaster's shop page
+L: the background and borders, next to the brown photo.
+I: Grays mixed with a little of the main color, so everything looks related.
+W: Use it for backgrounds, borders, and text around a strong brand color.
+R: use the brand's hue with very low chroma: 0.005 to 0.02 in OKLCH.
+P: Build the gray scale from the brand hue 55 with chroma 0.012 in OKLCH, in 10 steps from 98% to 18% lightness.
+N: *warm gray* (gray leaning to orange), *cool gray* (gray leaning to blue), *chroma* (the strength of a color)
+<style>.p{height:100%;padding:24px;--h:0}.bad .p{background:#ededed;color:#222}.good .p{background:#f3ebe1;color:#2f1d12}.k{display:flex;gap:18px;border-radius:14px;padding:16px;height:100%}.bad .k{background:#fff;border:1px solid #cfcfcf}.good .k{background:#fffbf5;border:1px solid #e0cfbb}.k img{width:170px;height:100%;border-radius:8px}.bad p{color:#6e6e6e}.good p{color:#7a5f4b}.btn{background:#7a3e16;margin-top:18px}.k h3{font:600 28px/31px var(--fra);margin-bottom:8px}</style>
+<div class="p"><div class="k"><img src="photos/temple.jpg"><div><h3>Dockside blend</h3><p>Dark, slow, and a little smoky. Roasted on Tuesdays, shipped on Wednesdays.</p><b style="display:block;margin-top:14px;font-size:20px">€12.50</b><span class="btn">Add to bag</span></div></div></div>
+
+# Off-black | off-black | 270
+bad: Pure black: a hole in the page
+good: Deep ink: rich and soft
+scene: An evening program with a colored cover
+L: the dark background. On the right it has depth and warmth.
+I: A very dark color used in place of pure black.
+W: Use it for text, dark themes, and shadows. Keep pure black for OLED power saving and print.
+R: lightness 12 to 20% in OKLCH with a small tint of the main color.
+P: Replace #000 with the ink color #1a1030 for backgrounds, and use #2a2140 for raised areas.
+N: *rich black* (print black mixed from several inks), *halation* (bright text glowing on black), *tinted neutrals* (the same idea for grays)
+<style>.p{height:100%;padding:32px;color:#ffe6b8}.bad .p{background:#000;color:#fff}.good .p{background:radial-gradient(120% 120% at 90% 0,#4b1d52,#1a1030 60%)}.p h2{font:500 58px/56px var(--pla)}.p p{margin-top:18px;font-size:17px}.p i{position:absolute;right:30px;top:30px;width:120px;height:120px;border-radius:50%;background:#e2a33c}</style>
+<div class="p"><i></i><h2>Nocturne<br>for tide<br>and brass</h2><p>12 November, 20:00, Old Customs Hall</p></div>
+
+# Perceptual uniformity | perceptual-uniformity | 300
+bad: HSL, same lightness: yellow blinds, blue sinks
+good: OKLCH, same lightness: equal strength
+scene: A row of eight colored calendar tags
+L: squint. On the left some tags glow and some sink. On the right all look equally strong.
+I: A color model in which equal numbers look equally light and equally strong to the eye.
+W: Use it to build palettes, charts, and tags in many hues.
+S: OKLCH describes a color by lightness, chroma, and hue, and is meant to be closer to what we see ([[M:Web/CSS/Reference/Values/color_value/oklch|oklch()]]).
+R: keep lightness and chroma fixed and change only the hue, in steps of 360 divided by the number of colors.
+P: Generate 8 tag colors in OKLCH with lightness 0.72, chroma 0.13, and hues spaced evenly by 45 degrees.
+N: *OKLCH* (the model CSS offers), *HSL* (older and uneven), *gamut* (the colors a screen can show)
+<style>.p{height:100%;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.p div{height:56px;border-radius:10px;padding:0 14px;display:flex;align-items:center;font-weight:650;font-size:16px;color:#101218}</style>
+<div class="p"></div>
+<script>each((p,g)=>p.querySelector('.p').innerHTML=['Sail repair','Crew lunch','Tide check','Engine oil','Radio drill','Paint day','Harbor fees','Night watch'].map((t,i)=>`<div style="background:${g?`oklch(.76 .125 ${i*45+20})`:`hsl(${i*45+5} 100% 50%)`}">${t}</div>`).join(''))</script>
+
+# Tonal palette | tonal-palette | 290
+bad: Random blues picked one by one
+good: One blue in ten even steps
+scene: A color ramp and a small card built from it
+L: the row of blues. On the right each step is equally large.
+I: One color in about ten steps from very light to very dark.
+W: Build one per brand and status color, so every part of the interface has a fitting shade.
+S: Carbon uses ten steps per color, numbered 10 to 100 ([[B:elements/color/overview|Color]]).
+R: 10 or 11 steps. Text on step 10 to 20 uses step 70 or darker.
+P: Create a 10-step tonal palette for blue 260 in OKLCH, from 97% to 20% lightness, with the highest chroma in the middle.
+N: *ramp* (another word for the row), *shade* (a darker step), *tint* (a lighter step)
+<style>.p{height:100%;padding:24px}.r{display:flex;height:84px;border-radius:12px;overflow:hidden}.r div{flex:1}.k{margin-top:20px;border-radius:12px;padding:16px 18px;font-size:16px;display:flex;justify-content:space-between;align-items:center}.k span{padding:9px 16px;border-radius:8px;color:#fff;font-weight:600}</style>
+<div class="p"><div class="r"></div><div class="k"><b>Ferry is boarding</b><span>Show ticket</span></div></div>
+<script>each((p,g)=>{const c=g?[.97,.92,.85,.77,.68,.59,.5,.41,.32,.22].map((l,i)=>`oklch(${l} ${[.015,.04,.08,.12,.16,.2,.2,.17,.12,.07][i]} 262)`):['#e8f6ff','#b3c9ff','#9fe0f5','#6aa8ff','#7f8bf5','#0a84ff','#4a50e8','#0b5a8c','#2436b8','#041d3a'];p.querySelector('.r').innerHTML=c.map(x=>`<div style="background:${x}"></div>`).join('');const k=p.querySelector('.k');k.style.cssText=`background:${g?c[1]:'#9fe0f5'};color:${g?c[8]:'#2436b8'};border:1px solid ${g?c[2]:'#7f8bf5'}`;k.lastChild.style.background=g?c[6]:'#0a84ff'})</script>
+
+# Color temperature contrast | temperature-contrast | 330
+bad: All blue: flat and cold
+good: One warm window in a cold world
+scene: A cabin by a lake at dusk
+L: the small orange window.
+I: Setting warm colors against cool ones, so the smaller part glows.
+W: Use it for evening scenes, covers, and any screen with one inviting spot.
+R: 80 to 90% of one temperature and 10 to 20% of the other.
+P: Keep the whole scene in cool blue, and make the cabin window the only warm light, orange #ffa640.
+N: *complementary colors* (opposites on the wheel), *accent* (the small strong part), *white balance* (the overall warmth of a photo)
+<style>.p{height:100%;background:url(photos/lake-dusk.jpg) 26% 70%/900px}.bad .p{filter:saturate(.75) hue-rotate(0deg)}.o{position:absolute;inset:0}.o{background:#2c5478;mix-blend-mode:color}.good .o{-webkit-mask:radial-gradient(circle at 100px 152px,#0000 20px,#000 70px)}</style>
+<div class="p"></div><div class="o"></div>
+
+# Limited palette | limited-palette | 340
+bad: Twelve colors: a toy box
+good: Four colors: a mood
+scene: An illustrated island poster
+L: count the colors.
+I: Using only a few colors on purpose.
+W: Use it for illustrations, brands, and posters. It makes different pictures feel like one family.
+R: 3 to 5 colors, with clear steps from light to dark.
+P: Draw the island with only four colors: ink #1b2a49, coral #ef6f53, sand #f6dfb5, and teal #3f8f8b. Shade by using another palette color.
+N: *spot color* (one special printing ink), *monochrome* (one color in many shades), *duotone* (two colors)
+<style>.pair-panel svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 340" width="476" height="340"><path fill="{{#6cc6ff|#f6dfb5}}" d="M0 0h476v340H0z"/><circle cx="350" cy="92" r="46" fill="{{#ffe100|#ef6f53}}"/><path fill="{{#fff|#f6dfb5}}" d="M30 70q20-34 54-14 34-18 48 14z"/><path fill="{{#0a5bd8|#3f8f8b}}" d="M0 230h476v110H0z"/><path fill="{{#f2c46b|#ef6f53}}" d="M88 250q150-74 300 0z"/><path fill="{{#38c92f|#1b2a49}}" d="M150 224q30-90 96-96 60 14 92 96-90-20-188 0z"/><path fill="{{#8b4a1d|#1b2a49}}" d="M118 246q8-60-8-104l10-2q18 50 10 106z"/><g fill="{{#0f9d3a|#3f8f8b}}"><path d="M114 142Q70 116 48 148q36-12 66-6zM114 142q-20-46-60-34 40 6 60 34zM114 142q34-44 66-14-36-6-66 14zM114 142q-2-44 40-54-28 24-40 54z"/></g><path fill="{{#d6246e|#ef6f53}}" d="M226 190h44v36h-44z"/><path fill="{{#7a2bd8|#f6dfb5}}" d="M218 192l30-26 30 26z"/><path fill="{{#ff7a1a|#f6dfb5}}" d="M330 262h78l-14 20h-50z"/><path fill="{{#fff|#1b2a49}}" d="M366 196v62h-34z"/><path fill="{{#ff3b30|#ef6f53}}" d="M371 206v52h28z"/></svg>
+
+# Duotone | duotone | 300
+bad: Three photos, three moods
+good: Two inks: now they're one series
+scene: Three photos on a lecture poster
+L: whether the pictures look like they belong together.
+I: Printing or coloring a photo with only two colors, one for the darks and one for the lights.
+W: Use it to unite photos of different quality and to set text on top.
+R: one dark, one light color with at least 7:1 between them. Raise the photo's contrast first.
+P: Map all photos to a duotone: shadows #2b0b5e, highlights #ffcf5c. Increase contrast by 20% before.
+N: *gradient map* (the tool that does it), *monochrome* (one color), *halftone* (tones made of dots)
+<style>.g{display:grid;grid-template-columns:repeat(3,1fr);height:100%;gap:0}.g div{background-size:cover;background-position:center;position:relative;overflow:hidden}.good .g div{filter:url(#duo)}</style>
+<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix values=".32 .6 .1 0 0 .32 .6 .1 0 0 .32 .6 .1 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".17 .72 1 1"/><feFuncG type="table" tableValues=".04 .22 .75 .95"/><feFuncB type="table" tableValues=".37 .42 .36 .7"/></feComponentTransfer></filter></svg><div class="g"><div style="background-image:url(photos/lake.jpg)"></div><div style="background-image:url(photos/gallery.jpg)"></div><div style="background-image:url(photos/castle.jpg)"></div></div>
+
+# Scrim | scrim | 300
+bad: White text lost in bright rocks
+good: A soft dark gradient carries the text
+scene: A travel cover with white text on a mountain photo
+L: the title and its background.
+I: A see-through dark layer between a photo and the text on it, called a scrim.
+W: Use it whenever text sits on a photo you can't control, such as uploads.
+S: large text needs at least 3:1 against what's behind it, small text 4.5:1 ([[W:contrast-minimum|Contrast (Minimum)]]).
+R: a gradient from 0 to 65% black over the lower 60%, with an eased curve so no edge shows.
+P: Add a scrim under the text: a gradient from transparent at 40% height to 70% black at the bottom, using 5 eased stops.
+N: *overlay* (a flat layer over everything), *vignette* (dark corners), *protection gradient* (another name)
+<style>.p{height:100%;background:url(photos/lake.jpg) 50% 34%/680px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px}.good .p{background:linear-gradient(#0000 25%,#0003 42%,#0008 66%,#000b),url(photos/lake.jpg) 50% 34%/680px}.p h2{font:650 42px/44px var(--bri);letter-spacing:-.02em}.p p{font-size:16.5px;margin-top:6px}</style>
+<div class="p"><h2>Nine huts,<br>one long ridge</h2><p>A week on foot above Lake Orrin</p></div>
+
+# Gamut clipping | gamut-clipping | 300
+bad: Colors cut off: petals become one flat patch
+good: Colors compressed: folds survive
+scene: A poppy with very bright red petals
+L: the inside of the petals.
+I: Losing detail when colors are stronger than the screen or printer can show.
+W: Check it for bright flowers, neon, sunsets, and prints.
+S: CSS can use wide colors through display-p3, and screens that can't show them get the nearest color ([[C:css-color-4|CSS Color 4]]).
+R: reduce the chroma of the strongest colors by 10 to 20% and keep differences between them.
+P: Convert the picture with perceptual gamut mapping and lower the red's chroma by 15%, so the folds in the petals stay visible.
+N: *Display P3* (a wider set of colors on newer screens), *soft proof* (a preview of the print), *saturation* (color strength)
+<style>.p{height:100%;background:#20301f;display:grid;place-items:center}.bad .d{display:none}</style>
+<div class="p"><svg width="300" height="272" viewBox="0 0 300 272"><defs><radialGradient id="r{{0|1}}" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="{{#ff0a00|#7d0d10}}"/><stop offset=".45" stop-color="{{#ff0a00|#c81f1a}}"/><stop offset=".8" stop-color="{{#ff0a00|#ea4a34}}"/><stop offset="1" stop-color="{{#ff0a00|#f98d6d}}"/></radialGradient></defs><g fill="url(#r{{0|1}})"><path d="M150 140C60 150 20 80 70 34c40-30 78-20 86 6 20-26 74-20 92 18 20 50-30 88-98 82z"/><path d="M150 136C80 130 14 160 40 216c24 46 84 48 110 20 28 30 92 22 108-26 14-52-44-78-108-74z"/></g><g class="d" stroke="#8d1414" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"><path d="M146 126Q100 100 84 52M150 124q-14-46-6-78M154 124q24-46 54-70M158 128q36-14 74-36M144 146q-50 16-84 44M146 150q-22 34-34 72M154 150q10 40 26 76M158 146q44 14 78 44"/></g><circle cx="150" cy="138" r="24" fill="#1a1512"/><circle cx="150" cy="138" r="9" fill="#8f9b52"/></svg></div>
+
+# Muddy midpoint | muddy-midpoint | 230
+bad: Yellow to blue turns gray in the middle
+good: One extra stop keeps it bright
+scene: Two gradient banners
+L: the middle of the gradient.
+I: The dull gray zone that appears when a gradient mixes two opposite colors.
+W: Check every gradient between colors far apart on the color wheel.
+R: add a middle stop with a bright color between them, or mix in OKLCH, which goes around the wheel.
+P: Blend yellow to blue through a bright green-teal stop at 50%, so the middle never turns gray.
+N: *hue interpolation* (the way a gradient travels), *color stop* (a fixed color in a gradient), *banding* (visible steps)
+<style>.p{height:100%;display:flex;align-items:flex-end;padding:24px;font:700 44px/46px var(--bri);letter-spacing:-.02em;color:#0c1a2b}.bad .p{background:linear-gradient(90deg,#ffd60a,#0a4bff)}.good .p{background:linear-gradient(90deg,#ffd60a,#7fe08a 34%,#1fc3d6 62%,#0a4bff)}</style>
+<div class="p">Morning<br>swim club</div>
+
+# Color banding | color-banding | 250
+bad: Visible stripes in the sky
+good: Fine noise hides the steps
+scene: A dark gradient behind a music title
+L: the background. On the left it has rings like a tree.
+I: Visible steps in what should be a smooth change of color.
+W: Watch for it in dark gradients, glows, and compressed video.
+R: add 1 to 3% noise over the gradient. More color steps (10-bit) also help.
+P: Add a 2% monochrome noise layer over the dark gradient to hide banding.
+N: *dithering* (mixing dots to fake more colors), *posterization* (strong, intended steps), *film grain* (noise for the look)
+<style>.pair-panel{background:#0c0a1c!important}canvas{position:absolute;inset:0;width:476px;height:250px}.t{position:absolute;left:26px;bottom:22px;color:#fff;font:600 30px/34px var(--fra)}</style>
+<canvas width="476" height="250"></canvas><div class="t">Low Tide Radio<br>late set</div>
+<script>each((p,g)=>{const c=p.querySelector('canvas'),x=c.getContext('2d'),d=x.createImageData(476,250);let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let y=0;y<250;y++)for(let i=0;i<476;i++){const t=Math.max(0,1-Math.hypot(i-360,y-50)/420),n=10,v=g?Math.floor(t*n*4+R()*1.6+R()*1.6-1)/(n*4):Math.floor(t*n)/n,o=(y*476+i)*4;d.data[o]=14+90*v;d.data[o+1]=10+44*v;d.data[o+2]=30+140*v;d.data[o+3]=255}x.putImageData(d,0,0)})</script>
+
+# Dark mode desaturation | dark-mode-desaturation | 330
+bad: Same strong colors on black: they glare
+good: Lighter, softer versions for dark
+scene: A dark calendar app
+L: the colored blocks. On the left they seem to glow and the text on them flickers.
+I: Using lighter and less saturated colors on dark backgrounds.
+W: Use it for every accent and status color in a dark theme.
+R: lower the chroma by 20 to 40% and raise the lightness. Text on them turns dark.
+P: For dark mode, map accents to their lighter tones: lightness 0.8 and chroma 0.1 in OKLCH, with dark text on top.
+N: *tonal palette* (where the lighter version comes from), *halation* (glowing edges), *elevation in dark mode* (lighter means closer)
+<style>.p{height:100%;background:#121317;color:#e7e8ec;padding:22px 24px}.p h3{font-size:20px;margin-bottom:14px}.e{border-radius:10px;padding:11px 14px;margin-bottom:9px;font-size:16px;font-weight:600;display:flex;justify-content:space-between}.bad .a{background:#ff0033;color:#fff}.bad .b{background:#0a22ff;color:#fff}.bad .c{background:#00c814;color:#fff}.bad .d{background:#c400ff;color:#fff}.good .a{background:#f2a9ab;color:#43090f}.good .b{background:#a9bdf5;color:#0c1b4d}.good .c{background:#a3d9ac;color:#0b3514}.good .d{background:#dbb0ee;color:#35084a}.c{display:flex;flex-direction:row}</style>
+<div class="p"><h3>Thursday 14</h3><div class="e a"><span>Tide check</span><span>06:20</span></div><div class="e b"><span>Radio drill</span><span>09:00</span></div><div class="e c"><span>Crew lunch</span><span>12:30</span></div><div class="e d"><span>Night watch</span><span>22:00</span></div></div>
+
+# Color-blind safe pairs | color-blind-safe | 300
+bad: Red and green, as red-green blind people see
+good: Blue and orange stay different
+scene: A tide chart with two lines, simulated for color blindness
+L: whether you can tell the two lines apart without the legend.
+I: Choosing colors that stay different for people who see colors differently.
+W: Use it for charts, maps, games, and status colors.
+S: about 1 in 12 men and 1 in 200 women have a color vision deficiency ([[X:https://www.colourblindawareness.org/colour-blindness/|Colour Blind Awareness]]).
+R: blue with orange is safe. Also change lightness, line style, or shape.
+P: Use blue #0072b2 and orange #e69f00 for the two lines, make one dashed, and label both directly at the line.
+N: *deuteranopia* (the most common strong form), *redundant encoding* (showing the same thing in two ways), *use of color* (the WCAG rule)
+<style>.p{height:100%;padding:20px 22px}.p h3{font-size:18px}.p text{font:600 15px "Inter Variable"}</style>
+<div class="p"><h3>Water level this week, meters</h3><svg width="432" height="214" viewBox="0 0 432 214" fill="none"><path stroke="#dfe3ea" d="M0 30h432M0 80h432M0 130h432M0 180h432"/><path stroke="{{#8f7d1b|#0072b2}}" stroke-width="6" d="M0 150C40 40 70 40 108 110s70 80 108 0 70-80 108 10 70 60 108-30"/><path stroke="{{#a3842c|#e69f00}}" stroke-width="6" stroke-dasharray="{{0|14 8}}" d="M0 90c40 90 70 70 108 10s70-60 108 40 70 50 108-40 70-60 108 40"/><rect x="0" y="196" width="22" height="8" fill="{{#8f7d1b|#0072b2}}"/><text x="30" y="205" fill="#222">North pier</text><rect x="140" y="196" width="22" height="8" fill="{{#a3842c|#e69f00}}"/><text x="170" y="205" fill="#222">South pier</text></svg></div>
+
+# Arbitrary color | arbitrary-color | 330
+bad: Natural colors: correct and ordinary
+good: Pink sea, green sky: unforgettable
+scene: A lighthouse illustration
+L: how fast each picture stays in your memory.
+I: Giving things colors they don't have in nature, to set a mood.
+W: Use it for covers, music, and brands that want to stand out. Keep light and dark in the right places, so it still reads.
+R: change hues freely, but keep the lightness of each area.
+P: Paint the lighthouse scene in arbitrary color: green sky, hot pink sea, and yellow tower. Keep the original light and dark values.
+N: *Fauvism* (the painters who made this famous), *local color* (a thing's normal color), *value structure* (the pattern of light and dark)
+<style>.pair-panel svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 330" width="476" height="330"><path fill="{{#a9d3ee|#8fe3b0}}" d="M0 0h476v330H0z"/><path fill="{{#f4f8fb|#ffe9f3}}" d="M20 92q40-44 86-14 50-34 90 10 30-8 44 14H10z"/><path fill="{{#2f6d95|#e2357d}}" d="M0 216h476v114H0z"/><path fill="{{#5f94b6|#ff7fb0}}" d="M0 236h170v7H0zM230 262h210v7H230zM40 292h150v7H40z"/><path fill="{{#5d6b58|#4b2a9c}}" d="M250 330q10-110 96-118 90 0 130 118z"/><path fill="{{#fff|#ffd52e}}" d="M318 80h52l14 142h-80z"/><path fill="{{#c0392b|#ff5a1f}}" d="M314 116h60l4 34h-67zM308 184h73l3 34h-79z"/><path fill="{{#39424c|#25115c}}" d="M312 70h64v12h-64zM324 38h40v32h-40zM320 38l24-22 24 22z"/><path fill="{{#ffe27a|#fff}}" d="M330 44h28v20h-28z"/><path fill="{{#ffe27a|#fff}}" opacity=".55" d="M328 44 0 4v74l328-14z"/></svg>
+
+# Tint layering | tint-layering | 300
+bad: Fixed gray text on every color
+good: Text is a dark shade of its background
+scene: Three colored cards with secondary text
+L: the small text on each card.
+I: Using a darker or lighter shade of the background's own color for text on it, instead of gray.
+W: Use it for secondary text on colored cards, banners, and buttons.
+R: keep the hue, change lightness by at least 45 points, and check for 4.5:1.
+P: On colored cards don't use gray text. Use the same hue at 30% lightness for secondary text.
+N: *opacity text* (see-through white or black, often dull), *tonal palette* (the source of the shades), *contrast ratio* (must still pass)
+<style>.p{height:100%;padding:22px;display:grid;gap:12px;align-content:start}.p div{border-radius:12px;padding:14px 16px;font-size:15.5px}.p b{display:block;font-size:19px}.k1{background:#ffcf5c}.k2{background:#8fd9c0}.k3{background:#f7a3b5}.bad .p div{color:#8a8d94}.bad b{color:#222}.good .k1{color:#6b4300}.good .k2{color:#0b4a38}.good .k3{color:#75132c}</style>
+<div class="p"><div class="k1"><b>Sunflower room</b>Two beds, morning light, creaky floor</div><div class="k2"><b>Seaglass room</b>One bed, bath with a view of the port</div><div class="k3"><b>Rosehip room</b>Three beds, garden door, one ghost</div></div>
+
+# Analogous scheme | analogous-scheme | 280
+bad: Hues from all over the wheel
+good: Neighbors: pink, red, orange
+scene: A gelato shop sign
+L: how calm or loud the scoops look together.
+I: A palette of colors that sit next to each other on the color wheel.
+W: Use it for a calm, warm, or natural mood. Add one opposite color if you need an accent.
+R: stay within 60 to 90 degrees of the wheel, and vary lightness.
+P: Use an analogous scheme from hue 350 to 50: raspberry, coral, apricot, and cream. No blue or green.
+N: *complementary* (opposites), *triadic* (three evenly spaced), *hue* (the position on the wheel)
+<style>.p{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.bad .p{background:#fff0c9}.good .p{background:#fff0e2}</style>
+<div class="p"><svg width="420" height="230" viewBox="0 0 420 230"><g><circle cx="80" cy="92" r="52" fill="{{#2f7de1|#c9264f}}"/><circle cx="166" cy="78" r="52" fill="{{#ffd400|#f0574a}}"/><circle cx="254" cy="78" r="52" fill="{{#b12be0|#ff9150}}"/><circle cx="340" cy="92" r="52" fill="{{#22b84a|#ffc07a}}"/></g><path fill="{{#d62828|#8c1d3f}}" d="M20 118h380l-34 66H54z"/><text x="210" y="164" text-anchor="middle" fill="#fff" font-size="40" font-weight="700" font-family="Fraunces Variable">Gelato Nilde</text></svg></div>
+
+# Contrast of extension | contrast-of-extension | 280
+bad: Half yellow, half violet: yellow wins
+good: A little yellow balances much violet
+scene: A theater ticket in yellow and violet
+L: the size of the yellow area.
+I: Balancing colors by area: a bright color needs less space than a dark one.
+W: Use it when two strong colors fight.
+S: Goethe's light values, used by Johannes Itten, give areas of 1:3 for yellow to violet, 1:2 for orange to blue, and 1:1 for red to green ([[X:https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf|OLLI color theory handout]]).
+P: Balance the two colors by area: about a quarter yellow and three quarters violet.
+N: *60-30-10* (a simpler area rule), *visual weight* (why bright colors count more), *complementary colors* (opposites)
+<style>.p{height:100%;background:#efeaf4;display:grid;place-items:center}.t{width:420px;height:200px;display:flex;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px #0003}.a{background:#ffe11a;color:#3c1470;padding:20px}.b1{background:#4b1c8c;color:#fff;padding:20px;flex:1}.bad .a{width:50%}.good .a{width:25%}.t h3{font:700 32px/33px var(--fra)}.a b{font-size:27px;display:block;white-space:nowrap}.a{padding:20px 14px!important}</style>
+<div class="p"><div class="t"><div class="a"><b>Row F</b><b>14</b></div><div class="b1"><h3>The Clock<br>at Noon</h3><p style="margin-top:14px">8 March, 19:30</p></div></div></div>
+
+# Grayscale check | grayscale-check | 300
+bad: In gray, button and text vanish
+good: In gray, everything still works
+scene: A colored banner above its own grayscale copy
+L: the lower, gray half.
+I: Removing all color to check whether light and dark alone carry the design.
+W: Do it for every palette, chart, and poster. It also shows how a black-and-white print will look.
+R: neighbors should differ by at least 25 points of lightness.
+P: Check the banner in grayscale. The button must be at least 30 lightness points away from the background.
+N: *value* (how light or dark something is), *equiluminance* (different colors, same lightness), *contrast ratio* (the measurable version)
+<style>.h{height:150px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center}.h h3{font:700 27px/31px var(--bri)}.h+.h{filter:grayscale(1)}.bad .h{background:#e0503e;color:#2f8f4e}.bad .btn{background:#1f8fae;color:#c9508c}.good .h{background:#ffd9d2;color:#4a0f0a}.good .btn{background:#0d4f66;color:#fff}</style>
+<div class="h"><h3>Soup of the day<br>until it’s gone</h3><span class="btn">Reserve a bowl</span></div><div class="h"><h3>Soup of the day<br>until it’s gone</h3><span class="btn">Reserve a bowl</span></div>

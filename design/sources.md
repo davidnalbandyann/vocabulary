@@ -24,6 +24,31 @@
 | [MoMA, Bell Centennial](https://www.moma.org/collection/works/139307) | Ink trap | Excerpt |
 | [TUGboat, page layout canons](https://TUG.org/TUGboat/tb24-1/gonzalez.pdf) | Van de Graaf canon | Excerpt |
 
+
+<!-- typography:start -->
+
+## Typography
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Google Fonts, Roboto Flex](https://github.com/googlefonts/roboto-flex) | Grade | Excerpt |
+| [MDN, font-kerning](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-kerning) | Kerning | Read |
+| [MDN, font-optical-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-optical-sizing) | Optical size | Read |
+| [MDN, font-size-adjust](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size-adjust) | X-height matching | Read |
+| [MDN, font-synthesis-small-caps](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-synthesis-small-caps) | Small caps | Read |
+| [MDN, font-synthesis](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-synthesis) | Faux italic | Read |
+| [MDN, font-variant-ligatures](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures) | Ligature | Read |
+| [MDN, font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric) | Old-style figures, True fractions | Read |
+| [MDN, font-variant-position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-position) | Real superscript | Read |
+| [MDN, font-width](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-width) | Width axis | Read |
+| [MDN, initial-letter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/initial-letter) | Drop cap | Read |
+| [MDN, text-autospace](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-autospace) | Mixed-script spacing | Read |
+| [MDN, text-box-trim](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box-trim) | Text box trim | Read |
+| [MDN, text-wrap-style](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap-style) | Rag, Widow | Read |
+| [W3C, WCAG 2.2, Visual presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) | Leading, Measure | Read |
+
+<!-- typography:end -->
+
 <!-- layout-and-grids:start -->
 
 ## Layout and grids
@@ -37,3 +62,35 @@
 | [NN/g, F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/) | F-pattern scanning | Excerpt |
 
 <!-- layout-and-grids:end -->
+
+
+<!-- hierarchy-and-spacing:start -->
+
+## Hierarchy and spacing
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [IBM Carbon, Spacing](https://carbondesignsystem.com/elements/spacing/overview/) | Spacing scale | Read |
+| [Ilustromania, Gutenberg diagram](https://www.ilustromania.com/ro/art-principles/gutenberg-diagram) | Reading gravity | Excerpt |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Tonal hierarchy | Read |
+| [Wikipedia, Fitts's law](https://en.wikipedia.org/wiki/Fitts%27s_law) | Fitts’s law | Excerpt |
+| [Wikipedia, Hick's law](https://en.wikipedia.org/wiki/Hick%27s_law) | Hick’s law | Excerpt |
+| [Wikipedia, Von Restorff effect](https://en.wikipedia.org/wiki/Von_Restorff_effect) | Isolation effect | Excerpt |
+
+<!-- hierarchy-and-spacing:end -->
+
+<!-- color:start -->
+
+## Color
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/) | Color-blind safe pairs | Excerpt |
+| [IBM Carbon, Color](https://carbondesignsystem.com/elements/color/overview/) | Tonal palette | Read |
+| [MDN, oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch) | Perceptual uniformity | Read |
+| [OLLI color theory handout](https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf) | Contrast of extension | Excerpt |
+| [W3C CSS, CSS Color 4](https://drafts.csswg.org/css-color-4) | Gamut clipping | Read |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Scrim | Read |
+| [W3C, WCAG 2.2, Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Semantic color | Read |
+
+<!-- color:end -->

@@ -1,0 +1,457 @@
+# Kerning | kerning | 300
+bad: Holes inside TA, AV, and VO
+good: Pairs pulled together: even color
+scene: A restaurant sign with the name TAVOLA
+L: the spaces between T and A, A and V, and V and O.
+I: Adjusting the space between two specific letters so all gaps look equal.
+W: Do it by hand for logos and very large titles. For normal text, let the font's own kerning work.
+S: browsers can use the kerning stored in a font through font-kerning ([[M:Web/CSS/Reference/Properties/font-kerning|font-kerning]]).
+R: above about 60 px, check every pair. Turn the word upside down to see the gaps instead of the letters.
+P: Kern the wordmark by hand at large size. Tighten TA, AV, and VO until the white areas between letters look equal.
+N: *tracking* (spacing of a whole line), *kerning pair* (two letters with their own spacing), *sidebearing* (the built-in space beside a letter)
+<style>.p{height:100%;background:#0d3b4f;color:#ffe9c9;padding:40px 26px;font-family:var(--dm)}.p div{font-size:108px;line-height:110px;font-weight:700;white-space:nowrap}.p small{display:block;margin-top:14px;font:500 17px var(--dm)}.bad .p div{font-kerning:none}.good .p div{font-kerning:none}.good i{margin-left:-.105em}.good u{margin-left:-.04em}.p i,.p u{font-style:normal;text-decoration:none}</style>
+<div class="p"><div>T<i>A</i><i>V</i><u>O</u>L<u>A</u></div><small>Wood-fired kitchen, open until midnight</small></div>
+
+# Optical size | optical-size | 330
+bad: One drawing scaled: thin lines vanish when small
+good: Small text gets its own sturdier drawing
+scene: A perfume label with a large name and tiny text
+L: the small text. On the right the thin strokes are thicker and the letters wider.
+I: Separate drawings of the same typeface for small and for large sizes.
+W: Use it whenever a font has it, above all for elegant fonts with thin lines.
+S: with a variable font that has the opsz axis, browsers choose the right drawing by default ([[M:Web/CSS/Reference/Properties/font-optical-sizing|font-optical-sizing]]).
+R: small text under about 14 px needs low contrast and open spacing. Titles above 40 px can have fine lines.
+P: Turn on optical sizing. Use the display cut for the 72 px name and the text cut for the 13 px small print.
+N: *display cut* (drawn for titles), *text cut* (drawn for reading), *opsz axis* (the setting in a variable font)
+<style>.p{height:100%;background:#f3ece6;text-align:center;padding:34px 60px;font-family:var(--bod);color:#241b1e}.p h2{font-size:82px;line-height:84px;font-weight:500;font-variation-settings:"opsz" 96}.p p{font-size:14px;line-height:21px;margin-top:20px}.bad .p p{font-variation-settings:"opsz" 96}.good .p p{font-variation-settings:"opsz" 6}</style>
+<div class="p"><h2>Minuit</h2><p>Eau de parfum with fig leaf, cold smoke, and rain on slate. Made in small batches in Grasse. 50 ml, 1.7 fl. oz. Keep away from heat and flame. Best within 36 months of opening.</p></div>
+
+# Leading | leading | 380
+bad: 1.13: lines stick together
+good: 1.5: the eye finds the next line
+scene: A long paragraph from an essay
+L: the white stripe between two lines.
+I: The distance from one line of text to the next.
+W: Set it for every text style. Longer lines and larger x-heights need more of it.
+S: WCAG's strictest level asks for at least 1.5 within paragraphs ([[W:visual-presentation|Visual presentation]]).
+R: 1.4 to 1.6 for reading text, 1.2 to 1.3 for short text in apps, 0.95 to 1.1 for large titles.
+P: Set body text to 17 px with 1.5 line height, and shrink the line height as size grows: 1.25 at 28 px and 1.05 at 64 px.
+N: *line height* (the CSS word), *solid* (no extra space at all), *measure* (the length of a line)
+<style>.p{height:100%;padding:30px 34px;font:17px/1.5 var(--lit);color:#26221d;background:#fffdf8}.bad .p{line-height:1.13}</style>
+<div class="p">My grandmother kept bees behind the railway station. The trains ran every nine minutes, and she said the bees had learned the timetable. When the 4:12 was late, the hive hummed a little higher. I never believed her until the strike, when no train came for three days and the bees stayed inside, waiting, in full summer, with the lime trees in flower.</div>
+
+# Measure | measure | 360
+bad: 80 characters: you lose your place
+good: 45 characters: easy to return
+scene: Two news articles in a wide and a narrow column
+L: the trip back from the end of one line to the start of the next.
+I: The length of a line of text, counted in characters.
+W: Set a limit for all reading text, above all on wide screens.
+S: WCAG's strictest level sets a maximum of 80 characters, or 40 for Chinese, Japanese, and Korean ([[W:visual-presentation|Visual presentation]]).
+R: 45 to 75 characters for reading, about 66 as an ideal, and 30 to 40 in narrow columns.
+P: Limit body text to 65ch. On wide screens keep the column narrow and use the spare space for notes and pictures.
+N: *line length* (the plain word), *ch unit* (the width of a zero in CSS), *leading* (needs to grow with long lines)
+<style>.p{height:100%;padding:26px 14px;font:12.5px/18px var(--src);color:#25282e}.p h3{font:700 25px/29px var(--src);margin-bottom:10px}.good .p{padding:26px 108px}</style>
+<div class="p"><h3>The town that sold its fog</h3>For forty years the nets stood empty on the ridge above Chungungo. Then the fishing failed, the trucks that brought water stopped coming, and somebody remembered that fog is only a cloud with bad manners. They hung new mesh and by morning the gutters were running. The mayor filled a bathtub in the square, and people stood around it as if it were a visitor from abroad.</div>
+
+# Rag | rag | 350
+bad: Deep holes and steps in the right edge
+good: A gentle, even edge
+scene: A quotation set flush left
+L: the outline of the right edge.
+I: The uneven edge of text that isn't stretched to fill the line.
+W: Check it in titles, quotes, and intros. Long text can't be tuned by hand, so let the browser help.
+S: CSS has text-wrap: pretty for better breaks in body text and balance for short text ([[M:Web/CSS/Reference/Properties/text-wrap-style|text-wrap-style]]).
+R: neighboring lines should differ by 5 to 15% of the width, with no steps, wedges, or lone short words.
+P: Set the quote flush left with a soft rag. Break lines by meaning, and never leave "a", "to", or "of" at the end of a line.
+N: *ragged right* (straight on the left, uneven on the right), *widow* (a lone word on the last line), *hyphenation* (splitting words)
+<style>.p{height:100%;background:#2b1d3f;color:#ffe3f1;padding:36px 34px;font:500 28px/37px var(--fra);white-space:nowrap}.p small{display:block;font:15px var(--dm);margin-top:20px;color:#d8b9ea}</style>
+<div class="p">{{We crossed at night with no<br>lamp, and<br>the river talked the whole way in<br>a voice I<br>had only ever heard in my<br>mother’s kitchen.|We crossed at night<br>with no lamp, and the river<br>talked the whole way<br>in a voice I had only ever<br>heard in my mother’s<br>kitchen.}}<small>Tomasz Wilk, The Ferryman’s Daughter</small></div>
+
+# Rivers | rivers | 330
+bad: Justified, no hyphens: white rivers run down
+good: Hyphens on: spaces stay even
+scene: A narrow newspaper column
+L: the white gaps between words. Squint, and they join into streams on the left.
+I: White gaps that line up from line to line and run down through a block of text.
+W: Watch for them in justified text in narrow columns, such as newspapers and phones.
+R: justify only with hyphenation on and at least 45 characters per line. Otherwise set the text flush left.
+P: Justify the columns with automatic hyphenation, at most 2 hyphens in a row, and a 45 character measure. If gaps still appear, use flush left.
+N: *justification* (stretching lines to full width), *word spacing* (what gets stretched), *hyphen ladder* (hyphens stacked at the line ends)
+<style>.p{height:100%;padding:24px 0;background:#f6f3ea}.p div{width:250px;margin:0 auto;font:16.5px/22px var(--src);text-align:justify;color:#201d18}.good .p div{hyphens:auto}</style>
+<div class="p"><div lang="en">The forecasters confirmed extraordinary storms along the northwestern coast yesterday. Representatives of eleven villages recommended strengthening every greenhouse before midnight, considering the size of the hailstones. Volunteers transported refrigerated medicines to mountain communities, and somebody remembered the donkeys.</div></div>
+
+# Widow | widow | 280
+bad: One word alone on the last line
+good: Balanced lines
+scene: A blog title and its introduction
+L: the last line of the title and of the text.
+I: A single short word, or part of one, left alone on the last line.
+W: Fix it in titles, buttons, captions, and cards. In long flexible text let it go.
+S: text-wrap: balance evens out line lengths in short text. Browsers limit it to a few lines ([[M:Web/CSS/Reference/Properties/text-wrap-style|text-wrap-style]]).
+R: the last line should hold at least two words or a quarter of the width.
+P: Use text-wrap: balance on all headings and text-wrap: pretty on paragraphs, so no title ends with a single word.
+N: *orphan* (a first line left alone at the bottom of a page), *runt* (another word for the lone last word), *non-breaking space* (glues two words together)
+<style>.p{height:100%;padding:34px 34px}.p h2{font:750 37px/42px var(--bri);white-space:nowrap;letter-spacing:-.025em}.p p{margin-top:14px;font-size:17px;line-height:26px;color:#4b515e}</style>
+<div class="p"><h2>{{What a hundred<br>winters taught our pear<br>tree|What a hundred<br>winters taught<br>our pear tree}}</h2><p>{{Notes on frost, bad pruning, and lucky lightning in<br>1961.|Notes on frost, bad pruning,<br>and lucky lightning in 1961.}}</p></div>
+
+# Tracking | tracking | 320
+bad: Default spacing on capitals: cramped
+good: +8% on capitals, −3% on the big title
+scene: A concert ticket with small capitals and a large title
+L: the small capitals, then the large title. They need opposite corrections.
+I: Changing the space between all letters of a line by the same amount.
+W: Open up small capitals and tiny text. Tighten large titles. Leave normal reading text alone.
+R: +5 to +12% for small capitals, 0 for body text, −1 to −3% above about 40 px.
+P: Track the small capital labels at +0.08em and the 80 px title at -0.03em. Leave body text at 0.
+N: *letter-spacing* (the CSS word), *kerning* (between two letters only), *tight but not touching* (a style of very close titles)
+<style>.p{height:100%;background:#e8432e;color:#fff;padding:34px 32px;font-family:var(--arc)}.p h2{font-size:70px;line-height:66px;font-weight:750;margin:16px 0 22px}.s{font-size:14px;font-weight:650;text-transform:uppercase}.bad .p h2{letter-spacing:.012em;font-size:67px}.good .p h2{letter-spacing:-.035em}.good .s{letter-spacing:.09em}.bad .s{letter-spacing:-.01em}</style>
+<div class="p"><div class="s">Philharmonic Hall, Studio 2</div><h2>Night<br>Pieces</h2><div class="s">Row F, Seat 14. Doors 19:30</div></div>
+
+# Old-style figures | old-style-figures | 260
+bad: Tall figures shout inside a sentence
+good: Old-style figures blend into the text
+scene: A sentence from a history book
+L: the years and numbers. On the right they rise and fall like lowercase letters.
+I: Numerals with parts that go above and below the line, like lowercase letters.
+W: Use them for years and amounts in reading text. In tables and next to capitals use lining figures.
+S: CSS turns them on with font-variant-numeric: oldstyle-nums ([[M:Web/CSS/Reference/Properties/font-variant-numeric|font-variant-numeric]]).
+P: Use old-style proportional figures in the article text, lining figures in headings, and tabular lining figures in tables.
+N: *lining figures* (all as tall as capitals), *tabular figures* (all equally wide), *text figures* (another name)
+<style>.p{height:100%;padding:32px 34px;background:#fbf6ea;color:#2a2019;font:23px/33px var(--gar)}.bad .p{font-variant-numeric:lining-nums}.good .p{font-variant-numeric:oldstyle-nums proportional-nums}</style>
+<div class="p">In 1793 the abbey owned 648 sheep, 27 mills, and a bell of 3,950 kilograms. By 1809 the sheep were gone, 26 mills had burned, and the bell hung in a barn 14 miles away.</div>
+
+# True fractions | true-fractions | 270
+bad: 1/2 reads like a date or a code
+good: Real fractions: one compact sign
+scene: A handwritten-style bread recipe card
+L: the amounts at the start of each line.
+I: Fractions drawn as one sign, with small raised and lowered figures and a slanted bar.
+W: Use them in recipes, sizes, and measurements. In formulas use a proper math layout.
+S: CSS turns them on with font-variant-numeric: diagonal-fractions ([[M:Web/CSS/Reference/Properties/font-variant-numeric|font-variant-numeric]]).
+P: Set all recipe amounts as true diagonal fractions, with a thin space between whole number and fraction, such as 1 ½.
+N: *numerator* (the upper number), *denominator* (the lower number), *vulgar fraction* (Unicode's name for ½ and similar signs)
+<style>.p{height:100%;padding:24px 34px;background:#fff7e2;font:21px/33px var(--src);color:#33251a}.p h3{font:600 26px/32px var(--fra);margin-bottom:6px}.p i{font-style:normal}.good .p i{font-variant-numeric:diagonal-fractions}</style>
+<div class="p"><h3>Rye loaf</h3><i>1/2</i> cup molasses<br><i>3/4</i> teaspoon caraway, crushed<br>2 <i>1/4</i> cups dark rye flour<br>1 <i>1/3</i> cups warm water<br><i>5/8</i> inch deep cuts on top</div>
+
+# Typographer’s quotes | typographers-quotes | 250
+bad: Straight typewriter marks
+good: Curly quotes and apostrophes
+scene: A film poster quote with an apostrophe and a year
+L: the marks before We’re, inside it, and before 68.
+I: Quote marks and apostrophes shaped as curves that open and close.
+W: Use them in all published text. Keep straight marks in code, and for feet and inches use prime marks.
+R: open with “ and close with ”. The apostrophe is always ’, also at the start of ’68.
+P: Replace all straight quotes with typographer's quotes, and use ’ for apostrophes, including before shortened years.
+N: *smart quotes* (automatic replacement), *prime* (the sign for feet and minutes), *guillemets* (« and », used in French)
+<style>.p{height:100%;background:#17171c;color:#ffd66e;padding:40px 34px;font:600 42px/50px var(--fra)}.p small{display:block;margin-top:14px;font:500 17px var(--dm);color:#fff}</style>
+<div class="p">{{"We're not<br>leaving, Sal."|“We’re not<br>leaving, Sal.”}}<small>{{The summer of '68, now restored|The summer of ’68, now restored}}</small></div>
+
+# En dash and em dash | en-dash-and-em-dash | 330
+bad: One hyphen for every job
+good: Hyphen joins, en dash spans, minus subtracts
+scene: A train timetable note
+L: the marks in 9:15–11:40, Paris–Lyon, and −14.
+I: Horizontal marks of different lengths with different jobs: hyphen, en dash, em dash, and minus.
+W: Use the en dash for ranges and connections, the hyphen for joined words, and the real minus for numbers.
+R: hyphen in high-speed, en dash in 9–11, em dash for a break in a sentence, minus in −4. Too many em dashes tire the reader.
+P: Use en dashes for all time and number ranges, a true minus sign for temperatures, and hyphens only inside words.
+N: *hyphen* (joins words), *minus sign* (as wide as a plus), *figure dash* (as wide as a number)
+<style>.p{height:100%;padding:28px 32px;background:#eef3f1;font:600 27px/42px var(--src);color:#12342b;font-variant-numeric:tabular-nums}.p div{display:flex;justify-content:space-between;border-bottom:1px solid #b9cfc7;padding:7px 0}</style>
+<div class="p"><div><span>High-speed line</span><span>{{Paris-Lyon|Paris–Lyon}}</span></div><div><span>Trains run</span><span>{{9:15-11:40|9:15–11:40}}</span></div><div><span>Free coaches</span><span>{{4-7|4–7}}</span></div><div><span>Outside</span><span>{{-14 °C|−14 °C}}</span></div></div>
+
+# Drop cap | drop-cap | 330
+bad: Floats between lines: top and foot miss
+good: Top meets line 1, foot sits on line 3
+scene: The first page of a novel
+L: the foot of the big letter and the baseline of the third line.
+I: A large first letter that reaches down over several lines.
+W: Use it once, at the start of a chapter or long article.
+S: CSS has initial-letter, which sizes the letter by lines ([[M:Web/CSS/Reference/Properties/initial-letter|initial-letter]]).
+R: 3 lines deep. Its top meets the top of the first line, and its foot sits on the baseline of the last.
+P: Add a 3-line drop cap to the first paragraph. Align its top with the cap height of line 1 and its foot with the baseline of line 3.
+N: *raised initial* (stands up instead of dropping down), *versal* (another word for the big letter), *lead-in* (first words set in capitals)
+<style>.p{height:100%;padding:34px 36px;background:#fbf5e8;font:18.5px/28px var(--gar);color:#2a1f18}.p b{float:left;font:600 0/1 var(--gar);color:#a52a1f}.bad .p b{font-size:92px;line-height:70px;padding:12px 12px 0 0}.good .p b{font-size:104px;line-height:68px;padding:8px 7px 0 0;margin-left:-4px}</style>
+<div class="p"><b>N</b>obody had wound the clock since the wedding, yet at noon it struck. We stood in the hall with our hats on, counting. Eleven, my uncle said. Twelve, said the cook, and she sat down on the stairs as if someone had handed her a letter. Outside, the snow had stopped falling, although it had not yet reached the ground.</div>
+
+# Modular type scale | modular-type-scale | 360
+bad: 15, 17, 18, 21: sizes too close to tell apart
+good: 14, 18.7, 24.9, 44: each step ×1.33
+scene: An event page with four levels of text
+L: how sure you are about what's a title and what's text.
+I: A set of text sizes in which each is the previous one times a fixed number.
+W: Use it to choose sizes for a whole product. Round the results to whole or half pixels.
+R: ratio 1.2 for dense apps, 1.25 for websites, 1.333 or more for posters. Use 5 to 7 sizes in total.
+P: Build the type scale from 16 px with a ratio of 1.25: 13, 16, 20, 25, 31, 39. Use no other sizes.
+N: *ratio* (the number you multiply by), *major third* (the musical name for 1.25), *fluid type* (sizes that grow with the screen)
+<style>.p{height:100%;padding:32px 34px;font-family:var(--bri);color:#1a1b2e;background:#f4f1ff}.p h1{font-size:44px;line-height:46px;letter-spacing:-.03em;font-weight:750}.p h2{font-size:24.9px;line-height:30px;font-weight:650;margin:14px 0 18px}.p h3{font-size:18.7px;line-height:25px;font-weight:650}.p p{font-size:14px;line-height:21px}.bad h1{font-size:21px;line-height:26px;letter-spacing:0}.bad h2{font-size:18px;line-height:24px}.bad h3{font-size:17px}.bad p{font-size:15px}</style>
+<div class="p"><h1>Letters from<br>the ice shelf</h1><h2>A talk by glaciologist Runa Dahl</h2><h3>Thursday 9 May, 19:00</h3><p>Main lecture hall, free with a library card. The first forty guests can hold a piece of ice that is eleven thousand years old.</p></div>
+
+# Weight contrast | weight-contrast | 290
+bad: 450 beside 550: looks like an accident
+good: 350 beside 800: clearly on purpose
+scene: A bank balance card
+L: the amount and its label.
+I: Using clearly different thicknesses of letters to show what matters.
+W: Use it when size can't change, such as in tables, menus, and cards.
+R: jump at least two steps, such as 400 to 700. Two weights per screen are usually enough.
+P: Use only two weights: 400 for text and 700 for amounts and titles. Never place 500 beside 600.
+N: *font weight* (thickness from 100 to 900), *emphasis* (making something stand out), *scale contrast* (the same idea with size)
+<style>.p{height:100%;background:linear-gradient(135deg,#0c4a3c,#0a2f3a);color:#eafff6;padding:36px 34px;font-family:var(--flex)}.p div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid #ffffff2e;font-size:19px}.p div:first-child{border:0;font-size:34px;padding-bottom:22px}.bad span{font-weight:460}.bad b{font-weight:540}.good span{font-weight:340}.good b{font-weight:800}</style>
+<div class="p"><div><span>Balance</span><b>€8,214.60</b></div><div><span>Rent, 1 March</span><b>−€980.00</b></div><div><span>Salary, 28 February</span><b>+€3,150.00</b></div><div><span>Groceries this week</span><b>−€74.35</b></div></div>
+
+# X-height matching | x-height-matching | 260
+bad: Same 20 px, but the code looks huge
+good: Code at 87%: lowercase letters match
+scene: A help text with code words inside
+L: the height of the small letters in text and code.
+I: Resizing one of two mixed fonts so their lowercase letters are equally tall.
+W: Use it whenever two fonts share a line: code in text, brand names, and mixed scripts.
+S: CSS can do it with font-size-adjust, which sizes a font by its lowercase height ([[M:Web/CSS/Reference/Properties/font-size-adjust|font-size-adjust]]).
+R: code fonts usually need 85 to 92% of the text size.
+P: Match x-heights: set inline code to 0.87em beside the serif text, so lowercase letters are equally tall.
+N: *x-height* (the height of a lowercase x), *cap height* (the height of capitals), *fallback font* (what shows until the real one loads)
+<style>.p{height:100%;padding:36px 34px;font:21px/36px var(--gar);color:#22252c}.p code{font-family:var(--mono);background:#eef0f5;border-radius:5px;padding:2px 6px;color:#9a2257}.bad code{font-size:21px}.good code{font-size:15.6px}</style>
+<div class="p">Run <code>sync now</code> once a day. If the light stays amber, open <code>config.toml</code> and set <code>max_retries</code> to 5. The gateway answers <code>pong</code> when everything is well.</div>
+
+# Faux italic | faux-italic | 260
+bad: Upright letters pushed over by the browser
+good: The real italic: its own drawings
+scene: A menu with French dish names
+L: the letters a, e, and f. In the real italic they have different shapes.
+I: A fake italic made by slanting the normal letters.
+W: Avoid it by loading the real italic file. The same goes for fake bold.
+S: browsers make up missing styles unless you set font-synthesis: none ([[M:Web/CSS/Reference/Properties/font-synthesis|font-synthesis]]).
+P: Load the true italic and bold font files, and set font-synthesis: none, so missing styles show up in testing.
+N: *oblique* (a slanted upright style, sometimes intended), *faux bold* (letters thickened by the browser), *font family* (all styles of one typeface)
+<style>.p{height:100%;padding:30px 34px;background:#f5efe2;color:#3b1f1f;font-family:var(--gar);font-size:29px;line-height:42px}.bad i{font-style:normal;display:inline-block;transform:skewX(-12deg)}.p small{display:block;font:15px/22px var(--dm);color:#775c50;margin:-4px 0 12px}</style>
+<div class="p"><i>Raie au beurre noisette</i><small>Skate wing in brown butter</small><i>Fraises à la feuille de figue</i><small>Strawberries with fig leaf</small></div>
+
+# Grade | grade | 330
+bad: Weight 400 to 700: the text wraps anew
+good: Grade 0 to 150: bolder, nothing moves
+scene: Two station announcements, the second one selected
+L: the line breaks in the blue box compared with the white box.
+I: Making strokes slightly thicker or thinner without changing the width of the letters.
+W: Use it for selected and hovered text, dark mode, and different papers. Changing weight would move the text.
+S: Roboto Flex has a GRAD axis for this ([[X:https://github.com/googlefonts/roboto-flex|Google Fonts, Roboto Flex]]).
+R: raise the grade by 100 to 150 for a selected state. Light text on dark looks thicker, so lower it by 25 to 50 there.
+P: Use a variable font with a GRAD axis. Mark the selected row with grade 150 instead of a heavier weight, so no line changes its length.
+N: *weight* (changes width too), *irradiation* (light shapes looking larger on dark), *duplexed font* (all weights equally wide)
+<style>.p{height:100%;padding:20px;font:22px/31px var(--flex);background:#e7ebf3}.p div{padding:18px 20px;border-radius:12px;background:#fff;margin-bottom:12px}.p div+div{background:#1d3fb8;color:#fff}.bad div+div{font-weight:700}.good div+div{font-variation-settings:"GRAD" 150}</style>
+<div class="p"><div>The night bus leaves from the old cinema at ten. Sit upstairs for the view of the port.</div><div>The night bus leaves from the old cinema at ten. Sit upstairs for the view of the port.</div></div>
+
+# Width axis | width-axis | 330
+flags: clip
+bad: Squeezed with scale: thin, broken stems
+good: A drawn condensed style: even strokes
+scene: A boxing poster with one long name
+L: the thickness of vertical and horizontal strokes. On the left the vertical ones got thin.
+I: Choosing a narrower or wider drawing of a typeface instead of stretching it.
+W: Use it to fit long names, tables, and signs in tight space.
+S: CSS sets it with font-stretch, newly named font-width, in percent ([[M:Web/CSS/Reference/Properties/font-width|font-width]]).
+R: 75 to 85% fits about a fifth more text and stays readable. Never scale letters in one direction only.
+P: Set the long name in the condensed width at 62%, weight 850. Never squeeze text with transforms.
+N: *condensed* (narrow style), *extended* (wide style), *distortion* (what scaling does to letters)
+<style>.p{height:100%;background:#f4c20d;padding:28px 26px;color:#16130a;font-family:var(--arc);text-align:center}.p h2{font-size:132px;line-height:150px;white-space:nowrap;height:150px}.bad h2{font-stretch:125%;font-weight:640;transform:scaleX(.455);transform-origin:0 0;width:940px;margin-left:-3px;text-align:center}.good h2{font-stretch:62%;font-weight:850;letter-spacing:-.01em;font-size:128px;margin-left:-8px;margin-right:-8px}.p p{font-weight:750;font-size:21px;line-height:28px}</style>
+<div class="p"><p>Saturday 21:00, Dock Arena</p><h2>Vasquez</h2><p>vs. Okonkwo<br>12 rounds, light heavyweight</p></div>
+
+# Reversed type | reversed-type | 270
+bad: Thin serif, white on photo: it breaks up
+good: Heavier, larger, tracked: it survives
+scene: A caption printed in white on a dark photo
+L: the thin parts of the letters.
+I: Light text on a dark background.
+W: Use it for short text such as captions and covers. Long reading on black tires many people.
+R: choose one step heavier, 5 to 10% larger, and 1 to 2% more tracking than for dark text on light.
+P: For white text on the photo use a sturdy sans at weight 550, 17 px, tracking +0.01em, and darken the photo behind it.
+N: *knockout* (letters left empty in the ink), *halation* (light spreading around bright letters), *dark mode* (a whole interface in reverse)
+<style>.p{height:100%;background:linear-gradient(#0000,#0008),url(photos/lake-dusk.jpg) 50% 60%/cover;display:flex;align-items:flex-end;padding:24px 26px;color:#fff}.bad .t{font:300 14.5px/20px var(--bod);font-variation-settings:"opsz" 96}.good .t{font:560 16.5px/24px var(--flex);letter-spacing:.012em}</style>
+<div class="p"><div class="t">The warden’s cabin on the north shore, twenty minutes after sunset. In winter the lamp is the only light for eleven kilometers.</div></div>
+
+# Glyph disambiguation | glyph-disambiguation | 300
+bad: Il1 and O0 look the same
+good: Each character has its own shape
+scene: A device pairing screen with a code
+L: the characters I, l, 1, O, and 0.
+I: Choosing letterforms that can't be confused with each other.
+W: Use it for codes, passwords, serial numbers, medicine, and flight data.
+R: test the string Il1 O0 B8 rn m in the real size. For codes read aloud, leave out I, l, O, and 0 entirely.
+P: Show the pairing code in a monospaced font with a slashed zero and a tailed l, in groups of four, and never generate I, O, 1, or 0.
+N: *slashed zero* (a zero with a line through it), *monospaced* (all characters equally wide), *legibility* (telling letters apart)
+<style>.p{height:100%;background:#eef1f6;padding:34px;text-align:center}.p h3{font-size:20px;margin-bottom:6px}.co{margin:22px 0;font-size:50px;line-height:60px;font-weight:550;white-space:pre}.bad .co{font-family:Arial,"Liberation Sans",sans-serif;letter-spacing:.04em}.good .co{font-family:var(--mono)}</style>
+<div class="p"><h3>Pair your thermostat</h3><p class="mu">Type this code in the app. Capital and small letters count.</p><div class="co">Il1O 0lOI</div><span class="btn">I typed it</span></div>
+
+# Paragraph indent | paragraph-indent | 380
+bad: Indent and gap: said twice
+good: Indent only: the text flows as one
+scene: Three paragraphs of a novel
+L: the space between paragraphs, and the first line of the first one.
+I: Moving the first line of a paragraph in to show that a new one begins.
+W: Use it for stories and long essays. For web pages and manuals use a gap instead. Never use both.
+R: indent by 1 to 1.5 em. Don't indent the first paragraph after a title.
+P: Mark paragraphs with a 1.25em first-line indent and no gap. Leave the first paragraph after each heading without an indent.
+N: *em* (a length equal to the font size), *outdent* (first line pulled out to the left), *pilcrow* (the ¶ sign)
+<style>.p{height:100%;padding:28px 38px;background:#fbf7ee;font:17.5px/25px var(--gar);color:#2a221b}.p p{text-indent:1.4em}.bad p{margin-bottom:17px;text-indent:2.6em}.good p:first-child{text-indent:0}</style>
+<div class="p"><p>The lift had been broken since the election, so the piano went up by rope. Half the street came to watch.</p><p>“It’s a small piano,” said the caretaker, as if that settled the matter of the fourth floor.</p><p>It hung there at noon, black and patient, turning a little in the wind. Someone’s child reached out of a window and played one low note, and the whole street went quiet to hear it end.</p></div>
+
+# Text box trim | text-box-trim | 300
+bad: Built-in space above the letters: too low
+good: Trimmed to capitals and baseline: centered
+scene: A button and a badge, very large
+L: the space above and below the letters.
+I: Cutting off the empty space a font keeps above and below its letters.
+W: Use it for buttons, badges, and large titles beside pictures.
+S: CSS has text-box-trim, which chooses the edges to trim ([[M:Web/CSS/Reference/Properties/text-box-trim|text-box-trim]]).
+R: trim to cap height at the top and baseline at the bottom. Then equal padding looks equal.
+P: Apply text-box: trim-both cap alphabetic to button labels and headings, so 20 px of padding is really 20 px on all sides.
+N: *leading trim* (the earlier name), *half-leading* (the space CSS adds above and below), *cap height* (the height of capitals)
+<style>.p{height:100%;background:#fdeee2;padding:44px 34px;display:flex;flex-direction:column;gap:30px;align-items:flex-start}.p div{background:#d9481c;color:#fff;font:600 54px/1.25 var(--gar);white-space:nowrap;padding:18px 30px;border-radius:14px;font-variant-numeric:lining-nums}.p div+div{background:#133c55}.good .p div{line-height:39px;padding:32px 34px;height:103px}.good .p div span{position:relative;top:-2px}.bad .p div{height:103px;padding-top:26px;padding-bottom:0}</style>
+<div class="p"><div><span>BOOK NOW</span></div><div><span>TERMINAL 2</span></div></div>
+
+# Hanging bullets | hanging-bullets | 290
+bad: Bullets push the text in
+good: Bullets hang outside, one clean edge
+scene: A packing list below a title
+L: the left edge from the title down to the last item.
+I: Placing bullets or numbers in the margin, so the text itself keeps one straight edge.
+W: Use it on wide pages and posters with room at the side. On phones a small indent is safer.
+R: hang the bullet by 1 to 1.25 em. Wrapped lines start under the text, never under the bullet.
+P: Hang the list bullets in the left margin, so title, paragraphs, and list items all start on one vertical line.
+N: *hanging punctuation* (the same for quote marks), *hanging indent* (all lines but the first moved in), *optical margin* (edges that look straight)
+<style>.p{height:100%;padding:28px 30px 0 50px;font:18px/27px var(--lit)}.p h3{font:700 26px/32px var(--lit);margin-bottom:8px}.p ul{padding:0;list-style-position:outside;margin-left:0;margin-top:8px}.p li::marker{color:#c9482b}.bad ul{list-style-position:inside;padding-left:18px}.p li{margin-bottom:4px}</style>
+<div class="p"><h3>For the night crossing</h3><p>The deck is cold after ten.</p><ul><li>Wool hat and gloves, even in July</li><li>A torch with a red filter, so others keep their night sight</li><li>Something sweet for the watch</li></ul></div>
+
+# Type pairing by contrast | type-pairing | 330
+bad: Two similar sans fonts: which is it?
+good: Sharp serif with plain sans: clear roles
+scene: A museum exhibition page
+L: whether you can tell the fonts apart at once.
+I: Combining two typefaces that differ clearly, so each has its own job.
+W: Use one font for titles and one for text. A single family with many styles is also fine.
+R: use 2 families at most. They should differ in shape but share a similar x-height or mood.
+P: Pair a high-contrast serif for titles with a neutral sans for text and labels. Never combine two similar sans fonts.
+N: *superfamily* (a serif and a sans made as a set), *role* (the job of a style), *voice* (the character a font brings)
+<style>.p{height:100%;padding:34px;background:#f1f3ee;color:#1d2a24}.p h2{font-size:54px;line-height:54px;margin-bottom:16px}.p p{font:16.5px/25px "Inter Variable"}.p b{display:block;font:600 15px "Inter Variable";margin-top:18px}.bad h2{font:600 50px/54px var(--dm);}.good h2{font:500 56px/58px var(--bod);font-variation-settings:"opsz" 28}</style>
+<div class="p"><h2>Moss: a slow<br>revolution</h2><p>Four hundred million years of plants without roots, flowers, or hurry. Touch is allowed in rooms 2 and 3.</p><b>Natural History Museum, until 12 January</b></div>
+
+# Typographic color | typographic-color | 330
+bad: Dark clumps and pale holes
+good: One even gray
+scene: Two paragraphs in a magazine
+L: squint until you can't read it. The right becomes one flat gray.
+I: How evenly gray a block of text looks from a distance.
+W: Judge it for all long text. Bold words, capitals, and links in every line spoil it.
+R: use italics for emphasis inside text, and at most one bold phrase per paragraph.
+P: Keep the text an even gray: no bold inside paragraphs, italics for titles, and capitals set slightly smaller and spaced.
+N: *texture* (the pattern a text makes), *stroke contrast* (thick against thin), *squint test* (half closing the eyes to judge)
+<style>.p{height:100%;padding:30px 34px;font:16.5px/24px var(--src);color:#1f2126}.bad b{font-weight:850}.bad u{text-decoration-thickness:2px}.good b{font-weight:400;font-style:italic}.good u{text-decoration:none}.good s{text-decoration:none;font-size:.86em;letter-spacing:.05em}.bad s{text-decoration:none;font-weight:700}</style>
+<div class="p">Before <b>Harriet Quimby</b> flew the Channel in <u>April 1912</u>, she wrote reviews for <b>Leslie’s Weekly</b> and drove her own <s>RED CAR</s> through <b>New York</b>. Her plane, a <u>Blériot</u>, had no compass she trusted. She aimed at a cloud. She landed on a beach in <b>Hardelot</b>, where <b>fishermen</b> carried her on their shoulders. The papers hardly noticed, because the <s>TITANIC</s> had gone down <u>the day before</u>.</div>
+
+# Overshoot | overshoot | 270
+bad: Round letters cut to the line: look small
+good: Curves pass the line by 2%: look equal
+scene: A geometric logo with flat and round letters
+L: the top and bottom of the O beside the H and Z.
+I: Drawing round and pointed shapes slightly larger than flat ones, so they look the same size.
+W: Use it in logos, icons, and custom letters. Fonts already have it.
+R: 1 to 3% of the height for round shapes, and a little more for sharp points.
+P: Let the round letters pass the cap line and baseline by 2%, so they look as tall as the H and Z.
+N: *optical correction* (fixing what the eye sees wrong), *cap line* (the top of capitals), *optical centering* (the same idea for position)
+<style>.p{height:100%;background:#0f2d5c;position:relative}.p svg{position:absolute;inset:0}.bad .g,.good .b{display:none}</style>
+<div class="p"><svg viewBox="0 0 476 270" fill="none" stroke="#ffcf4a" stroke-width="22"><path d="M41 60v120M109 60v120M41 120h68" /><circle class="b" cx="187" cy="120" r="46"/><circle class="g" cx="187" cy="120" r="52.5"/><path d="M262 71h78l-78 98h84" stroke-linejoin="miter"/><circle class="b" cx="410" cy="120" r="0"/><path d="M377 60v120M377 71h56M377 120h44M377 169h56"/><path d="M20 60.5h440M20 179.5h440" stroke="#ffffff88" stroke-width="1"/><text x="30" y="232" fill="#fff" stroke="none" font-size="17" font-family="DM Sans Variable">Hoze garden tools, since 1954</text></svg></div>
+
+# Script-aware spacing | script-aware-spacing | 280
+bad: Tracking tears Arabic letters apart
+good: Letters join, tracking stays on Latin
+scene: A bilingual airport sign
+L: the Arabic word. Its letters must connect.
+I: Applying spacing, capitals, and italics only to the writing systems that can take them.
+W: Check it in every product that is translated. Arabic and Persian letters join, and many scripts have no capitals or italics.
+R: set letter-spacing to 0, no uppercase, no slant, and 10 to 20% larger size for Arabic.
+P: For Arabic text remove letter-spacing and uppercase, increase size by 15% and line height to 1.7, and mirror the layout.
+N: *cursive joining* (letters that connect), *right-to-left* (the reading direction of Arabic and Hebrew), *kashida* (the Arabic way to stretch a word)
+<style>.p{height:100%;background:#1b1d22;color:#ffd400;padding:42px 34px;display:flex;flex-direction:column;gap:18px}.p div{font:650 36px/46px var(--dm);display:flex;justify-content:space-between;align-items:center}.p div+div{border-top:2px solid #ffd40044;padding-top:20px}.p span{font:700 40px/56px "Noto Naskh Arabic"}.bad span{word-spacing:-.05em}.p b{letter-spacing:.06em;font-weight:650}</style>
+<div class="p"><div><b>Departures</b><span lang="ar" dir="rtl">{{ا‌ ل‌ م‌ غ‌ ا‌ د‌ ر‌ ة|المغادرة}}</span></div><div><b>Passports</b><span lang="ar" dir="rtl">{{ا‌ ل‌ ج‌ و‌ ا‌ ز‌ ا‌ ت|الجوازات}}</span></div></div>
+
+# Mixed-script spacing | mixed-script-spacing | 270
+bad: Latin letters stick to Japanese
+good: A thin gap on each side
+scene: A Japanese news headline with Latin names and numbers
+L: the edges of iPhone, 2027, and AI.
+I: A small space between Chinese, Japanese, or Korean characters and Latin letters or numbers.
+W: Use it in all Chinese, Japanese, and Korean text that contains Latin words.
+S: CSS has text-autospace, so nobody needs to type extra spaces ([[M:Web/CSS/Reference/Properties/text-autospace|text-autospace]]).
+R: about one eighth to one quarter of a character's width.
+P: Set text-autospace: normal for Japanese and Chinese text, and remove hand-typed spaces around Latin words.
+N: *CJK* (Chinese, Japanese, Korean), *full-width* (as wide as a square character), *kinsoku* (Japanese rules for line breaks)
+<style>.p{height:100%;padding:38px 34px;font:700 36px/58px "Noto Sans JP";background:#fff}.p small{display:block;font:400 17px/30px "Noto Sans JP";color:#4d5360;margin-top:10px}.p div,.p small{text-autospace:no-autospace}.good i{margin:0 .16em}.p i{font-style:normal}</style>
+<div class="p" lang="ja"><div>新しい<i>AI</i>は<i>2027</i>年に<br>東京の<i>32</i>駅へ</div><small>朝の<i>7</i>時から<i>JR</i>と地下鉄で<i>free Wi-Fi</i>も使えます。</small></div>
+
+# Leader dots | leader-dots | 290
+bad: The eye jumps the gap and lands wrong
+good: Dots carry the eye across
+scene: A wine bar's menu
+L: the way from a dish to its price.
+I: A row of dots that connects an item on the left with its number on the right.
+W: Use them for menus, contents pages, and price lists with wide gaps. In apps, moving the price closer often works better.
+R: use light, evenly spaced dots that line up from row to row, with a small gap at both ends.
+P: Connect dishes and prices with leader dots in light gray, aligned in columns, with 8 px of space at each end.
+N: *tab leader* (the word in text programs), *zebra stripes* (another way to guide the eye), *flush right* (lined up on the right)
+<style>.p{height:100%;padding:28px 32px;background:#fbf3e4;color:#3a1c22;font:19px/33px var(--gar)}.p h3{font:600 28px/36px var(--gar);margin-bottom:8px}.p div{display:flex;align-items:baseline}.p i{flex:1;margin:0 8px;overflow:hidden;height:24px;white-space:nowrap;direction:rtl;letter-spacing:.32em;color:#a98a80;font-style:normal}.bad i{visibility:hidden}</style>
+<div class="p"><h3>Small plates</h3><div>Olives<i>....................................................</i>4</div><div>Burnt leeks, hazelnut<i>.................................................</i>9</div><div>Anchovy toast<i>.................................................</i>7</div><div>Smoked eel, horseradish<i>.................................................</i>12</div><div>Pickles<i>.................................................</i>5</div></div>
+
+# Blackletter lowercase rule | blackletter-lowercase | 260
+bad: All capitals in blackletter: unreadable
+good: Capitals only at the start of words
+scene: A brewery label in Gothic lettering
+L: how quickly you can read the name.
+I: Setting ornate scripts, such as blackletter, in small letters, because their capitals were drawn to stand alone.
+W: Follow it for blackletter, formal scripts, and any typeface with decorated capitals.
+R: use such fonts for 1 to 4 words, above 40 px, and never add letter-spacing.
+P: Set the brewery name in blackletter with capitals only at the start of each word, no letter-spacing, and all other text in a plain serif.
+N: *blackletter* (the dense medieval style), *swash* (a decorative stroke), *versal* (a decorated capital)
+<style>.p{height:100%;background:#2a120d;color:#f3cf87;text-align:center;padding:42px 20px}.p h2{font:700 58px/62px var(--blk)}.bad h2{text-transform:uppercase;font-size:46px}.p p{font:17px var(--gar);margin-top:18px;letter-spacing:.02em}</style>
+<div class="p"><h2>Old Raven<br>Brewery</h2><p>Dark lager, 5.4% vol., brewed at Goslar</p></div>
+
+# Ligature | ligature | 260
+flags: clip
+bad: The f bumps into the dot of the i
+good: fi and ffi drawn as one shape
+scene: A bakery sign in a serif typeface
+L: where f meets i.
+I: Two or three letters drawn as one joined shape because they would collide.
+W: Leave them on for serif reading text. Turn them off in tracked text and codes.
+S: CSS controls them with font-variant-ligatures ([[M:Web/CSS/Reference/Properties/font-variant-ligatures|font-variant-ligatures]]).
+P: Turn on common ligatures for serif text and titles, and turn them off wherever letter-spacing is not zero.
+N: *glyph* (one drawn shape), *discretionary ligature* (a decorative one, such as ct), *ampersand* (an old ligature of e and t)
+<style>.p{height:100%;background:#fff3f0;color:#8c1f2f;padding:36px 32px;font:400 96px/108px var(--cal)}.bad .p{font-variant-ligatures:none}.p small{display:block;font:500 17px var(--dm);color:#5d2a33;margin-top:14px}</style>
+<div class="p">five<br>muffins<small>Mill shop open Friday to Sunday</small></div>
+
+# Real superscript | real-superscript | 250
+bad: Shrunken figures: thin and pushing lines
+good: Small figures drawn as sturdy as the text
+scene: A science note with units and footnotes
+L: the thickness of the raised numbers, and the space between the lines.
+I: Small raised or lowered characters drawn to match the weight of the text.
+W: Use them for footnotes, units, and formulas.
+S: CSS offers them through font-variant-position when the font has them ([[M:Web/CSS/Reference/Properties/font-variant-position|font-variant-position]]).
+R: without them, use 65 to 70% size, one step heavier, and line-height: 0, so lines don't move.
+P: Use the font's real superscripts for footnotes and units. As a fallback use 0.68em, weight 600, and line-height 0.
+N: *subscript* (lowered, as in H₂O), *baseline shift* (moving a character up or down), *numero* (the № sign)
+<style>.p{height:100%;padding:34px;font:21px/33px var(--src);color:#1d2530;background:#f2f7fa}.bad sup{font-size:.55em;font-weight:300;vertical-align:super;line-height:1.7em}.bad sub{font-size:.55em;font-weight:300;line-height:2em}.good sup{font-size:.68em;font-weight:560;line-height:0;vertical-align:.42em}.good sub{font-size:.68em;font-weight:560;line-height:0;vertical-align:-.2em}</style>
+<div class="p">The crater covers 38 km<sup>2</sup> and holds a lake rich in H<sub>2</sub>S.<sup>4</sup> Divers measured 10<sup>6</sup> cells per milliliter at the 14<sup>th</sup> meter, where no sunlight arrives.<sup>5</sup></div>
+
+# Small caps | small-caps | 260
+bad: Shrunken capitals: thin and pale
+good: Small capitals with matching strokes
+scene: The opening line of a biography
+L: the thickness of the capital letters compared with the text.
+I: Capital letters drawn at the height of lowercase letters.
+W: Use them for the first words of a chapter, for initials such as NASA in long text, and for names in plays.
+S: browsers fake them by shrinking capitals when the font has none, unless you forbid it ([[M:Web/CSS/Reference/Properties/font-synthesis-small-caps|font-synthesis-small-caps]]).
+R: track them by 3 to 6%.
+P: Set the first four words of each chapter in true small caps, tracked +0.05em. If the font has none, use normal text instead.
+N: *all-small-caps* (capitals turned into small caps too), *cap height* (the height of normal capitals), *lead-in* (a special style for the first words)
+<style>.p{height:100%;padding:36px 34px;font:22px/33px var(--src);background:#fbf8f2;color:#201c17}.p span{text-transform:uppercase}.bad span{font-size:.7em;font-weight:300}.good span{font-size:.73em;font-weight:560;letter-spacing:.05em}</style>
+<div class="p">I<span>n the winter of</span> 1889 a girl from Lagos wrote to the <span>rgs</span> in London and asked for a map without any names on it. She would, she said, fill those in herself, beginning with the rivers.</div>
