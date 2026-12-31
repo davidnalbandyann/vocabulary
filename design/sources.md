@@ -23,3 +23,17 @@
 | [Google Fonts Knowledge, Ink trap](https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/glossary/terms/ink_trap/content.md) | Ink trap | Read |
 | [MoMA, Bell Centennial](https://www.moma.org/collection/works/139307) | Ink trap | Excerpt |
 | [TUGboat, page layout canons](https://TUG.org/TUGboat/tb24-1/gonzalez.pdf) | Van de Graaf canon | Excerpt |
+
+<!-- layout-and-grids:start -->
+
+## Layout and grids
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [IBM Carbon, Data table](https://carbondesignsystem.com/components/data-table/usage/) | Density | Read |
+| [MDN, Grid lanes layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes) | Masonry layout | Read |
+| [MDN, Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid) | Subgrid | Read |
+| [MDN, env()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env) | Safe area | Read |
+| [NN/g, F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/) | F-pattern scanning | Excerpt |
+
+<!-- layout-and-grids:end -->

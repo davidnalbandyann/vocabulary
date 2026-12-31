@@ -36,9 +36,9 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [ ] 4. Check script written, problems fixed, final counts reported
 - [ ] 5. Skill at `~/.claude/skills/vocabulary/`
 
-## Design (15 terms)
+## Design (41 terms)
 
-- [ ] [Layout and grids](design/layout-and-grids.md): 2 terms (samples only)
+- [x] [Layout and grids](design/layout-and-grids.md): 28 terms
 - [ ] [Hierarchy and spacing](design/hierarchy-and-spacing.md): 1 terms (samples only)
 - [ ] [Typography](design/typography.md): 3 terms (samples only)
 - [ ] [Color](design/color.md): 3 terms (samples only)

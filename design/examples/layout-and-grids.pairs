@@ -1,0 +1,361 @@
+# Baseline grid | baseline-grid | 390
+bad: Each column has its own rhythm
+good: Every line sits on one shared grid
+scene: A two-column magazine page with faint horizontal lines
+L: the last lines of both columns. On the right they stand on the same faint line.
+I: Evenly spaced invisible lines that all text on a page sits on.
+W: Use it when text runs in columns side by side: magazines, reports, and long articles. Single-column apps rarely need it.
+R: set the step to the line height of the body text, often 4 or 8 px on screens. Bigger text uses a whole multiple of it.
+P: Put all text on an 8 px baseline grid: body 16/24, captions 13/16, headings 32/40, and space between blocks in multiples of 8.
+N: *leading* (the distance between lines of text), *cross-alignment* (small text meeting body text every few lines), *vertical rhythm* (regular spacing down a page)
+<style>.p{height:100%;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;background:repeating-linear-gradient(#0000 0 19px,#d9402899 19px 20px) 0 5px,#fbf8f1;font-family:var(--src);color:#221c17}
+.p h3{font-size:30px;line-height:40px;font-weight:650}.p p{font-size:14.5px;line-height:20px}.p i{display:block;font-size:12.5px;line-height:20px;color:#8a3324;margin-bottom:20px}
+.bad p.k{line-height:22.5px;font-size:15px}.bad i{line-height:16px;margin-bottom:11px}.bad h3{line-height:34px}</style>
+<div class="p"><div><h3>Salt roads</h3><i>Words by Aino Lind</i><p>Before dawn the pans are pink. Women rake the crust into cones and wait for the wind to finish the work. Nothing here is rushed, because the sea sets the hours and no one argues with it. By eight the cones cast long shadows and the first truck arrives.</p></div><div><p class="k">The road inland was cut for mules. It climbs in nine bends to a town that once taxed every sack. Today the tax house sells coffee, and the scales by the door still weigh true. Ask, and the owner will put your bag on them and shake her head at the number, the way her grandfather did.</p></div></div>
+
+# Hang line | hang-line | 380
+bad: Every column starts at its own height
+good: All columns hang from one line
+scene: A museum program with three columns
+L: the tops of the three columns.
+I: A fixed horizontal line from which text or pictures hang, page after page.
+W: Use it for programs, catalogs, slides, and cards in a row. The bottoms may end where they like.
+R: place it at a quarter or a third of the page height and keep it on every page.
+P: Hang all three text columns from one line at a third of the page. Leave the bottoms uneven.
+N: *flow line* (a line that splits the page into bands), *ragged bottom* (columns that end at different heights), *sink* (empty space above the text)
+<style>.p{height:100%;padding:26px;background:#143a36;color:#f3ead8;position:relative;font-family:var(--dm)}.p h2{font:500 44px/44px var(--ins)}.r{position:absolute;left:26px;right:26px;top:132px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:14px;line-height:20px}.r b{display:block;font-size:15px;color:#ffcf6b;margin-bottom:4px}.good .r{border-top:1px solid #f3ead855;padding-top:12px}
+.bad .r>:nth-child(1){margin-top:30px}.bad .r>:nth-child(2){margin-top:4px}.bad .r>:nth-child(3){margin-top:54px}</style>
+<div class="p"><h2>Tide &amp; Table</h2><div class="r"><div><b>Friday</b>Oyster bar opens at noon. Talk on eelgrass by Ama Osei, then supper on the pier.</div><div><b>Saturday</b>Low tide walk at 6:40. Bring boots. Smokehouse class for twelve people. Shanty choir after dark, free for everyone.</div><div><b>Sunday</b>Boat swap in the yard. Last bread at two.</div></div></div>
+
+# Modular grid | modular-grid | 440
+bad: Boxes placed by eye
+good: Every box fills whole modules
+scene: A festival poster built from tiles
+L: the gaps. On the right they're all the same width, and edges continue across the page.
+I: A grid with both columns and rows, so the page becomes a set of equal cells.
+W: Use it for posters, dashboards, and catalogs with many kinds of content. Plain text pages need only columns.
+R: use 4 to 6 columns and rows, with one gap size for both directions.
+P: Lay the poster out on a 4 by 4 modular grid with 10 px gaps. Every image and text block fills whole cells.
+N: *module* (one cell), *spatial zone* (several cells joined), *Swiss style* (the school that made this grid famous)
+<style>.g{position:absolute;inset:18px;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);gap:10px;font-family:var(--arc)}.pair-panel{background:#f2efe6!important}.g>*{overflow:hidden}.g img{width:100%;height:100%}.t{background:#e6432e;color:#fff;font-weight:800;font-size:46px;line-height:43px;letter-spacing:-.03em;padding:10px 12px}.d{background:#15161a;color:#fff;padding:10px 12px;font-size:15px;line-height:19px;font-weight:600}.y{background:#f3b61f;border-radius:50%}
+.a1{grid-area:1/1/3/4}.a2{grid-area:1/4/2/5}.a3{grid-area:3/1/5/3}.a4{grid-area:3/3/4/5}.a5{grid-area:4/3/5/5}.a6{grid-area:2/4/3/5}
+.bad .a1{margin:0 14px 12px 6px}.bad .a2{margin:9px 0 -6px -8px}.bad .a3{margin:4px -9px 16px 0}.bad .a4{margin:-10px 8px 11px 14px}.bad .a5{margin:6px -4px 0 3px}.bad .a6{margin:14px 12px 4px 6px}</style>
+<div class="g"><div class="t a1">Radio<br>Free<br>Weekend</div><div class="y a2"></div><div class="d a6">8 to 10<br>August</div><div class="a3"><img src="photos/radio.jpg"></div><div class="a4"><img src="photos/lake-dusk.jpg"></div><div class="d a5">Forty hours of live sets from a boat on Lake Orrin. 98.2 FM</div></div>
+
+# Subgrid | subgrid | 330
+bad: Each card spaces its own rows
+good: Rows line up across all three cards
+scene: Three pricing cards with names of different length
+L: the prices and the buttons. On the right they stand in straight rows.
+I: Cards that borrow the rows of the grid around them, so their parts line up with their neighbors.
+W: Use it for pricing cards, product cards, and any row where titles wrap differently.
+S: in CSS, a grid item can take on its parent's tracks with the value subgrid ([[M:Web/CSS/Guides/Grid_layout/Subgrid|Subgrid]]).
+R: share 3 to 5 rows, such as title, text, price, and button.
+P: Lay the plan cards on a shared grid with subgrid rows for name, description, price, and button, so all prices sit on one line.
+N: *grid track* (one row or column), *equal-height cards* (the same box size, but not the same rows), *row alignment* (the result you see)
+<style>.p{height:100%;background:#f3f4f8;padding:22px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;grid-template-rows:auto auto auto 1fr}.k{background:#fff;border:1px solid #dcdfe7;border-radius:12px;padding:14px 12px;grid-row:span 4;display:grid;align-content:start}.k h4{font-size:17px;line-height:21px}.k p{font-size:13px;line-height:18px;color:#5b6170;margin:6px 0 12px}.k b{font-size:25px;letter-spacing:-.02em}.k .btn{height:36px;padding:0;font-size:13.5px;margin-top:12px}.good .k{grid-template-rows:subgrid}</style>
+<div class="p"><div class="k"><h4>Solo</h4><p>One desk and 5 GB of files.</p><b>$9</b><span class="btn">Choose</span></div><div class="k"><h4>Studio with guests</h4><p>Ten desks, client links, and brand colors on every page you share.</p><b>$29</b><span class="btn">Choose</span></div><div class="k"><h4>Company</h4><p>Single sign-on, audit log, and a named contact.</p><b>$99</b><span class="btn">Choose</span></div></div>
+
+# Bleed | bleed | 380
+bad: Art stops at the cut line: a white sliver
+good: Art runs 3 mm past the cut line
+scene: A printed postcard after trimming, slightly off
+L: the right and bottom edges. A cut that is slightly off shows paper on the left.
+I: Extra picture beyond the edge of a page, so a slightly crooked cut never shows white paper.
+W: Use it for anything printed to the edge: cards, posters, packaging, and stickers.
+R: 3 mm on every side in Europe, 1/8 inch in the US. Keep text at least 3 to 5 mm inside the cut.
+P: Export the postcard as a 148 × 105 mm PDF with 3 mm bleed on all sides, crop marks, and all text at least 5 mm from the edge.
+N: *trim line* (where the paper is cut), *safe zone* (the area text must stay in), *crop marks* (small lines that guide the cut)
+<style>.pair-panel{background:#b9a78c!important}.k{position:absolute;left:52px;top:46px;width:372px;height:272px;background:#fff;transform:rotate(-2.2deg);box-shadow:0 10px 26px #0005;overflow:hidden}.k .i{position:absolute;inset:-14px;background:url(photos/lake.jpg) center/cover}.bad .k .i{inset:-14px 7px 8px -14px;transform:rotate(1.1deg)}.k b{position:absolute;left:26px;bottom:24px;font:500 44px/40px var(--ins);color:#fff;text-shadow:0 1px 14px #0008}</style>
+<div class="k"><div class="i"></div><b>Wish you<br>were here</b></div>
+
+# Full-bleed | full-bleed | 460
+flags: clip
+bad: Boxed photo: a small window
+good: Full-bleed photo: you're standing there
+scene: A mobile travel page with a mountain lake
+L: the left and right edges of the photo.
+I: A picture or color that reaches all the way to the edges of the screen or page.
+W: Use it for one strong picture per page, such as an opening. If everything is full-bleed, nothing stands out.
+R: use a picture at least twice as wide as the screen in pixels, and give text its own calm area.
+P: Make the lake photo full-bleed to the top and both sides of the screen. Keep the text below on the normal 20 px margin.
+N: *edge to edge* (the same idea in apps), *breakout* (wider than the text, but not to the edge), *letterboxing* (bars around a picture)
+<style>.pair-panel{background:#dfe3ea!important}.phone{top:24px;height:480px}.phone img{width:100%;height:270px}.bad .phone img{width:196px;height:180px;margin:60px 20px 14px;border-radius:10px}.t{padding:14px 20px}.t h3{font:600 27px/29px var(--fra)}.t p{font-size:14px;line-height:20px;margin-top:6px;color:#4d5460}</style>
+<div class="phone"><img src="photos/lake.jpg"><div class="t"><h3>Orrin Lake hut</h3><p>Six bunks, a wood stove, and the coldest swim of your life. Open June to September.</p></div></div>
+
+# Safe area | safe-area | 420
+bad: Controls sit under the notch and home bar
+good: Content stays inside the safe area
+scene: The top and bottom of a phone screen with a music app
+L: the title behind the camera and the tab bar behind the home line.
+I: The part of a screen that no camera hole, rounded corner, or system bar covers.
+W: Use it on phones, TVs, and watches. Backgrounds may run past it, but text and buttons may not.
+S: in CSS, the values env(safe-area-inset-top) and its siblings give the distance to keep ([[M:Web/CSS/Reference/Values/env|env()]]).
+R: expect about 47 to 62 px at the top and 34 px at the bottom on iPhones without a home button.
+P: Let the background fill the whole screen, but keep the title and tab bar inside the safe area insets, plus 8 px.
+N: *notch* (the camera cutout), *home indicator* (the line at the bottom), *overscan* (the old TV version of this problem)
+<style>.pair-panel{background:#cfd4dd!important}.s{position:absolute;left:108px;width:260px;overflow:hidden;background:#1d1238;color:#fff;box-shadow:0 0 0 8px #111}.s1{top:18px;height:236px;border-radius:44px 44px 0 0}.s2{bottom:18px;height:112px;border-radius:0 0 44px 44px}.s1:before{content:"";position:absolute;left:85px;top:11px;width:90px;height:27px;border-radius:14px;background:#000;z-index:2}.s2:after{content:"";position:absolute;left:78px;bottom:8px;width:104px;height:5px;border-radius:3px;background:#fff;z-index:2}.h{padding:14px 20px;font-weight:700;font-size:21px;display:flex;justify-content:space-between}.good .h{padding-top:56px}.al{margin:6px 20px;display:flex;gap:12px;align-items:center;font-size:14px}.al img{width:78px;height:78px;border-radius:8px}.tb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;font-size:13px;font-weight:600;padding-bottom:4px}.good .tb{padding-bottom:32px}.tb span{text-align:center}.tb i{display:block;width:22px;height:22px;margin:0 auto 3px;border-radius:6px;background:#a98bff}</style>
+<div class="s s1"><div class="h"><span>Listening now</span><span>⋯</span></div><div class="al"><img src="photos/pearl.jpg"><div><b>Oil on Water</b><br>The Night Ferries</div></div></div><div class="s s2"><div class="tb"><span><i></i>Home</span><span><i></i>Search</span><span><i></i>Library</span></div></div>
+
+# Grid break | grid-break | 400
+flags: clip
+bad: Everything obeys the grid: tidy and flat
+good: One element breaks out: that's the one you see
+scene: An online magazine cover for a design issue
+L: the radio. On the right it crosses the edge of its box and the title.
+I: Letting one element leave the grid on purpose, so it stands out.
+W: Use it once per screen, for the most important thing. It works only if everything else stays in line.
+R: break by a clear amount, at least 15% of the element's size. A few pixels look like a mistake.
+P: Keep all text on the 12-column grid. Let only the radio break out: 25% larger, crossing the right edge of the green panel and overlapping the title.
+N: *overlap* (one thing lying over another), *anchor* (the element that holds the page), *scale contrast* (very large beside very small)
+<style>.pair-panel{background:#efe9dc!important}.x{position:absolute;left:28px;top:88px;width:420px;height:236px;background:#c9512c}.x i{position:absolute;left:130px;top:34px;width:160px;height:176px;background:url(photos/radio-cut.png) center/contain no-repeat;filter:drop-shadow(0 14px 14px #0005)}.good .x i{left:142px;top:-62px;width:304px;height:330px;transform:rotate(4deg)}h2{position:absolute;left:28px;top:20px;font:800 54px/50px var(--arc);letter-spacing:-.04em;z-index:0}.good h2{z-index:0}.z{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;font-size:15px;font-weight:600}</style>
+<h2>Good knobs</h2><div class="x"><i></i></div><div class="z"><span>Issue 12, Things you turn</span><span>$14</span></div>
+
+# Active negative space | active-negative-space | 400
+bad: Every gap is filled
+good: Empty space points at the goblet
+scene: A jewelry advertisement
+L: where your eye lands first, and how fast.
+I: Empty area that is shaped on purpose to lead the eye.
+W: Use it for luxury, art, covers, and single messages. Data-heavy tools need less.
+R: leave 50 to 70% of an advertisement empty, and keep the space in one large piece.
+P: Leave the left 60% of the ad empty and calm. Put the goblet low on the right, with one small line of text level with its rim.
+N: *white space* (any empty area), *passive space* (gaps left over by chance), *breathing room* (space around one element)
+<style>.p{height:100%;position:relative;background:#d9cfc0;overflow:hidden;font-family:var(--ins)}.p i{position:absolute;right:0;bottom:0;width:190px;height:250px;background:url(photos/goblet.jpg) 12% 60%/470px;-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 62%,#0000)}.p h2{position:absolute;font-weight:400;font-size:26px;left:28px;bottom:30px;line-height:29px}.q{display:none}.bad .q{display:block;position:absolute}.bad .q1{left:22px;top:14px;font-size:58px;line-height:54px;color:#7c1f1f}.bad .q2{right:20px;top:18px;background:#7c1f1f;color:#fff;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;font-size:21px;line-height:21px}.bad .q3{left:22px;top:140px;width:236px;font-size:19px;line-height:23px}.bad h2{bottom:18px;left:22px}.bad .q4{right:20px;bottom:12px;background:#fff;padding:2px 10px;font-size:20px;z-index:2}</style>
+<div class="p"><i></i><div class="q q1">Golden Days<br>Event!</div><div class="q q2">Save<br>20%</div><div class="q q3">Hand-raised gold, polished for nine hours, signed by the maker, boxed in walnut, and shipped free to forty countries.</div><h2>Raised by hand.<br>Kept for centuries.</h2><div class="q q4">From $4,200</div></div>
+
+# Asymmetric balance | asymmetric-balance | 400
+bad: All weight on the left: the page tips over
+good: Small and dark balances large and light
+scene: A gallery invitation with a big circle and a small square
+L: the empty right side of the first page. One small dark shape is enough to fill it.
+I: Making two unequal sides feel equally heavy without mirroring them.
+W: Use it when a centered layout feels stiff. Formal things, such as wedding cards, can stay symmetric.
+R: dark, saturated, and detailed areas weigh more. A small dark shape far from the middle balances a large pale one near it.
+P: Balance the large pale circle on the left with a small black square near the right edge, and set the text below it.
+N: *visual weight* (how strongly something pulls the eye), *symmetry* (both sides mirrored), *fulcrum* (the point the page seems to balance on)
+<style>.p{height:100%;background:#f4efe4;position:relative;font-family:var(--dm)}.p>*{position:absolute}.c1{width:236px;height:236px;border-radius:50%;background:#e9b9a0;left:24px;top:46px}.s1{width:56px;height:56px;background:#17171a;left:392px;top:216px}.t{left:300px;top:300px;font-size:15px;line-height:21px;text-align:right;right:28px;left:auto!important;white-space:nowrap;font-weight:500}.h{left:28px;bottom:26px;font:400 34px/34px var(--ins)}.bad .s1{left:186px;top:58px}.bad .t{left:28px!important;right:auto;text-align:left;top:292px}.bad .c1{top:34px}</style>
+<div class="p"><div class="c1"></div><div class="s1"></div><div class="h">Weights</div><div class="t">Sculpture by Mirela Dodan<br>Opens 4 October, 18:00</div></div>
+
+# Tangent | tangent | 380
+bad: Edges just touch: the eye gets stuck
+good: Clear overlap, clear gaps
+scene: A travel badge with sun, mountain, and boat
+L: where the sun meets the peak and where the sail meets the frame.
+I: Two shapes that only just touch, so it's unclear which one is in front.
+W: Look for it in logos, illustrations, and pictures cropped near a person or object. Always overlap clearly or leave a gap.
+R: overlap by at least 10% of the smaller shape, or keep a gap at least as wide as the thickest line.
+P: Remove all tangents: let the sun sink a third behind the peak, and keep the sail at least 14 px from the frame.
+N: *overlap* (shows depth), *kissing edges* (another name), *negative space* (the gap that separates shapes)
+<style>.pair-panel{background:#23314a!important}svg{position:absolute;inset:0}.bad .g,.good .b{display:none}</style>
+<svg viewBox="0 0 476 380"><defs><clipPath id="q{{0|1}}"><circle cx="238" cy="190" r="158"/></clipPath></defs><circle cx="238" cy="190" r="168" fill="#f6e7c8"/><g clip-path="url(#q{{0|1}})"><path fill="#f2a65a" d="M0 0h476v380H0z"/><circle class="b" cx="212" cy="83" r="38" fill="#fff3d6"/><circle class="g" cx="258" cy="122" r="50" fill="#fff3d6"/><path fill="#a8433b" d="M60 268 212 121 330 268z"/><path fill="#7c2d3a" d="M230 268 320 176 420 268z"/><path fill="#1f5673" d="M60 262h360v120H60z"/><g class="b"><path fill="#f6e7c8" d="M342 176v88h54z"/><path fill="#17202e" d="M326 266h78l-12 18h-54z"/></g><g class="g"><path fill="#f6e7c8" d="M282 206v84h56z"/><path fill="#17202e" d="M264 293h82l-12 19h-58z"/></g></g></svg>
+
+# Common region | common-region | 266
+bad: Loose lines: which status belongs to which?
+good: One frame per order: grouped at a glance
+scene: A list of three deliveries
+L: the status lines. On the right each clearly belongs to one order.
+I: People see things inside the same frame or background as one group.
+W: Use it when spacing alone isn't enough, such as in lists with buttons. Too many boxes in boxes get noisy.
+R: one level of boxes is best. Use a soft background or a thin line, rarely both.
+P: Put each order in its own card with a light background, 16 px padding, and 10 px between cards. No boxes inside boxes.
+N: *proximity* (near things form a group), *similarity* (same-looking things form a group), *Gestalt principles* (the family these rules belong to)
+<style>.p{height:100%;padding:16px 18px;background:#fff}.o{display:grid;grid-template-columns:44px 1fr auto;gap:2px 12px;font-size:14px;line-height:19px;padding:9px 0}.o img{width:44px;height:44px;border-radius:8px;grid-row:span 2}.o b{font-size:15px}.o span{color:#5b6170}.o em{font-style:normal;color:#0b7a4b;font-weight:600;grid-column:2/4}.good .p{background:#fff}.good .o{background:#eef1f7;border-radius:12px;padding:13px 14px;margin-bottom:10px}.bad .o{gap:14px 12px;padding:7px 0}.bad .o em{margin-bottom:0}.good .o{gap:2px 12px}</style>
+<div class="p"><div class="o"><img src="photos/radio.jpg"><b>Field radio</b><span>$148</span><em>Arrives today by 18:00</em></div><div class="o"><img src="photos/bottle.jpg"><b>Glass carafe</b><span>$32</span><em>Left the depot in Lyon</em></div><div class="o"><img src="photos/gear.jpg"><b>Brass gear, 80 mm</b><span>$57</span><em>Being packed</em></div></div>
+
+# Peek | peek | 400
+flags: clip
+bad: Cards end at the edge: looks complete
+good: A cut-off card says there's more
+scene: A mobile cooking app with a row of recipes
+L: the right edge of the row. On the right side you can see the next card begin.
+I: Showing a slice of the next item, so people know they can swipe.
+W: Use it for every row that scrolls sideways, and at the bottom of long pages.
+R: show 10 to 30% of the next card. Avoid widths at which cards fit exactly.
+P: Size the cards so 2.3 fit on screen. The third is cut by the edge, with no fade and no arrows on phones.
+N: *carousel* (a row you swipe through), *false floor* (a page that wrongly looks finished), *scroll snapping* (stopping at a card's edge)
+<style>.pair-panel{background:#dfe3ea!important}.phone{top:24px}.t{padding:52px 18px 10px;font:650 24px/28px var(--bri)}.r{display:flex;gap:12px;padding:0 18px}.k{flex:none;width:101px;font-size:13.5px;line-height:18px;font-weight:550}.good .k{width:122px}.k img{width:100%;height:150px;border-radius:12px;margin-bottom:7px}.k span{color:#666c78;font-weight:400}.n{padding:20px 18px 8px;font-weight:650;font-size:17px}</style>
+<div class="phone"><div class="t">Cook slowly tonight</div><div class="r"><div class="k"><img src="photos/goblet.jpg">Wine-braised onions<br><span>90 min</span></div><div class="k"><img src="photos/tavern.jpg">Inn-style barley stew<br><span>2 h</span></div><div class="k"><img src="photos/vase.jpg">Baked ricotta<br><span>55 min</span></div></div><div class="n">Your shopping list</div></div>
+
+# False floor | false-floor | 400
+bad: Looks finished: nobody scrolls
+good: The next section shows: people scroll
+scene: The first screen of a bike shop site
+L: the bottom edge of the window.
+I: A first screen that looks like the end of the page although more follows.
+W: Check it on every landing page, at the window sizes people really use.
+R: let the next section show by 60 to 120 px at common window heights, such as 700 to 900 px.
+P: Limit the hero to 85% of the window height, so the top of the next section, with its heading and photos, is always visible.
+N: *the fold* (the bottom edge of the first view), *scroll cue* (a hint that there's more), *hero* (the large opening area)
+<style>.pair-panel{background:#cfd3db!important}.w{position:absolute;inset:18px 18px 18px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #0003}.bar{height:26px;background:#e9ebf0;display:flex;gap:6px;align-items:center;padding-left:12px}.bar i{width:9px;height:9px;border-radius:50%;background:#b8bdc8}.he{height:338px;background:linear-gradient(#0003,#0006),url(photos/wheel.jpg) center/cover;color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:center}.good .he{height:236px}.he h2{font:750 42px/42px var(--bri);letter-spacing:-.03em}.he p{margin:8px 0 14px;font-size:16px}.nx{padding:16px 22px}.nx b{font-size:19px}.nx div{display:flex;gap:10px;margin-top:10px}.nx img{width:124px;height:90px;border-radius:6px}</style>
+<div class="w"><div class="bar"><i></i><i></i><i></i></div><div class="he"><h2>Wheels built<br>to order</h2><p>Oak, ash, or steel. Ready in ten days.</p><span class="btn" style="width:130px">Start a build</span></div><div class="nx"><b>Last week in the workshop</b><div><img src="photos/gear.jpg"><img src="photos/wheel.jpg"><img src="photos/castle.jpg"></div></div></div>
+
+# F-pattern scanning | f-pattern | 380
+bad: Key words hide at the end of each line
+good: Key words lead: one glance down is enough
+scene: A list of six travel alerts
+L: the first two words of each line. Read only those, top to bottom.
+I: On text-heavy pages people read the top, then skim down the left edge.
+W: Use it for lists, results, menus, and settings. Put the word that differs first.
+S: Nielsen Norman Group described the pattern in its eye-tracking research in 2006 ([[X:https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/|NN/g, F-shaped pattern]]).
+R: make the first two words of every line carry the meaning.
+P: Rewrite the alerts so each starts with the place or line number, in bold, followed by what happened. Keep the left edge straight.
+N: *front-loading* (important words first), *scan line* (the path the eye takes), *left alignment* (what makes skimming possible)
+<style>.p{height:100%;padding:22px 24px;background:#fff}.p h3{font-size:21px;margin-bottom:8px}.p div{padding:10px 0;border-top:1px solid #e3e5ea;font-size:15.5px}.bad b{font-weight:400}</style>
+<div class="p"><h3>Alerts for today</h3><div>{{There are delays of 20 minutes on <b>Line 4</b>|<b>Line 4</b> delayed by 20 minutes}}</div><div>{{Because of flooding, we closed <b>Moss Street</b>|<b>Moss Street</b> closed because of flooding}}</div><div>{{Passengers should note no lift at <b>Harbor</b>|<b>Harbor</b> has no working lift}}</div><div>{{We are running extra trains on <b>Line 1</b>|<b>Line 1</b> runs extra trains}}</div><div>{{Please be aware of a new exit at <b>Old Mill</b>|<b>Old Mill</b> has a new exit}}</div><div>{{Engineers are testing signals on <b>Line 7</b>|<b>Line 7</b> stops for signal tests}}</div></div>
+
+# Bento grid | bento-grid | 430
+bad: Equal tiles: nothing leads
+good: Size shows what matters most
+scene: A phone maker's feature overview
+L: which feature you'd name first. On the right it's clearly the battery.
+I: A block of tiles in different sizes that fit together like a lunch box.
+W: Use it to show 4 to 8 features of one product at a glance. Don't use it for steps that need an order.
+R: one tile takes 30 to 45% of the area. Keep one gap and one corner radius for all, and one idea per tile.
+P: Build a bento grid with 5 tiles: battery is 2 × 2, camera is 2 × 1, and the rest are 1 × 1. Gap 10 px, radius 20 px, one fact per tile.
+N: *tile* (one box), *hero tile* (the largest one), *dashboard* (similar look, but for live data)
+<style>.pair-panel{background:#0b0c10!important}.g{position:absolute;inset:18px;display:grid;gap:10px;color:#fff;grid-template:repeat(3,1fr)/repeat(4,1fr)}.g div{border-radius:18px;background:#1b1e27;padding:14px;position:relative;overflow:hidden;font-size:13.5px;line-height:18px;color:#b7bdcb}.g b{display:block;color:#fff;font-size:21px;line-height:24px}
+.good .t1{grid-area:1/1/3/3;background:linear-gradient(160deg,#c6ff5e,#36c275);color:#0c2a17}.good .t1 b{font-size:76px;line-height:72px;letter-spacing:-.05em;color:#06180d}.good .t1{font-size:17px;line-height:22px}.good .t2{grid-area:1/3/2/5}.good .t3{grid-area:2/3/3/4}.good .t4{grid-area:2/4/3/5}.good .t5{grid-area:3/1/4/5}.t2{background:url(photos/lake-dusk.jpg) center/cover!important;text-shadow:0 1px 8px #000;color:#fff!important}
+.bad .g{grid-template:repeat(3,1fr)/repeat(2,1fr)}.t6{display:none}.bad .t6{display:block}</style>
+<div class="g"><div class="t1"><b>41 h</b>of video on one charge</div><div class="t2"><b>Night lens</b>f/1.4, no tripod</div><div class="t3"><b>IP68</b>1.5 m, 30 min</div><div class="t4"><b>168 g</b>titanium</div><div class="t5"><b>7 years of updates</b>Security fixes every month, new features every fall</div><div class="t6"><b>USB-C</b>10 Gb/s</div></div>
+
+# Masonry layout | masonry | 430
+flags: clip
+bad: Rows sized by the tallest: holes everywhere
+good: Columns packed: each photo keeps its shape
+scene: A photo board with pictures of different heights
+L: the empty holes under the short pictures.
+I: Columns in which items stack tightly at their own heights, like stones in a wall.
+W: Use it for photos and pins when order hardly matters. For anything people compare or sort, use rows.
+S: CSS now calls this grid lanes (display: grid-lanes). It places each item in the lane with the most room, and is still experimental ([[M:Web/CSS/Guides/Grid_layout/Grid_lanes|Grid lanes layout]]).
+R: use 2 columns on phones and 3 to 5 on desktops, with gaps of 8 to 16 px. Reserve heights so nothing jumps.
+P: Show the board as masonry with 3 columns and 8 px gaps. Keep each photo's real proportions, and reserve its height before it loads.
+N: *justified rows* (equal row height, varied widths), *ragged bottom* (the uneven end), *reading order* (what masonry makes unclear)
+<style>.g{position:absolute;inset:14px;overflow:hidden}.g img{width:100%;border-radius:8px}.good .g{columns:3;column-gap:8px}.good img{margin-bottom:8px}.bad .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}</style>
+<div class="g"><img src="photos/lantern.jpg" style="height:190px"><img src="photos/lake.jpg" style="height:88px"><img src="photos/door.jpg" style="height:156px"><img src="photos/gallery.jpg" style="height:98px"><img src="photos/bottle.jpg" style="height:200px"><img src="photos/castle.jpg" style="height:90px"><img src="photos/rover.jpg" style="height:92px"><img src="photos/vase.jpg" style="height:86px"><img src="photos/wheel.jpg" style="height:132px"></div>
+
+# Trapped white space | trapped-white-space | 400
+bad: A hole in the middle of the page
+good: The space moved to the outside
+scene: A newsletter page with a photo, a quote, and text
+L: the empty box in the middle of the left page.
+I: A hole of empty space shut in between elements, with nowhere to flow.
+W: Look for it in newsletters, posters, and dashboards. Push content together so space collects at the outer edges.
+R: empty space should touch at least one edge of the page.
+P: Pull the quote and photo together so no empty area is closed in. Let all spare space collect at the top right corner.
+N: *passive space* (space left by accident), *clustering* (pulling related things together), *negative space* (space used on purpose)
+<style>.p{height:100%;background:#fbfaf6;position:relative;font-family:var(--lit);font-size:13.5px;line-height:19px;color:#2b2622}.p>*{position:absolute}h3{font:700 32px/34px var(--lit);left:26px;top:22px}.im{width:200px;height:130px;background:url(photos/castle.jpg) center/cover}.q{font:italic 500 21px/26px var(--new);color:#9c3b1f;width:200px}.x1{width:200px}.x2{width:200px}
+.bad h3{width:180px;font-size:29px;line-height:30px}.bad .im{left:26px;top:92px}.bad .q{right:26px;top:26px}.bad .x1{left:26px;bottom:22px}.bad .x2{right:26px;bottom:22px}.good h3{top:112px;width:200px}.good .im{left:26px;top:22px;height:80px}
+.good .im{width:200px;height:84px}.good .x1{left:26px;top:194px}.good .x2{right:26px;top:194px}.good .q{right:26px;top:112px}</style>
+<div class="p"><h3>The north wall</h3><div class="im"></div><div class="q">“We lift one stone a day. Two if it’s dry.”</div><div class="x1">Repairs began in spring with a rope, a tripod, and a retired mason named Odile. She taps each block and listens. A dull sound means frost got in.</div><div class="x2">By autumn the crew had numbered 612 stones in chalk. The gate opens to visitors again in May, with a small museum about the work.</div></div>
+
+# Passe-partout | passe-partout | 400
+bad: Picture touches the frame
+good: A wide quiet border sets it apart
+scene: A framed photo on a gallery wall
+L: the pale border between the picture and its frame.
+I: The wide plain border between a picture and its frame. In screen design it means generous padding around an image.
+W: Use it for art, portfolios, and product photos you want people to look at slowly.
+R: make it 15 to 25% of the picture's width. A slightly larger bottom edge looks more stable.
+P: Show each artwork with a passe-partout: an off-white border of 20% on three sides and 24% at the bottom, inside a thin dark frame.
+N: *mat* (the American word), *bottom weighting* (more space below than above), *padding* (space inside a box)
+<style>.pair-panel{background:linear-gradient(#6d3436,#5a2a2c)!important}.fr{position:absolute;left:58px;top:36px;width:360px;height:318px;background:#f7f3ea;border:9px solid #1d1715;box-shadow:0 14px 26px #0007,inset 0 3px 9px #0004}.fr i{position:absolute;inset:0;background:url(photos/lake.jpg) center/cover}.good .fr i{inset:50px 62px 70px;box-shadow:0 0 0 1px #0003}</style>
+<div class="fr"><i></i></div>
+
+# Gutter loss | gutter-loss | 380
+bad: The person disappears into the fold
+good: Photo shifted: the fold crosses plain wall
+scene: An open magazine with a photo across both pages
+L: the person in red. On the left they stand exactly in the fold.
+I: The strip of a two-page picture that disappears into the fold of a book.
+W: Check it for every picture that crosses two pages. Never put faces, text, or key details there.
+R: expect 5 to 10 mm lost per page in glued books. Pull the halves apart by that much, or shift the picture.
+P: Lay the photo across the spread, but move it so the fold crosses plain wall. Keep faces and text 15 mm from the spine.
+N: *spread* (two facing pages), *spine* (the back edge of a book), *creep* (inner pages sticking out in a folded booklet)
+<style>.pair-panel{background:#3a3f4a!important}.s{position:absolute;inset:44px 24px;box-shadow:0 14px 30px #0008}.h{position:absolute;top:0;bottom:0;width:50%;background:url(photos/castle.jpg);background-size:462px;overflow:hidden}.h1{left:0}.h2{right:0}
+.bad .h1{background-position:-34px -18px}.bad .h2{background-position:-282px -18px}.good .h1{background-position:0 -18px;background-size:560px}.good .h2{background-position:-248px -18px;background-size:560px}.bad .h1{background-size:560px;background-position:-128px -36px}.bad .h2{background-size:560px;background-position:-376px -36px}
+.good .h1{background-position:0 -36px}.good .h2{background-position:-248px -36px}.h1:after{content:"";position:absolute;inset:0 0 0 70%;background:linear-gradient(90deg,#0000,#0009)}.h2:after{content:"";position:absolute;inset:0 70% 0 0;background:linear-gradient(-90deg,#0000,#0009)}</style>
+<div class="s"><div class="h h1"></div><div class="h h2"></div></div>
+
+# Master-detail | master-detail | 400
+bad: Every message opens a new page
+good: List and message side by side
+scene: A mail app on a tablet
+L: the list. On the right it stays visible while you read.
+I: A list on one side and the chosen item on the other.
+W: Use it on wide screens for mail, files, and settings. On phones show one at a time.
+R: list 280 to 360 px wide, the rest for the item. Switch to one column below about 700 px.
+P: Use a master-detail layout: a 320 px list on the left with the chosen row highlighted, and the message on the right. Stack them on phones.
+N: *list-detail* (another name), *split view* (Apple's name), *drill-down* (going one level deeper each time)
+<style>.p{height:100%;display:flex;background:#fff;font-size:13.5px;line-height:18px}.l{width:170px;border-right:1px solid #dfe2e8;background:#f6f7fa}.l div{padding:11px 12px;border-bottom:1px solid #e4e7ed}.l b{display:block}.l .on{background:#dbe5ff}.d{flex:1;padding:18px}.d h3{font-size:20px;line-height:24px;margin-bottom:8px}.bk{color:#2447d8;font-weight:600;display:none;margin-bottom:12px}.bad .l{display:none}.bad .bk{display:block}.d p{font-size:14.5px;line-height:21px;margin-bottom:10px}</style>
+<div class="p"><div class="l"><div><b>Port authority</b>Berth 14 is yours</div><div class="on"><b>Noor Haddad</b>Sail repair, photos</div><div><b>Weather desk</b>Gale warning, Friday</div><div><b>Ilse Brandt</b>Crew list for July</div><div><b>Chandlery</b>Your rope has shipped</div></div><div class="d"><div class="bk">‹ Inbox</div><h3>Sail repair, photos</h3><p class="mu sm">Noor Haddad, 09:12</p><p>The tear is 40 cm, right along the seam. I can patch it by Thursday if the cloth arrives.</p><p>Two photos attached. Do you want the old number put back on?</p><img src="photos/rock.jpg" style="width:150px;height:96px;border-radius:8px"></div></div>
+
+# Density | density | 400
+flags: clip
+bad: Airy rows: 4 of 11 orders visible
+good: Compact rows: all 11 visible, still readable
+scene: An order table used all day by a warehouse team
+L: how many orders fit without scrolling.
+I: How much information fits into a given area.
+W: Choose high density for tools used all day, and low density for pages people visit once.
+S: IBM Carbon offers data table rows from extra small to extra large ([[B:components/data-table/usage|Data table]]).
+R: table rows: 32 px compact, 40 to 48 px normal, 56 px or more relaxed. Keep touch targets at 44 px.
+P: Use a compact table with 32 px rows, 13 px text, and thin row lines. Let people switch to 48 px rows.
+N: *row height* (what usually sets density), *touch target* (the smallest area for a finger), *data-ink* (the part of a chart that shows data)
+<style>.p{height:100%;padding:16px 18px 0;overflow:hidden}.p h3{font-size:18px;margin-bottom:8px}.r{display:grid;grid-template-columns:60px 1fr 74px 60px;align-items:center;border-top:1px solid #e6e8ed;font-variant-numeric:tabular-nums}.r span:last-child{text-align:right}.bad .r{height:76px;font-size:17px}.good .r{height:31px;font-size:13.5px}</style>
+<div class="p"><h3>Orders to pack</h3><div id="x"></div></div>
+<script>const R='4471,Brass gear 80 mm,Lyon,3|4472,Field radio green,Porto,1|4473,Glass carafe 1 L,Ghent,6|4474,Oak wheel 60 cm,Turin,2|4475,Rope 12 mm 50 m,Split,4|4476,Lantern copper,Bergen,1|4477,Canvas patch kit,Brest,9|4478,Signal flag set,Cadiz,2|4479,Deck brush,Gdansk,12|4480,Compass 90 mm,Oslo,1|4481,Tar 5 kg,Riga,3'.split('|');each(p=>p.querySelector('#x').innerHTML=R.map(r=>'<div class="r">'+r.split(',').map(x=>`<span>${x}</span>`).join('')+'</div>').join(''))</script>
+
+# Page furniture | page-furniture | 420
+bad: A page with no address
+good: Running head, page number, section mark
+scene: One page of a field guide
+L: the top and bottom edges. On the right you know the book, the chapter, and the page.
+I: The small repeating parts of a page that tell you where you are.
+W: Use it for books, reports, long documents, and slide decks.
+R: set it 2 to 3 px smaller than the text, in one quiet style, at the same spot on every page.
+P: Add page furniture: book title at the top left, chapter at the top right, page number at the bottom outside, and a colored tab for the section.
+N: *folio* (the page number), *running head* (the title at the top), *thumb tab* (a color mark on the edge)
+<style>.pair-panel{background:#8d9a86!important}.b{position:absolute;left:88px;top:22px;width:300px;height:376px;background:#fdfbf4;padding:44px 34px;font:14.5px/21px var(--gar);box-shadow:0 10px 24px #0004}.b h3{font:600 24px/27px var(--gar);margin-bottom:8px}.b svg{display:block;margin:0 auto 10px}.u{position:absolute;font-size:12px;letter-spacing:.04em;color:#6c6250}.bad .u{display:none}.tab{position:absolute;right:0;top:96px;width:12px;height:56px;background:#2f6d4a}.bad .tab{display:none}</style>
+<div class="b"><span class="u" style="left:34px;top:16px">Ferns of the North Coast</span><span class="u" style="right:34px;top:16px">Wet rock</span><span class="u" style="right:34px;bottom:14px;font-size:14px">47</span><span class="tab"></span><svg width="150" height="120" viewBox="0 0 150 120" fill="none" stroke="#2f6d4a" stroke-width="2.4" stroke-linecap="round"><path d="M20 112Q60 60 134 12"/><path d="M36 92q-16-14-8-30M36 92q18 10 34 0M54 72q-14-16-4-32M54 72q18 12 36 0M74 54q-12-14-2-28M74 54q16 10 32 0M94 38q-8-12 0-22M94 38q14 8 26 0"/></svg><h3>Maidenhair fern</h3><p>Look where water drips over limestone. The stems are black and shine like wire, and the leaves shake at the smallest breath of air. It never stands in full sun, and it turns brown within a day when picked.</p></div>
+
+# Progressive margin | progressive-margin | 360
+bad: Equal margins: the text block seems to sink
+good: Inner, top, outer, foot grow: 2, 3, 4, 6
+scene: Two facing pages of a poetry book
+L: the white space around the text. On the right both blocks read as one pair, held up from below.
+I: Book margins that grow step by step from the inside to the top, the outside, and the foot.
+W: Use it for books and printed reports with facing pages. On screens keep left and right equal.
+R: common steps are 2:3:4:6. The two inner margins together look like one, so keep them narrow.
+P: Set the facing pages with margins in the ratio 2 inner, 3 top, 4 outer, and 6 foot, mirrored left and right.
+N: *Van de Graaf canon* (a drawing method for similar margins), *type area* (the block of text), *mirrored margins* (left and right pages reflect each other)
+<style>.pair-panel{background:#4a3b34!important}.s{position:absolute;inset:26px 20px;display:flex;box-shadow:0 12px 26px #0007}.s>div{flex:1;background:linear-gradient(90deg,#fbf6ea,#fbf6ea);position:relative}.s>div:first-child{box-shadow:inset -14px 0 16px -14px #0006}.s>div:last-child{box-shadow:inset 14px 0 16px -14px #0006}.t{position:absolute;font:14px/19.5px var(--gar);background:#c9572b14}.bad .t{inset:42px}.good div:first-child>.t{inset:33px 22px 66px 44px}.good div:last-child>.t{inset:33px 44px 66px 22px}</style>
+<div class="s"><div><div class="t">The lighthouse keeper<br>writes his letters<br>to the tide.<br><br>It answers twice a day<br>in kelp and bottle glass<br>and once, a child’s<br>red shoe.</div></div><div><div class="t">He keeps the shoe<br>on the sill beside<br>the clock.<br><br>Some nights the beam<br>swings over it<br>and for a second<br>someone is running.</div></div></div>
+
+# Overlap | overlap | 390
+bad: Side by side: three separate things
+good: Overlapping: one scene with depth
+scene: A book announcement with cover, photo, and quote
+L: the edges. On the right the cover lies on the photo and the quote on the cover.
+I: Letting elements cover each other a little to show depth and that they belong together.
+W: Use it for openings, quotes, and product groups. Never cover text or faces.
+R: overlap 10 to 30% of the smaller element, and keep at least one shadow or strong color change at the edge.
+P: Overlap the book cover onto the photo by 25%, and the quote card onto the cover's lower corner by 15%. Give both a soft shadow.
+N: *layering* (stacking in order), *occlusion* (covering as a sign of depth), *z-index* (the order in CSS)
+<style>.pair-panel{background:#e8e0d2!important}.x>*{position:absolute}.ph{background:url(photos/temple.jpg) center/cover}.cv{background:#0f4c5c;color:#ffe3b3;font:500 25px/26px var(--ins);padding:14px}.qt{background:#fff;font:italic 17px/22px var(--new);padding:14px 16px}
+.bad .ph{left:20px;top:40px;width:200px;height:142px}.bad .cv{left:240px;top:40px;width:142px;height:200px}.bad .qt{left:20px;top:262px;width:300px}
+.good .ph{left:20px;top:24px;width:360px;height:252px}.good .cv{left:270px;top:92px;width:168px;height:238px;box-shadow:0 16px 30px #0006}.good .qt{left:60px;top:264px;width:262px;box-shadow:0 12px 26px #0004}</style>
+<div class="x"><div class="ph"></div><div class="cv">The<br>House of<br>Long<br>Shadows</div><div class="qt">“I read it in one night and left the lamp on.”</div></div>
+
+# Diagonal composition | diagonal-composition | 420
+bad: Everything level: calm, even sleepy
+good: One 12° axis: the page moves
+scene: A poster for a cycling race
+L: the direction of the lines. On the right everything shares one slope.
+I: Placing elements along a slanted line to make a still page feel like it moves.
+W: Use it for sport, music, and action. Avoid it for banks, hospitals, and long text.
+R: use one angle for everything, 8 to 15°. Rising from bottom left to top right feels like progress.
+P: Build the poster on one 12 degree axis rising to the right. Title, stripes, and photo all follow it. Small details stay level.
+N: *dynamic tension* (a feeling of movement), *axis* (the line things follow), *Dutch angle* (a tilted camera)
+<style>.p{height:100%;background:#ffd21f;position:relative;overflow:hidden;font-family:var(--arc)}.st{position:absolute;left:-60px;right:-60px;top:170px}.st div{height:26px;margin-bottom:9px;background:#e4312b}.st div:nth-child(2){background:#15161a;height:44px}.st div:nth-child(3){background:#1f4fd8}h2{position:absolute;left:24px;top:36px;font-size:80px;line-height:66px;font-weight:900;font-stretch:80%;letter-spacing:-.03em}.wh{position:absolute;right:26px;top:190px;width:150px;height:150px;border-radius:50%;background:url(photos/wheel.jpg) 50% 48%/196px;box-shadow:0 0 0 8px #15161a}.d{position:absolute;right:26px;bottom:20px;text-align:right;font-weight:700;font-size:17px;line-height:21px}.good .st{transform:rotate(-12deg);top:204px}.good h2{transform:rotate(-12deg);transform-origin:0 100%;top:84px;font-size:84px}.good .wh{top:120px;right:20px}</style>
+<div class="p"><div class="st"><div></div><div></div><div></div></div><h2>TOUR DE<br>FROST</h2><div class="wh"></div><div class="d">18 January, 06:00<br>112 km on ice</div></div>
