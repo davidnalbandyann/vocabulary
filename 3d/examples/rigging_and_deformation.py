@@ -68,7 +68,7 @@ def _(g):
             if g: tg = glow('#ff3f8e', 2.2); ball(tuple(kn+pv*.55), .065, tg, 24); tube([tuple(kn+pv*.14), tuple(kn+pv*.50)], .010, tg)
     stage(ex, '#5f7f8c', loc=(-1.7, -5.0, 1.9), target=(0, -.05, 1.18), lens=58)
 
-@pair3d('joint-placement', 'A finger bends. The bones are drawn beside it', 'Joints between the creases: the finger bends like rubber', 'Joints at the knuckles: clear, flat segments', e=1.)
+@pair3d('joint-placement', 'A finger bends. The bones are drawn beside it', 'Joints off the knuckles: it bends like rubber', 'Joints at the knuckles: clear, flat segments', e=1.)
 def _(g):
     def ex():
         L = 3.0; kn = [.0, .44, .74]; R = lambda t, A: (.33-.09*t)*(1+.075*sum(math.exp(-((t-c)/.035)**2) for c in kn[1:])*np.clip(np.sin(A), 0, 1))*math.sqrt(max(1e-3, 1-max(0, (t-.90)/.10)**2)); P, F = capsule(R, L, 72, 220); js = [0., .44, .74] if g else [0., .28, .56]; an = [0.12, .95, .72]; T = np.linspace(0, 1, 221); M_ = np.eye(3); pos = np.zeros(3); B = []

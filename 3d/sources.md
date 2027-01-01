@@ -8,6 +8,8 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | --- | --- | --- |
 | [Autodesk Standard Surface](https://raw.githubusercontent.com/Autodesk/standard-surface/master/index.html) | Materials and look development: Car paint flakes | Read |
 | [Blender Manual, Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html) | Sculpting: Sculpt resolution | Read |
+| [Blender Manual, Armature Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/armature.html) | Rigging and deformation: Candy wrapper | Read |
+| [Blender Manual, Bone Display](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/display.html) | Rigging and deformation: Control shapes | Read |
 | [Blender Manual, Boolean Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html) | Modeling and topology: Boolean | Read |
 | [Blender Manual, Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html) | Camera and rendering: Orthographic camera | Read |
 | [Blender Manual, Crease](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/crease.html) | Sculpting: Crease pinch | Read |
@@ -15,6 +17,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Displacement](https://docs.blender.org/manual/en/latest/render/materials/components/displacement.html) | Materials and look development: Displacement vs. bump | Read |
 | [Blender Manual, Glossary](https://docs.blender.org/manual/en/latest/glossary/index.html) | Modeling and topology: N-gon, Manifold mesh | Read |
 | [Blender Manual, Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html) | Hard surface and product form: Recess | Read |
+| [Blender Manual, Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html) | Rigging and deformation: Pole vector | Read |
 | [Blender Manual, Lattice Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/lattice.html) | Modeling and topology: Lattice deform | Read |
 | [Blender Manual, Light Linking](https://docs.blender.org/manual/en/latest/render/lights/light_linking.html) | Studio lighting: Light linking | Read |
 | [Blender Manual, Light Paths](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html) | Camera and rendering: Light bounces | Read |
@@ -27,6 +30,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Retopology](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html) | Modeling and topology: Retopology, Even edge spacing | Read |
 | [Blender Manual, Sampling](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html) | Camera and rendering: Noise threshold, Over-denoising | Read |
 | [Blender Manual, Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html) | UVs and baking: UV seam, UV stretching | Read |
+| [Blender Manual, Shape Keys](https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html) | Rigging and deformation: Corrective shape | Read |
 | [Blender Manual, Shrinkwrap Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/shrinkwrap.html) | Modeling and topology: Shrinkwrap | Read |
 | [Blender Manual, Solidify Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html) | Modeling and topology: Wall thickness | Read |
 | [Blender Manual, Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html) | Modeling and topology: Edge loop, Edge flow | Read |
@@ -35,6 +39,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, UDIMs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html) | UVs and baking: UDIM | Read |
 | [Blender Manual, UV Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/editing.html) | UVs and baking: UV packing | Read |
 | [Blender Manual, Volume Absorption](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_absorption.html) | Materials and look development: Glass absorption | Read |
+| [Blender Manual, Weight Paint](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/introduction.html) | Rigging and deformation: Weight painting | Read |
 | [Car Design News, glossary](https://www.cardesignnews.com/designers/a-is-fora-comprehensive-glossary-of-automotive-design-terms/506932) | Hard surface and product form: Shut line, Crowned surface, Character line | Read |
 | [Designing Buildings, Shadow gap](https://www.designingbuildings.co.uk/wiki/Shadow_gap) | Hard surface and product form: Shadow gap | Read |
 | [Inigo Quilez, Domain Warping](https://iquilezles.org/articles/warp/) | Materials and look development: Domain warping | Read |
@@ -50,6 +55,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Wikipedia, CMF design](https://en.wikipedia.org/wiki/CMF_design) | Hard surface and product form: Material break | Read |
 | [Wikipedia, Cryptomatte](https://en.wikipedia.org/wiki/Cryptomatte) | Camera and rendering: Cryptomatte | Read |
 | [Wikipedia, Entasis](https://en.wikipedia.org/wiki/Entasis) | Hard surface and product form: Taper | Read |
+| [Wikipedia, Facial Action Coding System](https://en.wikipedia.org/wiki/Facial_Action_Coding_System) | Rigging and deformation: Facial action units | Read |
 | [Wikipedia, Fillet](https://en.wikipedia.org/wiki/Fillet_(mechanics)) | Hard surface and product form: Fillet, Polished chamfer | Read |
 | [Wikipedia, Gesture drawing](https://en.wikipedia.org/wiki/Gesture_drawing) | Sculpting: Gesture | Read |
 | [Wikipedia, Gobo](https://en.wikipedia.org/wiki/Gobo_(lighting)) | Studio lighting: Gobo | Read |
@@ -62,4 +68,5 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Wikipedia, Perspective control](https://en.wikipedia.org/wiki/Perspective_control) | Camera and rendering: Two-point perspective | Read |
 | [Wikipedia, Relief](https://en.wikipedia.org/wiki/Relief) | Sculpting: Undercut | Read |
 | [Wikipedia, Softbox](https://en.wikipedia.org/wiki/Softbox) | Studio lighting: Softbox size | Read |
+| [Wikipedia, Squash and stretch](https://en.wikipedia.org/wiki/Squash_and_stretch) | Rigging and deformation: Volume preservation | Read |
 | [Wikipedia, Three-point lighting](https://en.wikipedia.org/wiki/Three-point_lighting) | Studio lighting: Kicker | Read |
