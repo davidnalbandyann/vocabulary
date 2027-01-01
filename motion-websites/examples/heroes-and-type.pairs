@@ -1,0 +1,127 @@
+# Preloader handoff | preloader-handoff | 320 | 3600 20
+bad: The loader vanishes, then the page pops in
+good: The loading dot turns into the sun of the page
+scene: The opening of a travel site
+L: the white dot. On the right it never disappears. It becomes part of the first picture.
+I: A loading animation whose last shape becomes the first element of the page.
+W: Use it on pages that have to load 3D models or films before they can start.
+S: Google counts a page as good when its largest element shows within 2.5 seconds, so a loader must not hide a page that's ready ([[D:https://web.dev/articles/lcp|web.dev, Largest Contentful Paint]]).
+R: show a loader only when loading takes longer than about 1 second. The handoff takes 600 to 900 ms, and returning visitors skip it.
+P: Load with one pulsing dot. When the assets are ready, grow the dot into the sun of the first picture in 800 ms, then raise the hills and the headline. Skip it when everything is cached.
+N: *preloader* (the screen before the page), *match cut* (one shape becomes another), *skeleton screen* (gray shapes while loading)
+V: [[Z:mascot-preloader-hero|Eveee]] (a giant cat opens the page), [[Z:coffee-spiral-scroll|Coffee Spiral]] (a drop opens into the first screen)
+<style>.pair-panel{background:#171233!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const o=clamp((t-3350)/250),u=G?E.io(clamp((t-1100)/850)):t>1250?1:0,h=G?E.soft(clamp((t-1500)/800)):t>1250?1:0,x=G?E.soft(clamp((t-1850)/700)):t>1250?1:0,pu=1+.22*Math.sin(t/110),gone=!G&&t>1000&&t<1250;const r=G?M(11*(u>0?1:pu),92,u):(t>1250?92:gone?0:11*pu),cy=G?M(160,128,u):(t>1250?128:160),f=1-o;
+$('svg').innerHTML=`<rect width="476" height="320" fill="#ff8f5a" opacity="${(G?u:h)*f}"/><circle cx="238" cy="${cy}" r="${r*(o?f:1)+(o?11*o:0)}" fill="#fff6d8"/><g opacity="${f}"><path transform="translate(0 ${(1-h)*170})" d="M0 320V214q70-60 150-10 80-70 170 0 70-40 156 14v102z" fill="#8a2f5e"/><path transform="translate(0 ${(1-h)*230})" d="M0 320v-62q120-50 240-4 120-40 236 10v56z" fill="#3a1145"/><text x="238" y="${292+(1-x)*40}" text-anchor="middle" fill="#fff6d8" opacity="${x}" style="font:800 50px var(--bri);letter-spacing:-.03em">Go anywhere</text></g>`</script>
+
+# Hero intro | hero-intro | 320 | 3200 20
+bad: Everything fades in at once: where to look?
+good: Picture, headline, button: one after another
+scene: The first second of a lighthouse hotel
+L: the order. On the right your eye is led from the island to the words and then to the button.
+I: The short sequence in which the parts of the first screen appear.
+W: Use it once, when the page opens. Don't repeat it when people come back to the first screen.
+R: 1 to 1.4 seconds in total. Start the next part when the one before is 60% done. The button is usable from the start.
+P: Open the first screen in 1.2 s: the picture eases from 112 to 100%, at 300 ms the headline rises line by line, 90 ms apart, and at 700 ms the button fades in.
+N: *choreography* (who moves when), *staging* (one idea at a time), *stagger* (small delays in a group)
+V: [[Z:oasis-retreat|Qasr]], [[Z:silent-velocity|Voltline]], [[Z:frostbound|Frostbound]]
+<style>.pair-panel{background:#0c1f2e!important}.f0{position:absolute;left:0;top:0;width:476px;height:320px;overflow:hidden}.f0 i{position:absolute;left:0;top:0;width:476px;height:300px;background:url(photos/site-flight.webp) 0 0/2856px 1800px;transform-origin:50% 50%}.sh{position:absolute;inset:0;background:linear-gradient(90deg,#08202fe0,#08202f00 75%)}.h{position:absolute;left:28px;top:70px;font:400 60px/58px var(--ins);color:#fff}.h span{display:block;overflow:hidden;height:62px}.h b{display:block;font-weight:400}.bt{position:absolute;left:28px;top:216px;height:46px;border-radius:23px;padding:0 22px;background:#ffcf5a;color:#2b1a00;font:700 17px/46px var(--dm)}</style>
+<div class="f0"><i></i></div><div class="sh"></div><div class="h"><span><b>Sleep at the</b></span><span><b>end of the map</b></span></div><div class="bt">Ask for a room</div>
+<script>FR('.f0 i',4,6,476,300);const o=1-clamp((t-2950)/250),a=G?E.soft(clamp((t-150)/1100)):E.lin(clamp((t-200)/700));$('.f0').style.opacity=a*o;T('.f0 i',`scale(${G?M(1.3,1.08,a):1.08})`);$('.sh').style.opacity=a*o;$$('.h b').forEach((e,i)=>{const q=G?E.soft(clamp((t-600-i*130)/700)):a;e.style.transform=G?`translateY(${(1-q)*64}px)`:'';e.style.opacity=(G?1:q)*o});const q=G?E.out(clamp((t-1150)/400)):a;T('.bt',G?`translateY(${(1-q)*14}px)`:'',q*o)</script>
+
+# Shrinking wordmark | shrinking-wordmark | 320 | 3600 20
+bad: The big name leaves, and a second logo appears
+good: The big name shrinks into the corner logo
+scene: The page of a cheese maker
+L: the name while the page scrolls. On the right there's only one, and it ends up in the header.
+I: A huge brand name on the first screen that shrinks into the header logo while you scroll.
+W: Use it for short names of up to about 8 letters, on brand pages and portfolios.
+R: over 60 to 100vh. Scale it with transform, not with font-size, so the letters stay smooth. End at 24 to 32 px in height.
+P: Scrub the 190 px wordmark into the 28 px header logo over 80vh with transform: scale from the top left corner. The header bar fades in over the last 20%.
+N: *wordmark* (a logo made of letters), *sticky header* (the bar where it ends), *shared element* (one thing in two places)
+V: [[Z:pendant-lamp|Pendant Lamp]] (a giant wordmark), [[Z:crane-lift|Orsa]] (a big logo that gets built)
+<style>.pair-panel{background:#ffdd55!important}.r{position:absolute;left:0;top:0;width:476px}.r p{position:absolute;left:26px;margin:0;width:400px;font:400 30px/37px var(--ins);color:#3b2400}.ho{position:absolute;border-radius:50%;background:#f0b91f;box-shadow:inset 6px 8px 0 #c98f00}.bar{position:absolute;left:0;right:0;top:0;height:54px;background:#fff3c4}.w{position:absolute;left:20px;top:0;font:900 178px/200px var(--bri);letter-spacing:-.07em;color:#3b2400;transform-origin:0 0}.sm{position:absolute;left:20px;top:8px;font:900 32px/38px var(--bri);letter-spacing:-.06em;color:#3b2400}.good .sm{display:none}</style>
+<div class="r"><div class="ho" style="left:330px;top:210px;width:110px;height:84px"></div><div class="ho" style="left:180px;top:238px;width:52px;height:40px"></div><p style="top:330px">It rests in a cave for two winters. We turn it every Tuesday.</p><div class="ho" style="left:60px;top:500px;width:130px;height:96px"></div><p style="top:470px;left:220px;width:220px">Nobody has ever complained.</p></div><div class="bar"></div><div class="w">Gouda</div><div class="sm">Gouda</div>
+<script>const u=PP(t,3600,.1),y=u*300,q=clamp(u/.72);SB(u);T('.r',`translateY(${-y}px)`);if(G){T('.w',`translate(0,${M(44,8,E.sine(q))}px) scale(${M(1,.18,E.sine(q))})`);$('.bar').style.opacity=clamp(q*4-3)}else{T('.w',`translateY(${44-y}px)`);$('.sm').style.opacity=$('.bar').style.opacity=u>.72?1:0}</script>
+
+# Split headline | split-headline | 320 | 3400 15
+bad: The title fades, and the picture fades in
+good: The title opens like a gate and lets you in
+scene: The opening of an old temple tour
+L: the two halves of the word. They move apart and take the cover with them.
+I: A headline whose halves move apart while you scroll and uncover what lies behind.
+W: Use it once for each page, for a big entrance: a launch, a film, a place.
+S: when text is split for an animation, keep the full word readable for screen readers, for example with an aria-label ([[J:SplitText|SplitText]]).
+R: over 60 to 90vh. Let the picture behind grow from 90 to 100% at the same time, so you seem to walk forward.
+P: Split the title in the middle. Scrolling moves both halves out of the screen over 80vh, each with its half of the black cover, while the temple behind scales from 90 to 100%.
+N: *curtain* (two halves that open), *split text* (cutting text into parts), *reveal* (uncovering something)
+V: [[Z:streetwear-drop-landing|Kerbside]] (the headline splits on scroll), [[Z:unzip-lookbook|Varren Club]] (scrolling unzips a jacket)
+<style>.pair-panel{background:#000!important}.im{position:absolute;left:0;top:0;width:476px;height:320px}.v{position:absolute;top:0;width:239px;height:320px;overflow:hidden;background:#120a06}.v b{position:absolute;top:84px;width:476px;text-align:center;font:400 150px/150px var(--ins);letter-spacing:-.02em;color:#ffc06a}</style>
+<img class="im" src="photos/temple.jpg"><div class="v" style="left:0"><b style="left:0">Karnu</b></div><div class="v" style="left:238px"><b style="left:-238px">Karnu</b></div>
+<script>const u=PP(t,3400,.12);SB(u);const V=$$('.v');if(G){const q=E.sine(u);T(V[0],`translateX(${-q*240}px)`);T(V[1],`translateX(${q*240}px)`);T('.im',`scale(${M(.9,1.06,q)})`)}else{V.forEach(e=>e.style.opacity=clamp(1-u*2));T('.im','',clamp(u*2-1))}</script>
+
+# Picture in type | picture-in-type | 310 | 3000 12
+bad: Thin letters show too little of the picture
+good: Heavy letters are wide windows to the sea
+scene: The title of a surf film
+L: how much of the island you recognize inside the letters.
+I: Big letters that act as a window to a moving picture or film.
+W: Use it for one short, heavy word. It doesn't work for sentences.
+S: background-clip: text cuts a background to the letters. Check the contrast between the letters and the page around them ([[M:Web/CSS/Reference/Properties/background-clip|background-clip]]).
+R: weight 800 or heavier, tight letter spacing, 3 to 6 letters, and at least 20% of the screen height. Choose calm films with large shapes.
+P: Play the sea film inside the word "TIDE", set in the heaviest and widest cut with tight spacing, 40% of the screen high, on a plain cream background.
+N: *text mask* (the plain name), *knockout text* (letters cut out of a surface), *background-clip* (the CSS way)
+V: [[Z:safari-lodge|Savarra]] (big glittering letters), [[Z:headphone-scroll|Hushwave]] (huge letters behind the product)
+<style>.pair-panel{background:#f6ecd6!important}.w{position:absolute;left:0;right:0;top:26px;text-align:center;background:url(photos/site-flight.webp) 0 0/2856px 1800px;-webkit-background-clip:text;background-clip:text;color:transparent}.bad .w{font:200 190px/250px var(--flex);letter-spacing:-.02em;height:258px}.good .w{font:900 214px/250px var(--osw);letter-spacing:-.035em;height:258px}</style>
+<div class="w">TIDE</div>
+<script>FR('.w',4+PP(t,3000,.02)*13,6,476,300)</script>
+
+# Scroll marquee | scroll-marquee | 300 | 3400 20
+bad: The band runs on, whatever you do
+good: It speeds up with you and turns when you do
+scene: A band of words on the page of a noodle bar
+L: the moment when the scrolling goes the other way. On the right the band turns around too.
+I: A running line of text that takes its speed and direction from the scrolling.
+W: Use it between two sections as a playful divider. Don't put anything important in it.
+S: text that runs by itself for more than five seconds needs a way to pause it ([[W:pause-stop-hide|Pause, Stop, Hide]]).
+R: 40 to 80 px per second at rest, and up to 5 times as fast while scrolling. Ease the change over 300 to 500 ms.
+P: Let the band run at 60 px per second. Add the scroll velocity, limited to 5 times the base speed, flip the direction when the visitor scrolls back, and ease back in 400 ms.
+N: *marquee* (the running line itself), *velocity* (speed with a direction), *ticker* (the news version)
+V: [[Z:donut-folio|Donut]] (words that scroll across the bottom), [[Z:stridr|Stridr]]
+<style>.pair-panel{background:#fff3e0!important}.bd{position:absolute;left:-20px;width:520px;height:84px;overflow:hidden}.bd div{position:absolute;left:0;top:0;white-space:nowrap;font:900 62px/84px var(--osw);letter-spacing:-.01em}.pgs{position:absolute;left:0;right:0;top:0}.pgs i{position:absolute;left:30px;height:12px;border-radius:6px;background:#eac9a0}</style>
+<div class="pgs"></div><div class="bd" style="top:62px;background:#d7261e;color:#ffe3b8;transform:rotate(-4deg)"><div></div></div><div class="bd" style="top:156px;background:#ffb627;color:#5c1200;transform:rotate(3deg)"><div></div></div>
+<script>if(!$('.bd div').textContent){$$('.bd div').forEach((e,i)=>e.textContent=(i?'HOT BROTH • LATE NIGHT • ':'SLURP LOUDLY • ').repeat(i?6:9));$('.pgs').innerHTML=Array.from({length:30},(_,i)=>`<i style="top:${i*26}px;width:${150+R(i)*250}px"></i>`).join('')}const y=x=>330*(E.io(clamp((x-500)/900))-E.io(clamp((x-1900)/900))),vel=x=>(y(x+10)-y(x-10))/20;let s=0,v=0;for(let x=0;x<=t;x+=10){const d=vel(x);v+=(d-v)*.08;const dir=x>1900&&x<3100?-1:1;s+=10*(G?.06*dir+v*.9:.06)}T('.pgs',`translateY(${-y(t)}px)`);SB(y(t)/330,.3);const Bd=$$('.bd div');T(Bd[0],`translateX(${-320-s}px)`);T(Bd[1],`translateX(${-560+s}px)`)</script>
+
+# Pointer type | pointer-type | 300 | 3200 20
+bad: A heading that doesn't notice you
+good: Letters get heavy where you point
+scene: The name of a type studio
+L: the letters closest to the pointer, and how softly the weight falls off.
+I: Letters of a variable font whose weight or width depends on the distance to the pointer.
+W: Use it on one short title. On phones, run a slow wave through the letters instead.
+S: a variable font holds all weights in one file, and font-variation-settings or font-weight picks any value between them ([[M:Web/CSS/Guides/Fonts/Variable_fonts|Variable fonts]]).
+R: from weight 200 far away to 900 right at the pointer, over a radius of 150 to 250 px. Give each letter a fixed cell, so the line doesn't shake.
+P: Set the title in a variable font. Each letter changes its weight from 200 to 900 with the distance to the pointer, over a radius of 200 px, eased at 0.15 per frame. Keep the total width stable.
+N: *variable axis* (one setting of the font), *falloff* (how the effect fades with distance), *proximity effect* (reacting to what's near)
+V: [[Z:photo-room|Arden]] (big letters as the main act), [[Z:kernel-code|KernelCode]]
+<style>.pair-panel{background:#1f2bff!important}.h{position:absolute;left:0;top:28px;width:476px;color:#fff}.h div{display:flex;justify-content:center;height:118px}.h i{display:block;font-style:normal;font-family:var(--flex);font-size:122px;line-height:118px;width:84px;text-align:center}</style>
+<div class="h"><div><i>H</i><i>E</i><i>A</i><i>V</i><i>Y</i></div><div><i>A</i><i>I</i><i>R</i></div></div>
+<script>const at=x=>{const a=x/3200*6.283;return[238+190*Math.sin(a),150+80*Math.sin(2*a+.5)]},c=at(t),f=at(t-120);$$('.h i').forEach((e,i)=>{const r=i<5?0:1,x=r?238+(i-6)*84:238+(i-2)*84,y=88+r*118,d=Math.hypot(x-f[0],(y-f[1])*1.1),k=G?Math.exp(-d*d/13000):0,w=G?150+850*k:380;e.style.fontVariationSettings=`"wght" ${w.toFixed(0)},"wdth" ${(G?70+55*k:90).toFixed(0)}`});CU(c[0],c[1])</script>
+
+# Seamless hero loop | seamless-hero-loop | 320 | 3600 20
+bad: The film jumps back every two seconds
+good: The last frame flows into the first
+scene: A jellyfish as the background of a calm app
+L: the moment when the film starts again. On the left the jellyfish jumps.
+I: A background film that ends exactly where it begins, so nobody sees the restart.
+W: Use it for every background film. Without a clean loop, a still picture is better.
+S: the loop attribute makes a video start again at its end, but it doesn't hide the cut ([[M:Web/HTML/Reference/Elements/video|video]]).
+R: 6 to 12 seconds long. If the film has no natural loop, fade its last second into its first one. Muted, and without fast movement.
+P: Make the background film an 8 s seamless loop: the last second cross-fades into the first. Muted, autoplay, playsinline, with a poster picture, and paused for reduced motion.
+N: *loop point* (where end meets start), *cinemagraph* (a photo in which one thing moves), *cross-fade* (two pictures overlap)
+V: [[Z:vineyard-ops|Vineyard Ops]] (a moving aerial map), [[Z:breathwork-particle-landing|Ondel]] (a jellyfish as the hero), [[Z:halo-sound|Planara]]
+<style>svg{position:absolute;inset:0}.h{position:absolute;left:28px;top:112px;font:400 58px/54px var(--ins);color:#fff}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg><div class="h">Breathe<br>with it</div>
+<script>const D=1800,a=G?t/D*6.283:((t%D)/D)*4.3,dx=G?10*Math.sin(a/2):((t%D)/D)*42-20,dy=G?-14*Math.sin(a-.6):30-((t%D)/D)*66,sq=Math.sin(a),id=G?'g':'b';let ten='';for(let i=0;i<9;i++){let d=`M${-56+i*14} 20`;for(let k=1;k<=9;k++)d+=`L${(-56+i*14)*(1-k*.04)*(1-.12*sq)+Math.sin(a-k*.62+i*.3)*(3+k*1.9)} ${20+k*(i%2?15:11)}`;ten+=`<path d="${d}" opacity="${i%2?.55:.9}"/>`}let b='';for(let i=0;i<26;i++){const yy=((R(i+30)*340-(G?t/3600*340*Math.ceil(R(i)*2):(t%D)*.06))%340+340)%340;b+=`<circle cx="${R(i+5)*476}" cy="${yy}" r="${1+R(i)*2.4}" opacity="${.15+.4*R(i+2)}"/>`}
+$('svg').innerHTML=`<defs><radialGradient id="o${id}" cx=".72" cy=".4" r=".9"><stop stop-color="#5a3bd0"/><stop offset=".55" stop-color="#1c1363"/><stop offset="1" stop-color="#070420"/></radialGradient><linearGradient id="c${id}" x2="0" y2="1"><stop stop-color="#ffd0f2"/><stop offset="1" stop-color="#ff6fb5"/></linearGradient></defs><rect width="476" height="320" fill="url(#o${id})"/><g fill="#cfe">${b}</g><g transform="translate(${348+dx} ${118+dy})"><g fill="none" stroke="#ffb0dc" stroke-width="4" stroke-linecap="round">${ten}</g><path transform="scale(${1-.1*sq} ${1+.12*sq})" d="M-74 24C-80-84 80-84 74 24q-14 14-25 0-12 14-25 0-12 14-24 0-12 14-24 0-13 14-25 0-12 14-25 0z" fill="url(#c${id})"/><path transform="scale(${1-.1*sq} ${1+.12*sq})" d="M-50-10q8-36 40-42" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/></g>`</script>

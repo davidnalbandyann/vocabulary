@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1230 terms so far.
+1301 terms so far.
 
 ### [Design](design/README.md)
 
@@ -21,6 +21,10 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 ### [Motion design](motion-design/README.md)
 
 121 terms: [Timing](motion-design/timing.md) · [Easing](motion-design/easing.md) · [Springs](motion-design/springs.md) · [Animation principles](motion-design/animation-principles.md) · [Choreography and stagger](motion-design/choreography-and-stagger.md) · [Transitions](motion-design/transitions.md) · [Kinetic type](motion-design/kinetic-type.md) · [Camera and depth](motion-design/camera-and-depth.md) · [Effects](motion-design/effects.md) · [Remotion terms](motion-design/remotion-terms.md)
+
+### [Motion websites](motion-websites/README.md)
+
+71 terms: [Scroll storytelling](motion-websites/scroll-storytelling.md) · [Scroll camera](motion-websites/scroll-camera.md) · [Product stage](motion-websites/product-stage.md) · [Cursor and touch](motion-websites/cursor-and-touch.md) · [Galleries and sliders](motion-websites/galleries-and-sliders.md) · [Heroes and type](motion-websites/heroes-and-type.md) · [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md) · [Transitions and delivery](motion-websites/transitions-and-delivery.md)
 
 ### [Game dev](game-dev/README.md)
 

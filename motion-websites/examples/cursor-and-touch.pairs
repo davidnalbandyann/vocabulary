@@ -1,0 +1,189 @@
+# Cursor follower | cursor-follower | 310 | 3200 20
+bad: The pointer itself lags: you miss the links
+good: The real pointer leads, and a ring trails behind
+scene: The menu of a design studio
+L: the gap between the hand and the target. On the right the true pointer is always exact.
+I: A shape that follows the mouse with a small delay and reacts to what lies under it.
+W: Use it on portfolios and campaign pages. Never hide or slow the real pointer.
+S: show it only when the main input can hover, with @media (hover: hover), so touch screens skip it ([[M:Web/CSS/Reference/At-rules/@media/hover|hover]]).
+R: follow with 12 to 18% of the distance per frame. 32 to 40 px at rest, and 70 to 90 px over a link.
+P: Keep the system pointer and add a 36 px ring that follows at 0.15 per frame. Over links it grows to 80 px and fills with 20% color. Turn it off on touch screens.
+N: *lerp* (moving part of the way each frame), *hover state* (the link's own reaction), *custom cursor* (replacing the pointer, which is riskier)
+V: [[Z:exploded-sneaker-slider|Exploded Sneaker Slider]] (a round cursor that changes), [[Z:ringed-planet-flight|Ansae]] (a comet cursor)
+<style>.pair-panel{background:#ff5a36!important}.m{position:absolute;left:34px;top:26px;font:800 66px/66px var(--bri);letter-spacing:-.04em;color:#2b0700}.m div{height:66px}.m .on{color:#fff3e4}.rg{position:absolute;left:0;top:0;width:80px;height:80px;margin:-40px;border-radius:50%;border:3px solid #2b0700}</style>
+<div class="m"><div>Work</div><div>People</div><div>Letters</div><div>Hello</div></div><div class="rg"></div>
+<script>const K=[[0,420,40],[500,110,58],[1000,110,58],[1400,170,124],[1800,170,124],[2200,120,256],[2700,120,256],[3200,420,40]],at=x=>{x=(x+3200)%3200;let i=K.findIndex(k=>k[0]>x);const a=K[i-1],b=K[i],u=E.sine((x-a[0])/(b[0]-a[0]));return[M(a[1],b[1],u),M(a[2],b[2],u)]};const q=at(t);let f=at(t-900);for(let x=t-900;x<=t;x+=16){const z=at(x);f[0]+=(z[0]-f[0])*(G?.14:.05);f[1]+=(z[1]-f[1])*(G?.14:.05)}const c=G?q:f,w=[140,210,210,160],on=[0,1,2,3].findIndex(i=>c[1]>26+i*66&&c[1]<92+i*66&&c[0]<34+w[i]);$$('.m div').forEach((e,i)=>e.className=i==on?'on':'');let s=0;for(let x=t-260;x<=t;x+=20){const z=at(x);s+=[0,1,2,3].some(i=>z[1]>26+i*66&&z[1]<92+i*66&&z[0]<34+w[i])?1/14:0}if(G){T('.rg',`translate(${f[0]}px,${f[1]}px) scale(${M(.45,1,s)})`);$('.rg').style.background=`rgba(43,7,0,${.2*s})`;CU(q[0],q[1])}else{T('.rg',`translate(${f[0]}px,${f[1]}px) scale(.45)`);$('.rg').style.background='#2b0700'}</script>
+
+# Magnetic button | magnetic-button | 300 | 2800 20
+bad: The button waits until you hit it
+good: The button leans toward you, then springs home
+scene: The booking button of a planetarium
+L: the button when the pointer comes near, and when it leaves.
+I: A button that moves a little toward the pointer when it's close, as if pulled by a magnet.
+W: Use it on one main button per screen. In a group of buttons it makes aiming harder.
+R: start about 60 px outside the edge. Move by 25 to 35% of the distance, at most 16 px. The label moves slightly more than the button.
+P: Make the "Book" button magnetic: within 60 px it moves 30% of the way to the pointer, its label 45%, and it springs back when the pointer leaves.
+N: *attraction radius* (where the pull starts), *spring* (the way back), *Fitts's law* (near and large targets are faster to hit)
+V: [[Z:liquid-ripple-agency|Slhtte]], [[Z:mouse-trail-cta|Driftcards]] (pictures float around a chat button)
+<style>.pair-panel{background:radial-gradient(circle at 50% 120%,#3a2b8f,#0b0826 70%)!important}svg{position:absolute;inset:0}.bt{position:absolute;left:158px;top:98px;width:160px;height:104px;border-radius:52px;background:#ffd95e;display:grid;place-items:center;font:800 32px var(--bri);color:#1a1140}</style>
+<svg width="476" height="300"></svg><div class="bt"><span>Book</span></div>
+<script>if(!$('circle'))$('svg').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${R(i)*476}" cy="${R(i+90)*300}" r="${.6+R(i+40)*1.6}" fill="#fff" opacity="${.3+R(i+7)*.6}"/>`).join('');const pt=x=>{const a=E.io(clamp(x/800)),b=E.io(clamp((x-800)/700)),c=E.io(clamp((x-1700)/650));return[M(M(M(40,186,a),300,b),452,c)+(x>2400?0:0),M(M(M(250,116,a),196,b),40,c)]};const near=q=>{const dx=Math.max(Math.abs(q[0]-238)-80,0),dy=Math.max(Math.abs(q[1]-150)-52,0);return Math.hypot(dx,dy)<60};let x=0,y=0,vx=0,vy=0;if(G)for(let s=0;s<=t;s+=8){const q=pt(s),n=near(q),tx=n?(q[0]-238)*.34:0,ty=n?(q[1]-150)*.42:0;vx+=((tx-x)*.02-vx*.14);vy+=((ty-y)*.02-vy*.14);x+=vx;y+=vy}const q=pt(t),b=E.sine(clamp((t-2400)/400)),f=[M(q[0],40,t>2400?b:0),M(q[1],250,t>2400?b:0)];T('.bt',`translate(${x}px,${y}px)`);T('.bt span',`translate(${x*.5}px,${y*.5}px)`);const h=Math.abs(f[0]-238-x)<80&&Math.abs(f[1]-150-y)<52;$('.bt').style.background=h?'#fff0b0':'#ffd95e';CU(f[0],f[1])</script>
+
+# Cursor gaze | cursor-gaze | 320 | 3400 20
+bad: It stares straight ahead: a sticker
+good: Eyes first, then the head turns after you
+scene: The mascot of a language app
+L: the eyes and the head. On the right the eyes arrive first.
+I: A character whose eyes and head follow the pointer, so the page seems to notice the visitor.
+W: Use it with mascots and portraits on first screens, sign-in forms, and error pages.
+R: the eyes react within 100 ms, and the head follows 150 to 250 ms later and turns less. Add a blink every 3 to 5 seconds.
+P: Let the mascot follow the pointer: pupils up to 12 px, head up to 8 degrees and 200 ms behind, one blink every 4 s. On phones it looks at the field that is being filled in.
+N: *eye tracking* (measuring where people look, a different thing), *overlapping action* (parts that arrive later), *look-at target* (the same idea for a camera)
+V: [[Z:redline-panther-racer|Redline Panther]] (a panther follows the cursor), [[Z:snake-cuff-scroll|Vespera]] (a snake watches you), [[Z:eyewear-scroll-ride|Solenne]]
+<style>.pair-panel{background:#ffd23f!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const at=x=>{const a=x/3400*6.283;return[238+205*Math.sin(a),140+110*Math.sin(2*a+.6)]},c=at(t),e=at(t-70),h=at(t-260),nx=(e[0]-238)/205,ny=(e[1]-150)/120,hx=G?(h[0]-238)/205:0,hy=G?(h[1]-150)/120:0,bl=(t>1500&&t<1640)?.08:1,px=G?nx*15:0,py=G?ny*13:0;let fur='';for(let i=0;i<46;i++){const a=i/46*6.283,r=112+R(i)*12;fur+=(i?'L':'M')+(238+Math.cos(a)*r*1.12)+' '+(196+Math.sin(a)*r)+' L'+(238+Math.cos(a+.07)*101*1.12)+' '+(196+Math.sin(a+.07)*101)}
+$('svg').innerHTML=`<g transform="translate(${hx*16} ${hy*9}) rotate(${hx*6} 238 300)"><path d="M140 120L128 34 206 88zM336 120L348 34 270 88z" fill="#e0452c"/><path d="M152 108L146 62 190 92zM324 108L330 62 286 92z" fill="#ffb39f"/><path d="${fur}z" fill="#f2593c"/><ellipse cx="${238+hx*12}" cy="${236+hy*6}" rx="62" ry="44" fill="#ffd9c4"/>${[-1,1].map(s=>`<g transform="translate(${238+s*44+hx*10} ${168+hy*8}) scale(1 ${bl})"><ellipse rx="35" ry="40" fill="#fff"/><circle cx="${px}" cy="${py}" r="20" fill="#21140f"/><circle cx="${px+7}" cy="${py-7}" r="6" fill="#fff"/></g>`).join('')}<path d="M${224+hx*14} ${218+hy*7}h28l-14 15z" fill="#21140f"/><path d="M${212+hx*14} ${248+hy*6}q26 22 52 0" stroke="#21140f" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;CU(c[0],c[1])</script>
+
+# Spotlight reveal | spotlight-reveal | 320 | 3400 15
+bad: Hover swaps the whole picture: no secret left
+good: A soft circle shows the bones where you look
+scene: A natural history museum after closing time
+L: the circle around the pointer, and its soft edge.
+I: A second picture that shows only inside a soft circle around the pointer.
+W: Use it for before and after, inside and outside, day and night, or hidden clues.
+S: mix-blend-mode, clip-path, and masks can all do it. A mask keeps the edge soft ([[M:Web/CSS/Reference/Properties/mask-image|mask-image]]).
+R: 110 to 180 px across, with the outer 25 to 40% fading out. Let the circle follow with a short lag. On phones, move it by itself.
+P: Lay the skeleton exactly under the whale. Show it through a 150 px circular mask with a 35% soft edge that follows the pointer at 0.12 per frame.
+N: *mask* (what hides and shows), *feather* (the soft edge), *x-ray view* (seeing inside), *paint reveal* (the same, but it stays)
+V: [[Z:casebook|Casebook]] (a magnifying glass shows hidden clues), [[Z:sky-tear|Skytear]] (a torn hole follows the cursor)
+<style>.pair-panel{background:#0c3c55!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const at=x=>[238+165*Math.sin(x/3400*6.283),160+46*Math.sin(x/3400*12.566)],c=at(t),f=at(t-130),id=G?'g':'b',over=!G&&Math.abs(c[0]-238)<150;const body='M40 168C70 96 190 84 300 120c44 14 66 22 86 8 10-22 26-40 54-44-4 24-14 40-28 52 14 8 26 24 30 46-30-4-50-12-64-28-40 34-110 62-190 62C110 216 52 206 40 168z';let rib='';for(let i=0;i<11;i++){const x=146+i*19,h=46-Math.abs(i-4)*3.4;rib+=`<path d="M${x} ${132+i*1.3}q${13} ${h*.5} ${-4} ${h}" />`}let sp='';for(let i=0;i<24;i++){const x=130+i*11.5;sp+=`<rect x="${x}" y="${126+Math.max(0,i-9)*1.1-Math.sin(i/24*3.1)*6}" width="8" height="${i>18?7:11}" rx="3"/>`}
+$('svg').innerHTML=`<defs><radialGradient id="m${id}" gradientUnits="userSpaceOnUse" cx="${f[0]}" cy="${f[1]}" r="96"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="k${id}"><rect width="476" height="320" fill="url(#m${id})"/></mask><linearGradient id="w${id}" x2="0" y2="1"><stop stop-color="#1a6c92"/><stop offset="1" stop-color="#0c3c55"/></linearGradient></defs><rect width="476" height="320" fill="url(#w${id})"/><path d="${body}" fill="#8fb9c9"/><path d="M44 174C100 212 190 216 260 196c-60 34-206 32-216-22z" fill="#dcecef"/><path d="M180 190q-10 50-52 66 4-40 18-68z" fill="#6f9db0"/><circle cx="104" cy="156" r="6" fill="#0a2733"/><g ${G?`mask="url(#k${id})"`:`opacity="${over?1:0}"`}><rect width="476" height="320" fill="#04121b"/><path d="${body}" fill="#0b2b3b" stroke="#2f6f8a" stroke-width="2"/><g fill="#f4ead2"><path d="M46 166q34-44 88-44l6 22q-44 4-60 26zM50 180q40 16 92-4l2 9q-50 22-94-5z"/>${sp}<path d="M398 138l38-46-20 50 20 32-36-26z"/></g><g fill="none" stroke="#f4ead2" stroke-width="5" stroke-linecap="round">${rib}<path d="M172 186q-8 40-36 62M182 188q-6 36-28 60M164 184q-14 34-36 50"/></g></g>`;CU(c[0],c[1])</script>
+
+# Paint reveal | paint-reveal | 320 | 3800 15
+bad: A "show" button: one click, and it's over
+good: You rub the picture out of the dark yourself
+scene: The darkroom of a film photo lab
+L: the trail. What you've rubbed free stays visible.
+I: Rubbing or moving over a cover to uncover the picture below, and the uncovered parts stay.
+W: Use it for one playful moment: a launch, a gift, or a photo that develops.
+S: everything that works by dragging also needs a way with single clicks ([[W:dragging-movements|Dragging Movements]]).
+R: a soft brush of 60 to 100 px. When about half is free, fade away the rest, so nobody has to scrub the corners.
+P: Cover the photo with red darkroom paper. The pointer rubs it away with an 84 px soft brush, and at 50% the rest fades out within 600 ms. Add a "Develop" button as well.
+N: *scratch card* (the everyday version), *spotlight reveal* (shows only under the pointer), *eraser mask* (how it works)
+V: [[Z:photo-pocket-pop|Rollwake]] (prints that develop as you rub them), [[Z:abyssal-ink-reveal|Abyssal Ink Reveal]] (the cursor paints ink)
+<style>.pair-panel{background:#1d0303!important}img,canvas{position:absolute;left:58px;top:20px;width:360px;height:240px}.b{position:absolute;left:58px;right:58px;bottom:16px;text-align:center;font:600 17px/30px var(--mono);color:#ff7a66}</style>
+<img src="photos/lake-dusk.jpg"><canvas width="360" height="240"></canvas><div class="b">{{[ Show photo ]|Rub to develop}}</div>
+<script>const c=$('canvas').getContext('2d');c.globalCompositeOperation='source-over';c.clearRect(0,0,360,240);const g=c.createLinearGradient(0,0,360,240);g.addColorStop(0,'#a3140c');g.addColorStop(1,'#5c0603');c.fillStyle=g;const at=x=>{const u=clamp(x/2100);return[180+(140*Math.cos(u*15.7))*-1,24+u*200]};const out=E.sine(clamp((t-3350)/400));if(G){c.globalAlpha=(1-E.sine(clamp((t-1900)/600)));c.fillRect(0,0,360,240);c.globalAlpha=1;c.globalCompositeOperation='destination-out';for(let x=0;x<=Math.min(t,2100);x+=14){const q=at(x),r=c.createRadialGradient(q[0],q[1],8,q[0],q[1],44);r.addColorStop(0,'rgba(0,0,0,.5)');r.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=r;c.fillRect(q[0]-44,q[1]-44,88,88)}c.globalCompositeOperation='source-over';c.fillStyle=g;c.globalAlpha=out;c.fillRect(0,0,360,240);c.globalAlpha=1;const q=at(t);CU(58+q[0],20+q[1],t<2100)}else{if(t<1200||t>3350)c.fillRect(0,0,360,240);const u=E.io(clamp((t-300)/800));CU(M(380,240,u),M(90,286,u),t>1150&&t<1300)}</script>
+
+# Image trail | image-trail | 320 | 3200 14
+bad: One picture glued to the pointer
+good: Pictures drop along the path and fade
+scene: The name of a photo agency on its first screen
+L: the trail behind the pointer. Fast moves leave more pictures.
+I: Small pictures that appear along the path of the pointer and disappear after a moment.
+W: Use it on a mostly empty first screen of a portfolio or an event, where playing is the point.
+R: drop one picture every 60 to 90 px, not every few milliseconds. Keep 6 to 8 alive, for 600 to 900 ms each.
+P: Drop a 120 px picture every 70 px of pointer travel, tilted by up to 8 degrees. Each one scales in over 200 ms, rests, and shrinks away after 800 ms.
+N: *echo trail* (copies of one object), *distance sampling* (measuring by way, not by time), *stagger* (small delays between items)
+V: [[Z:mouse-trail-cta|Driftcards]], [[Z:stridr|Stridr]] (a collage of pictures)
+<style>.pair-panel{background:#ece7dd!important}.h{position:absolute;left:0;right:0;top:96px;text-align:center;font:400 128px/120px var(--ins);letter-spacing:-.03em;color:#1c1a17}.pair-panel img{position:absolute;left:0;top:0;width:118px;height:88px;margin:-44px -59px;border-radius:6px;box-shadow:0 8px 18px #0004}</style>
+<div class="h">Fieldwork</div><img src="photos/temple.jpg"><img src="photos/village.jpg"><img src="photos/lantern.jpg"><img src="photos/lake.jpg"><img src="photos/gallery.jpg"><img src="photos/rover.jpg"><img src="photos/goblet.jpg"><img src="photos/castle.jpg"><img src="photos/pearl.jpg"><img src="photos/door.jpg"><img src="photos/wheel.jpg"><img src="photos/rock.jpg">
+<script>const D=3200,at=x=>{const a=x/D*6.283;return[238+190*Math.sin(a),160+100*Math.sin(2*a+.5)]},I=$$('img'),c=at(t);if(!G)I.forEach((e,i)=>T(e,i?'scale(0)':`translate(${c[0]+50}px,${c[1]+40}px)`));else{const dr=[];let l=at(0),s=0;for(let x=0;x<D;x+=8){const q=at(x);s+=Math.hypot(q[0]-l[0],q[1]-l[1]);l=q;if(s>=70){s=0;dr.push([x,q])}}I.forEach(e=>T(e,'scale(0)'));dr.forEach(([x,q],i)=>{const a=(t-x+D)%D;if(a<860){const e=I[i%12];T(e,`translate(${q[0]}px,${q[1]}px) rotate(${(R(i)-.5)*18}deg) scale(${E.soft(clamp(a/220))*(1-E.in(clamp((a-600)/260)))})`);e.style.zIndex=20-Math.floor(a/50)}})}CU(c[0],c[1])</script>
+
+# Hover tilt | hover-tilt | 320 | 3200 20
+bad: 35 degrees: the text folds away
+good: 9 degrees, and a soft light moves across
+scene: A trading card from a monster game
+L: whether you can still read the card, and the light on its surface.
+I: A card that turns slightly in 3D toward the pointer, as if it were held in a hand.
+W: Use it for single cards, tickets, and covers. In a large grid it gets restless.
+S: perspective sets how strong the 3D effect looks. The smaller the value, the stronger it is ([[M:Web/CSS/Reference/Properties/perspective|perspective]]).
+R: 6 to 12 degrees, perspective 800 to 1200 px, and a return within 400 ms. Move a soft highlight against the tilt.
+P: Tilt the card by up to 9 degrees toward the pointer with a perspective of 900 px. Add a soft highlight that moves the opposite way, and ease back in 400 ms.
+N: *3D card* (the usual name), *glare* (the moving highlight), *parallax layers* (parts of the card at different depths)
+V: [[Z:lens-card-slider|Velune]], [[Z:voxel-portfolio|Marran]]
+<style>.pair-panel{background:#35236e!important}.s{position:absolute;inset:0;perspective:900px}.bad .s{perspective:330px}.k{position:absolute;left:138px;top:16px;width:200px;height:288px;border-radius:18px;background:linear-gradient(160deg,#ffe28a,#ff9d4d);box-shadow:0 20px 40px #0007;overflow:hidden}.k svg{position:absolute;left:12px;top:44px;border-radius:10px}.k b{position:absolute;left:16px;top:10px;font:800 23px/28px var(--bri);color:#3d1500}.k p{position:absolute;left:16px;right:12px;top:212px;margin:0;font:500 15px/20px var(--dm);color:#3d1500}.gl{position:absolute;inset:0}</style>
+<div class="s"><div class="k"><b>Moss Oracle</b><svg width="176" height="160" viewBox="0 0 176 160"><path fill="#12403c" d="M0 0h176v160H0z"/><circle cx="130" cy="36" r="18" fill="#ffe9a8"/><path d="M20 160q0-104 68-110 68 6 68 110z" fill="#4f9b4a"/><path d="M50 62L34 20l34 30zM126 62l16-42-34 30z" fill="#4f9b4a"/><circle cx="88" cy="92" r="26" fill="#fff"/><circle cx="88" cy="94" r="13" fill="#12262a"/><circle cx="93" cy="88" r="5" fill="#fff"/><path d="M58 134q30 20 60 0" stroke="#12262a" stroke-width="6" fill="none" stroke-linecap="round"/></svg><p>Sees your next three cards. Never says which.</p><div class="gl"></div></div></div>
+<script>const a=t/3200*6.283,x=Math.sin(a),y=Math.sin(2*a+.5),k=G?9:35;T('.k',`rotateY(${x*k}deg) rotateX(${-y*k*.8}deg)`);$('.gl').style.background=G?`radial-gradient(circle at ${50-x*48}% ${40-y*42}%,#ffffffb8,#fff0 52%)`:'none';CU(238+x*88,160+y*110)</script>
+
+# Pixel hover | pixel-hover | 310 | 3000 20
+bad: A single round glow: soft and ordinary
+good: Grid squares light up and go out one by one
+scene: The page of an arcade museum
+L: the squares behind the pointer. Each one keeps its place and fades in its own time.
+I: Small squares of a hidden grid that light up where the pointer passes and then go out.
+W: Use it on technical, retro, and game brands, behind big type or on empty areas.
+R: squares of 20 to 32 px. Light them at once, and fade them out in 400 to 900 ms with a different time for each one.
+P: Lay a hidden 28 px grid over the first screen. Squares under the pointer light up at once and fade out in a random time between 400 and 900 ms.
+N: *dithering* (patterns of dots for shades), *cellular* (built from cells), *pixel dissolve* (a whole picture breaking into squares)
+V: [[Z:pixel-grid-hover|Pixelpop]] (small squares pop up under the mouse), [[Z:koi-pond|Linh]] (pixel fish)
+<style>.pair-panel{background:#0c0c10!important}svg{position:absolute;inset:0}.h{position:absolute;left:24px;top:60px;font:400 120px/92px var(--pix);color:#f3f0ff;mix-blend-mode:difference}</style>
+<svg width="476" height="310"></svg><div class="h">INSERT<br>COIN</div>
+<script>const D=3000,at=x=>{const a=x/D*6.283;return[238+200*Math.sin(a),155+105*Math.sin(2*a+.4)]},c=at(t);let o='';if(G){const C=['#ff3d81','#ffd23f','#35e0c2','#5b6cff'],last={};for(let x=t-1000;x<=t;x+=8){const q=at(x);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){if(i&&j&&R(Math.floor(x/60)+i*3+j)>.35)continue;const gx=Math.floor(q[0]/28)+i,gy=Math.floor(q[1]/28)+j;last[gx+'_'+gy]=[gx,gy,t-x]}}for(const k in last){const[gx,gy,a]=last[k],r=R(gx*7+gy*31),l=clamp(1-a/(380+r*560));if(l>0)o+=`<rect x="${gx*28+1}" y="${gy*28+1}" width="26" height="26" fill="${C[Math.floor(r*4)]}" opacity="${Math.ceil(l*4)/4}"/>`}}else o=`<defs><radialGradient id="pg"><stop stop-color="#5b6cff"/><stop offset="1" stop-color="#5b6cff" stop-opacity="0"/></radialGradient></defs><circle cx="${c[0]}" cy="${c[1]}" r="86" fill="url(#pg)"/>`;$('svg').innerHTML=o;CU(c[0],c[1])</script>
+
+# Liquid distortion | liquid-distortion | 320 | 3200 14
+bad: The whole picture wobbles, wherever you point
+good: Only the part you touch melts, then it heals
+scene: The cover picture of an art agency
+L: the picture under the pointer and the calm rest of it.
+I: A picture that bends like liquid along the path of the pointer and then flows back.
+W: Use it on one large picture per page, for art, fashion, and music.
+S: the browser can already do a simple version: feDisplacementMap moves the pixels of a picture by the values of a second one ([[M:Web/SVG/Reference/Element/feDisplacementMap|feDisplacementMap]]).
+R: push pixels by 20 to 50 px at the center, over a radius of 80 to 120 px, and let it heal within 0.8 to 1.2 seconds.
+P: Distort the cover with a shader: the pointer's speed pushes pixels up to 40 px inside a 100 px radius, and the picture flows back within 1 s.
+N: *displacement map* (the picture that holds the shift), *fluid simulation* (the exact version), *shader* (a small program for each pixel)
+V: [[Z:liquid-ripple-agency|Slhtte]] (three photos melt under the cursor)
+<style>.pair-panel{background:#000!important}canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:10px;height:10px}.h{position:absolute;left:0;right:0;top:100px;text-align:center;font:400 124px/110px var(--ins);letter-spacing:-.02em;color:#fff;mix-blend-mode:difference}</style>
+<img src="photos/pearl.jpg"><canvas width="476" height="320"></canvas><div class="h">undertow</div>
+<script>const W=476,H=320,c=$('canvas').getContext('2d',{willReadFrequently:true}),im=$('img');c.drawImage(im,0,27,714,480,0,0,W,H);const s=c.getImageData(0,0,W,H),d=c.createImageData(W,H),at=x=>{const a=x/3200*6.283;return[238+160*Math.sin(a),160+90*Math.sin(2*a+.5)]};const Q=[];if(G)for(let x=t-900;x<=t;x+=75){const q=at(x),z=at(x-30);Q.push([q[0],q[1],(q[0]-z[0])*5.2,(q[1]-z[1])*5.2,Math.pow(1-(t-x)/900,1.4)])}for(let y=0;y<H;y++)for(let x=0;x<W;x++){let ox=0,oy=0;if(G){for(const q of Q){const dx=x-q[0],dy=y-q[1],r=dx*dx+dy*dy;if(r<12000){const k=Math.exp(-r/2600)*q[4];ox+=(q[2]+dy*.5)*k;oy+=(q[3]-dx*.5)*k}}ox*=.95;oy*=.95}else{ox=14*Math.sin(y/26+t/3200*12.566);oy=10*Math.sin(x/34+t/3200*12.566)}const sx=clamp(Math.round(x-ox),0,W-1),sy=clamp(Math.round(y-oy),0,H-1),i=(y*W+x)*4,j=(sy*W+sx)*4,g=s.data[j]*.35+s.data[j+1]*.5+s.data[j+2]*.15;d.data[i]=d.data[i+1]=d.data[i+2]=clamp((g-45)*2.1,0,255);d.data[i+3]=255}c.putImageData(d,0,0);const q=at(t);CU(q[0],q[1])</script>
+
+# Inverting cursor | inverting-cursor | 300 | 3000 20
+bad: A black dot hides the letters
+good: The circle flips the colors: always readable
+scene: The name of a type foundry
+L: the letters inside the circle.
+I: A cursor shape that turns the colors under it into their opposites.
+W: Use it on black and white pages with huge type.
+S: with mix-blend-mode: difference, a white layer inverts what's below it, and a black layer does nothing ([[M:Web/CSS/Reference/Values/blend-mode|blend-mode]]).
+R: 60 to 120 px across over big type, and about 16 px elsewhere. Mid grays turn into almost the same gray, so avoid them.
+P: Give the cursor a white 96 px circle with mix-blend-mode: difference, so it turns black letters on white into white letters on black. Shrink it to 16 px away from the title.
+N: *difference* (the blend mode), *knockout* (type cut out of a shape), *cursor follower* (how the circle moves)
+V: [[Z:liquid-ripple-agency|Slhtte]] (the wordmark inverts over photos), [[Z:streetwear-drop-landing|Kerbside]] (the headline inverts through the skater)
+<style>.pair-panel{background:#fff!important;isolation:isolate}.h{position:absolute;left:0;right:0;top:34px;text-align:center;font:900 128px/112px var(--arc);font-stretch:125%;letter-spacing:-.05em;color:#000}.o{position:absolute;left:0;top:0;width:124px;height:124px;margin:-62px;border-radius:50%;background:#fff;mix-blend-mode:difference}.bad .o{background:#000;mix-blend-mode:normal}</style>
+<div class="h">Grot<br>esk</div><div class="o"></div>
+<script>const a=t/3000*6.283,x=238+150*Math.sin(a),y=150+76*Math.sin(2*a+.5);T('.o',`translate(${x}px,${y}px)`)</script>
+
+# Cursor label | cursor-label | 300 | 3200 20
+bad: A plain arrow: nobody knows it can be dragged
+good: The cursor says "Drag" and then does it
+scene: A row of record covers in a music shop
+L: the pointer when it enters the covers.
+I: A short word that appears at the cursor and names what you can do there.
+W: Use it for actions that people don't expect, such as drag, play, or look closer. Normal links don't need it.
+S: dragging needs an alternative with single clicks, such as arrow buttons ([[W:dragging-movements|Dragging Movements]]).
+R: one word, in a circle of 64 to 84 px. Grow it in 200 ms, and shrink it while the visitor drags.
+P: Over the record row, turn the cursor into a 76 px circle with the word "Drag" and two small arrows. Shrink it to 52 px while dragging, and show arrow buttons on touch screens.
+N: *affordance* (a sign of what you can do), *grab cursor* (the small hand of the browser), *coach mark* (a tip shown once)
+V: [[Z:moto-showroom|Voltmoto]] (drag to spin), [[Z:record-shelf|Nightcrate]], [[Z:jacket-try-on|Vestra]] (jackets you can drag in)
+<style>.pair-panel{background:#f5c9d9!important}.rw{position:absolute;left:0;top:44px;display:flex;gap:18px}.rw svg{flex:none;box-shadow:0 10px 22px #5a103055}.lb{position:absolute;left:0;top:0;width:88px;height:88px;margin:-44px;border-radius:50%;background:#2a0617;color:#fff;font:700 18px/88px var(--dm);text-align:center}.bad .lb{display:none}</style>
+<div class="rw"></div><div class="lb">‹ Drag ›</div>
+<script>if(!$('.rw svg')){const C=[['#ff5a36','#ffe9c7'],['#1f3c88','#9ad1ff'],['#0e8f5b','#e6ff8a'],['#ffd23f','#7a1d05'],['#7b2dff','#ffc2f0']];$('.rw').innerHTML=C.map((c,i)=>`<svg width="212" height="212" viewBox="0 0 212 212"><path fill="${c[0]}" d="M0 0h212v212H0z"/>${[0,1,2,3,4].map(j=>i%2?`<circle cx="${106+(i-2)*14*j/2}" cy="${120-j*6}" r="${92-j*19}" fill="none" stroke="${c[1]}" stroke-width="9"/>`:`<path d="M${18+j*38} 196V${40+R(i*9+j)*100}" stroke="${c[1]}" stroke-width="24" stroke-linecap="round"/>`).join('')}</svg>`).join('')}const e=E.io(clamp((t-200)/600)),d=E.io(clamp((t-1100)/900)),b=E.io(clamp((t-2400)/800)),dr=t>1100&&t<2000;T('.rw',`translateX(${40+(G?-250*d*(1-b):0)}px)`);const x=M(M(M(440,360,e),130,d),440,b),y=M(M(290,150,e),290,b);if(G){const s=e*(1-E.in(clamp((t-2300)/300)));T('.lb',`translate(${x}px,${y}px) scale(${s*(dr?.68:1)})`);if(s<.4)CU(x,y);else CU(-99,-99)}else CU(x,y)</script>
+
+# Touch fallback | touch-fallback | 340 | 3200 20
+bad: Made for hover: on a phone it stays hidden
+good: The card in the center opens by itself
+scene: A list of night hikes on a phone
+L: the captions while the finger scrolls. On the left the names never show up.
+I: The version of a hover effect that works on phones, where nothing can hover.
+W: Plan one for every hover effect, before you build the hover effect.
+S: on many phones the main input can't hover, which @media (hover: none) detects ([[M:Web/CSS/Reference/At-rules/@media/hover|hover]]).
+R: tie the effect to scrolling instead: the card nearest to the center becomes active. Never hide names or prices behind hover.
+P: With @media (hover: none), replace the hover effect: the card closest to the middle of the screen opens, shows its name, and plays its clip. The others stay dimmed.
+N: *hover capability* (whether a device can hover), *center focus* (the item in the middle is active), *tap target* (the area a finger can hit)
+V: [[Z:fashion-tunnel-grid|Miro-Vel]] (drifts forward by itself), [[Z:lens-card-slider|Velune]] (cards glide by themselves)
+<style>.pair-panel{background:#20304f!important}.phone{top:14px;height:360px;width:200px;margin-left:-100px;border-radius:32px;box-shadow:0 0 0 7px #0b0e16,0 16px 34px #0006;background:#0e1526}.r{position:absolute;left:12px;right:12px;top:0}.r div{position:absolute;left:0;right:0;border-radius:16px;overflow:hidden}.r img{width:100%;height:100%}.r b{position:absolute;left:12px;bottom:8px;font:400 29px/32px var(--ins);color:#fff;text-shadow:0 2px 10px #000}.fi{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#ffffff66;border:3px solid #fff}</style>
+<div class="phone"><div class="r"><div><img src="photos/lake-dusk.jpg"><b>Dusk lake</b></div><div><img src="photos/lantern.jpg"><b>Lantern walk</b></div><div><img src="photos/temple.jpg"><b>Old columns</b></div><div><img src="photos/rock.jpg"><b>Sea stack</b></div><div><img src="photos/castle.jpg"><b>The wall</b></div></div></div><div class="fi"></div>
+<script>const k=PP(t,3200,.1)*3,C=$$('.r div'),H=C.map((_,i)=>G?104+66*clamp(1-Math.abs(i-k)):118);let base=0;const f=Math.min(3,Math.floor(k));for(let i=0;i<f;i++)base+=H[i]+10;const ctr=base+H[f]/2+(k-f)*(H[f]/2+10+H[Math.min(4,f+1)]/2);let y=150-ctr;C.forEach((e,i)=>{const a=clamp(1-Math.abs(i-k));e.style.top=y+'px';e.style.height=H[i]+'px';e.style.opacity=G?.5+.5*a:.8;e.querySelector('b').style.opacity=G?a:0;y+=H[i]+10});const v=(t%1600)/1600;const s=(t/3200*6)%1;T('.fi',`translate(${272}px,${(t<1600?M(230,120,E.sine(s)):M(120,230,E.sine(s)))}px)`,Math.sin(s*Math.PI)*1.4)</script>

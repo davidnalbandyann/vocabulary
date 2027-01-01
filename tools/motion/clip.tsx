@@ -28,6 +28,11 @@ const helpers = (p: HTMLElement) => {
       const pts = (to: number) => Array.from({length: 81}, (_, i) => i / 80).filter(a => a <= to + 1e-6).map(a => `${X(a).toFixed(1)},${Y(fn(a)).toFixed(1)}`).join(' ');
       el.innerHTML = `<path d="M10 ${Y(0)}H${w - 10}" stroke="#8884" stroke-dasharray="4 4"/><path d="M10 ${Y(1)}H${w - 10}" stroke="#8884" stroke-dasharray="4 4"/><polyline points="${pts(1)}" fill="none" stroke="#8886" stroke-width="2.5"/><polyline points="${pts(x)}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="${X(x)}" cy="${Y(fn(x))}" r="6" fill="currentColor"/>`;
     },
+    // Website helpers. FR shows frame i of a contact sheet (w x h per frame); CU puts a mouse pointer at x, y; SB shows a scrollbar at 0..1.
+    FR: (el: any, i: number, cols: number, w: number, h: number) => { if (typeof el === 'string') el = $(el); i = Math.round(i); el.style.backgroundPosition = `${-(i % cols) * w}px ${-Math.floor(i / cols) * h}px`; },
+    CU: (x: number, y: number, down = false) => { let c = $('.cu'); if (!c) { c = document.createElement('div'); c.className = 'cu'; c.innerHTML = '<svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2v22l6-5 4 9 4-2-4-9h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'; p.appendChild(c); } c.style.transform = `translate(${x - 3}px,${y - 2}px) scale(${down ? .82 : 1})`; },
+    SB: (u: number, size = .22) => { let c = $('.sbar'); if (!c) { c = document.createElement('div'); c.className = 'sbar'; c.innerHTML = '<i></i>'; p.appendChild(c); } const h = p.clientHeight - 8; c.firstChild.style.cssText = `height:${h * size}px;transform:translateY(${4 + clamp(u) * h * (1 - size)}px)`; },
+    PP: (t: number, d: number, hold = .08) => { const x = clamp((1 - Math.abs(1 - 2 * ((t / d) % 1)) - hold) / (1 - 2 * hold)); return 0.5 - Math.cos(Math.PI * x) / 2; }, // there and back again, with a short rest at both ends
     NS,
   };
 };
@@ -37,7 +42,8 @@ const Panel: React.FC<{html: string; js: string; good: boolean; height: number; 
   useLayoutEffect(() => {
     const p = ref.current!; p.innerHTML = html.replace(/photos\//g, staticFile('photos/'));
     void p.offsetHeight;
-    Promise.all([...p.querySelectorAll('img')].map(i => i.decode().catch(() => { throw new Error('image missing ' + i.src); })))
+    const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('') + p.innerHTML, urls = [...new Set([...css.matchAll(/url\(["']?([^"')]+photos\/[^"')]+)/g)].map(m => m[1]))];
+    Promise.all([...urls.map(u => { const i = new Image(); i.src = u; return i; }), ...p.querySelectorAll('img')].map(i => i.decode().catch(() => { throw new Error('image missing ' + i.src); })))
       .then(() => new Promise(r => setTimeout(r, 60))).then(() => document.fonts.ready).then(() => { setReady(true); requestAnimationFrame(() => continueRender(wait)); });
   }, []);
   useLayoutEffect(() => {

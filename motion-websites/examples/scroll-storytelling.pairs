@@ -1,0 +1,219 @@
+# Scroll scrubbing | scroll-scrubbing | 320 | 3600 15
+bad: Plays by itself: your scroll changes nothing
+good: Scroll turns it, stop holds it, back rewinds
+scene: A perfume page where the bottle turns
+L: the bottle while the scrollbar rests. On the left it keeps turning, and on the right it waits for you.
+I: Tying the position of an animation or a film to the scroll position, so the scrollbar works like a play head.
+W: Use it for product turns, step-by-step stories, and short films that the visitor should control.
+S: in ScrollTrigger, scrub: true ties the animation to the scrollbar, and scrub: 1 lets it catch up over one second ([[J:ScrollTrigger|ScrollTrigger]]).
+R: 0.5 to 1 second of catch-up feels smooth. Give one full turn about two screens of scrolling.
+P: Scrub the 24-frame bottle turn with the scroll position over 200vh, with 0.6 s of catch-up. When the scroll stops, the bottle stops. When it goes back, the bottle turns back.
+N: *play head* (the marker of the present moment in a film), *triggered animation* (starts at a point, then runs by itself), *image sequence* (the frames behind many scrubbed films)
+V: [[Z:iris-perfume-turn|Isolvie]] (a bottle turns with each scroll), [[Z:coffee-spiral-scroll|Coffee Spiral]] (scrolling pours the espresso)
+<style>.pair-panel{background:radial-gradient(circle at 50% 46%,#ffe9ea,#f3b9c2)!important}.w{position:absolute;inset:0;text-align:center;font:400 168px/300px var(--ins);color:#b3123f;opacity:.2;letter-spacing:-.02em}.bt{position:absolute;left:118px;top:0;width:240px;height:320px;background:url(photos/site-bottle.webp) 0 0/5760px 320px}.n{position:absolute;left:24px;top:18px;font:500 15px var(--dm);color:#7c1232}</style>
+<div class="w">Noor</div><div class="bt"></div><div class="n">Rose, smoke, amber</div>
+<script>const K=[[0,0],[500,0],[1300,.5],[1900,.5],[2500,1],[2700,1],[3400,0],[3600,0]];let u=0;for(let i=1;i<K.length;i++)if(t>=K[i-1][0]&&t<=K[i][0])u=M(K[i-1][1],K[i][1],E.sine((t-K[i-1][0])/(K[i][0]-K[i-1][0])));FR('.bt',(G?u*23:t/3600*48)%24,24,240,320);SB(u)</script>
+
+# Pinned section | pinned-section | 320 | 3800 15
+bad: The picture leaves before the story ends
+good: The picture stays, and the story moves past it
+scene: A hotel page that shows one house at three times of day
+L: the picture. On the right it holds its place while three captions pass by.
+I: A section that stays fixed on the screen while you scroll, so its content can change in one place.
+W: Use it when one picture or product needs several steps of explanation.
+S: position: sticky keeps an element in view while its container scrolls ([[M:Web/CSS/Reference/Properties/position|position]]). ScrollTrigger adds space under a pinned element, so the next section waits its turn ([[J:ScrollTrigger|ScrollTrigger]]).
+R: give each step 80 to 100vh of scrolling, and use three to five steps. Longer pins feel stuck.
+P: Pin the house on the left for 300vh. Three captions scroll past on the right, and each one changes the light: morning, dusk, and night.
+N: *sticky element* (the CSS way), *unpin* (the moment it scrolls on), *scrollytelling* (stories told by scrolling)
+V: [[Z:streetwear-drop-landing|Kerbside]] (a pinned product track), [[Z:headphone-scroll|Hushwave]] (headphones that stay while the page moves)
+<style>.pair-panel{background:#f4efe4!important;color:#20302b}.v{position:absolute;left:20px;top:22px;width:232px;height:276px;border-radius:116px 116px 14px 14px;overflow:hidden}.v img{position:absolute;inset:0;width:232px;height:276px;object-position:28% 50%}.v b{position:absolute;inset:0}.s{position:absolute;left:276px;width:176px}.s h4{font:400 40px/42px var(--ins);margin:0 0 8px}.s p{margin:0;font:400 16px/23px var(--dm)}</style>
+<div class="v"><img src="photos/lake.jpg"><img class="d" src="photos/lake-dusk.jpg"><b></b></div><div class="s"><h4>Morning</h4><p>Coffee on the step. The lake is flat.</p></div><div class="s"><h4>Dusk</h4><p>Someone lights the stove.</p></div><div class="s"><h4>Night</h4><p>One window, and a lot of stars.</p></div>
+<script>const u=PP(t,3800,.06),y=u*600;SB(u);$$('.s').forEach((e,i)=>{const q=110+i*300-y;e.style.top=q+'px';e.style.opacity=G?clamp(1.25-Math.abs(q-110)/130):1});$('.v').style.transform=`translateY(${G?0:-y}px)`;$('.d').style.opacity=clamp(u*2);$('.v b').style.background=`rgba(6,10,38,${clamp(u*2-1)*.62})`</script>
+
+# Scroll smoothing | scroll-smoothing | 320 | 3000 20
+bad: Each wheel click jumps 110 pixels
+good: The page glides to where the wheel sent it
+scene: A portfolio of travel pictures, scrolled with a mouse wheel
+L: how the pictures travel. On the left they jump in steps, and on the right they slide and settle.
+I: Letting the page follow the wheel with a small delay, so single wheel clicks turn into one glide.
+W: Use it on pages with scrubbed animation, since raw wheel steps make the animation stutter. Skip it on pages made for reading.
+S: Lenis moves a tenth of the remaining distance per step by default: lerp 0.1 ([[D:https://raw.githubusercontent.com/darkroomengineering/lenis/main/README.md|Lenis, README]]).
+R: lerp 0.08 to 0.12. Below 0.05 the page feels drunk. Turn it off for people who ask for less motion.
+P: Add smooth scrolling with lerp 0.1, and keep the real scrollbar, keyboard, and anchor links working.
+N: *lerp* (moving part of the way each step), *inertia* (motion that runs on), *scroll hijacking* (smoothing that takes control away)
+V: [[Z:streetwear-drop-landing|Kerbside]], [[Z:neural-studio-scroll|Neural Studio]]
+<style>.pair-panel{background:#16171b!important}.m{position:absolute;left:0;top:0;width:476px}.m div{position:absolute;border-radius:10px;overflow:hidden}.m img{width:100%;height:100%}.h{position:absolute;left:22px;font:800 52px/54px var(--bri);color:#f2ede2;letter-spacing:-.03em}.wh{position:absolute;right:26px;bottom:20px;width:30px;height:48px;border:3px solid #fff;border-radius:16px;background:#16171bcc}.wh i{position:absolute;left:10px;top:8px;width:4px;height:12px;border-radius:2px;background:#fff}</style>
+<div class="m"><div class="h" style="top:24px">Slow<br>roads</div><div style="left:236px;top:24px;width:214px;height:250px"><img src="photos/temple.jpg"></div><div style="left:22px;top:168px;width:196px;height:220px"><img src="photos/castle.jpg"></div><div style="left:236px;top:292px;width:214px;height:210px"><img src="photos/rover.jpg"></div><div style="left:22px;top:406px;width:196px;height:260px"><img src="photos/lantern.jpg"></div><div style="left:236px;top:520px;width:214px;height:260px"><img src="photos/lake.jpg"></div></div><div class="wh"><i></i></div>
+<script>const C=[200,440,680,920],B=[1500,1740,1980,2220],at=x=>110*(C.filter(c=>x>=c).length-B.filter(c=>x>=c).length);let y=at(t);if(G){y=0;for(let x=0;x<=t;x+=16)y+=(at(x)-y)*.12}T('.m',`translateY(${-y}px)`);SB(y/440);const k=[...C,...B].find(c=>t>=c&&t<c+110);$('.wh i').style.top=8+(k?(k<1400?12:-3):0)+'px'</script>
+
+# Scroll distance | scroll-distance | 330 | 3600 15
+bad: 7 steps in one flick: you see only the end
+good: One layer for each half screen: you watch it build
+scene: A burger that builds itself while you scroll
+L: the layers. On the left all of them land at once, and on the right each one gets its own moment.
+I: How many pixels of scrolling an animation takes from start to end.
+W: Set it for every scrubbed scene, since it decides the speed that the visitor feels.
+S: in ScrollTrigger, end: "+=500" ends the scene 500 pixels of scrolling after it starts ([[J:ScrollTrigger|ScrollTrigger]]).
+R: 50 to 100vh for each idea. A whole scene takes 200 to 500vh. On phones, use about 30% less.
+P: Build the burger over 350vh: six layers, about 50vh each, with the last 50vh as a rest so the finished burger can be read.
+N: *scrub length* (another name), *pacing* (how fast ideas arrive), *dwell* (scroll where nothing moves)
+V: [[Z:waffle-layer-scroll|Fudge Brownie]] (built from press to topping), [[Z:orchard-pie-scroll|Orchard Pie]] (from branch to oven), [[Z:burger-stack|Emberbun]]
+<style>.pair-panel{background:radial-gradient(circle at 50% 60%,#f8b133,#e5820c)!important}.t{position:absolute;left:0;right:0;top:8px;text-align:center;font:900 74px/1 var(--osw);color:#7a1d05;letter-spacing:-.02em}.l{position:absolute;left:78px;width:320px;height:168px;background:url(photos/site-burger.webp) 0 0/320px 1006px}</style>
+<div class="t">STACKED</div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div>
+<script>const u=PP(t,3600,.1),N=[5,4,3,2,1,0],Y=[166,146,128,112,92,58];SB(u);$$('.l').forEach((e,i)=>{const s=G?i*.135+.02:.02+i*.012,d=G?.15:.06,q=E.quadOut(clamp((u-s)/d));e.style.backgroundPosition=`0 ${-N[i]*167.6}px`;e.style.top=Y[i]+6-(1-q)*260+'px';e.style.opacity=q>0?1:0;e.style.zIndex=i+1})</script>
+
+# Scroll dwell | scroll-dwell | 300 | 3800 15
+bad: Always moving: no line is ever still
+good: Each line arrives, rests, and leaves
+scene: The story of a deep dive, told in three lines
+L: the headline. Try to read it on the left while it slides past.
+I: A stretch of scrolling where nothing moves, so the visitor can read.
+W: Put one after every big move of a scroll story, above all after text arrives.
+R: rest for 30 to 40% of each scene. A five-word line needs about one screen of scrolling at rest.
+P: Split the dive into three scenes. In each one the line moves in during the first 30% of the scroll, rests for 40%, and leaves in the last 30%.
+N: *hold* (the same idea in animation), *scroll distance* (the whole length), *beat* (a pause that gives weight)
+V: [[Z:diamond-journey|Halvane]] (a story told in lines), [[Z:wildlife-series|Wildline]]
+<style>.pair-panel{background:#022a3d!important}.bg{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(#2fb5c7,#0b6f92 25%,#053a5c 55%,#010b18)}.h{position:absolute;left:30px;right:30px;font:400 58px/56px var(--ins);color:#fff;text-align:center}.h small{display:block;font:500 16px/30px var(--mono);color:#aee9f2}svg{position:absolute;inset:0}</style>
+<div class="bg"></div><svg width="476" height="300"></svg><div class="h"><small>12 m</small>Light turns blue</div><div class="h"><small>200 m</small>Color is gone</div><div class="h"><small>1000 m</small>Something blinks</div>
+<script>const u=PP(t,3800,.05);SB(u);T('.bg',`translateY(${-u*600}px)`);let b='';for(let i=0;i<34;i++){const z=.3+R(i)*.9,y=((R(i+50)*340-u*700*z)%340+340)%340-10;b+=`<circle cx="${R(i+9)*476}" cy="${y}" r="${1+z*3}" fill="#fff" opacity="${.1+.25*z}"/>`}$('svg').innerHTML=b;$$('.h').forEach((e,i)=>{let s=u*3-i;let y;if(G){y=s<.3&&i?(1-E.out(clamp(s/.3))):s>.7&&i<2?-E.in(clamp((s-.7)/.3)):0;}else y=(.5-s)*1.15;if(!G&&i==0)y=Math.min(y,.58);e.style.top=92+y*260+'px';e.style.opacity=G?clamp(1.1-Math.abs(y)*1.6):1})</script>
+
+# Scroll hijacking | scroll-hijacking | 320 | 3600 20
+bad: One small flick, and the page runs off alone
+good: The page moves as far as your finger did
+scene: A hiking magazine on a phone
+L: the finger and the page. On the left the page keeps moving after the finger has stopped.
+I: A page that replaces normal scrolling with its own speed, direction, or stops, so visitors lose control.
+W: Know the word so you can forbid it. Scrubbing and pinning are fine as long as the scrollbar still obeys.
+S: NN/g's tests found that changed scrolling threatens control, attention, and task success, and was worse on phones ([[D:https://www.nngroup.com/articles/scrolljacking-101/|NN/g, Scrolljacking 101]]).
+R: one wheel click or swipe should never move more than one screen, and the visitor can always stop halfway.
+P: Keep native scrolling. Don't intercept wheel or touch events, don't lock the page during animations, and let the visitor stop at any point.
+N: *scrolljacking* (the usual name), *full-page scroll* (one flick for one screen), *native scroll* (the browser's own)
+<style>.pair-panel{background:#cfe0cf!important}.phone{top:14px;height:340px;width:190px;margin-left:-95px;border-radius:30px;box-shadow:0 0 0 7px #17181c,0 16px 34px #0004}.r{position:absolute;left:0;top:0;width:190px}.r section{height:216px;position:relative}.r img{width:190px;height:140px}.r b{display:block;padding:8px 14px 0;font:600 20px/23px var(--fra);color:#1e3526}.fi{position:absolute;left:266px;width:42px;height:42px;border-radius:50%;background:#1e352699;border:3px solid #fff}</style>
+<div class="phone"><div class="r"><section><img src="photos/lake.jpg"><b>1. Around the lake</b></section><section><img src="photos/castle.jpg"><b>2. The old wall</b></section><section><img src="photos/temple.jpg"><b>3. Hall of shade</b></section><section><img src="photos/rock.jpg"><b>4. The sea stack</b></section><section><img src="photos/village.jpg"><b>5. Painted roofs</b></section></div></div><div class="fi"></div>
+<script>const d=E.sine(clamp((t-400)/500)),b=E.sine(clamp((t-2600)/600)),f=100*d;T('.r',`translateY(${-(G?100*d+E.soft(clamp((t-900)/700))*34-134*b:E.io(clamp((t-500)/1300))*780*(1-b))}px)`);$('.fi').style.top=230-f+'px';$('.fi').style.opacity=clamp((t-150)/150)*(1-clamp((t-1000)/150))</script>
+
+# Horizontal scroll section | horizontal-scroll | 270 | 3600 10
+bad: Full-width slides: it looks like the end
+good: The next card peeks in, and a bar counts along
+scene: Four rooms of a museum, side by side
+L: the right edge. On the right you can always see that more is coming.
+I: A pinned section whose content moves sideways while the visitor scrolls down.
+W: Use it for a short row that belongs together: rooms, steps, years, or products. It isn't for long lists.
+R: 3 to 6 cards, each 60 to 75% of the screen wide. Scroll as many pixels down as the row moves sideways, so the speed feels natural.
+P: Pin the gallery and move four cards sideways as the page scrolls. Make each card 68% wide so the next one peeks in, and add a thin progress bar below.
+N: *peek* (showing the edge of the next item), *pinned section* (what holds it still), *carousel* (moved by swipes and arrows)
+V: [[Z:tide-collection|Saltlight]] (a long hall), [[Z:streetwear-drop-landing|Kerbside]] (a runway lineup)
+<style>.pair-panel{background:#1c1410!important}.rw{position:absolute;left:0;top:0;display:flex;height:270px}.c0{position:relative;flex:none;overflow:hidden;height:100%}.c0 img{width:100%;height:100%}.c0 b{position:absolute;left:18px;bottom:14px;font:400 40px/40px var(--ins);color:#fff;text-shadow:0 2px 14px #000a}.bad .c0{width:476px}.good .rw{gap:14px;padding:18px 20px 40px;height:270px}.good .c0{width:320px;border-radius:14px}.pb{position:absolute;left:20px;right:20px;bottom:18px;height:5px;border-radius:3px;background:#fff3}.pb i{display:block;height:5px;border-radius:3px;background:#ffb14a}.bad .pb{display:none}</style>
+<div class="rw"><div class="c0"><img src="photos/gallery.jpg"><b>Red hall</b></div><div class="c0"><img src="photos/temple.jpg"><b>Sun court</b></div><div class="c0"><img src="photos/goblet.jpg"><b>The gold</b></div><div class="c0"><img src="photos/vase.jpg"><b>White room</b></div></div><div class="pb"><i></i></div>
+<script>const u=PP(t,3600,.13);SB(u);T('.rw',`translateX(${-u*(G?892:1428)}px)`);$('.pb i').style.width=25+75*u+'%'</script>
+
+# Stacking cards | stacking-cards | 330 | 3600 15
+bad: New cards just cover the old ones
+good: Old cards shrink and dim into a stack
+scene: Three offers of a night train company
+L: the top edges. On the right you see the cards you've read, waiting behind the new one.
+I: Cards that stick to the top one after another, so each new card slides over the last and builds a pile.
+W: Use it for three to five offers, steps, or case studies that deserve a full screen each.
+S: sticky elements scroll along until they reach a set distance from the edge, and then hold ([[M:Web/CSS/Reference/Properties/position|position]]).
+R: each older card shrinks by 4 to 6%, sits 12 to 16 px higher, and gets 15 to 25% darker.
+P: Stack the three cards with position: sticky. As the next one arrives, scale the card below to 95%, move it up 14 px, and darken it by 20%.
+N: *sticky stack* (another name), *elevation* (who lies on top), *scale falloff* (smaller with each step back)
+V: [[Z:winter-squares|Winter Squares]] (pastel panels that stack), [[Z:growth-analytics|Planwise]]
+<style>.pair-panel{background:#101526!important}.k{position:absolute;left:36px;top:58px;width:400px;height:236px;border-radius:22px;padding:22px 24px;overflow:hidden;transform-origin:50% 0}.k h4{font:800 46px/46px var(--bri);letter-spacing:-.03em;margin:0 0 10px}.k p{font:500 18px/25px var(--dm);margin:0;width:200px}.k svg{position:absolute;right:0;bottom:0}.k u{position:absolute;inset:0;background:#060914}</style>
+<div class="k" style="background:#ffce45;color:#3b2500"><h4>Sleep</h4><p>A real bed, and a window that opens.</p><svg width="190" height="130"><circle cx="110" cy="80" r="56" fill="#fff4cf"/><circle cx="134" cy="66" r="52" fill="#ffce45"/></svg><u></u></div><div class="k" style="background:#ff7a59;color:#3d0d02"><h4>Supper</h4><p>Soup at nine, with the lights down low.</p><svg width="190" height="130"><path d="M30 60h130q-6 60-65 60t-65-60z" fill="#3d0d02"/><path d="M70 46q-12-14 0-26M100 46q-12-14 0-26" stroke="#3d0d02" stroke-width="7" fill="none" stroke-linecap="round"/></svg><u></u></div><div class="k" style="background:#b7e4ff;color:#08283d"><h4>Sunrise</h4><p>You wake up in another country.</p><svg width="190" height="130"><path d="M40 130a60 60 0 0 1 120 0z" fill="#ff8a3c"/><path d="M0 128h190" stroke="#08283d" stroke-width="6"/></svg><u></u></div>
+<script>const u=PP(t,3600,.08)*2;SB(u/2);$$('.k').forEach((e,i)=>{const y=clamp(i-u)*330,d=clamp(u-i,0,2);e.style.transform=`translateY(${y-(G?d*17:0)}px) scale(${G?1-d*.055:1})`;$('u')&&(e.querySelector('u').style.opacity=G?d*.24:0)})</script>
+
+# Scroll snapping | scroll-snapping | 320 | 3400 20
+bad: It stops anywhere, cut between two screens
+good: The last bit settles on a whole screen
+scene: Two full-screen lamps in a design shop
+L: where the page comes to rest. On the left you see half of each lamp.
+I: Letting the page settle on the nearest section when the visitor stops scrolling.
+W: Use it for full-screen scenes, galleries, and product stories. Don't use it on sections that are taller than the screen.
+S: CSS offers two strengths: proximity snaps only when you stop near a point, and mandatory always does ([[M:Web/CSS/Reference/Properties/scroll-snap-type|scroll-snap-type]]).
+R: prefer proximity. A scripted snap should start about 100 ms after the last movement and take 300 to 500 ms.
+P: Use scroll-snap-type: y proximity on the showroom so it settles on whole screens, but never fights a visitor who is still scrolling.
+N: *mandatory* (always snaps), *proximity* (snaps when close), *snap point* (the place it settles)
+V: [[Z:pendant-lamp|Pendant Lamp]] (one scroll for one section), [[Z:dimel-table-lamps|Dimel]] (scroll to change the lamp)
+<style>.r{position:absolute;left:0;top:0;width:476px}.r section{height:320px;position:relative;overflow:hidden}.r h4{position:absolute;left:28px;bottom:22px;margin:0;font:800 62px/56px var(--bri);letter-spacing:-.04em}.r svg{position:absolute;right:36px;top:0}</style>
+<div class="r"><section style="background:#e9552b;color:#ffe9d6"><svg width="200" height="320"><path d="M100 0v92" stroke="#4a1204" stroke-width="5"/><path d="M28 196a72 92 0 0 1 144 0z" fill="#4a1204"/><circle cx="100" cy="200" r="28" fill="#fff3c2"/><path d="M34 206l-60 120h252l-60-120z" fill="#fff3c2" opacity=".28"/></svg><h4>Bell<br>lamp</h4></section><section style="background:#173b39;color:#e5f3c8"><svg width="200" height="320"><path d="M100 0v110" stroke="#e5f3c8" stroke-width="5"/><circle cx="100" cy="176" r="70" fill="#f7ffd9"/><circle cx="100" cy="176" r="96" fill="#f7ffd9" opacity=".16"/></svg><h4>Moon<br>lamp</h4></section></div>
+<script>const a=E.sine(clamp((t-300)/700))*190,b=E.sine(clamp((t-2450)/700));let y=a;if(G)y+=E.io(clamp((t-1100)/450))*130;y*=1-b;T('.r',`translateY(${-y}px)`);SB(y/320,.4)</script>
+
+# Scroll cue | scroll-cue | 310 | 2600 20
+bad: A closed picture: is this the whole page?
+good: A moving line and a peek say "there's more"
+scene: The first screen of a mountain hotel
+L: the bottom edge. Only the right side shows that the page goes on.
+I: A small sign on the first screen that tells people to scroll.
+W: Use it when the first screen is filled by one picture or film, since nothing else shows that more follows.
+S: movement that starts by itself and runs longer than five seconds next to other content needs a way to pause it ([[W:pause-stop-hide|Pause, Stop, Hide]]). Let the cue rest after a few loops.
+R: let 5 to 8% of the next section show. Keep the cue small, loop it every 1.5 to 2 seconds, and fade it out after the first 50 px of scrolling.
+P: Let the next section peek 24 px into the first screen, and add a 44 px vertical line that draws itself downward every 2 s. Hide it as soon as the visitor scrolls.
+N: *peek* (the strongest cue), *false bottom* (a layout that looks finished), *above the fold* (what you see first)
+V: [[Z:cabin-tour|Deepfrost]], [[Z:alpine-home|Ibex]]
+<style>.bgg{position:absolute;inset:0}.bgg img{width:476px;height:310px}.bgg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a1a2a66,#0a1a2a00 50%,#0a1a2a88)}.h{position:absolute;left:0;right:0;top:66px;text-align:center;font:400 74px/66px var(--ins);color:#fff}.q{position:absolute;left:50%;top:216px;width:3px;height:46px;background:#fff5;overflow:hidden}.q i{position:absolute;left:0;top:0;width:3px;height:46px;background:#fff}.nx{position:absolute;left:0;right:0;bottom:-10px;height:36px;border-radius:22px 22px 0 0;background:#f4efe4}.bad .q,.bad .nx{display:none}</style>
+<div class="bgg"><img src="photos/lake.jpg"></div><div class="h">Above<br>everything</div><div class="q"><i></i></div><div class="nx"></div>
+<script>const u=(t%1300)/1300;const a=E.io(clamp(u/.5)),b=E.io(clamp((u-.45)/.5));$('.q i').style.transform=`translateY(${-46+a*46+b*46}px)`;T('.nx',`translateY(${G?-4*Math.sin(u*Math.PI):0}px)`)</script>
+
+# Chapter rail | chapter-rail | 310 | 3600 15
+bad: Long story, no map: how much is left?
+good: The rail shows the chapter and what comes next
+scene: A long read about the life of a glacier
+L: the left edge on the right side. The dot moves, and the chapter name changes.
+I: A small fixed list of chapters that marks where the visitor is and lets them jump.
+W: Use it for scroll stories with four or more chapters, above all when sections are pinned.
+R: 4 to 7 marks. Show only the current name, and give each mark a click area of at least 24 px.
+P: Add a fixed chapter rail on the left: five short lines, the current one longer and with its name. Clicking a line jumps to that chapter.
+N: *scroll spy* (marking the current section), *progress bar* (length without names), *anchor link* (a link into the page)
+V: [[Z:diamond-journey|Halvane]], [[Z:bird-migration|Flyway]]
+<style>.bg{position:absolute;inset:0}.bg i{position:absolute;inset:0}.big{position:absolute;right:26px;top:0;font:800 200px/300px var(--bri);letter-spacing:-.06em;color:#fff;opacity:.95}.tx{position:absolute;left:150px;right:30px;bottom:24px;text-align:right;font:500 20px/27px var(--dm);color:#fff}.rl{position:absolute;left:22px;top:66px}.rl div{height:38px;display:flex;align-items:center;gap:10px;font:700 21px var(--dm);color:#fff}.rl i{display:block;height:3px;border-radius:2px;background:#fff}.bad .rl{display:none}</style>
+<div class="bg"><i style="background:linear-gradient(#3f86ad,#8fc4dc)"></i><i style="background:linear-gradient(#1f6c9f,#5aa9cb)"></i><i style="background:linear-gradient(#0f4a80,#2f8db8)"></i><i style="background:linear-gradient(#0d2f5c,#c2703d)"></i></div><div class="big">1</div><div class="tx"></div><div class="rl"><div><i></i><span>Snow</span></div><div><i></i><span>Ice</span></div><div><i></i><span>River</span></div><div><i></i><span>Sea</span></div></div>
+<script>const u=PP(t,3600,.1)*3,c=Math.round(u),f=u-c;SB(u/3);$$('.bg i').forEach((e,i)=>e.style.opacity=i==0?1:clamp(u-i+1));$('.big').textContent=c+1;$('.big').style.transform=`translateY(${-f*300}px)`;$('.big').style.opacity=clamp(1.3-Math.abs(f)*2.4);$('.tx').textContent=['It falls for a hundred winters.','Its own weight turns it blue.','It moves a meter every day.','Then it breaks, and it sings.'][c];$('.tx').style.opacity=clamp(1.2-Math.abs(f)*2.6);$$('.rl div').forEach((e,i)=>{const k=clamp(1-Math.abs(u-i)*1.6);e.firstChild.style.width=16+30*k+'px';e.firstChild.style.opacity=.45+.55*k;e.lastChild.style.opacity=k})</script>
+
+# Scroll-lit text | scroll-lit-text | 300 | 3800 15
+bad: The whole block is there: eyes skip it
+good: Words light up at your reading speed
+scene: A watchmaker's promise
+L: the words. On the right your eye follows the edge between dark and bright.
+I: A paragraph whose words change from dim to bright one after another as you scroll.
+W: Use it for one short statement that everyone should read, such as a promise or an intro. Never use it for long text.
+S: splitting text into words can add an aria-label with the whole sentence, so screen readers still read it in one piece ([[J:SplitText|SplitText]]).
+R: 15 to 35 words, over 100 to 150vh. Dim words keep 20 to 30% opacity, so the length is visible from the start.
+P: Set the promise in 40 px type. Light the words from 22% to 100% opacity with the scroll, two or three words at a time, finished before the block leaves the center.
+N: *word-by-word reveal* (the plain name), *karaoke highlight* (tied to sound), *split text* (cutting text into words)
+V: [[Z:ring-journey|Sapheira]], [[Z:crt-dive|Phosphor]] (a line typed by scrolling)
+<style>.pair-panel{background:#0e0d0b!important}.x{position:absolute;left:30px;right:36px;top:34px;font:400 38px/46px var(--ins);color:#f5e6c8}</style>
+<div class="x"></div>
+<script>const u=PP(t,3800,.1),W='We make four watches a year. Each one takes a winter, two hands, and a very quiet room.'.split(' ');SB(u);$('.x').innerHTML=W.map((w,i)=>`<span style="opacity:${G?(.2+.8*clamp(u*(W.length+3)-i-.5,0,2.5)/2.5).toFixed(2):.72}">${w}</span>`).join(' ');if(!G)T('.x',`translateY(${(0.5-u)*90}px)`)</script>
+
+# Trigger line | trigger-line | 320 | 3400 20
+bad: Starts at the bottom edge: over before you look
+good: Starts at 70% height: it grows in front of you
+scene: The harvest chart of an orange farm
+L: the bars when they reach the middle of the screen. The dashed line marks the start.
+I: The height on the screen where an element has to arrive before its animation begins.
+W: Set it for every animation that plays when something scrolls into view.
+S: in an Intersection Observer, rootMargin moves that line, and threshold says how much of the element must be visible ([[M:Web/API/Intersection_Observer_API|Intersection Observer]]).
+R: start when the top of the element is at 70 to 80% of the screen height. Play it once, and don't repeat it on the way back.
+P: Start the bar chart when its top edge reaches 70% of the screen height. Grow the bars in 700 ms, 80 ms apart, and play it only once.
+N: *in-view animation* (plays when seen), *threshold* (how much must be visible), *entry range* (the scroll stretch where it comes in)
+V: [[Z:vineyard-ops|Vineyard Ops]], [[Z:growth-analytics|Planwise]]
+<style>.pair-panel{background:#fff6e5!important}.pgx{position:absolute;left:0;top:0;width:476px}.hd{position:absolute;left:34px;top:30px;font:800 54px/52px var(--bri);letter-spacing:-.03em;color:#8a3200}.ch{position:absolute;left:34px;top:330px;width:400px;height:200px;border-bottom:4px solid #8a3200}.ch i{position:absolute;bottom:0;width:60px;border-radius:10px 10px 0 0;background:#ff8a1f}.ln{position:absolute;left:0;right:0;border-top:3px dashed #2b6f3a;z-index:3}.cap{position:absolute;left:34px;top:288px;font:650 19px var(--dm);color:#8a3200}</style>
+<div class="pgx"><div class="hd">A very<br>orange year</div><div class="cap">Tons picked per month</div><div class="ch"><i style="left:0"></i><i style="left:84px"></i><i style="left:168px"></i><i style="left:252px"></i><i style="left:336px"></i></div></div><div class="ln"></div>
+<script>const back=E.sine(clamp((t-2850)/450)),y=(E.sine(clamp(t/2000))*290)*(1-back);SB(y/290,.5);T('.pgx',`translateY(${-y}px)`);const L=G?.7:1;$('.ln').style.top=Math.min(317,320*L)+'px';let s=0;for(let x=0;x<2000;x+=10)if(330-E.sine(x/2000)*290<=320*L-(G?0:-12)){s=x;break}const H=[70,118,188,150,96];$$('.ch i').forEach((e,i)=>e.style.height=H[i]*E.soft(clamp((t-s-i*80)/700))*(1-back)+'px')</script>
+
+# Scroll velocity skew | scroll-velocity-skew | 320 | 3000 20
+bad: Tiles move like a stiff board
+good: Tiles lean with the speed, then straighten up
+scene: A skate shop's wall of boards
+L: the tiles while the page moves fast. They lean, and they stand straight again as soon as it stops.
+I: Bending or leaning elements according to how fast the visitor scrolls.
+W: Use it on image walls and big type for brands with energy. Keep body text still.
+S: ScrollTrigger reports the scroll speed in pixels per second with getVelocity() ([[J:ScrollTrigger|ScrollTrigger]]).
+R: 4 to 8 degrees at most, limited so a fast flick doesn't break it. Return in 300 to 600 ms.
+P: Skew the board wall by the scroll velocity, limited to 8 degrees, and ease it back to 0 within 500 ms after scrolling stops.
+N: *velocity-driven motion* (the family), *squash and stretch* (the same idea in cartoons), *clamp* (a fixed upper limit)
+V: [[Z:streetwear-drop-landing|Kerbside]], [[Z:stridr|Stridr]]
+<style>.pair-panel{background:#e6ff3d!important}.w0{position:absolute;left:24px;right:28px;top:0}.b0{position:absolute;width:128px;height:190px;border-radius:64px;overflow:hidden;color:#fff;font:900 42px/190px var(--arc);font-stretch:125%;text-align:center}</style>
+<div class="w0"></div>
+<script>const pos=x=>760*(E.io(clamp((x-250)/900))-E.io(clamp((x-1650)/900))),y=pos(t);let v=0;for(let x=Math.max(0,t-500);x<=t;x+=20){const now=(pos(x)-pos(x-20))/20;v+=(now-v)*.22}const k=G?clamp(v*16,-11,11):0;const C=['#111','#ff3d6e','#2a46ff','#ff7a00','#0e8f5b','#7b2dff'],N=['OH','NO','GO','UP','HA','YO'];if(!$('.b0'))$('.w0').innerHTML=Array.from({length:18},(_,i)=>`<div class="b0" style="left:${i%3*146}px;top:${Math.floor(i/3)*208+20}px;background:${C[(i*5+Math.floor(i/3))%6]}">${N[(i*7)%6]}</div>`).join('');$$('.b0').forEach(e=>e.style.transform=`translateY(${-y}px) skewY(${k}deg) scaleY(${1+Math.abs(k)*.008})`);SB(y/760)</script>

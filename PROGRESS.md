@@ -69,6 +69,17 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Effects](motion-design/effects.md): 11 terms
 - [x] [Remotion terms](motion-design/remotion-terms.md): 7 terms
 
+## Motion websites (71 terms)
+
+- [x] [Scroll storytelling](motion-websites/scroll-storytelling.md): 14 terms
+- [x] [Scroll camera](motion-websites/scroll-camera.md): 9 terms
+- [x] [Product stage](motion-websites/product-stage.md): 8 terms
+- [x] [Cursor and touch](motion-websites/cursor-and-touch.md): 12 terms
+- [x] [Galleries and sliders](motion-websites/galleries-and-sliders.md): 12 terms
+- [x] [Heroes and type](motion-websites/heroes-and-type.md): 8 terms
+- [x] [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md): 8 terms
+- [ ] [Transitions and delivery](motion-websites/transitions-and-delivery.md): 0 terms
+
 ## Game dev (321 terms)
 
 - [x] [Lighting](game-dev/lighting.md): 29 terms

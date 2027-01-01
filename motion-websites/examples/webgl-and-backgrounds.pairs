@@ -1,0 +1,122 @@
+# Particle morph | particle-morph | 330 | 4200 15
+bad: One shape fades out, and the next fades in
+good: The same dots fly over and build the next shape
+scene: Sea creatures on the page of a breathing app
+L: single dots between two shapes. On the right they travel, and on the left they're replaced.
+I: A cloud of points that leaves one shape and gathers again as another.
+W: Use it to link three or four ideas in one scroll story, such as the chapters of a product.
+S: in three.js, a point cloud is a Points object whose positions you can change for each point ([[N:Points|Points]]).
+R: 15,000 to 60,000 points on computers, and about a third on phones. Travel for 1 to 1.5 seconds, with a little curve and different start times.
+P: Build the jellyfish from 30,000 points. On scroll, move every point to its place in the shell over 1.2 s, with curl noise on the way and random delays up to 300 ms.
+N: *point cloud* (a shape made of dots), *morph target* (the shape to become), *curl noise* (smooth swirls on the way)
+V: [[Z:breathwork-particle-landing|Ondel]] (jellyfish, shell, and coral made of particles), [[Z:abyssal-ink-reveal|Abyssal Ink Reveal]]
+<style>.pair-panel{background:radial-gradient(circle at 50% 42%,#2a3f9e,#080b2b 75%)!important}canvas{position:absolute;inset:0}</style>
+<canvas width="476" height="330"></canvas>
+<script>const c=$('canvas').getContext('2d'),N=3600;const SH=window._sh2||(window._sh2=[i=>{const a=R(i),b=R(i+.37);if(a<.55){const th=Math.acos(b),ph=R(i+.71)*6.283;return[238+Math.sin(th)*Math.cos(ph)*88,142-Math.cos(th)*82+Math.sin(th)*Math.sin(ph)*16]}const k=Math.floor(b*9),v=R(i+.13);return[238+(k-4)*18*(1-v*.3)+Math.sin(v*7+k)*9*v+(R(i+.9)-.5)*3,146+v*(k%2?150:110)]},i=>{const v=Math.pow(R(i),.62)*16.5,r=7*Math.exp(v*.168),w=(R(i+.5)-.5)*r*.62,rb=Math.sin(v*9)*2.2;return[228+Math.cos(v)*(r+w+rb)*1.1,172+Math.sin(v)*(r+w+rb)]},i=>{let x=238,y=306,a=-1.571,l=62;const d=Math.floor(R(i+.2)*7);for(let k=0;k<d;k++){x+=Math.cos(a)*l;y+=Math.sin(a)*l;a+=(R(i*3+k*.77)>.5?1:-1)*(.34+.1*k);l*=.8}const s=R(i+.6);return[x+Math.cos(a)*l*s+(R(i+.8)-.5)*(9-d),y+Math.sin(a)*l*s+(R(i+.9)-.5)*(9-d)]}].map(f=>Array.from({length:3600},(_,i)=>f(i))));const D=1400,n=Math.floor(t/D)%3,x=t%D,A1=SH[n],B1=SH[(n+1)%3];c.clearRect(0,0,476,330);c.fillStyle='#cfe0ff';for(let i=0;i<N;i++){const q=G?E.io(clamp((x-420-R(i+.33)*260)/700)):0,p0=A1[i],p1=B1[i],w=Math.sin(q*Math.PI),g=t/4200*6.283;if(G){const X=M(p0[0],p1[0],q)+w*(46*Math.sin(p0[1]/38+i%3)+(R(i)-.5)*60)+1.6*Math.sin(g*3+i),Y=M(p0[1],p1[1],q)+w*(40*Math.cos(p0[0]/42)+(R(i+.7)-.5)*50)+1.6*Math.cos(g*3+i);c.globalAlpha=.45+.5*R(i+.1);c.fillRect(X,Y,1.7,1.7)}else{const f=clamp((x-420)/900),Q=f<.5?p0:p1;c.globalAlpha=(.45+.5*R(i+.1))*Math.abs(1-2*f);c.fillRect(Q[0],Q[1],1.7,1.7)}}c.globalAlpha=1</script>
+
+# Particle repulsion | particle-repulsion | 310 | 3400 15
+bad: The dots stay where they are
+good: They flee from the pointer and swim back
+scene: The name of an aquarium, made of 3,000 dots
+L: the hole around the pointer, and how it closes behind it.
+I: Points that move away from the pointer and return to their place when it's gone.
+W: Use it on a logo or a word made of particles on a first screen.
+R: push within a radius of 70 to 110 px, strongest in the middle. Return with a soft spring in 600 to 900 ms, without overshooting much.
+P: Build the word from 3,000 points. Within 90 px of the pointer, push them outward by up to 50 px, and let each one spring back in about 800 ms.
+N: *force field* (the area that pushes), *attractor* (the opposite, it pulls), *spring* (the way home)
+V: [[Z:breathwork-particle-landing|Ondel]] (particles drift away from the cursor), [[Z:blood-lab|Blood Lab]] (red blood cells react to your mouse)
+<style>.pair-panel{background:#00303a!important}canvas{position:absolute;inset:0}</style>
+<canvas width="476" height="310"></canvas>
+<script>const c=$('canvas').getContext('2d');if(!p._pt){const o=document.createElement('canvas');o.width=476;o.height=310;const q=o.getContext('2d');q.font='900 200px "Archivo Variable"';q.textAlign='center';q.fillText('KOI',238,226);const d=q.getImageData(0,0,476,310).data,P_=[];for(let y=0;y<310;y+=5)for(let x=0;x<476;x+=5)if(d[(y*476+x)*4+3]>120)P_.push([x+(R(x+y*3)-.5)*3,y+(R(x*3+y)-.5)*3]);p._pt=P_}const at=x=>{const a=x/3400*6.283;return[238+180*Math.sin(a),155+66*Math.sin(2*a+.5)]},H=[];for(let k=0;k<12;k++)H.push([...at(t-k*55),Math.pow(1-k/12,1.3)]);c.clearRect(0,0,476,310);const C=['#ff6a3d','#ffd9a8','#ffffff','#ff9b54'];p._pt.forEach((z,i)=>{let ox=0,oy=0;if(G){let b=0;for(const h of H){const dx=z[0]-h[0],dy=z[1]-h[1],r=Math.hypot(dx,dy)||1,f=r<92?Math.pow(1-r/92,.8)*h[2]*58:0;if(f>b){b=f;ox=dx/r*f;oy=dy/r*f}}}c.fillStyle=C[i%4];c.beginPath();c.arc(z[0]+ox,z[1]+oy,1.9+R(i)*.9,0,7);c.fill()});const q=at(t);CU(q[0],q[1])</script>
+
+# Particle disintegration | particle-disintegration | 330 | 3600 14
+bad: The bottle fades: it's simply gone
+good: It blows away as dust, from one side to the other
+scene: The end of a perfume film
+L: the edge that moves through the bottle. Each grain keeps the color of its place.
+I: An object that breaks into colored grains, which the wind carries away.
+W: Use it for a strong goodbye or a change: the last scene, a deleted item, the next product.
+R: run the edge through the object in 0.8 to 1.2 seconds, and let each grain live for 0.8 to 1.5 seconds. Let all grains drift the same way, with some noise.
+P: Dissolve the bottle from the right to the left. Each pixel block becomes a grain with its own color, flies up and to the right with curl noise, and shrinks away within 1.2 s.
+N: *dissolve edge* (the line where it breaks), *emitter* (what creates the grains), *pixel sampling* (reading colors from the picture)
+V: [[Z:trail-shoe|Trail Shoe]] (a shoe breaks apart into dust), [[Z:glass-spiral-portfolio|Rimholt]] (pictures burst into thousands of grains)
+<style>.pair-panel{background:#efe2d3!important}canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}</style>
+<img src="photos/site-bottle.webp"><canvas width="476" height="330"></canvas>
+<script>const c=$('canvas').getContext('2d'),im=$('img');if(!p._px&&im.naturalWidth){const o=document.createElement('canvas');o.width=240;o.height=320;const q=o.getContext('2d');q.drawImage(im,240,0,240,320,0,0,240,320);const d=q.getImageData(0,0,240,320).data,P_=[];for(let y=0;y<320;y+=3)for(let x=0;x<240;x+=3){const j=(y*240+x)*4;if(d[j+3]>120)P_.push([x,y,`rgb(${d[j]},${d[j+1]},${d[j+2]})`])}p._px=P_;p._o=o}c.clearRect(0,0,476,330);if(p._px){const X0=66,re=clamp((t-3100)/400),e=clamp((t-600)/1300);if(!G){c.globalAlpha=Math.max(1-clamp((t-700)/1100),re);c.drawImage(p._o,X0,4);c.globalAlpha=1}else{for(const[x,y,k]of p._px){const th=(1-(x-60)/120)*.62+R(x*3+y*7)*.24+Math.sin(y/17)*.05,s=(t-600)/1300-th;if(s<=0||re>.999){c.fillStyle=k;c.fillRect(X0+x,4+y,3.2,3.2)}else{const a=s*1.15;if(a<1){const r=R(x+y*5),w=Math.sin(y/23+a*5+r*2);c.fillStyle=k;c.globalAlpha=1-a*a;const z=3.4*(1-a*.5);c.fillRect(X0+x+a*(120+r*170)+w*16*a,4+y-a*(30+R(y+x*2)*110)+w*12*a,z,z);c.globalAlpha=1}}}if(re){c.globalAlpha=re;c.drawImage(p._o,X0,4);c.globalAlpha=1}}}</script>
+
+# Mesh gradient | mesh-gradient | 310 | 4000 14
+bad: A rainbow slides past: loud and hard to read on
+good: Four related colors drift into each other
+scene: The first screen of a sleep music service
+L: how the colors meet. On the right they're relatives and melt together. The fine steps come from the GIF, which holds only 256 colors.
+I: A background of several soft color fields that flow into one another and move slowly.
+W: Use it behind calm products such as music, finance, and wellness, and where a photo would say too much.
+R: 3 to 5 colors, with at least two that are close neighbors. One cycle takes 12 to 30 seconds. Add 2 to 4% of grain against visible bands.
+P: Use a WebGL mesh gradient in four colors: deep plum, rose, apricot, and night blue. It drifts in a 20 s loop with 3% grain. Keep the area behind the headline dark and even.
+N: *color stops* (the points that hold a color), *banding* (visible steps in a gradient), *noise warp* (bending the fields with noise)
+V: [[Z:slate-hero|Slate]], [[Z:immersive-studio|Lumenvox]], [[Z:0|Heirloom]] (a glowing light curve)
+<style>.bg{position:absolute;inset:0;overflow:hidden}.bg i{position:absolute;border-radius:50%;filter:blur(46px)}.good .bg{background:#1a1040}.h{position:absolute;left:28px;bottom:24px;font:400 66px/60px var(--ins);color:#fff}</style>
+<div class="bg"></div><div class="h">Fall asleep<br>to rain</div>
+<script>const a=t/4000*6.283;if(!G)$('.bg').style.background=`linear-gradient(100deg,#f03,#f90,#fe0,#0c4,#09f,#90f,#f03,#f90,#fe0,#0c4,#09f,#90f,#f03) ${-t/4000*952}px 0/1904px 100%`.replace(/,#f03,#f90,#fe0,#0c4,#09f,#90f,#f03\)/,',#f03,#f90,#fe0,#0c4,#09f,#90f,#f03)');else{const B=[['#ff7a6b',330,40,300,1,0],['#ffb36b',430,110,210,1,2],['#a83279',190,60,300,1,4],['#3a2bb0',90,250,320,1,1],['#22104f',160,300,300,1,3]];if(!$('.bg i'))$('.bg').innerHTML=B.map(b=>`<i style="width:${b[3]}px;height:${b[3]}px;background:${b[0]}"></i>`).join('');$$('.bg i').forEach((e,i)=>{const b=B[i];T(e,`translate(${b[1]-b[3]/2+72*Math.sin(a+b[5])}px,${b[2]-b[3]/2+54*Math.cos(a+b[5]*1.7)}px) scale(${1+.16*Math.sin(a+b[5]*2)})`)})}</script>
+
+# Displacement transition | displacement-transition | 320 | 3600 12
+bad: A plain cross-fade: both are gray in the middle
+good: The pictures flow through each other like smoke
+scene: Day and night at a mountain lake
+L: the middle of the change. On the right every place shows one picture or the other, never a gray mix.
+I: A change between two pictures in which a noise pattern decides where and how the pixels move.
+W: Use it between large pictures: sliders, hover states, and chapters.
+S: SVG can do a simple form: feTurbulence makes the noise, and feDisplacementMap moves the pixels with it ([[M:Web/SVG/Reference/Element/feDisplacementMap|feDisplacementMap]]).
+R: 800 to 1200 ms with a strong ease-in-out. Push by 10 to 30% of the width, and keep the edge between the pictures soft over 5 to 10%.
+P: Change from day to night with a shader: a large, soft noise texture sets which pixels switch first, pushes them up to 20% of the width, and the change takes 1 s.
+N: *noise threshold* (the noise value where the picture flips), *cross-fade* (the plain way), *shader* (a program for each pixel)
+V: [[Z:renaissance-film|Renaissance Film]], [[Z:liquid-ripple-agency|Slhtte]], [[Z:sky-tear|Skytear]] (a torn edge between two skies)
+<style>canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.pair-panel{background:#123!important}</style>
+<img src="photos/lake.jpg"><img src="photos/lake-dusk.jpg"><canvas width="476" height="320"></canvas>
+<script>const W=476,H=320,c=$('canvas').getContext('2d',{willReadFrequently:true}),I=$$('img');const get=i=>{c.drawImage(I[i],0,30,714,480,0,0,W,H);return c.getImageData(0,0,W,H).data};if(I.every(i=>i.naturalWidth)){const a=get(0),b=get(1),d=c.createImageData(W,H),f=clamp((t-300)/1200),g=clamp((t-2100)/1200),back=t>1800,u=E.sine(back?g:f),A0=back?b:a,B0=back?a:b;const sm=x=>x*x*(3-2*x),h=(x,y)=>R(x*12.99+y*78.2),n=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),p=sm(x-i),q=sm(y-j);return M(M(h(i,j),h(i+1,j),p),M(h(i,j+1),h(i+1,j+1),p),q)};const nz=p._n||(p._n=Float32Array.from({length:W*H},(_,k)=>{const x=k%W,y=Math.floor(k/W),s=n(x/110,y/90);return n(x/95+s*2.2,y/80+s*1.6)*.6+n(x/38+5,y/34+s*2)*.28+n(x/14,y/14)*.12}));const at=(D,x,y,k)=>D[((clamp(Math.round(y),0,H-1)*W+clamp(Math.round(x),0,W-1))*4)+k];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,v=nz[i];if(!G){for(let k=0;k<3;k++)d.data[i*4+k]=M(A0[i*4+k],B0[i*4+k],u)}else{const e=clamp((u*1.3-.15-v)/.09+.5),s=(v-.5)*150,ua=u*s,ub=-(1-u)*s;for(let k=0;k<3;k++){const P0=e<1?at(A0,x+ua,y+ua*.5,k):0,P1=e>0?at(B0,x+ub,y+ub*.5,k):0;d.data[i*4+k]=P0*(1-e)+P1*e}}d.data[i*4+3]=255}c.putImageData(d,0,0)}</script>
+
+# ASCII rendering | ascii-rendering | 330 | 3600 12
+bad: Random characters: a gray noise
+good: Dense letters for dark, thin ones for light
+scene: A bottle on the page of a coding school
+L: the shape of the bottle. On the right the characters themselves draw its light and shadow.
+I: A moving picture drawn with text characters, chosen by how dark each spot is.
+W: Use it for developer tools, games, and technical brands.
+R: order 8 to 12 characters from light to dense, such as ". : - = + * # % @". Use cells about twice as high as wide, 8 to 12 px, in one or two colors.
+P: Render the 3D bottle as ASCII: 9 characters from "." to "@" chosen by brightness, a 7 by 12 px grid in a monospaced font, amber on black, at 24 frames per second.
+N: *character ramp* (the order from light to dense), *dithering* (the same idea with dots), *monospaced* (every letter has the same width)
+V: [[Z:crt-dive|Phosphor]] (an old glowing screen), [[Z:sentinel|Sentinel]] (pixel-style letters), [[Z:voxel-portfolio|Marran]]
+<style>.pair-panel{background:#0a0703!important}canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}</style>
+<img src="photos/site-bottle.webp"><canvas width="476" height="330"></canvas>
+<script>const c=$('canvas').getContext('2d'),im=$('img'),o=p._q||(p._q=Object.assign(document.createElement('canvas'),{width:68,height:30})),q=o.getContext('2d',{willReadFrequently:true});if(im.naturalWidth){q.clearRect(0,0,68,30);const f=Math.floor(t/3600*24)%24;q.drawImage(im,f*240+20,22,200,276,12,0,44,30);const d=q.getImageData(0,0,68,30).data,K=' .:-=+*#%@';c.clearRect(0,0,476,330);c.font='700 11.5px "JetBrains Mono Variable"';for(let y=0;y<30;y++)for(let x=0;x<68;x++){const j=(y*68+x)*4,a=d[j+3]/255,l=(d[j]*.5+d[j+1]*.35+d[j+2]*.15)/255;if(G){const v=a<.3?0:clamp(.18+l*1.5,.12,1);if(a<.3){if(R(x+y*70)>.94){c.fillStyle='#4a2f10';c.fillText('.',x*7,y*11+10)}continue}c.fillStyle=l>.55?'#fff0c8':l>.25?'#ffb52e':'#d9761a';c.fillText(K[Math.round(v*9)],x*7,y*11+10)}else{c.fillStyle=a>.3?'#d9923a':'#8a5a20';c.fillText(K[1+Math.floor(R(x*3+y*71+Math.floor(t/240)*13)*9)],x*7,y*11+10)}}}</script>
+
+# Dotted globe | dotted-globe | 330 | 4200 14
+bad: Every line and border: a school atlas
+good: Dots for land, and bright arcs for the routes
+scene: The network of a parcel company
+L: what you see first. On the right it's the routes, and the globe is only the stage.
+I: A turning globe whose land is drawn with small dots, often with glowing arcs between places.
+W: Use it for networks, shipping, payments, and live numbers from many countries.
+S: with InstancedMesh, three.js draws thousands of equal dots with very few draw calls ([[N:InstancedMesh|InstancedMesh]]).
+R: 10,000 to 20,000 dots, one turn in 40 to 90 seconds, and 5 to 9 arcs at a time. Each arc draws itself in 1 to 2 seconds.
+P: Draw the land as 12,000 dots on a dark globe that turns once in 60 s. Show 6 orange arcs between real delivery cities. Each one draws itself in 1.5 s and fades away.
+N: *great-circle arc* (the shortest way around a ball), *point sampling* (choosing where dots go), *fresnel glow* (a bright rim at the edge)
+V: [[Z:freight-globe|Kvline]] (a dotted globe with routes), [[Z:seaplane-cabin-flight|Reef Heron]] (routes on a dotted globe), [[Z:worldwide-hubs|Tricity]]
+<style>.pair-panel{background:#07142e!important}canvas{position:absolute;inset:0}</style>
+<canvas width="476" height="330"></canvas>
+<script>const c=$('canvas').getContext('2d'),RR=140,cx=238,cy=165,ro=t/4200*6.283;const L=[[[-165,65],[-130,70],[-95,72],[-65,60],[-55,50],[-75,38],[-82,26],[-97,24],[-85,10],[-105,20],[-118,32],[-125,45],[-150,58]],[[-80,8],[-60,8],[-36,-7],[-42,-24],[-58,-36],[-70,-53],[-73,-35],[-70,-18],[-80,-4]],[[-17,15],[-6,35],[10,37],[32,31],[43,12],[51,11],[40,-10],[35,-24],[20,-35],[12,-18],[9,4],[-8,5]],[[-9,38],[-4,48],[4,52],[10,58],[6,62],[24,71],[60,70],[100,77],[140,73],[178,67],[160,58],[140,52],[130,42],[120,36],[121,26],[108,18],[104,2],[98,14],[90,22],[80,8],[72,20],[58,25],[54,16],[44,13],[35,30],[36,37],[24,38],[14,40]],[[114,-22],[130,-12],[142,-11],[153,-27],[147,-38],[134,-33],[116,-34]],[[-52,60],[-22,70],[-25,82],[-60,82],[-55,70]]],inn=(x,y,q)=>{let r=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if(q[i][1]>y!=q[j][1]>y&&x<(q[j][0]-q[i][0])*(y-q[i][1])/(q[j][1]-q[i][1])+q[i][0])r=!r;return r};const v3=(lo,la)=>{const a=lo*Math.PI/180+ro-.4,b=la*Math.PI/180;return[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)]},pr=v=>{const y=v[1]*.94-v[2]*.34,z=v[2]*.94+v[1]*.34;return[cx+v[0]*RR,cy-y*RR,z]};c.clearRect(0,0,476,330);const g=c.createRadialGradient(cx-40,cy-50,10,cx,cy,RR);g.addColorStop(0,G?'#1d3f86':'#8fc7ea');g.addColorStop(1,G?'#0b1f4b':'#4d8fc0');c.fillStyle=g;c.beginPath();c.arc(cx,cy,RR,0,7);c.fill();if(G){c.strokeStyle='#5fa0ff';c.lineWidth=2;c.globalAlpha=.6;c.stroke();c.globalAlpha=1;const D_=window._gd||(window._gd=(()=>{const o=[];for(let i=0;i<5200;i++){const y=1-2*(i+.5)/5200,la=Math.asin(y)*57.3,lo=((i*137.508)%360)-180;if(L.some(q=>inn(lo,la,q)))o.push([lo,la])}return o})());for(const[lo,la]of D_){const q=pr(v3(lo,la));if(q[2]>0){c.globalAlpha=.25+.75*q[2];c.fillStyle='#a9ccff';c.beginPath();c.arc(q[0],q[1],1.7,0,7);c.fill()}}c.globalAlpha=1}else{const line=(f,n)=>{let on=false;c.beginPath();for(let i=0;i<=n;i++){const q=pr(f(i/n));if(q[2]>0){on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=true}else on=false}c.stroke()};c.strokeStyle='#1d4a70';c.lineWidth=1;for(let i=-180;i<180;i+=15)line(u=>v3(i,-90+180*u),40);for(let i=-75;i<90;i+=15)line(u=>v3(-180+360*u,i),80);for(const q of L){c.strokeStyle='#4a2b00';c.fillStyle='#d9b35a';c.lineWidth=2;const P0=q.map(a=>pr(v3(...a)));if(P0.every(a=>a[2]>-.1)){c.beginPath();P0.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.closePath();c.fill();c.stroke()}else line(u=>{const k=u*q.length,i=Math.floor(k)%q.length,j=(i+1)%q.length,f=k%1;return v3(M(q[i][0],q[j][0],f),M(q[i][1],q[j][1],f))},120)}}const Ar=[[[-74,40],[2,48]],[[2,48],[37,-1]],[[37,-1],[72,19]],[[72,19],[139,35]],[[139,35],[151,-33]],[[-46,-23],[-17,14]],[[-118,34],[-74,40]],[[-74,40],[-46,-23]],[[139,35],[-118,34]]];Ar.forEach(([a,b],i)=>{const A3=v3(...a),B3=v3(...b),w=Math.acos(clamp(A3[0]*B3[0]+A3[1]*B3[1]+A3[2]*B3[2],-1,1)),ph=((t/4200*2+i*.23)%1),h=G?E.sine(clamp(ph*2)):1,ta=G?E.sine(clamp(ph*2-1)):0;c.strokeStyle=G?'#ff9a3d':'#9b2c2c';c.lineWidth=G?3:1.5;let on=false;c.beginPath();for(let k=0;k<=40;k++){const u=M(ta,h,k/40),s=Math.sin(w),q0=Math.sin((1-u)*w)/s,q1=Math.sin(u*w)/s,l=1+(G?.32*Math.sin(u*Math.PI)*w/1.5:0),q=pr([0,1,2].map(j=>(A3[j]*q0+B3[j]*q1)*l));if(q[2]>-.05){on?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);on=true}else on=false}c.stroke();[a,b].forEach(m=>{const q=pr(v3(...m));if(q[2]>0){c.fillStyle=G?'#ffd9a8':'#9b2c2c';c.beginPath();c.arc(q[0],q[1],G?4:3,0,7);c.fill()}})})</script>
+
+# Flow field | flow-field | 300 | 3600 10
+bad: Every line goes its own way: scratches
+good: Neighbors follow the same stream: wind you can see
+scene: The background of a wind energy company
+L: lines that lie side by side. On the right they bend together.
+I: An invisible map of directions that thousands of small lines or points follow.
+W: Use it for wind, water, data, hair, and energy, when a moving background should mean something.
+R: a large, soft noise pattern, with one swirl for every 200 to 400 px. 800 to 3,000 lines of 30 to 80 px, faint, in two or three colors.
+P: Let 2,000 thin lines follow a slow noise field with large swirls. They're mint and white at 30% opacity, 60 px long, and the field itself changes over 15 s.
+N: *vector field* (a direction at every point), *Perlin noise* (the soft random pattern), *curl noise* (noise that swirls without gathering)
+V: [[Z:energy-fibres|Ambrel]] (streams of golden light), [[Z:bird-migration|Flyway]] (thousands of birds swirl through clouds)
+<style>.pair-panel{background:#06251f!important}canvas{position:absolute;inset:0}.h{position:absolute;left:26px;bottom:20px;font:800 54px/50px var(--bri);letter-spacing:-.04em;color:#fff}</style>
+<canvas width="476" height="310"></canvas><div class="h">Made of<br>weather</div>
+<script>const c=$('canvas').getContext('2d'),a=t/3600*6.283,an=(x,y)=>1.25*Math.sin(x/88+.5*Math.sin(a))+1.15*Math.cos(y/62+x/190+.5*Math.cos(a))-.15;c.clearRect(0,0,476,310);c.lineCap='round';for(let i=0;i<380;i++){let x=R(i)*520-22,y=R(i+.5)*350-20;const ph=(t/3600*2+R(i+.2))%1,f=Math.sin(ph*Math.PI);c.strokeStyle=['#7df0c8','#ffffff','#2fa88a','#ffe38a'][i%4===3&&i%8!==3?2:i%4];c.globalAlpha=f*.8;c.lineWidth=2;c.beginPath();const own=R(i+.9)*6.283;const adv=Math.floor(ph*34);if(G)for(let k=0;k<adv;k++){const q=an(x,y);x+=Math.cos(q)*2.6;y+=Math.sin(q)*2.6}else{x+=Math.cos(own)*adv*2.6;y+=Math.sin(own)*adv*2.6}c.moveTo(x,y);for(let k=0;k<16;k++){const q=G?an(x,y):own;x+=Math.cos(q)*2.8;y+=Math.sin(q)*2.8;c.lineTo(x,y)}c.stroke()}c.globalAlpha=1</script>

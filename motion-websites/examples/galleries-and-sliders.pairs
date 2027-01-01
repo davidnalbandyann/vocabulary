@@ -1,0 +1,185 @@
+# Coverflow | coverflow | 310 | 3600 14
+bad: A flat row: all equal, and the sides get cut
+good: The middle faces you, and the sides turn away
+scene: Posters in an art print shop
+L: the poster in the center. On the right it's clearly the chosen one.
+I: A row of pictures where the middle one faces you and its neighbors turn away to both sides.
+W: Use it for covers, posters, and bottles, when one item at a time should be the star.
+S: the turn needs the CSS perspective property, which sets the distance to the flat plane ([[M:Web/CSS/Reference/Properties/perspective|perspective]]).
+R: turn the sides by 45 to 60 degrees, scale them to 75 to 85%, and let them overlap by about half. Move in 400 to 600 ms.
+P: Show the posters as a coverflow: the center at full size and facing front, neighbors turned 50 degrees and scaled to 80%, overlapping by half, perspective 900 px.
+N: *carousel* (the general word), *ring carousel* (items on a closed circle), *focus state* (the chosen item)
+V: [[Z:bag-carousel|Petale]], [[Z:vinyl-toy-slider|Mochi]] (one toy in front, friends at the sides)
+<style>.pair-panel{background:#efe9dc!important}.s{position:absolute;inset:0;perspective:900px}.s svg{position:absolute;left:158px;top:40px;box-shadow:0 14px 26px #0004}</style>
+<div class="s"></div>
+<script>if(!$('.s svg')){const C=[['#e4572e','#f3d9b1'],['#17255a','#f5e663'],['#2e933c','#fdf0d5'],['#f2a541','#3b0d11'],['#8f2d56','#ffcad4'],['#0b7a75','#f4d35e'],['#33272a','#ff8ba7']];$('.s').innerHTML=C.map((c,i)=>`<svg width="160" height="220" viewBox="0 0 160 220"><path fill="${c[0]}" d="M0 0h160v220H0z"/>${[`<circle cx="80" cy="92" r="52" fill="${c[1]}"/><path fill="${c[0]}" d="M80 40v104h-60V40z"/>`,`<path fill="${c[1]}" d="M20 150L80 30l60 120z"/><circle cx="80" cy="112" r="18" fill="${c[0]}"/>`,`<path fill="${c[1]}" d="M30 30h46v46H30zM84 84h46v46H84zM30 138h46v20H30z"/>`,`<path stroke="${c[1]}" stroke-width="14" fill="none" d="M10 60q35-44 70 0t70 0M10 100q35-44 70 0t70 0M10 140q35-44 70 0t70 0"/>`][i%4]}<path fill="${c[1]}" d="M20 184h${60+R(i)*50}v8H20zM20 198h${30+R(i+4)*40}v5H20z"/></svg>`).join('')}const n=Math.min(3,Math.floor(t/900)),u=1.5+(t<1800?n+E.io(clamp((t%900-250)/600)):(4-n)-E.io(clamp((t%900-250)/600)))*1+.5;$$('.s svg').forEach((e,i)=>{const d=i-u,a=Math.abs(d),s=Math.sign(d);if(G){const k=Math.min(1,a);e.style.transform=`translateX(${s*(k*118+Math.max(0,a-1)*58)}px) translateZ(${-k*130}px) rotateY(${-s*k*52}deg)`;e.style.zIndex=50-Math.round(a*5);e.style.filter=`brightness(${1-.22*k})`}else e.style.transform=`translateX(${d*178}px)`})</script>
+
+# Ring carousel | ring-carousel | 300 | 3600 14
+bad: The row runs out: a dead end on both sides
+good: A closed ring: it turns forever
+scene: Eight views on a travel site
+L: the back of the ring. Pictures disappear there and come back on the other side.
+I: Items placed around a circle in 3D, so the slider has no first and no last one.
+W: Use it for 6 to 12 items of equal value, such as looks, records, or places.
+R: the radius follows from the width: for 8 items of 150 px, about 190 px. Darken the back to 40 to 60%. One turn takes 20 to 40 seconds when nobody touches it.
+P: Place eight pictures on a 3D ring with a radius of 190 px. It turns slowly by itself, follows drags with damping, and darkens the items at the back to 45%.
+N: *cylinder gallery* (pictures bent around a tube), *infinite loop* (no end), *turntable* (one object that turns)
+V: [[Z:portfolio-reel-ring|Portfolio Reel Ring]], [[Z:unzip-lookbook|Varren Club]] (a turning ring of looks), [[Z:redline-panther-racer|Redline Panther]] (a ring of jackets)
+<style>.pair-panel{background:radial-gradient(circle at 50% 60%,#3c4b63,#10151f)!important}.s{position:absolute;inset:0;perspective:760px;perspective-origin:50% -6%}.s div{position:absolute;left:163px;top:84px;width:150px;height:150px;transform-style:preserve-3d}.s img{position:absolute;width:150px;height:150px;border-radius:8px}</style>
+<div class="s"><div><img src="photos/lake.jpg"><img src="photos/gallery.jpg"><img src="photos/castle.jpg"><img src="photos/village.jpg"><img src="photos/temple.jpg"><img src="photos/rock.jpg"><img src="photos/tavern.jpg"><img src="photos/rover.jpg"></div></div>
+<script>$$('.s img').forEach((e,i)=>{if(G){const a=(i/8+t/3600*.25*2)*360,r=a*Math.PI/180;e.style.transform=`translateX(${Math.sin(r)*215}px) translateZ(${Math.cos(r)*215-90}px) rotateY(${a}deg)`;e.style.filter=`brightness(${M(.38,1,(Math.cos(r)+1)/2)})`}else{const u=PP(t,3600,.16);e.style.transform=`translateX(${(i-7*u)*162}px)`}})</script>
+
+# Lens edge | lens-edge | 300 | 3400 12
+bad: Cards slide past, flat and plain
+good: They bend like glass as they near the edge
+scene: A perfume house with cards that glide by themselves
+L: the left and right edges. The cards swell there, while the middle stays straight.
+I: Bending a moving row near the edges of the screen, as if you looked through thick curved glass.
+W: Use it on one wide gallery of a beauty, fashion, or film brand.
+R: keep the middle 50 to 60% straight. At the edges, stretch up to 130 to 150%. Keep text out of the bent zone.
+P: Let the cards glide at 40 px per second. In the outer 22% of the screen, stretch them vertically up to 145% and a little sideways, as if seen through a glass rim. Keep the headline flat.
+N: *barrel distortion* (the lens error that bulges), *displacement* (moving pixels by a map), *curved slider* (the whole row on a curve)
+V: [[Z:lens-card-slider|Velune]] (cards bend like glass at the edges), [[Z:vante-ribbon-hero|Vante]] (a curved ribbon of videos)
+<style>.pair-panel{background:#f6efe9!important}canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.h{position:absolute;left:0;right:0;top:112px;text-align:center;font:400 76px/76px var(--ins);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 20px #0006}</style>
+<img src="photos/glass.jpg"><img src="photos/pearl.jpg"><img src="photos/lake-dusk.jpg"><img src="photos/bottle.jpg"><img src="photos/vase.jpg"><canvas width="476" height="300"></canvas><div class="h">Afterglow</div>
+<script>const c=$('canvas').getContext('2d'),I=$$('img'),o=p._o||(p._o=Object.assign(document.createElement('canvas'),{width:780,height:190})),q=o.getContext('2d');if(!p._d){I.forEach((im,i)=>{for(let k=0;k<2;k++){q.save();q.beginPath();q.roundRect(i*156+6,0,144,190,16);q.clip();q.drawImage(im,160,0,410,540,i*156+6,0,144,190);q.restore()}});if(I.every(i=>i.naturalWidth))p._d=1}c.clearRect(0,0,476,300);const off=t/3400*156;for(let x=0;x<476;x++){const e=(x-238)/238,a=Math.max(0,Math.abs(e)-.45)/.55,k=G?a*a:0,sx=((off+x-Math.sign(e)*k*44)%780+780)%780,h=190*(1+k*.55);c.drawImage(o,sx,0,1,190,x,150-h/2,1.4,h)}</script>
+
+# Infinite canvas | infinite-canvas | 320 | 3400 14
+bad: Pages of thumbnails: 1, 2, 3, next
+good: One endless wall that you drag in any direction
+scene: The archive of a photographer
+L: the edges. On the right there's always a next picture, in every direction.
+I: A wall of pictures without an end that you can drag in all directions.
+W: Use it for archives and portfolios that invite wandering. Add a list or a search for people who look for one thing.
+S: dragging needs a single-click alternative ([[W:dragging-movements|Dragging Movements]]).
+R: repeat a block of 20 to 40 pictures. Shift each column by half a picture, and give the throw 0.6 to 1 second to run out.
+P: Put 24 pictures on a wall that repeats in all directions. Visitors drag it, it glides on after the throw, and arrow keys move it by one picture. Add a "List" button.
+N: *tiling* (repeating a block), *panning* (moving the view), *momentum* (the glide after a throw)
+V: [[Z:fashion-tunnel-grid|Miro-Vel]], [[Z:book-library|Folio]] (covers scattered around the title)
+<style>.pair-panel{background:#101010!important}.w img{position:absolute;left:0;top:0;border-radius:6px}.g{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:600 19px var(--dm);color:#fff;display:flex;gap:10px;justify-content:center}.g b{width:36px;height:36px;border-radius:8px;background:#333;line-height:36px}.good .g{display:none}</style>
+<div class="w"><img src="photos/temple.jpg"><img src="photos/village.jpg"><img src="photos/lantern.jpg"><img src="photos/lake.jpg"><img src="photos/gallery.jpg"><img src="photos/rover.jpg"><img src="photos/goblet.jpg"><img src="photos/castle.jpg"><img src="photos/pearl.jpg"><img src="photos/door.jpg"><img src="photos/wheel.jpg"><img src="photos/rock.jpg"><img src="photos/bottle.jpg"><img src="photos/vase.jpg"><img src="photos/radio.jpg"><img src="photos/tavern.jpg"></div><div class="g"><b>1</b><b>2</b><b>3</b><b>›</b></div>
+<script>const a=t/3400*6.283,x=230*Math.sin(a),y=170*Math.sin(2*a),I=$$('.w img');if(G){I.forEach((e,i)=>{const cx=i%4,cy=Math.floor(i/4),W=4*166,H=4*136;let X=((cx*166+x)%W+W)%W-166,Y=((cy*136+(cx%2)*68+y)%H+H)%H-136;e.style.width='156px';e.style.height='126px';T(e,`translate(${X}px,${Y}px)`)});const v=Math.cos(a)>.2;CU(238+x*.35,160+y*.35,true)}else{const pg=Math.floor(t/850)%4%3,pr=[0,1,2,1][Math.floor(t/850)%4];I.forEach((e,i)=>{const k=i-pr*6;e.style.opacity=k>=0&&k<6||(pr==2&&i>=10)?1:0;const j=pr==2?i-10:k;e.style.width='136px';e.style.height='108px';T(e,`translate(${22+(j%3)*148}px,${22+Math.floor(j/3)*120}px)`);if(j<0||j>5)e.style.opacity=0});$$('.g b').forEach((e,i)=>e.style.background=i==pr?'#e8590c':'#333');CU(238+(pr-1.5)*46+10,284,t%850<120)}</script>
+
+# Bento morph | bento-morph | 320 | 3800 16
+bad: Layouts switch hard: everything jumps
+good: The same tiles grow, shrink, and trade places
+scene: The studio page of an instrument maker
+L: follow one tile. On the right you can, and on the left you lose it.
+I: A grid of tiles that moves from one layout to the next while every tile keeps its identity.
+W: Use it to show different sides of one studio or product in a single place, driven by scroll or time.
+S: GSAP's Flip plugin records the old and the new layout and animates between them ([[J:Flip|Flip]]).
+R: 4 to 7 tiles, and 3 to 6 layouts. Move for 600 to 800 ms, then rest for at least 1.5 seconds. Keep the gap the same throughout.
+P: Morph six tiles through four bento layouts as the visitor scrolls. Every tile keeps its content, the gap stays at 10 px, and each layout rests for half a screen.
+N: *bento grid* (tiles of mixed sizes), *layout animation* (moving between two layouts), *FLIP* (the technique behind it)
+V: [[Z:bento-morph-studio|Sonu Studio]] (photo tiles morph through ten bento layouts)
+<style>.pair-panel{background:#15120f!important}.b{position:absolute;border-radius:18px;overflow:hidden}.b img{position:absolute;inset:0;width:100%;height:100%}.b b{position:absolute;left:16px;top:12px;font:700 27px/30px var(--bri);letter-spacing:-.02em}</style>
+<div class="b"><img src="photos/radio.jpg"></div><div class="b" style="background:#ffc48a;color:#3b1a00"><b>We shape sound</b></div><div class="b"><img src="photos/wheel.jpg"></div><div class="b" style="background:#e6ff5c;color:#1f2a00"><b>+12k hours</b></div><div class="b"><img src="photos/gear.jpg"></div><div class="b" style="background:#6b4cff;color:#fff"><b>Hear it</b></div>
+<script>const L=[[[0,0,2,2],[2,0,2,1],[2,1,1,1],[3,1,1,1],[0,2,1,1],[1,2,3,1]],[[0,0,1,1],[1,0,1,2],[2,0,2,2],[0,1,1,2],[1,2,2,1],[3,2,1,1]],[[2,1,2,2],[0,0,2,1],[2,0,1,1],[3,0,1,1],[0,1,2,1],[0,2,2,1]]],D=3800/3,i=Math.floor(t/D)%3,f=G?E.io(clamp((t%D-450)/760)):(t%D>830?1:0),X=a=>10+a*115.5,Y=a=>12+a*100;$$('.b').forEach((e,k)=>{const a=L[i][k],b=L[(i+1)%3][k],q=G?E.io(clamp((t%D-380-k*35)/720)):f,s=e.style;s.left=M(X(a[0]),X(b[0]),q)+'px';s.top=M(Y(a[1]),Y(b[1]),q)+'px';s.width=M(a[2],b[2],q)*115.5-10+'px';s.height=M(a[3],b[3],q)*100-10+'px'})</script>
+
+# Focus lineup | focus-lineup | 330 | 3600 18
+bad: Five equal figures: who is this page about?
+good: The chosen one steps forward, others step back
+scene: Coats in an online lookbook
+L: the person in the middle. Size, color, and the name all move to the same one.
+I: A row of people or products where the chosen one grows and gets sharp, and the others get smaller and paler.
+W: Use it for outfits, team pages, and product families, where the whole group should stay visible.
+R: 100% for the chosen one, 75% for its neighbors, 60% for the next ones, and 50 to 70% less color. Switch in 450 to 650 ms.
+P: Show five models in a row. The chosen one stands at full size in the center with name and price, neighbors shrink to 75% and fade to 45%, and clicking a neighbor walks it to the center.
+N: *runway* (the fashion word), *scale falloff* (smaller with distance), *depth of field* (the same trick with blur)
+V: [[Z:streetwear-drop-landing|Kerbside]] (a runway lineup), [[Z:fashion-lineup|Vanto]], [[Z:workwear-store|Tarrow]]
+<style>.pair-panel{background:#e9e7e2!important}svg{position:absolute;inset:0}.n{position:absolute;left:20px;top:10px;font:800 34px/36px var(--bri);letter-spacing:-.03em;color:#1a1a1a}.pr{position:absolute;right:20px;top:12px;font:600 22px/30px var(--dm);color:#1a1a1a}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg><div class="n"></div><div class="pr"></div>
+<script>const C=[['#c8452d','#6b1d10','#8a5a3c','short'],['#2b4a8c','#12244d','#e3b48f','long'],['#d9a521','#6e4c00','#5b3a26','cap'],['#2f6e4f','#123524','#c98e66','bun'],['#6a4a8f','#2e1b47','#f0c6a4','long']],N=['Ember coat','Harbor coat','Mustard coat','Forest coat','Dusk coat'],D=1200,k=Math.floor(t/D),u=1+[0,1,2][k]+(k<2?E.io(clamp((t%D-550)/600)):-2*E.io(clamp((t%D-550)/640))),c=Math.round(u);const fig=(i)=>{const[a,b,s,h]=C[i];return`<path d="M-26 150l4 118h18l6-96 6 96h18l4-118z" fill="#23232a"/><path d="M-26 264h24v12h-30q0-10 6-12zM26 264H6v12h26q0-10-6-12z" fill="#111"/><path d="M-20 44Q-52 48-54 82L-60 168h16l8-60-6 112h84l-6-112 8 60h16L54 82Q52 48 20 44L0 60z" fill="${a}"/><path d="M0 60v160" stroke="${b}" stroke-width="3"/><path d="M-20 44L0 60 20 44l10 16-30 34-30-34z" fill="${b}"/>${[100,130,160].map(y=>`<circle cx="8" cy="${y}" r="3.500" fill="${b}"/>`).join('')}<path d="M-9 30h18v20L0 58l-9-8z" fill="${s}"/><ellipse cy="16" rx="18" ry="22" fill="${s}"/><path d="${{short:'M-19 14Q-22-12 0-12T19 14Q12-2-4-2T-19 14z',long:'M-20 48Q-28-14 0-14T20 48L14 44Q18 6 0 0-18 6-14 44z',cap:'M-20 8Q-20-14 0-14T20 8l14 2v5H-20z',bun:'M-19 14Q-22-8-5-10-10-26 2-26T10-9Q21-6 19 14 10-2-2-2T-19 14z'}[h]}" fill="#2a1a12"/>`};const o=[0,1,2,3,4].sort((a,b)=>Math.abs(b-u)-Math.abs(a-u));$('svg').innerHTML=o.map(i=>{const d=i-u,a=Math.abs(d),s=G?1.02-Math.min(a,2.4)*.25:.74,x=238+(G?Math.sign(d)*(Math.min(1,a)*112+Math.max(0,a-1)*78):(i-2)*94),f=G?clamp(1-a*.62,.28,1):1;return`<g transform="translate(${x} ${300-276*s}) scale(${s})" opacity="${f}">${fig(i)}</g>`}).join('');$('.n').textContent=G?N[c]:'Coats';$('.pr').textContent=G?'$'+[240,260,220,280,250][c]:'from $220'</script>
+
+# Hover accordion | hover-accordion | 320 | 3600 14
+bad: Five thin strips: no picture is readable
+good: One strip opens, and the others make room
+scene: The rooms of an old inn
+L: the strip under the pointer. It gets four times as wide, and the whole row keeps its width.
+I: A row of narrow pictures where the one you point at opens wide and squeezes the others.
+W: Use it for three to six categories, rooms, or services. On phones, stack them and open one by tapping.
+R: open to 4 to 6 times the width of a closed strip, in 450 to 600 ms. One strip is always open, so the row never looks empty.
+P: Show the five rooms as an accordion row: the open one takes 5 parts, closed ones 1 part. Change flex-grow over 500 ms, and fade the name in after the strip has opened.
+N: *flex-grow* (the CSS value that shares space), *accordion* (the same idea with text), *master-detail* (a list with one open item)
+V: [[Z:ceramics-shop|Kilnhouse]], [[Z:learnly|Learnly]] (tall photo cards)
+<style>.pair-panel{background:#f2e7d5!important}.b{position:absolute;top:16px;height:288px;border-radius:16px;overflow:hidden}.b img{position:absolute;left:50%;top:0;width:384px;height:288px;margin-left:-192px;max-width:none}.b b{position:absolute;left:16px;bottom:12px;font:400 40px/42px var(--ins);color:#fff;white-space:nowrap;text-shadow:0 2px 12px #000a}</style>
+<div class="b"><img src="photos/tavern.jpg"><b>Tap room</b></div><div class="b"><img src="photos/door.jpg"><b>Night door</b></div><div class="b"><img src="photos/goblet.jpg"><b>Garden table</b></div><div class="b"><img src="photos/gallery.jpg"><b>Long hall</b></div><div class="b"><img src="photos/lantern.jpg"><b>Cellar</b></div>
+<script>const Q=[0,2,4,2],D=900,at=x=>{x=(x+3600)%3600;const w=Array(5).fill(1),i=Math.floor(x/D),f=E.soft(clamp((x%D)/560));w[Q[(i+3)%4]]+=5*(1-f);w[Q[i]]+=5*f;return w},w=G?at(t):[1,1,1,1,1],S_=w.reduce((a,b)=>a+b),un=(444-4*8)/S_;let x=16;const mid=[];$$('.b').forEach((e,i)=>{const W=w[i]*un;e.style.left=x+'px';e.style.width=W+'px';mid.push(x+W/2);e.querySelector('b').style.opacity=G?clamp((w[i]-4)/2):0;x+=W+8});const i=Math.floor(t/D),f=E.io(clamp((t%D-560)/340)),P0=j=>Q[j%4]==0?90:Q[j%4]==4?400:245;CU(M(P0(i),P0(i+1),f),180)</script>
+
+# Swipe deck | swipe-deck | 320 | 3600 20
+bad: The next card appears out of nowhere
+good: The next cards wait underneath and move up
+scene: Choosing tonight's recipe on a phone
+L: the cards below the top one. They show how many are left, and they step up one place.
+I: A pile of cards that you swipe away one by one, with the next ones showing below.
+W: Use it for quick yes or no choices, onboarding, and short sets of quotes.
+S: everything that works by dragging also needs a way with single clicks, such as two buttons ([[W:dragging-movements|Dragging Movements]]).
+R: show 2 or 3 cards below, each 5% smaller and 12 px lower. Throw a card away after 30 to 40% of its width, or after a fast flick.
+P: Show the recipes as a deck with two cards peeking out below. A swipe past 35% of the width throws the card out with its own speed and a 14 degree turn, and the others step up in 250 ms.
+N: *fling* (a fast throw with the finger), *stacking cards* (a pile made by scrolling), *peek* (showing what comes next)
+V: [[Z:mushroom-species-slider|Mycelia]], [[Z:outfit-drop|Dropday]] (flip through a drop)
+<style>.pair-panel{background:#ffdf6b!important}.k{position:absolute;left:128px;top:28px;width:220px;height:244px;border-radius:24px;box-shadow:0 10px 24px #7a4a0033;text-align:center;font:800 30px/34px var(--bri);letter-spacing:-.02em}.k svg{display:block;margin:20px auto 8px}.fi{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border-radius:50%;background:#0003;border:3px solid #fff;z-index:60}</style>
+<div class="k"></div><div class="k"></div><div class="k"></div><div class="k"></div><div class="fi"></div>
+<script>const C=[['#ff6b4a','#fff','Tomato soup'],['#2f8f6b','#fff','Pea risotto'],['#fff6e0','#5a2b00','Fried eggs'],['#5b4bd6','#fff','Plum cake']],A_=['<path d="M20 60h120q-4 66-60 66T20 60z" fill="#fff"/><ellipse cx="80" cy="60" rx="60" ry="16" fill="#c4231a"/><path d="M62 58q18-12 34 2" stroke="#8fd16a" stroke-width="7" fill="none" stroke-linecap="round"/>','<ellipse cx="80" cy="84" rx="66" ry="40" fill="#fff"/><ellipse cx="80" cy="80" rx="48" ry="26" fill="#f3e3a8"/><g fill="#7ccf3d"><circle cx="60" cy="74" r="8"/><circle cx="84" cy="88" r="8"/><circle cx="102" cy="72" r="8"/><circle cx="80" cy="68" r="8"/></g>','<path d="M30 78q-8-46 36-44 20-24 48 0 34 6 24 42 2 42-42 38-62 12-66-36z" fill="#fff"/><circle cx="66" cy="74" r="18" fill="#ffb81f"/><circle cx="104" cy="76" r="18" fill="#ffb81f"/>','<path d="M22 66h116l-8 52H30z" fill="#f2c48b"/><path d="M18 66q62-36 124 0z" fill="#8c1f5c"/><circle cx="56" cy="54" r="9" fill="#5c0f3a"/><circle cx="92" cy="50" r="9" fill="#5c0f3a"/>'],D=1200,n=Math.floor(t/D),x=t%D,dr=E.sine(clamp((x-200)/330)),fl=E.out(clamp((x-530)/380)),X=dr*92+fl*340,up=G?E.soft(clamp((x-560)/380)):x>900?1:0;$$('.k').forEach((e,i)=>{const r=(i-n+4)%4,c=C[i];if(!e.firstChild){e.innerHTML=`<svg width="160" height="132" viewBox="0 0 160 132">${A_[i]}</svg>${c[2]}`;e.style.background=c[0];e.style.color=c[1]}if(r==0)e.style.cssText+=`;transform:translate(${X}px,${X*.06}px) rotate(${X/432*18}deg);z-index:50;opacity:1`;else{const d=r-up;e.style.cssText+=`;transform:translateY(${d*15}px) scale(${1-d*.06});z-index:${40-r};opacity:${G?(r==3?clamp(up*2-.0)*1:1):(d<=0?1:0)}`}});T('.fi',`translate(${250+dr*92+fl*60}px,200px)`,clamp((x-60)/120)*(1-fl*1.6))</script>
+
+# Progress segments | progress-segments | 300 | 4200 20
+bad: It changes without warning: you were reading
+good: The bar fills up: you know when it changes
+scene: News from a polar station
+L: the small lines at the top. On the right the current one fills before the slide changes.
+I: Small bars, one for each slide, where the current bar fills during the time that the slide stays.
+W: Use it on every slider that changes by itself, and on stories in an app.
+S: content that moves or changes by itself for more than five seconds needs a way to pause it ([[W:pause-stop-hide|Pause, Stop, Hide]]).
+R: 4 to 6 seconds for each slide, and longer with more text. Pause on hover, on focus, and while a finger is down.
+P: Above the slider, show one thin bar for each slide. The current bar fills in 5 s, clicks jump to a slide, and hovering or pressing pauses it. Add a real pause button.
+N: *autoplay* (changing by itself), *pagination dots* (position without time), *story format* (the phone version)
+V: [[Z:lens-card-slider|Velune]] (cards that glide by themselves), [[Z:bouquet-ribbon-slider|Loopwell]] (bouquets change by themselves)
+<style>.b{position:absolute;inset:0}.h{position:absolute;left:26px;right:40px;top:58px;font:400 54px/52px var(--ins);color:#fff}.g{position:absolute;left:26px;right:26px;top:24px;display:flex;gap:8px}.g i{flex:1;height:7px;border-radius:4px;background:#ffffff4d;overflow:hidden}.g i:after{content:"";display:block;height:7px;border-radius:4px;background:#fff;width:var(--w,0)}.bad .g{display:none}svg{position:absolute;left:0;bottom:0}</style>
+<div class="b"></div><svg width="476" height="120" viewBox="0 0 476 120"><path d="M0 120V76l70-34 62 30 80-52 74 46 66-28 124 50v32z" fill="#fff" opacity=".92"/><path d="M0 120V98q120-26 240 0t236 0v22z" fill="#d6ecf7"/></svg><div class="h"></div><div class="g"><i></i><i></i><i></i></div>
+<script>const D=1400,n=Math.floor(t/D)%3,x=(t%D)/D,B=['linear-gradient(#0a1c40,#2c6c9c)','linear-gradient(#33124f,#d1557a)','linear-gradient(#03332f,#3ec9a0)'],H=['The sun is back after 64 days','Everyone saw it from the roof','Then the sky turned green'];$('.b').style.background=B[n];$('.h').textContent=H[n];$('.h').style.opacity=G?clamp(x*9):1;$('.h').style.transform=G?`translateY(${14*(1-E.soft(clamp(x*6)))}px)`:'';$$('.g i').forEach((e,i)=>e.style.setProperty('--w',i<n?'100%':i==n?x*100+'%':'0%'))</script>
+
+# Scatter to grid | scatter-to-grid | 330 | 3600 15
+bad: The scattered pictures stay: nice, but useless
+good: The loose pile sorts itself into a clean grid
+scene: A box of old travel photos
+L: how each picture finds its place. Nothing disappears and nothing new appears.
+I: Loose, tilted pictures that fly into an ordered grid while you scroll.
+W: Use it to move from mood to function: first a feeling, then a gallery that can be used.
+R: tilt by up to 20 degrees at the start. Move for 700 to 1000 ms, start the pictures 30 to 50 ms apart, and let all of them land straight.
+P: Start with nine photos scattered and tilted by up to 20 degrees. Over 100vh of scrolling they fly into a 3 by 3 grid with 10 px gaps, one after another, and end exactly straight.
+N: *assemble* (parts that come together), *stagger* (starting one after another), *layout animation* (from one layout to another)
+V: [[Z:streetwear-drop-landing|Kerbside]], [[Z:book-archive|Book Archive]] (books line up on a shelf), [[Z:book-library|Folio]]
+<style>.pair-panel{background:#2c5f5a!important}.pair-panel img{position:absolute;left:0;top:0;width:138px;height:94px;border:5px solid #fff;box-shadow:0 8px 18px #0005;margin:-47px -69px}</style>
+<img src="photos/temple.jpg"><img src="photos/village.jpg"><img src="photos/lantern.jpg"><img src="photos/lake.jpg"><img src="photos/gallery.jpg"><img src="photos/rover.jpg"><img src="photos/rock.jpg"><img src="photos/castle.jpg"><img src="photos/wheel.jpg">
+<script>const u=PP(t,3600,.13);SB(u);$$('img').forEach((e,i)=>{const q=G?E.io(clamp(u*1.45-((i*4)%9)*.05)):0,x0=238+(R(i+3)-.5)*330,y0=165+(R(i+21)-.5)*190,a=(R(i+40)-.5)*50,x1=86+(i%3)*150,y1=60+Math.floor(i/3)*105;T(e,`translate(${M(x0,x1,q)}px,${M(y0,y1,q)-Math.sin(q*3.14)*16}px) rotate(${a*(1-q)+(G?0:3*Math.sin(t/3600*6.283+i))}deg)`);e.style.zIndex=i})</script>
+
+# Sphere gallery | sphere-gallery | 330 | 4000 14
+bad: 42 thumbnails in a list: gray noise
+good: 42 on a ball: a small world you can spin
+scene: The collection of a marble shop
+L: the edge of the ball. Items get smaller and darker as they turn away.
+I: Many small pictures placed evenly on an invisible ball that the visitor can spin.
+W: Use it to show that a collection is large. Add filters that move the matching items to the front.
+S: with InstancedMesh, three.js draws many copies of one shape with fewer draw calls ([[N:InstancedMesh|InstancedMesh]]).
+R: 30 to 150 items. Spread them along a golden angle spiral, so they have even distances. Darken the back to 25 to 40%.
+P: Spread 80 products evenly on a sphere with the golden angle. It turns once in 40 s, follows drags with damping, and the back fades to 30%. A filter moves matching items to the front.
+N: *Fibonacci sphere* (the even way to spread points), *billboard* (a picture that always faces you), *orbit controls* (drag to spin)
+V: [[Z:lens-grid|Shadeorb]] (sunglasses in a big spinning ball)
+<style>.pair-panel{background:radial-gradient(circle,#26335c,#080c1c)!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg>
+<script>const C=[['#ff6b4a','#ffd23f'],['#35c6a6','#0b4f6c'],['#7b5cff','#ffb3f0'],['#ffd23f','#d1345b'],['#4aa8ff','#f4f1de'],['#f25c9a','#3b0d4f']],id=G?'g':'b',mb=(x,y,r,i,d)=>{const c=C[i%6],a=i*47;return`<g transform="translate(${x} ${y}) scale(${r/20})"><circle r="20" fill="${c[0]}"/><path transform="rotate(${a})" d="M-19-6Q0-16 19-6 8 4 19 10 0 18-17 10-6 2-19-6z" fill="${c[1]}"/><circle r="20" fill="#04060f" opacity="${d}"/><ellipse cx="-7" cy="-9" rx="6" ry="4" fill="#fff" opacity="${.75*(1-d)}" transform="rotate(-30)"/></g>`};let o=[];if(G){const N=42;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996+t/4000*6.283/1,x=Math.cos(a)*r,z=Math.sin(a)*r,yy=y*.95-z*.25,zz=z*.95+y*.25,k=1/(1.9-zz*.75)*1.25;o.push([zz,238+x*142*k*1.85,165+yy*142*k*1.5,21*k*1.25,i,clamp((.55-zz)*.5,0,.72)])}o.sort((a,b)=>a[0]-b[0]);o=o.map(q=>mb(q[1],q[2],q[3],q[4],q[5]))}else for(let i=0;i<42;i++)o.push(mb(44+(i%7)*65,32+Math.floor(i/7)*54-((t/4000*54)%54)*0+6*Math.sin(t/4000*6.283),16,i,0));$('svg').innerHTML=o.join('')</script>
+
+# Helix gallery | helix-gallery | 340 | 3800 14
+bad: A long column: you see one project at a time
+good: A spiral: you see what was and what comes
+scene: The work of an animation studio
+L: the pictures above and below the front one. They curl away and still show where you are.
+I: Pictures placed along a spiral, like the steps of a winding staircase, that turns as you scroll.
+W: Use it for 8 to 30 projects with an order, such as a timeline or a portfolio.
+R: 6 to 9 pictures for one turn. Each step goes down by 25 to 35% of a picture's height. One picture passes the front every 40 to 60vh.
+P: Place the projects along a vertical spiral with 7 per turn. Scrolling turns and lifts the spiral together, so one project after another arrives at the front, straight and bright.
+N: *spiral staircase* (the picture to think of), *ring carousel* (flat, without height), *cylinder mapping* (placing things around a tube)
+V: [[Z:glass-spiral-portfolio|Glass Spiral Portfolio]], [[Z:coffee-spiral-scroll|Coffee Spiral]]
+<style>.pair-panel{background:linear-gradient(#f2c6ff,#9fb4ff)!important}.s{position:absolute;inset:0;perspective:900px}.s img{position:absolute;left:158px;top:115px;width:160px;height:110px;border-radius:10px}</style>
+<div class="s"><img src="photos/lake.jpg"><img src="photos/gallery.jpg"><img src="photos/castle.jpg"><img src="photos/village.jpg"><img src="photos/temple.jpg"><img src="photos/rock.jpg"><img src="photos/tavern.jpg"><img src="photos/rover.jpg"><img src="photos/pearl.jpg"><img src="photos/wheel.jpg"><img src="photos/bottle.jpg"><img src="photos/lake-dusk.jpg"><img src="photos/goblet.jpg"><img src="photos/radio.jpg"></div>
+<script>const u=3.5+PP(t,3800,.06)*6;SB((u-3.5)/6);$$('.s img').forEach((e,i)=>{const d=i-u;if(G){const a=d*51.4,r=a*Math.PI/180,z=Math.cos(r);e.style.transform=`translate3d(${Math.sin(r)*168}px,${d*46}px,${z*168-150}px) rotateY(${a}deg)`;e.style.filter=`brightness(${M(.5,1.02,(z+1)/2)})`}else e.style.transform=`translateY(${d*128}px) scale(1.06)`})</script>

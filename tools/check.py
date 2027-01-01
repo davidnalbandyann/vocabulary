@@ -1,6 +1,6 @@
 """Checks the whole vocabulary: counts, duplicates, broken links, missing or unused images, terms without a pair, GIF sizes."""
 import re, sys, pathlib, collections
-R = pathlib.Path(__file__).parent.parent; D = ['design', 'motion-design', 'game-dev', '3d', 'frontend', 'video-content', 'backend', 'product']; bad = []; seen = collections.defaultdict(list); used = set(); n = {}
+R = pathlib.Path(__file__).parent.parent; D = ['design', 'motion-design', 'motion-websites', 'game-dev', '3d', 'frontend', 'video-content', 'backend', 'product']; bad = []; seen = collections.defaultdict(list); used = set(); n = {}
 plain = lambda s: re.sub(r'^```.*?^```', '', s, flags=re.M | re.S)
 slug = lambda s: re.sub(r'\s', '-', re.sub(r'[^\w\s-]', '', s.lower()).strip())
 anchors = {f: {slug(re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', h)) for h in re.findall(r'^#+ (.+)$', plain(f.read_text()), re.M)} for f in R.rglob('*.md') if not {'node_modules', 'tools'} & set(f.relative_to(R).parts) and not any(p.startswith('.') for p in f.relative_to(R).parts)}
@@ -20,7 +20,7 @@ for d in D:
             t = b.split('\n')[0]; n[d] += 1; w = f'{d}/{f.name}: {t}'; seen[re.sub(r' \(.*\)', '', t.lower())].append(w)
             for need in ('**Look at:**', '**What it is:**', '**When to use it:**', '**Typical value:**', '**Prompt phrase:**'):
                 if need not in b and not (need == '**Look at:**' and d in ('backend', 'product', 'video-content')): bad.append(f'missing {need} in {w}')
-            if '](images/' not in b and (d in D[:4] or '✕ Bad' not in b or '✓ Good' not in b): bad.append(f'no bad and good pair in {w}')
+            if '](images/' not in b and (d in D[:5] or '✕ Bad' not in b or '✓ Good' not in b): bad.append(f'no bad and good pair in {w}')
     for i in (R/d/'images').rglob('*.*') if (R/d/'images').exists() else []:
         if i.suffix in ('.png', '.gif') and i.resolve() not in used: bad.append(f'unused image {i.relative_to(R)}')
         if i.suffix == '.gif' and i.stat().st_size > 2_000_000: bad.append(f'GIF over 2 MB: {i.relative_to(R)}')

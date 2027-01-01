@@ -1,0 +1,124 @@
+# Persistent product | persistent-product | 330 | 4000 15
+bad: A new picture of the can in each section
+good: One can travels down the whole page with you
+scene: A soda page with three sections
+L: the can. On the right it's always the same one, and it moves to the free side of each section.
+I: One product object that stays on screen and moves from section to section while the texts change around it.
+W: Use it on pages that sell one thing. With many products, a gallery works better.
+R: one move for each section, over 60 to 80vh. Move the can to the empty side before the new text arrives.
+P: Keep one can fixed on screen for the whole page. As each section enters, move the can to the side without text, tip it by 12 degrees, and let it rest there.
+N: *hero object* (the one thing that gets the stage), *pinned section* (holds a place still), *shared element* (one object in two views)
+V: [[Z:solen-desert-balm|Solen Desert Balm]] (one jar for the whole scroll), [[Z:iris-perfume-turn|Isolvie]], [[Z:coconut-water|Coconut Water]]
+<style>.r{position:absolute;left:0;top:0}.r section{width:476px;height:330px;position:relative}.r h4{position:absolute;top:74px;margin:0;font:800 52px/50px var(--bri);letter-spacing:-.04em;width:236px}.r p{position:absolute;top:196px;margin:0;font:500 18px/25px var(--dm);width:190px}.cn{position:absolute;width:200px;height:340px;background:url(photos/site-cans.webp) 0 0/800px 340px;left:0;top:0}</style>
+<div class="r"><section style="background:#ffd9a8;color:#7a2a00"><h4 style="left:28px">Sun in a can</h4><p style="left:28px">Pressed from 3 oranges.</p></section><section style="background:#ff9a3d;color:#5a1a00"><h4 style="left:224px">Very cold</h4><p style="left:224px">Best at 4 degrees, straight from the lake.</p></section><section style="background:#7a2a00;color:#ffd9a8"><h4 style="left:28px">Take six</h4><p style="left:28px">They won't last the weekend.</p></section></div><div class="cn"></div><div class="cn c2"></div><div class="cn c3"></div>
+<script>const u=PP(t,4000,.08)*2,y=u*330;SB(u/2);T('.r',`translateY(${-y}px)`);const X=[256,14,256],An=[8,-12,10];if(G){const i=Math.min(1,Math.floor(u)),f=E.io(clamp((u-i-.1)/.75));T('.cn',`translate(${M(X[i],X[i+1],f)}px,${-4+18*Math.sin(f*Math.PI)}px) rotate(${M(An[i],An[i+1],f)}deg)`);$('.c2').style.display=$('.c3').style.display='none'}else $$('.cn').forEach((e,i)=>T(e,`translate(${X[i]}px,${-4+i*330-y}px)`))</script>
+
+# Color world | color-world | 330 | 4200 15
+bad: Only the can changes in a gray shop
+good: The whole page takes on the new flavor
+scene: A soda shop where you switch between four flavors
+L: the background, the fruit, and the giant word when the can changes.
+I: Changing the background, type, and decorations together with the product, so each variant has its own world.
+W: Use it for flavors, colorways, and editions with strong colors of their own.
+S: normal text needs a contrast of at least 4.5 to 1, so check it again in every world ([[W:contrast-minimum|Contrast (Minimum)]]).
+R: change everything within 500 to 700 ms, with the background first. Each world needs 3 colors: background, big type, and accent.
+P: Give each flavor its own world. When the can changes, switch the background, the giant word, and the floating fruit with it, in 600 ms.
+N: *theming* (the system behind it), *colorway* (a set of colors for one product), *color flood* (the new color spreads over the screen)
+V: [[Z:mint-tin|Mint Tin]] (each flavor in its own color), [[Z:chameleon-tea-switcher|Basker Brews]], [[Z:soda-fridge|Fizzbo]], [[Z:fuzzhollow-studio|Fuzzhollow]]
+<style>.bg,.bg i{position:absolute;inset:0}.w{position:absolute;left:0;right:0;top:36px;text-align:center;font:900 190px/240px var(--osw);letter-spacing:-.03em;white-space:nowrap}.cn{position:absolute;left:138px;top:-2px;width:200px;height:340px;background:url(photos/site-cans.webp) 0 0/800px 340px}.fr{position:absolute;width:110px;height:110px;background:url(photos/site-fruit.webp) 0 0/440px 110px}.dt{position:absolute;right:20px;top:112px;display:grid;gap:12px}.dt i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px #fff}</style>
+<div class="bg"></div><div class="w"></div><div class="fr"></div><div class="fr"></div><div class="cn"></div><div class="cn"></div><div class="fr"></div><div class="dt"><i style="background:#ff7a1a"></i><i style="background:#a9c922"></i><i style="background:#ffd028"></i><i style="background:#c4123a"></i></div>
+<script>const s=Math.floor(t/1050)%4,n=(s+1)%4,x=t%1050,k=E.io(clamp((x-450)/600)),W=['SOL','LIMA','ZEST','KIRSCH'],B=['#ffb25e','#dff08a','#ffe37a','#f7a8b8'],F=['#d94a00','#3f6b12','#b86a00','#8c0c2c'];
+$('.bg').innerHTML=G?`<i style="background:${B[s]}"></i><i style="background:${B[n]};clip-path:circle(${k*330}px at 238px 190px)"></i>`:'<i style="background:#e6e7ea"></i>';const c=k<.5?s:n,a=1-Math.abs(1-2*k)**2;$('.w').textContent=G?W[c]:'SODA';$('.w').style.color=G?F[c]:'#c9ccd2';$('.w').style.transform=G?`scale(${1-.12*a})`:'';$('.w').style.fontSize=c==3&&G?'150px':'190px';const C=$$('.cn');[s,n].forEach((q,i)=>{C[i].style.backgroundPosition=-q*200+'px 0';T(C[i],G?(i?`translate(${(1-k)*330}px,${(1-k)*40}px) rotate(${(1-k)*26}deg)`:`translate(${-k*330}px,${k*40}px) rotate(${-k*26}deg)`):`translateX(${(i?1-k:-k)*330}px)`)});const Po=[[26,190,1.05,-14],[330,20,.72,30],[304,222,1.25,12]];$$('.fr').forEach((e,i)=>{e.style.backgroundPosition=-c*110+'px 0';const q=Po[i];e.style.left=q[0]+'px';e.style.top=q[1]+'px';T(e,`translateY(${6*Math.sin(t/4200*6.283*2+i*2)}px) scale(${q[2]*(1-a)}) rotate(${q[3]+k*40*(k<.5?1:-1)*a}deg)`,G?1:0)})</script>
+
+# Scroll explode | scroll-explode | 340 | 3800 15
+bad: Parts fly anywhere: what sits on what?
+good: Parts lift along one line, each with its name
+scene: The anatomy of a burger
+L: the order of the layers. On the right you could rebuild the burger from the picture.
+I: Scrolling that pulls a product apart along one line, so its layers and their order become visible.
+W: Use it when the inside is the reason to buy: watches, shoes, headphones, mattresses, and food.
+R: one axis only. Leave gaps of 20 to 40% of a layer's height, hold the open state for about 30% of the scroll, and close it again.
+P: Over 250vh, lift the six layers straight up until each gap is 30 px. Add one thin line and a two-word label for each layer, hold, and then close the burger again.
+N: *exploded view* (the still picture of it), *stack order* (what lies on what), *callout line* (the line to a label)
+V: [[Z:exploded-sneaker-slider|Exploded Sneaker Slider]], [[Z:glass-keyboard|Glass Keyboard]] (it comes apart as you scroll), [[Z:auvane-hearing-aids|Auvane]]
+<style>.pair-panel{background:radial-gradient(circle at 42% 50%,#2f5f4c,#12302a)!important}.l{position:absolute;left:34px;width:260px;height:137px;background:url(photos/site-burger.webp) 0 0/260px 817px}.lb{position:absolute;left:300px;font:600 19px/22px var(--dm);color:#ffeccb;white-space:nowrap}.lb:before{content:"";position:absolute;left:-46px;top:11px;width:38px;border-top:2px solid #ffb648}</style>
+<div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="lb">Toasted bun</div><div class="lb">Dry-aged beef</div><div class="lb">Aged cheddar</div><div class="lb">Ripe tomato</div><div class="lb">Crisp lettuce</div><div class="lb">Brioche top</div>
+<script>const u=PP(t,3800,.16),N=[5,4,3,2,1,0],Y=[166,150,137,124,106,80],O=[236,190,146,104,56,-16],BX=[-46,120,-10,170,10,90],BY=[226,196,100,110,30,-10],BR=[-22,30,-14,38,-30,18];SB(u);$$('.l').forEach((e,i)=>{e.style.backgroundPosition=`0 ${-N[i]*136.2}px`;const q=E.io(clamp(u*1.35-(G?i*.05:0)));T(e,G?`translateY(${M(Y[i],O[i],q)}px)`:`translate(${M(0,BX[i],q)}px,${M(Y[i],BY[i],q)}px) rotate(${BR[i]*q}deg)`);const b=$$('.lb')[i],o=G?clamp(u*4-3):0;b.style.opacity=o;b.style.top=O[i]+(i==5?64:58)+'px'})</script>
+
+# Ingredient orbit | ingredient-orbit | 330 | 3200 15
+bad: Same size, all in front: flat stickers
+good: Front slices big and soft, back ones small
+scene: Cherry soda surrounded by fruit
+L: the fruit passing in front of the can and behind it.
+I: Ingredients that circle around a product in real depth, in front of it and behind it.
+W: Use it for food, drinks, and cosmetics, where the ingredients explain the taste or the effect.
+R: 5 to 9 pieces. Front ones are 1.4 to 1.8 times as large and slightly blurred, and back ones are 0.5 times as large. One turn takes 12 to 20 seconds.
+P: Let seven pieces of fruit orbit the can on a tilted ring. Scale them from 0.5 behind to 1.7 in front, blur the nearest two by 4 px, and let the can hide the ones at the back.
+N: *depth sorting* (who covers whom), *foreground blur* (soft because it's close), *idle motion* (life while nothing happens)
+V: [[Z:cold-brew-can-slider|Brewnight]] (ice and beans around a can), [[Z:protein-shake|Protein Shake]], [[Z:ice-cream|Scoopa]]
+<style>.pair-panel{background:radial-gradient(circle at 50% 50%,#ff5f7e,#8f0a30)!important}.cn{position:absolute;left:138px;top:-2px;width:200px;height:340px;background:url(photos/site-cans.webp) -600px 0/800px 340px;z-index:50}.fr{position:absolute;left:178px;top:100px;width:120px;height:120px;background:url(photos/site-fruit.webp) 0 0/480px 120px}</style>
+<div class="cn"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div>
+<script>$$('.fr').forEach((e,i)=>{const a=(i+t/3200*2)/8*2*Math.PI,z=Math.sin(a),x=Math.cos(a),f=i%2?3:0;e.style.backgroundPosition=-f*120+'px 0';if(G){const s=M(.42,1.35,(z+1)/2);e.style.zIndex=z>0?60:10;e.style.filter=z>.65?`blur(${(z-.65)*12}px)`:`brightness(${M(.6,1,clamp(z+1))})`;T(e,`translate(${x*178}px,${z*62-x*44}px) scale(${s}) rotate(${i*50+t/3200*90*0}deg)`)}else{e.style.zIndex=60;T(e,`translate(${x*178}px,${z*100}px) scale(.72) rotate(${i*50}deg)`)}})</script>
+
+# Reactive shadow | reactive-shadow | 320 | 2600 20
+bad: The shadow never changes: a pasted picture
+good: Higher means wider, softer, and paler
+scene: A bottle that hovers over a pink shelf
+L: the shadow on the floor while the bottle rises and sinks.
+I: A shadow under a floating product that grows, softens, and fades as the product rises.
+W: Use it wherever a product jumps, floats, lands, or is picked up.
+R: at rest: dark, tight, and about as wide as the product. At the top: 1.3 times as wide, twice as blurry, and a third as dark.
+P: Float the bottle by 40 px. As it rises, widen the floor shadow to 130%, raise its blur from 6 to 20 px, and lower its opacity from 55 to 18%.
+N: *contact shadow* (the dark line where things touch), *elevation* (height shown by shadow), *grounding* (making things belong to a floor)
+V: [[Z:iris-perfume-turn|Isolvie]], [[Z:sneaker-colourway-selector|Kicklab]]
+<style>.pair-panel{background:linear-gradient(#ffc9b8 0 74%,#f2a28e 74%)!important}.bt{position:absolute;left:118px;top:0;width:240px;height:320px;background:url(photos/site-bottle.webp) -240px 0/5760px 320px}.sh{position:absolute;left:158px;top:256px;width:160px;height:24px;border-radius:50%;background:#6b1224}</style>
+<div class="sh"></div><div class="bt"></div>
+<script>const h=(1-Math.cos(t/2600*2*Math.PI))/2;T('.bt',`translateY(${-h*62+10}px) rotate(${h*3}deg)`);const s=$('.sh').style;s.filter=`blur(${G?5+h*12:7}px)`;s.opacity=G?.62-h*.42:.5;s.transform=`scale(${G?.9+h*.5:1},${G?1+h*.5:1})`</script>
+
+# Product hotspot | product-hotspot | 320 | 3400 20
+bad: Every fact at once: the bottle disappears
+good: Quiet dots: one fact opens when you ask
+scene: The details of a perfume bottle
+L: how much of the bottle you can see.
+I: A small dot on a product that opens a short note about that part.
+W: Use it for three to five details that need their exact place on the product.
+S: give each dot a click area of at least 24 by 24 CSS px ([[W:target-size-minimum|Target Size (Minimum)]]).
+R: a 12 px dot with a slow pulse, and one open note at a time. Up to five dots, and up to 12 words for each note.
+P: Put three 12 px dots on the cap, the neck, and the label. On hover, focus, or tap, one dot opens a card beside the bottle with a thin line. The others fade to 40%.
+N: *callout* (a note with a line), *tooltip* (a note on a control), *progressive disclosure* (showing details on request)
+V: [[Z:sculpture-gallery|Sculpture Gallery]] (detail markers), [[Z:museum-tour|Museum Tour]] (dots for close-ups)
+<style>.pair-panel{background:radial-gradient(circle at 34% 45%,#fff,#dcd3ea)!important}.bt{position:absolute;left:44px;top:0;width:240px;height:320px;background:url(photos/site-bottle.webp) 0 0/5760px 320px}.d{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #3b1650}.d:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #3b1650;opacity:.35}.n{position:absolute;width:168px;padding:10px 13px;border-radius:12px;background:#3b1650;color:#fff;font:500 15px/20px var(--dm)}.n b{display:block;font:600 18px/23px var(--dm)}.ln{position:absolute;height:2px;background:#3b1650}.bad .d,.bad .ln{display:none}.bad .n{width:150px}</style>
+<div class="bt"></div><div class="ln"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="n"><b>Black lacquer</b>Seven coats, polished by hand.</div><div class="n"><b>Brass neck</b>It gets darker with the years.</div><div class="n"><b>Cotton label</b>Printed with real rose ink.</div>
+<script>const Q=[[172,76],[150,127],[140,202]],B=[[20,30],[150,106],[40,190]];$$('.d').forEach((e,i)=>{e.style.left=Q[i][0]+'px';e.style.top=Q[i][1]+'px'});const S_=[[300,1300,0],[1700,2800,2]],at=S_.find(s=>t>=s[0]&&t<s[1]);$$('.n').forEach((e,i)=>{if(!G){e.style.left=B[i][0]+'px';e.style.top=B[i][1]+'px';return}e.style.left='290px';e.style.top=Q[i][1]-36+'px';const s=S_.find(s=>s[2]==i),o=s?E.soft(clamp((t-s[0]-150)/260))*(1-clamp((t-s[1]+150)/150)):0;e.style.opacity=o;e.style.transform=`translateX(${-12*(1-o)}px)`;if(at&&at[2]==i){const l=$('.ln').style;l.left=Q[i][0]+8+'px';l.top=Q[i][1]-1+'px';l.width=o*(290-Q[i][0]-8)+'px'}});if(!at)$('.ln').style.width=0;$$('.d').forEach((e,i)=>e.style.opacity=at&&at[2]!=i?.4:1);const m=(a,b,s,d)=>M(a,b,E.io(clamp((t-s)/d)));CU(m(300,176,0,300)+m(0,-34,1350,350)+m(0,158,2850,500),m(290,80,0,300)+m(0,126,1350,350)+m(0,84,2850,500))</script>
+
+# Idle motion | idle-motion | 320 | 3200 20
+bad: It bounces nonstop, like a loading icon
+good: It breathes: 8 px up and down, very slowly
+scene: A soda can that waits for you to act
+L: the can while nothing else happens. Could you read next to it?
+I: The tiny movement a product keeps while nobody touches the page, so it feels alive.
+W: Use it on first screens and in 3D viewers. Stop it while the visitor reads, drags, or scrolls.
+S: movement that starts by itself, lasts longer than five seconds, and runs next to other content needs a way to pause it ([[W:pause-stop-hide|Pause, Stop, Hide]]).
+R: 4 to 10 px up and down, 1 to 3 degrees of turn, and 4 to 7 seconds for one cycle. Use a sine curve, never a bounce.
+P: Let the can float 8 px up and down with a 2 degree sway, in a 5 s sine loop. Pause it while the visitor scrolls, and turn it off for reduced motion.
+N: *secondary action* (small motion that supports the main one), *float* (the up and down part), *ambient motion* (movement in the background)
+V: [[Z:honey-lab|Honey Lab]] (honey that churns slowly), [[Z:finflow|FinFlow]] (a globe that turns slowly)
+<style>.pair-panel{background:#d6efe0!important;color:#1e4a1c}.cn{position:absolute;left:256px;top:-4px;width:200px;height:340px;background:url(photos/site-cans.webp) -200px 0/800px 340px;transform-origin:50% 80%}.h{position:absolute;left:28px;top:62px;font:800 54px/50px var(--bri);letter-spacing:-.04em;width:240px}.p{position:absolute;left:28px;top:184px;width:210px;font:500 18px/26px var(--dm)}</style>
+<div class="h">Lime, then quiet</div><div class="p">We press it at night, when the fruit is cold.</div><div class="cn"></div>
+<script>const a=t/3200*2*Math.PI;if(G)T('.cn',`translateY(${-8*Math.sin(a)}px) rotate(${5+2*Math.sin(a+.8)}deg)`);else{const b=Math.abs(Math.sin(a*2));T('.cn',`translateY(${-52*b+18}px) rotate(${5+12*Math.sin(a*2)}deg) scale(${1+.07*(1-b)},${1-.09*(1-b)})`)}</script>
+
+# Sticky buy bar | sticky-buy-bar | 340 | 3600 20
+bad: Convinced halfway down: where's the button?
+good: The price and button follow in a slim bar
+scene: The product page of a perfume on a phone
+L: the bottom of the phone after the big button has scrolled away.
+I: A slim bar with the price and the main button that appears once the original button leaves the screen.
+W: Use it on long product pages, above all on phones.
+S: an Intersection Observer tells you when the original button has left the screen ([[M:Web/API/Intersection_Observer_API|Intersection Observer]]).
+R: 56 to 72 px high. Slide it in over 200 to 300 ms, and hide it again when the main button or the footer is visible.
+P: When the main buy button leaves the screen, slide in a 64 px bar at the bottom with the product name, the price, and the same button. Hide it when the main button returns.
+N: *sticky footer* (a fixed bottom bar), *call to action* (the button you want pressed), *smart header* (a top bar that hides itself)
+V: [[Z:model-queue|Fieldhouse]] (an add-to-cart bar), [[Z:emberpod-chilli-crisp|Emberpod Chilli Crisp]] (a size and quantity picker)
+<style>.pair-panel{background:#f3c6cf!important}.phone{top:14px;height:360px;width:206px;margin-left:-103px;border-radius:32px;box-shadow:0 0 0 7px #17181c,0 16px 34px #0004}.r{position:absolute;left:0;top:0;width:206px;padding:0}.bt{width:160px;height:214px;margin:0 auto;background:url(photos/site-bottle.webp) 0 0/3840px 213px}.b2{margin:0 14px;height:44px;border-radius:22px;background:#a3113d;color:#fff;font:650 16px/44px var(--dm);text-align:center}.r h4{margin:0 14px 8px;font:400 30px/32px var(--ins)}.r p{margin:14px 14px 20px;font:400 15px/21px var(--dm);color:#43242c}.bar{position:absolute;left:8px;right:8px;top:252px;height:60px;border-radius:30px;background:#fff;box-shadow:0 6px 22px #0005;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;font:650 17px/19px var(--dm)}.bar .b2{margin:0;width:92px}</style>
+<div class="phone"><div class="r"><div class="bt"></div><h4>Noor</h4><div class="b2">Buy for $84</div><p>Rose picked before sunrise, smoke from cedar wood, and a little salt.</p><h4>How it changes</h4><p>The rose leaves after an hour. The smoke stays until the next morning, mostly on your scarf.</p><h4>The bottle</h4><p>Cut glass, a brass neck, and seven coats of black lacquer.</p></div><div class="bar">$84<div class="b2">Buy</div></div></div>
+<script>const u=PP(t,3600,.1),y=u*390;T('.r',`translateY(${-y}px)`);SB(u);const q=G?E.soft(clamp((y-300)/70)):0;T('.bar',`translateY(${(1-q)*100}px)`,q>0?1:0)</script>

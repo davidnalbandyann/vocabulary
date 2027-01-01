@@ -1,0 +1,144 @@
+# Scroll walk-in | scroll-walk-in | 300 | 4200 10
+bad: Outside fades to inside: two separate pictures
+good: You walk up, the doors open, and you're in
+scene: The website of a café at dusk
+L: the doors. On the right you pass between them, so the café feels like a real place.
+I: A first screen where scrolling moves the camera from outside a place to its inside in one take.
+W: Use it for restaurants, shops, hotels, and showrooms, where being there is the product.
+R: 200 to 300vh for the walk. Open the door while the camera is still two steps away, and end at eye height, about 1.6 m.
+P: Scrub a one-take walk over 250vh: start across the street, open both doors at 40% of the scroll, pass through them at 60%, and stop in front of the bar.
+N: *one-take* (no cuts), *threshold* (the doorway moment), *dolly* (a camera that moves forward), *push-in* (the same move without entering)
+V: [[Z:barbershop-walk-in|Barbershop Walk-In]], [[Z:paris-bakery|Paris Bakery]] (from the rooftops to a croissant), [[Z:infinity-zoom|Aeris]]
+<style>.f0{position:absolute;inset:0;background:url(photos/site-cafe.webp) 0 0/3808px 1500px}</style>
+<div class="f0"></div><div class="f0 f1"></div>
+<script>const u=PP(t,4200,.1);SB(u);if(G){FR('.f0',u*39,8,476,300);$('.f1').style.opacity=0}else{FR('.f0',0,8,476,300);FR('.f1',39,8,476,300);$('.f1').style.opacity=E.sine(clamp((u-.3)/.4))}</script>
+
+# Camera path | camera-path | 300 | 4200 10
+bad: Straight lines: the camera turns with a jerk
+good: One curve: the flight never breaks
+scene: A scroll flight around a lighthouse island
+L: the small map, and the moments when the direction changes. On the left the flight breaks at every corner.
+I: The line through the 3D scene that the camera follows while the visitor scrolls.
+W: Use it for every scroll flight with more than two viewpoints.
+S: three.js can draw a smooth 3D curve through your points with CatmullRomCurve3 ([[N:CatmullRomCurve3|CatmullRomCurve3]]).
+R: 4 to 7 points. Keep neighboring points at similar distances, and raise or lower the camera slowly.
+P: Move the camera along a CatmullRomCurve3 through six points: low over the water, around the island once, and up to lighthouse height.
+N: *spline* (a smooth curve through points), *waypoint* (one point on the path), *camera rail* (the film word)
+V: [[Z:ringed-planet-flight|Ansae]] (a flight past four planets), [[Z:gym-flythrough|Gym Flythrough]], [[Z:yacht-charter|Yacht Charter]]
+<style>.f0{position:absolute;inset:0;background:0 0/2856px 1800px}.bad .f0{background-image:url(photos/site-flight-corners.webp)}.good .f0{background-image:url(photos/site-flight.webp)}
+.mp{position:absolute;left:12px;top:12px;border-radius:14px;background:#04202dcc}</style>
+<div class="f0"></div><svg class="mp" width="104" height="104" viewBox="-14 -12 28 28"></svg>
+<script>const u=clamp(1-Math.abs(1-t/2100)*1.02+.01);SB(u);FR('.f0',u*35,6,476,300);const K=[[-9,-13],[3.5,-9],[8,.5],[1.5,7.5],[-7.5,3],[-9.5,-6]],cr=(a,b,c,d,f)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3),at=v=>{v*=5;const i=Math.min(4,Math.floor(v)),f=v-i,q=j=>K[clamp(j,0,5)];return[0,1].map(k=>G?cr(q(i-1)[k],q(i)[k],q(i+1)[k],q(i+2)[k],f):M(q(i)[k],q(i+1)[k],f))};let d='';for(let i=0;i<=80;i++){const z=at(i/80);d+=(i?'L':'M')+z[0]+' '+-z[1]}const z=at(u);$('.mp').innerHTML=`<circle r="3.4" fill="#6fae4b"/><circle r="1" fill="#ff5040"/><path d="${d}" fill="none" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/><circle cx="${z[0]}" cy="${-z[1]}" r="1.5" fill="#ffcf3d"/>`</script>
+
+# Look-at target | look-at-target | 300 | 4200 10
+bad: The camera looks where it flies, past the island
+good: The lighthouse stays in view all the way
+scene: The same flight, aimed in two ways
+L: the lighthouse. On the left you hardly see it, although the camera flies around it.
+I: The point that the camera keeps facing while it moves along its path.
+W: Set one for every flight around a product, a building, or a person.
+R: move the target too, but slowly: shift it over at least 20% of the scroll, never in one step.
+P: Keep the camera aimed at the lamp of the lighthouse for the whole flight. In the last 20% of the scroll, move the target slowly to the house.
+N: *tracking* (keeping the subject in frame), *point of interest* (another name), *orbit* (a path with a fixed target)
+V: [[Z:flower-signal|Flower Signal]] (the camera flies around a traffic light), [[Z:aircraft-cloth-reveal|Halcyon Meridian]]
+<style>.f0{position:absolute;inset:0;background:0 0/2856px 1800px}.bad .f0{background-image:url(photos/site-flight-ahead.webp)}.good .f0{background-image:url(photos/site-flight.webp)}</style>
+<div class="f0"></div>
+<script>const u=clamp(1-Math.abs(1-t/2100)*1.02+.01);SB(u);FR('.f0',u*35,6,476,300)</script>
+
+# Pull-back hero | pull-back-hero | 320 | 3600 12
+bad: The picture slides off, and the page begins
+good: The picture shrinks into the page as a card
+scene: An art magazine with a famous hall on the cover
+L: the picture. On the right it never leaves. It just takes its place between the texts.
+I: A full-screen first picture that shrinks into a card while you scroll, and becomes part of the layout.
+W: Use it when the first picture should also be the first item of the content, such as a cover story.
+R: over 80 to 100vh. Shrink to 50 to 65% of the width, and round the corners from 0 to 20 px on the way.
+P: Shrink the full-screen cover to a 60% wide card with 20 px corners over the first 100vh, while the headline and two columns appear around it.
+N: *zoom out* (the camera version), *container transform* (the same idea on a click), *hero* (the first big screen)
+V: [[Z:blood-lab|Blood Lab]] (the hero zooms out), [[Z:renaissance-film|Renaissance Film]] (a painting pulls back)
+<style>.pair-panel{background:#efe6d6!important;color:#3a1410}.p0{position:absolute;overflow:hidden}.p0 img{position:absolute;left:50%;top:50%;width:476px;height:320px;margin:-160px 0 0 -238px}.a{position:absolute;left:26px;right:26px;text-align:center;font:400 46px/46px var(--ins)}.b1{position:absolute;width:104px;font:400 14px/19px var(--src)}</style>
+<div class="a">The red hall</div><div class="b1" style="left:22px">Nobody knows who painted the last wall.</div><div class="b1" style="left:356px">The floor was laid twice, in 1911 and after the flood.</div><div class="p0"><img src="photos/gallery.jpg"></div>
+<script>const u=PP(t,3600,.1),s=$('.p0').style;SB(u);if(G){const w=M(476,216,u),h=M(320,172,u);s.cssText=`width:${w}px;height:${h}px;left:${238-w/2}px;top:${M(0,104,u)}px;border-radius:${20*u}px`;$('.p0 img').style.transform=`scale(${M(1,.6,u)})`;const o=clamp(u*2-1);$('.a').style.cssText=`top:${34+30*(1-o)}px;opacity:${o}`;$$('.b1').forEach(e=>{e.style.top=128+40*(1-o)+'px';e.style.opacity=o})}else{s.cssText=`width:476px;height:320px;left:0;top:${-u*320}px`;$('.a').style.top=354-u*320+'px';$$('.b1').forEach(e=>e.style.top=448-u*320+'px')}</script>
+
+# Image tunnel | image-tunnel | 320 | 3000 14
+bad: A flat wall of pictures: you look at it
+good: Pictures on four walls: you fly through them
+scene: The portfolio of a photography collective
+L: the center. On the right every picture starts there, grows, and passes you.
+I: Pictures placed along the inside of an endless tunnel that the camera flies through.
+W: Use it to show a lot of work at once as a mood. Offer a normal list too, since nobody can study pictures in flight.
+S: the CSS perspective property sets the distance between you and the flat plane, and the vanishing point sits in the center unless you move it ([[M:Web/CSS/Reference/Properties/perspective|perspective]]).
+R: perspective of 300 to 600 px. Fade pictures in from the far end over the last 20% of the depth, so none of them pops in.
+P: Build an endless tunnel: pictures on all four walls, 14 rows deep, perspective 380 px. It drifts forward slowly, and scrolling speeds it up.
+N: *vanishing point* (where the lines meet), *infinite loop* (rows jump back unseen), *fly-through* (moving through a scene)
+V: [[Z:fashion-tunnel-grid|Miro-Vel]] (portraits on four walls), [[Z:card-tunnel|Nord]], [[Z:photo-well|Photo Well]] (a tunnel that goes down)
+<style>.pair-panel{background:#f7f5f0!important}.st{position:absolute;inset:0;perspective:300px;overflow:hidden}.st div{position:absolute;left:50%;top:50%;transform-style:preserve-3d}.st img{position:absolute;width:150px;height:106px}.tt{position:absolute;left:18px;bottom:12px;font:800 40px/36px var(--bri);letter-spacing:-.04em;color:#111}</style>
+<div class="st"><div><img src="photos/gallery.jpg"><img src="photos/pearl.jpg"><img src="photos/village.jpg"><img src="photos/lantern.jpg"><img src="photos/wheel.jpg"><img src="photos/bottle.jpg"><img src="photos/rock.jpg"><img src="photos/goblet.jpg"><img src="photos/temple.jpg"><img src="photos/rover.jpg"><img src="photos/castle.jpg"><img src="photos/radio.jpg"><img src="photos/gallery.jpg"><img src="photos/pearl.jpg"><img src="photos/village.jpg"><img src="photos/lantern.jpg"><img src="photos/wheel.jpg"><img src="photos/bottle.jpg"><img src="photos/rock.jpg"><img src="photos/goblet.jpg"><img src="photos/temple.jpg"><img src="photos/rover.jpg"><img src="photos/castle.jpg"><img src="photos/radio.jpg"></div></div><div class="tt">Forty<br>eyes</div>
+<script>const u=t/3000;$$('.st img').forEach((e,i)=>{if(!G){e.style.transform=`translate(${(i%4)*164-325}px,${Math.floor(i/4)*120-160-u*360*0-((u*120)%120)}px)`;e.style.width='154px';return}const w=i%4,row=Math.floor(i/4),z=-1200+((row*220+u*220*2*1+w*55)%1320),lane=(row+w)%2?-80:80;const P=['translate3d('+(lane-75)+'px,-170px,'+z+'px) rotateX(-90deg)','translate3d(160px,'+(lane*.6-53)+'px,'+z+'px) rotateY(-90deg)','translate3d('+(-lane-75)+'px,64px,'+z+'px) rotateX(90deg)','translate3d(-310px,'+(-lane*.6-53)+'px,'+z+'px) rotateY(90deg)'];e.style.transform=P[w];e.style.opacity=clamp((z+1200)/260)*clamp((110-z)/60)})</script>
+
+# Pointer parallax | pointer-parallax | 320 | 3200 15
+bad: The picture ignores you, or is just a poster
+good: Near things drift more than far ones
+scene: The first screen of a deep-sea film
+L: the layers while the pointer crosses the screen. On the right the plants in front move most.
+I: Layers of a picture that shift a little with the pointer, each by a different amount, so it feels deep.
+W: Use it on first screens that would otherwise stand still. Leave it out where people need to aim at small things.
+S: movement of this kind can make people with balance disorders dizzy, so turn it off when they ask for less motion ([[W:animation-from-interactions|Animation from Interactions]]).
+R: 4 to 8 px for the far layer, and 20 to 35 px for the near one. Follow the pointer with about 10% of the distance per frame.
+P: Split the first screen into four layers. Move them against the pointer by 5, 10, 18, and 32 px, eased at 0.08 per frame, and reset them to the center when the pointer leaves.
+N: *parallax* (the same depth trick while moving), *mouse parallax* (another name), *gyroscope parallax* (tilting a phone)
+V: [[Z:layered-depth|Qelora]] (stone, bird, and grass in layers), [[Z:voxel-portfolio|Marran]] (a grid that moves as you look around)
+<style>.pair-panel{background:#043b4f!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const a=t/3200*2*Math.PI,L=x=>({x:238+190*Math.sin(x),y:160+80*Math.sin(2*x)}),m=L(a),f=L(a-.35),dx=G?(f.x-238)/190:0,dy=G?(f.y-160)/80:0,o=k=>`transform="translate(${-dx*k} ${-dy*k*.45})"`,id=G?'g':'b';
+let far='',mid='',near='';for(let i=0;i<9;i++)far+=`<ellipse cx="${i*62}" cy="${330}" rx="60" ry="${70+R(i)*90}"/>`;for(let i=0;i<7;i++){const x=i*84-10;mid+=`<path d="M${x} 340q${-22+R(i)*40}-70 ${R(i+3)*16}-${120+R(i+5)*70}" stroke-width="13"/>`}for(let i=0;i<8;i++){const x=i<4?i*34-36:330+i*30;near+=`<path d="M${x} 360q${40-R(i)*80}-90 ${R(i+2)*30-15}-${150+R(i+8)*100}" stroke-width="30"/>`}
+$('svg').innerHTML=`<defs><radialGradient id="r${id}" cx=".5" cy="0" r="1"><stop stop-color="#6fe3dd"/><stop offset=".5" stop-color="#127a90"/><stop offset="1" stop-color="#03303f"/></radialGradient></defs><rect width="476" height="320" fill="url(#r${id})"/><g fill="#0d6076" ${o(7)}>${far}</g><g ${o(14)}><path d="M200 120c0-90 130-90 130 0q-65 26-130 0z" fill="#ffd9ec"/>${[0,1,2,3,4,5].map(i=>`<path d="M${212+i*21} 126q${14*Math.sin(a*2+i)} 50 ${-8+4*i} ${90+R(i)*40}" stroke="#ffb3d9" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g><g fill="none" stroke="#0a4457" stroke-linecap="round" ${o(26)}>${mid}</g><g fill="none" stroke="#021d27" stroke-linecap="round" ${o(54)}>${near}</g>`;CU(m.x,m.y)</script>
+
+# Orbit damping | orbit-damping | 320 | 3000 20
+bad: Let go, and it stops dead
+good: Let go, and it turns on and slows down
+scene: A bottle that you can turn with the mouse
+L: the bottle after the pointer lets go.
+I: The short glide of a 3D view after you drag it, as if it had weight.
+W: Use it on every 3D object that people can turn.
+S: in three.js, enableDamping turns it on, and dampingFactor is 0.05 by default ([[N:OrbitControls|OrbitControls]]).
+R: 0.04 to 0.08. The glide should end within about one second, and a new drag stops it at once.
+P: Let visitors drag the bottle to turn it, with damping 0.05. Limit the up and down angle to 25 degrees, and turn off zoom so the page can still scroll.
+N: *inertia* (motion that runs on), *momentum projection* (planning where a throw ends), *orbit controls* (drag to look around)
+V: [[Z:residence-ship-explorer|Maren Asteria]] (a ship you can turn), [[Z:moto-showroom|Voltmoto]] (drag to spin a bike), [[Z:sculpture-gallery|Sculpture Gallery]]
+<style>.pair-panel{background:linear-gradient(#1b1036,#4a1d52 70%,#2a1233 70%,#1a0b24)!important}.bt{position:absolute;left:118px;top:-4px;width:240px;height:320px;background:url(photos/site-bottle.webp) 0 0/5760px 320px}.h{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 15px var(--dm);color:#e7c8ee}</style>
+<div class="bt"></div><div class="h">Drag to turn</div>
+<script>const D=[400,900],g=clamp((t-D[0])/(D[1]-D[0])),e=Math.pow(g,1.6),v=11*1.6/(D[1]-D[0]),s=Math.max(0,t-D[1]),tau=430;let a=e*11;if(G)a+=v*tau*(1-Math.exp(-s/tau));const end=11+(G?v*tau:0),b=E.sine(clamp((t-2650)/350));a+=(24-end%24)*b*(1);FR('.bt',((Math.round(a)%24)+24)%24,24,240,320);CU(M(150,330,t>D[1]?1:e)-180*E.sine(clamp((t-2500)/450)),170,t>D[0]&&t<D[1])</script>
+
+# Arc-length spacing | arc-length-spacing | 310 | 3200 20
+bad: Even numbers, uneven speed: it crawls, then races
+good: Even distance: one steady flight
+scene: A drone route over an archipelago
+L: the gaps between the dots. Each dot is the same amount of scrolling.
+I: Measuring a path by its real length, so equal scrolling always gives equal distance.
+W: Use it for every camera path, dashed line, or object on a curve whose points aren't evenly spaced.
+S: three.js curves offer both: getPoint follows the points you set, and getPointAt follows the arc length ([[N:Curve|Curve]]).
+R: use it by default. Then add speed changes on purpose, with easing.
+P: Move the camera with curve.getPointAt(progress), not getPoint, so its speed stays even between close and distant points.
+N: *parameter* (the 0 to 1 value along a curve), *camera path* (the line itself), *speed ramp* (changing speed on purpose)
+<style>svg{position:absolute;inset:0}</style>
+<svg width="476" height="310" viewBox="0 0 476 310"></svg>
+<script>const Pt=[[34,262],[58,232],[88,206],[126,190],[390,236],[438,64],[232,44]],cr=(a,b,c,d,f)=>.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3),at=u=>{u=clamp(u)*6;const i=Math.min(5,Math.floor(u)),f=u-i,q=j=>Pt[clamp(j,0,6)];return[0,1].map(k=>cr(q(i-1)[k],q(i)[k],q(i+1)[k],q(i+2)[k],f))};const T_=[[0,0]];let L=0,l=at(0);for(let i=1;i<=300;i++){const q=at(i/300);L+=Math.hypot(q[0]-l[0],q[1]-l[1]);l=q;T_.push([L,i/300])}const arc=u=>{const k=T_.findIndex(x=>x[0]>=u*L);return at(T_[Math.max(0,k)][1])},W=u=>G?arc(u):at(u);
+const u=clamp(t/2800),pp=W(u),q=W(Math.min(1,u+.01)),z=W(Math.max(0,u-.01)),an=Math.atan2(q[1]-z[1],q[0]-z[0])*57.3;let d='',dots='';for(let i=0;i<=120;i++){const c=at(i/120);d+=(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)}for(let i=0;i<=24;i++)if(i/24<=u+.001){const c=W(i/24);dots+=`<circle cx="${c[0]}" cy="${c[1]}" r="6"/>`}
+let isl='';for(const[x,y,r,s]of[[70,120,38,1],[250,140,58,2],[345,130,22,3],[180,275,26,4],[440,280,34,5],[140,40,24,6]]){let o='';for(let i=0;i<14;i++){const a=i/14*6.283,k=r*(.75+.4*R(i+s*9));o+=(i?'L':'M')+(x+k*Math.cos(a))+' '+(y+k*.8*Math.sin(a))}isl+=`<path d="${o}z" fill="#f3dfa6" stroke="#f3dfa6" stroke-width="16" stroke-linejoin="round"/><path d="${o}z" fill="#3f9b62" stroke="#3f9b62" stroke-width="4" stroke-linejoin="round"/>`}
+$('svg').innerHTML=`<rect width="476" height="310" fill="#1aa3b5"/>${isl}<path d="${d}" fill="none" stroke="#fff8" stroke-width="3"/><g fill="#ff3d2e" stroke="#fff" stroke-width="2">${dots}</g><g transform="translate(${pp[0]} ${pp[1]}) rotate(${an})"><path d="M22 0L-16-16-8 0-16 16z" fill="#fff" stroke="#10323a" stroke-width="3" stroke-linejoin="round"/></g>`</script>
+
+# Banking | banking | 270 | 3200 10
+bad: Flat turns: it slides like a drawer
+good: The view leans into each turn
+scene: A glider flight over a lake, moved by scrolling
+L: the horizon. On the right it tips while the camera turns, and levels out on the straight parts.
+I: Rolling the camera a little toward the inside of a turn, like a plane or a motorbike does.
+W: Use it for flights, rides, and anything fast. Keep walks and product views level.
+R: 3 to 8 degrees for a calm flight, and up to 15 for a race. The roll should start just before the turn.
+P: Roll the camera into each turn, in proportion to how sharply the path bends, limited to 8 degrees, and smooth it over half a second.
+N: *roll* (turning around the viewing direction), *Dutch angle* (a tilt that stays), *horizon line* (the level reference)
+V: [[Z:big-wave-rider|Torvane]] (a jet ski that leans), [[Z:seaplane-cabin-flight|Reef Heron]]
+<style>.pn{position:absolute;left:-262px;top:-90px;width:1000px;height:480px;background:url(photos/panorama.jpg) 0 50%/1400px 700px repeat-x}.cp{position:absolute;left:0;right:0;bottom:-2px}</style>
+<div class="pn"></div><svg class="cp" width="476" height="70" viewBox="0 0 476 70"><path d="M0 70V46q238-62 476 0v24z" fill="#15181f"/><circle cx="238" cy="46" r="17" fill="#2b313d" stroke="#8fa3bd" stroke-width="3"/><path class="ne" d="M226 46h24M238 46v-9" stroke="#ffcf5a" stroke-width="4" stroke-linecap="round"/></svg>
+<script>const a=t/3200*2*Math.PI,x=330*Math.sin(a),v=Math.cos(a+.25),r=G?-v*9:0;$('.pn').style.backgroundPosition=`${-700-x}px 50%`;$('.pn').style.transform=`rotate(${r}deg)`;$('.ne').setAttribute('transform',`rotate(${r*2.2} 238 46)`)</script>
