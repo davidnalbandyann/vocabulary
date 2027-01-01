@@ -102,7 +102,7 @@ Use a red wax matcap in the sculpting view, so every fold shows without any ligh
 
 <sub>[Example source](examples/stylized_and_presentation.py)</sub>
 
-## Cutaway
+## Cutaway view
 
 ![How a coffee machine works. Bad: Closed: you see a box and have to believe the text. Good: Cutaway: one corner is gone, and all is visible.](images/stylized-and-presentation/cutaway.png)
 

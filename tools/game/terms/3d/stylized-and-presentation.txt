@@ -29,7 +29,7 @@ S: in Blender's viewport, a MatCap is a material capture that lights the objects
 R: pick a red wax or gray clay picture with one soft highlight. Don't use it when lights must move.
 P: Use a red wax matcap in the sculpting view, so every fold shows without any light setup.
 N: *lit sphere* (the older name), *viewport shading* (how the work view looks), *unlit* (no light calculation at all)
-# Cutaway | cutaway
+# Cutaway view | cutaway
 L: the open corner. The orange cut surface tells you that the machine was sliced.
 I: Removing a part of the outside to show what is inside.
 W: Use it for machines, buildings, bodies, and product pages.
