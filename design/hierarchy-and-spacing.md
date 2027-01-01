@@ -360,7 +360,7 @@ Style all facts as gray tags and only the two warnings as orange tags. Use no ot
 
 **Typical value:**
 
-- **Sourced:** the idea is drawn as the Gutenberg diagram, whose bottom right corner is called the terminal area ([Ilustromania, Gutenberg diagram](https://www.ilustromania.com/ro/art-principles/gutenberg-diagram)).
+- **Sourced:** the idea is drawn as the Gutenberg diagram, whose bottom right corner is called the terminal area ([Vanseo Design, 3 Design Layouts](https://vanseodesign.com/web-design/3-design-layouts/)).
 - **Rule of thumb:** title at the top left, action at the bottom right or directly after the last line.
 
 **Prompt phrase:**

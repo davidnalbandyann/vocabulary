@@ -39,7 +39,7 @@ starting 50ms after the one before. Finish the whole sequence within 500ms.
 
 **Typical value:**
 
-- **Sourced:** the three rules are separation (do not crowd), alignment (match direction), and cohesion (stay close). They come from Craig Reynolds' 1987 model ([paper](https://www.cs.toronto.edu/~dt/siggraph97-course/cwr87)); these short names are the ones used in later summaries ([Wikipedia](https://en.wikipedia.org/wiki/Boids)).
+- **Sourced:** the three rules are separation (do not crowd), alignment (match direction), and cohesion (stay close). They come from Craig Reynolds' 1987 model ([his page](https://www.red3d.com/cwr/boids/)); these short names are the ones used in later summaries ([Wikipedia](https://en.wikipedia.org/wiki/Boids)).
 - **Rule of thumb:** make separation the strongest rule at close range. Without it the flock shrinks into a ball.
 
 **Prompt phrase:**

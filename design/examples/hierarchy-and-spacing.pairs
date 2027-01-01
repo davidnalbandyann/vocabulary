@@ -175,7 +175,7 @@ scene: A sign-up banner
 L: where your eye is when you finish reading, and where the button is.
 I: The pull that moves readers from the top left to the bottom right, in left-to-right languages.
 W: Use it to place the final action where the eye arrives. Mirror it for Arabic and Hebrew.
-S: the idea is drawn as the Gutenberg diagram, whose bottom right corner is called the terminal area ([[X:https://www.ilustromania.com/ro/art-principles/gutenberg-diagram|Ilustromania, Gutenberg diagram]]).
+S: the idea is drawn as the Gutenberg diagram, whose bottom right corner is called the terminal area ([[X:https://vanseodesign.com/web-design/3-design-layouts/|Vanseo Design, 3 Design Layouts]]).
 R: title at the top left, action at the bottom right or directly after the last line.
 P: Lay out the banner along the reading path: title at the top left, one line of text, and the button at the bottom right.
 N: *F-pattern* (how people skim text-heavy pages), *terminal area* (the bottom right corner), *Z-pattern* (the path for simple pages)

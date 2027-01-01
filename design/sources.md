@@ -58,20 +58,6 @@
 
 <!-- color:end -->
 
-<!-- hierarchy-and-spacing:start -->
-
-## Hierarchy and spacing
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [IBM Carbon, Spacing](https://carbondesignsystem.com/elements/spacing/overview/) | Spacing scale | Read |
-| [Ilustromania, Gutenberg diagram](https://www.ilustromania.com/ro/art-principles/gutenberg-diagram) | Reading gravity | Excerpt |
-| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Tonal hierarchy | Read |
-| [Wikipedia, Fitts's law](https://en.wikipedia.org/wiki/Fitts%27s_law) | Fitts’s law | Excerpt |
-| [Wikipedia, Hick's law](https://en.wikipedia.org/wiki/Hick%27s_law) | Hick’s law | Excerpt |
-| [Wikipedia, Von Restorff effect](https://en.wikipedia.org/wiki/Von_Restorff_effect) | Isolation effect | Excerpt |
-
-<!-- hierarchy-and-spacing:end -->
 
 <!-- layout-and-grids:start -->
 
@@ -170,3 +156,18 @@
 | [W3C, WCAG 2.2, Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Neumorphism | Read |
 
 <!-- visual-styles:end -->
+
+<!-- hierarchy-and-spacing:start -->
+
+## Hierarchy and spacing
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [IBM Carbon, Spacing](https://carbondesignsystem.com/elements/spacing/overview/) | Spacing scale | Read |
+| [Vanseo Design, 3 Design Layouts](https://vanseodesign.com/web-design/3-design-layouts/) | Reading gravity | Excerpt |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Tonal hierarchy | Read |
+| [Wikipedia, Fitts's law](https://en.wikipedia.org/wiki/Fitts%27s_law) | Fitts’s law | Excerpt |
+| [Wikipedia, Hick's law](https://en.wikipedia.org/wiki/Hick%27s_law) | Hick’s law | Excerpt |
+| [Wikipedia, Von Restorff effect](https://en.wikipedia.org/wiki/Von_Restorff_effect) | Isolation effect | Excerpt |
+
+<!-- hierarchy-and-spacing:end -->
