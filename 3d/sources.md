@@ -14,12 +14,17 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html) | Hard surface and product form: Recess | Read |
 | [Blender Manual, Lattice Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/lattice.html) | Modeling and topology: Lattice deform | Read |
 | [Blender Manual, Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/mask.html) | Sculpting: Cavity mask | Read |
+| [Blender Manual, Normal Map Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/normal_map.html) | UVs and baking: Normal map handedness | Read |
+| [Blender Manual, Render Baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) | UVs and baking: Edge padding, High to low bake, Bake cage, Bake skew | Read |
 | [Blender Manual, Retopology](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html) | Modeling and topology: Retopology, Even edge spacing | Read |
+| [Blender Manual, Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html) | UVs and baking: UV seam, UV stretching | Read |
 | [Blender Manual, Shrinkwrap Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/shrinkwrap.html) | Modeling and topology: Shrinkwrap | Read |
 | [Blender Manual, Solidify Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html) | Modeling and topology: Wall thickness | Read |
 | [Blender Manual, Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html) | Modeling and topology: Edge loop, Edge flow | Read |
 | [Blender Manual, Subdivision Surface](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html) | Modeling and topology: Support loop | Read |
 | [Blender Manual, Symmetry](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/symmetry.html) | Sculpting: Asymmetry | Read |
+| [Blender Manual, UDIMs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html) | UVs and baking: UDIM | Read |
+| [Blender Manual, UV Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/editing.html) | UVs and baking: UV packing | Read |
 | [Car Design News, glossary](https://www.cardesignnews.com/designers/a-is-fora-comprehensive-glossary-of-automotive-design-terms/506932) | Hard surface and product form: Shut line, Crowned surface, Character line | Read |
 | [Designing Buildings, Shadow gap](https://www.designingbuildings.co.uk/wiki/Shadow_gap) | Hard surface and product form: Shadow gap | Read |
 | [Khronos, glTF 2.0 Specification](https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc) | Modeling and topology: Face orientation | Read |

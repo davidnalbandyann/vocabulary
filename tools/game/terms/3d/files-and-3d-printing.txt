@@ -1,0 +1,71 @@
+@files-and-3d-printing Files and 3D printing
+# Real-world scale | real-world-scale
+L: the chair next to the person. On the left the program read the file in the wrong unit.
+I: Modeling everything in its true size, in meters or millimeters.
+W: Set it before the first shape. Light, blur, physics, and AR all depend on it.
+S: in glTF files the unit for all lengths is the meter ([[D:https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc|Khronos, glTF 2.0 Specification]]).
+R: a chair seat is about 45 cm high, a door is 2 m, and a table is 75 cm.
+P: Build the chair at real-world scale: seat height 45 cm, total height 80 cm. Export in meters so it stands correctly in AR.
+N: *unit scale* (what one unit means), *reference person* (a figure used to judge size), *AR* (a 3D object shown in your room)
+# Apply scale | apply-scale
+L: the rounded edges of the sign. On the left they are stretched into ovals.
+I: Turning an object's stretch into its real shape, so tools work evenly again.
+W: Do it before bevels, physics, rigging, and export.
+S: applying resets the scale values to 1.0, and it is recommended before rigging and animation ([[B:scene_layout/object/editing/apply|Apply]]).
+R: if the scale is not 1, 1, 1, apply it.
+P: Apply scale on the sign before adding the bevel, so that every corner gets the same 5 cm radius.
+N: *transform* (position, rotation, and scale), *non-uniform scale* (different on each axis), *freeze transformations* (the name in Maya)
+# Up axis | up-axis
+L: the robot and the blue line. It is the same file, read with another idea of "up".
+I: The axis that a program treats as up: Y in some, Z in others.
+W: Check it at every export and import.
+S: glTF uses +Y as up, and the front of a model faces +Z ([[D:https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc|Khronos, glTF 2.0 Specification]]).
+R: Blender and Unreal use Z up. Unity, Maya, and glTF use Y up.
+P: Export with Y up and the face toward +Z, and apply the rotation so the object shows 0, 0, 0 after import.
+N: *coordinate system* (the three axes), *handedness* (which way the third axis points), *forward axis* (the direction of the front)
+# Geometry quantization | geometry-quantization
+L: the curved cheeks and the nose. On the left the points snapped to a coarse grid.
+I: Rounding the position of each point to save file size.
+W: Use it for 3D on the web, and look closely at smooth, shiny parts afterwards.
+S: a glTF extension stores compressed geometry with Google's Draco library ([[D:https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md|Khronos, KHR_draco_mesh_compression]]).
+R: 11 to 14 bits for positions, and 8 to 10 for normals. Below 10 bits, smooth surfaces show steps.
+P: Compress the model with Draco at 14 bits for positions, and compare the face with the original before publishing.
+N: *Draco* (a compression library), *glTF* (a 3D file format for the web), *bit depth* (how many steps a value can take)
+# Layer height | layer-height
+L: the top of the bald head. On the left the layers look like a map with height lines.
+I: The thickness of each printed layer.
+W: Choose it for each print: thin for faces and domes, thick for brackets and boxes.
+R: 0.08 to 0.12 mm for figures and 0.2 mm for most parts, with a 0.4 mm nozzle.
+P: Print the bust at a layer height of 0.1 mm, and use thinner layers on the top of the head only.
+N: *nozzle* (the hole that plastic comes out of), *stair-stepping* (visible layers on slopes), *adaptive layers* (height that changes along the print)
+# Overhang angle | overhang-angle
+L: the underside of the arms. On the left the plastic had nothing below it, so it sagged into strings.
+I: How far a printed wall leans out over empty air.
+W: Check it before you print anything with arms, arches, or ledges.
+S: up to about 45 degrees usually prints without supports ([[D:https://www.hubs.com/knowledge-base/supports-3d-printing-technology-overview/|Hubs, Supports in 3D printing]]).
+R: turn a flat ledge into a 45-degree slope, and it needs no support.
+P: Change the arms of the letter T so they slope at 45 degrees underneath, and print it with no support material.
+N: *support* (extra plastic that holds a print up), *bridge* (plastic pulled straight between two points), *chamfer* (a slanted cut)
+# Print orientation | print-orientation
+L: the break in the hook. It follows the layers, which are the weakest direction.
+I: Which side of the model lies on the printer's plate.
+W: Choose it by strength first, then by looks, then by the amount of support.
+S: a guide from a printer maker lists orientation on the print bed as part of good design ([[D:https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135|Prusa, Modeling with 3D printing in mind]]).
+R: lay parts so that the pulling force runs along the layers, never across them.
+P: Print the hook lying on its side, so that the layers follow its curve and the load never pulls them apart.
+N: *layer adhesion* (how well layers stick together), *print bed* (the plate), *anisotropic* (strong in one direction, weak in another)
+# Clearance | clearance
+L: the lid. On the left it is exactly as wide as the jar, so it does not go on.
+I: The small gap left between two parts that must fit together.
+W: Plan it for lids, hinges, pegs, gears, and phone cases.
+S: two parts with no tolerance will probably not fit together ([[D:https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135|Prusa, Modeling with 3D printing in mind]]).
+R: 0.2 mm per side for a snug fit and 0.4 mm for moving parts. Print a small test piece first.
+P: Leave 0.3 mm of clearance on each side between lid and jar, and give me a small ring to test the fit.
+N: *tolerance* (how far a size may be off), *press fit* (held by friction), *kerf* (the width that a cut removes)
+# Infill | infill
+L: inside the egg. On the left it is solid plastic. On the right a light lattice carries the shell.
+I: The pattern that fills the inside of a printed part.
+W: Set it for every print. It decides weight, time, and strength.
+R: 10% to 20% for figures and 30% to 50% for working parts. Extra walls add more strength than extra infill.
+P: Print it with 3 walls and 15% gyroid infill instead of solid plastic.
+N: *gyroid* (a wavy lattice that is strong in all directions), *shell* (the outer walls), *lattice* (an open structure)

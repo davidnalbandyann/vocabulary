@@ -19,6 +19,8 @@ Work through the folders in the order below, one area at a time. For each area:
 
 For game dev, the text lives in `tools/game/terms/<area>.txt` and the example code in `game-dev/examples/<area>.py`. Render with `.venv/bin/python tools/render-game.py <term>`, then run `.venv/bin/python tools/game/terms.py tools/game/terms/<area>.txt`. Don't edit the game dev area files by hand, because that command rewrites them.
 
+The 3D folder works the same way: the text is in `tools/game/terms/3d/<area>.txt`, the scenes are in `3d/examples/<area>.py`, and shared models are in `3d/examples/props.py`. A 3D term may share its name with a game dev term, but no other folders may repeat one. Add a new area to the list in `tools/build-index.cjs`.
+
 Run `npm run check` before every commit. It finds duplicates, broken links, missing pictures, and missing parts of a term, and it parses every code sample and diagram.
 
 ## The bar
@@ -37,6 +39,6 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
 - [x] Samples approved, then a game dev folder added from the requested list
 - [x] 2. GitHub repo created and pushed
-- [ ] 3. All folders have finished areas. Game dev reached 300 terms, and the others can still grow
+- [ ] 3. All folders have finished areas. Game dev reached 300 terms, 3D covers eleven areas, and the others can still grow
 - [x] 4. Check script written, problems fixed, final counts reported
 - [x] 5. Skill in `tools/skill/vocabulary/`, to be copied to `~/.claude/skills/`

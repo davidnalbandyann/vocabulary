@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1141 terms so far.
+1155 terms so far.
 
 ### [Design](design/README.md)
 
@@ -28,7 +28,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [3D](3d/README.md)
 
-45 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md)
+59 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md) · [UVs and baking](3d/uvs-and-baking.md)
 
 ### [Frontend](frontend/README.md)
 
@@ -56,7 +56,7 @@ mkdir -p ~/.claude/skills && cp -r ~/vocabulary/tools/skill/vocabulary ~/.claude
 
 ## Rebuilding the images
 
-Design and motion design use Node. Game dev uses Python, with Blender for the 3D scenes (see below).
+Design and motion design use Node. Game dev and 3D use Python, with Blender for the scenes (see below).
 
 Still pairs are HTML files and motion pairs are [Remotion](https://www.remotion.dev) scenes. Both draw one piece of content twice, so the term is the only thing that can differ.
 
@@ -82,7 +82,7 @@ npm run render:motion -- easing
 
 You need Chrome and `ffmpeg`. Set `BROWSER_PATH` if Chrome isn't found. Remotion is free for individuals and small teams; check its license before using it at a larger company.
 
-Game dev pictures are made with real algorithms in Python, and with 3D scenes rendered in Blender. The first run takes a while because it renders every scene.
+Game dev and 3D pictures are made with real algorithms in Python, and with 3D scenes rendered in Blender. The first run takes a while because it renders every scene.
 
 ```bash
 uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r tools/game/requirements.txt

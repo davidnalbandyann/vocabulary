@@ -1,0 +1,60 @@
+@hair-scatter-and-motion-graphics Hair, scattering, and 3D type
+# Hair clumping | hair-clumping
+L: the back and the cheeks. On the right you can see small tufts with dark gaps between them.
+I: Pulling neighboring hairs together so they form tufts.
+W: Use it on fur, wet hair, eyebrows, feathers, and paint brushes.
+S: Blender has a node that clumps existing hairs around guide hairs ([[B:modeling/geometry_nodes/hair/guides/clump_hair_curves|Clump Hair Curves]]).
+R: use 50 to 150 hairs per tuft in short fur. Join them more strongly at the tips than at the roots.
+P: Clump the kitten's fur into small tufts of about 80 hairs, tight at the tips and loose at the roots. Keep the face shorter and smoother.
+N: *guide hair* (a hair that leads others), *tuft* (one bunch), *combing* (setting the direction of the fur)
+# Fur density | fur-density
+L: the skin under the fur. On the left you see pink between the hairs.
+I: How many hairs grow on each patch of skin.
+W: Raise it until no skin shows. Then color the skin like the fur, to be safe.
+R: about 10 to 20 short hairs per square millimeter for thick fur. Use thinner hairs before you add more of them.
+P: Make the bear's fur dense enough to hide the skin: a short, thick undercoat and about 10% longer guard hairs on top.
+N: *undercoat* (short, dense hair below), *guard hair* (longer hair on top), *scalp mesh* (the surface that hair grows from)
+# Flyaway hairs | flyaway-hairs
+L: the outline of the head. On the right thin hairs leave it and catch the light.
+I: Single loose hairs that leave the main shape.
+W: Add them to every human hairstyle as the last step.
+R: about 1% to 3% of all hairs. Make them thinner than the rest, and put a light behind them.
+P: Add flyaway hairs around the bun and the crown, about 2% of all strands, each with its own curl, lit from behind.
+N: *strand* (one hair), *breakup* (loose areas in a smooth shape), *peach fuzz* (tiny hairs on skin)
+# Scatter collision | scatter-collision
+L: the sprinkles. On the left they pile up and cut through each other.
+I: Keeping a minimum distance between scattered objects, so none of them overlap.
+W: Use it for sprinkles, stones, trees, rivets, and water drops.
+S: Blender's Poisson Disk mode has a minimum distance setting for this ([[B:modeling/geometry_nodes/point/distribute_points_on_faces|Distribute Points on Faces]]).
+R: set the distance to at least the longest side of the object.
+P: Scatter 190 sprinkles on the icing with a minimum distance of one sprinkle length, each turned at random and lying flat on the surface.
+N: *Poisson disk* (random points with a minimum distance), *instance* (a lightweight copy), *align to normal* (laying objects on a surface)
+# Instance variation | instance-variation
+L: the rows of chocolates. On the left every one is the same copy.
+I: Small random changes in size, turn, and color for each copy of an object.
+W: Use it on anything that repeats: bricks, crowds, food, books, windows.
+R: change size by about 10%, turn by up to 30 degrees, and use three to five models or tones.
+P: Vary the 48 chocolates: 4 flavors, size within 10%, a turn within 30 degrees, and a small tilt. Keep them inside the grid.
+N: *random seed* (the number that fixes the random result), *jitter* (small random offsets), *instancing* (drawing many copies cheaply)
+# Extrusion depth | extrusion-depth
+L: the sides of the letters. On the left they are longer than the letters are tall.
+I: How far flat letters or shapes are pulled back into 3D.
+W: Set it for every 3D title, logo, and icon.
+R: 10% to 35% of the letter height. Use less for thin fonts and small sizes.
+P: Extrude the word to 30% of its height, turn it 25 degrees, and make the sides slightly darker than the front.
+N: *extrude* (to pull a shape into depth), *block shadow* (the flat version), *cap* (the front or back face)
+# Type bevel | type-bevel
+L: the edges of the numbers. On the right a bright line runs around each one.
+I: A rounded or cut edge on 3D letters that catches the light.
+W: Use it on metal, glass, and glossy type. Without it, reflections have no edge to land on.
+S: in Blender the text settings have separate values for extrusion and bevel ([[B:modeling/texts/properties|Text Properties]]).
+R: 3% to 8% of the letter height. Check that the holes in letters such as A and 8 stay open.
+P: Bevel the gold 50 with a round edge of 5% of its height and 4 segments, and light it with two tall softboxes.
+N: *chamfer* (a flat cut edge), *highlight* (the bright line), *counter* (the hole inside a letter)
+# Balloon type | balloon-inflation
+L: the seams around the letters. On the right small folds run inward from the edge.
+I: Letters puffed up like foil balloons: thick in the middle and flat at a wrinkled seam.
+W: Use it for parties, launches, and playful titles.
+R: the thickest point is about half as deep as the stroke is wide. Wrinkles belong at the seam only.
+P: Inflate WOW like foil balloons: full pillow shapes, a flat seam, short wrinkles along the seam, and a glossy pink metal.
+N: *inflate* (to push a surface out), *pucker* (small folds at a seam), *cloth pressure* (the simulation that does this)

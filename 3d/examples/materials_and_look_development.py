@@ -28,7 +28,7 @@ def _(g):
 def _(g):
     def ex():
         out = [(1e-3, 0), (.52, 0), (.60, .06), (.62, .3), (.58, .9), (.40, 1.25), (.20, 1.45), (.17, 1.95), (.23, 1.98), (.23, 2.06)]; inn = [(.17, 2.06), (.12, 1.95), (.14, 1.45), (.34, 1.2), (.53, .9), (.56, .55), (.50, .38), (.2, .44), (1e-3, .48)]; m = mat('#ffffff' if g else '#4fae7c', 0., Transmission_Weight=1., IOR=1.5)
-        if g: t = m.node_tree; q = N(t); v = q('ShaderNodeVolumeAbsorption', {0: col('#1f9a63'), 1: 4.2}); t.links.new(v.outputs[0], t.nodes['Material Output'].inputs['Volume'])
+        if g: t = m.node_tree; q = N(t); v = q('ShaderNodeVolumeAbsorption', {0: col('#06b85c'), 1: 3.4}); t.links.new(v.outputs[0], t.nodes['Material Output'].inputs['Volume'])
         lathe((0, 0, .02), out+inn, m, 96); lathe((1.15, -.3, .02), [(1e-3, 0), (.26, 0), (.30, .03), (.34, .62), (.325, .63), (.285, .09), (1e-3, .11)], m, 64)
     stage(ex, '#d8cfc0', loc=(0, -5.0, 1.7), target=(.2, 0, .98), lens=58, rim=420)
 
@@ -43,7 +43,7 @@ def _(g):
             for i, l in enumerate(np.linspace(0, 1, 60)): r = np.clip([1.6-abs(l*4-0)*1.2+max(0, l*4-3.3)*.7, 1.5-abs(l*4-1.6)*.95, 1.5-abs(l*4-3.0)*1.0], 0, 1); off = (l-.5)*190*u; a += (np.exp(-((y-c-off)/(5+4*u))**2)[..., None]*np.array(r))*.16
         else: a += np.exp(-((y-c)/(13+5*u))**2)[..., None]*1.
         a *= (1-smooth(.75, 1., u))[..., None]*smooth(0, .03, u)[..., None]; t = image(np.clip(a, 0, 1).astype(np.float32)); m = mat('#f1eee8', .6, nodes=lambda q: dict()); q = N(m.node_tree); p = principled(m); tx = q('ShaderNodeTexImage', {0: TC(q, 'UV')}, image=t).outputs[0]; m.node_tree.links.new(tx, p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 1.7
-        pl = uvs(mesh([(.05, -.95, .004), (2.5, -.95, .004), (2.5, .95, .004), (.05, .95, .004)], [(0, 1, 2, 3)], m), [(0, 0), (1, 0), (1, 1), (0, 1)]); pl.rotation_euler = (0, 0, -.28); b = mesh([(-3.4, -.012, .005), (-.42, -.022, .005), (-.42, .022, .005), (-3.4, .012, .005)], [(0, 1, 2, 3)], glow('#ffffff', 2.4)); b.rotation_euler = (0, 0, .20); b.location = (0, -.02, 0)
+        pl = uvs(mesh([(.05, -.95, .004), (2.5, -.95, .004), (2.5, .95, .004), (.05, .95, .004)], [(0, 1, 2, 3)], m), [(0, 0), (1, 0), (1, 1), (0, 1)]); pl.rotation_euler = (0, 0, -.28); pl.location = (0, 0, -.0035); pl.visible_shadow = False; b = mesh([(-3.4, -.012, .005), (-.42, -.022, .005), (-.42, .022, .005), (-3.4, .012, .005)], [(0, 1, 2, 3)], glow('#ffffff', 2.4)); b.rotation_euler = (0, 0, .20); b.location = (0, -.02, 0)
     stage(ex, '#f1eee8', key=40, rim=30, fill=6, env=.16, loc=(.1, -3.9, 3.0), target=(.28, 0, .12), lens=50)
 
 @pair3d('car-paint-flakes', 'The hood of a metallic blue car', 'One flat coat: it looks like toy plastic', 'Flakes under clear coat: depth and sparkle', e=1.)
@@ -72,7 +72,7 @@ def _(g):
     def ex():
         def n(q):
             t = q('ShaderNodeTangent', direction_type='RADIAL', axis='Z').outputs[0]; s = q('ShaderNodeSeparateXYZ', {0: TC(q)}); r = q('ShaderNodeVectorMath', {0: q('ShaderNodeCombineXYZ', {0: s.outputs[0], 1: s.outputs[1]})}, operation='LENGTH').outputs['Value']; st = q('ShaderNodeTexNoise', {'Vector': q('ShaderNodeCombineXYZ', {0: q.math('MULTIPLY', r, 60.)}), 'Scale': 1., 'Detail': 8.}).outputs[0]; return dict(rough=q.math('MULTIPLY_ADD', st, .22, .20), Tangent=t)
-        m = mat('#c3c7cc', .32, 1., nodes=n if g else None, Anisotropic=.9 if g else 0.)
+        m = mat('#c3c7cc', .32, 1., nodes=n if g else None, Anisotropic=.9 if g else 0., **{'Anisotropic Rotation': .25} if g else {})
         if g: q = N(m.node_tree); t = q('ShaderNodeTangent', direction_type='RADIAL', axis='Z').outputs[0]; m.node_tree.links.new(t, principled(m).inputs['Tangent'])
         O = [lathe((0, 0, 0), [(1e-3, .30), (.2, .298), (.6, .25), (1.0, .14), (1.2, .03), (1.25, .0), (1.25, -.05)], m, 160), lathe((0, 0, .29), [(1e-3, 0), (.13, 0), (.09, .05), (.08, .14), (.20, .22), (.21, .28), (.17, .31), (1e-3, .32)], mat('#15171b', .35, Coat_Weight=.5), 48)]
         for o in O: o.rotation_euler = (.55, 0, 0); o.location = (0, o.location[1]-(.155 if o is O[1] else 0), .75+(o.location[2]*.85 if o is O[1] else 0))
@@ -107,15 +107,15 @@ def _(g):
         k = 900; y, x = np.mgrid[0:k, 0:k].astype(np.float32); r = np.random.default_rng(6); R = np.full((k, k), .06, np.float32)
         if g:
             R += .10*np.clip(noise(k, k, 180, 1, 4)-.45, 0, 1)*2
-            for i in range(15): cx, cy = r.uniform(.15, .85)*k, r.uniform(.12, .75)*k; a = r.uniform(-.6, .6); u = (x-cx)*math.cos(a)+(y-cy)*math.sin(a); v = -(x-cx)*math.sin(a)+(y-cy)*math.cos(a); e = np.hypot(u/15, v/21); rings = .5+.5*np.sin(np.hypot(u, v*.8+4)*1.5); R += .34*rings*smooth(1., .75, e)*r.uniform(.4, 1)
-            for i in range(5): cx, cy = r.uniform(.2, .8)*k, r.uniform(.3, .8)*k; a = r.uniform(-.4, .4); u = (x-cx)*math.cos(a)+(y-cy)*math.sin(a); v = -(x-cx)*math.sin(a)+(y-cy)*math.cos(a); R += .16*np.exp(-(v/36)**2)*smooth(190, 90, np.abs(u))*(.5+.5*noise(k, k, 14, i, 2))
-        a = np.repeat(np.clip(R, 0, 1)[..., None], 3, 2); im = image(a, True); m = mat('#050506', nodes=lambda q: dict(rough=q('ShaderNodeTexImage', {0: TC(q, 'UV')}, image=im).outputs[0]), IOR=1.6); uvs(mesh([(-2.4, -1.5, .5), (2.4, -1.5, .5), (2.4, 1.8, .5), (-2.4, 1.8, .5)], [(0, 1, 2, 3)], m), [(0, 0), (1.4, 0), (1.4, 1), (0, 1)]); candle((-.95, .7, .5), .5, True, 10); candle((-.55, .95, .5), .36, True, 8); lathe((.8, .8, .5), [(1e-3, 0), (.22, 0), (.26, .1), (.2, .45), (.1, .6), (.14, .72), (.1, .72), (1e-3, .6)], mat('#9c2f3a', .15, Coat_Weight=1.), 48); light('AREA', (.3, 3.6, 2.2), (0, 0, .5), 160, '#dfe9ff', 2.4, 1.2)
+            for i in range(15): cx, cy = r.uniform(.15, .85)*k, r.uniform(.12, .75)*k; a = r.uniform(-.6, .6); u = (x-cx)*math.cos(a)+(y-cy)*math.sin(a); v = -(x-cx)*math.sin(a)+(y-cy)*math.cos(a); e = np.hypot(u/15, v/21); rings = .5+.5*np.sin(np.hypot(u, v*.8+4)*1.5); R += .55*rings*smooth(1., .75, e)*r.uniform(.6, 1)
+            for i in range(5): cx, cy = r.uniform(.2, .8)*k, r.uniform(.3, .8)*k; a = r.uniform(-.4, .4); u = (x-cx)*math.cos(a)+(y-cy)*math.sin(a); v = -(x-cx)*math.sin(a)+(y-cy)*math.cos(a); R += .30*np.exp(-(v/36)**2)*smooth(190, 90, np.abs(u))*(.5+.5*noise(k, k, 14, i, 2))
+        a = np.repeat(np.clip(R, 0, 1)[..., None], 3, 2); im = image(a, True); m = mat('#050506', nodes=lambda q: dict(rough=q('ShaderNodeTexImage', {0: TC(q, 'UV')}, image=im).outputs[0]), IOR=1.6); uvs(mesh([(-2.4, -1.5, .5), (2.4, -1.5, .5), (2.4, 1.8, .5), (-2.4, 1.8, .5)], [(0, 1, 2, 3)], m), [(0, 0), (1.4, 0), (1.4, 1), (0, 1)]); candle((-.95, .7, .5), .5, True, 10); candle((-.55, .95, .5), .36, True, 8); lathe((.8, .8, .5), [(1e-3, 0), (.22, 0), (.26, .1), (.2, .45), (.1, .6), (.14, .72), (.1, .72), (1e-3, .6)], mat('#9c2f3a', .15, Coat_Weight=1.), 48); [box((x, 2.6, z), (.62, .02, .62), glow('#cfe0ff', 2.6), bevel=0) for x in (-.35, .33) for z in (1.25, 1.93)]; light('AREA', (0, 3.0, 1.7), (0, 0, .5), 260, '#cfe0ff', 1.4)
     stage(ex, '#4a3f38', key=40, rim=40, fill=5, env=.12, loc=(0, -2.9, 1.75), target=(0, .25, .55), lens=40)
 
 @pair3d('albedo-range', 'A white mug and a lump of coal by a window', 'Albedo 1.0 and 0.0: the mug burns, coal is a hole', 'Albedo 0.8 and 0.04: both keep their form', e=1.0, bounces=10)
 def _(g):
     def ex():
-        w, b = ((.80, .79, .77), (.04, .038, .036)) if g else ((1., 1., 1.), (0., 0., 0.)); mw = mat(w, .5); mb = mat(b, .75); 
+        w, b = ((.80, .79, .77, 1), (.04, .038, .036, 1)) if g else ((1., 1., 1., 1), (0., 0., 0., 1)); mw = mat(w, .5); mb = mat(b, .75); 
         if not g: principled(mb).inputs['Specular IOR Level'].default_value = 0.
         lathe((-.72, 0, 0), [(1e-3, 0), (.42, 0), (.46, .03), (.46, .92), (.43, .94), (.41, .92), (.41, .08), (1e-3, .06)], mw, 96); torus((-.22, 0, .48), .25, .055, mw, (pi/2, 0, 0))
         F, lo, d, P = None, None, None, None; r = np.random.default_rng(4); (x, y, z), d = space((-.75, -.7, -.05), (.75, .7, 1.2), 100); F = ell((x, y, z), (0, 0, .46), (.56, .46, .46))
@@ -128,7 +128,7 @@ def _(g):
     def ex():
         def n(q):
             if not g: return dict(base='#5b6b3f', rough=.5)
-            c = b3d._obj(q, 1.); geo = q('ShaderNodeNewGeometry'); bev = q('ShaderNodeBevel', {0: .045}, samples=6); dt = q('ShaderNodeVectorMath', {0: bev.outputs[0], 1: geo.outputs['Normal']}, operation='DOT_PRODUCT').outputs['Value']; edge = q.math('SUBTRACT', 1., dt); n1 = nz(q, 7, 9, .7, c); chip = q.math('ADD', q.math('MULTIPLY', edge, 4.2), q.math('MULTIPLY', q.math('SUBTRACT', n1, .5), 1.9)); k1 = q.ramp(chip, (.34, 0.), (.36, 1.)); k0 = q.ramp(chip, (.25, 0.), (.27, 1.)); rust = q.ramp(nz(q, 16, 8, .7, c), (.35, '#5a2410'), (.65, '#b5591f')); stl = '#a9adb0'; r2 = q.ramp(nz(q, 4, 6, .6, c), (.48, 1.), (.54, 0.)); met = q.mix(r2, stl, rust); paint = q.ramp(nz(q, 3, 5, .6, c), (.3, '#4b5a33'), (.7, '#6b7c4b')); b = q.mix(k1, q.mix(k0, paint, '#a8552f'), met); up = q('ShaderNodeSeparateXYZ', {0: geo.outputs['Normal']}).outputs[2]; dust = q.math('MULTIPLY', q.ramp(up, (.6, 0.), (.95, 1.)), q.ramp(nz(q, 5, 6, .6, c), (.35, 0.), (.7, .75))); return dict(base=q.mix(dust, b, '#b8a888'), rough=q.math('ADD', .48, q.math('MULTIPLY', dust, .4)), bump=q.math('SUBTRACT', 1., k0))
+            c = b3d._obj(q, 1.); geo = q('ShaderNodeNewGeometry'); bev = q('ShaderNodeBevel', {0: .075}, samples=8); dt = q('ShaderNodeVectorMath', {0: bev.outputs[0], 1: geo.outputs['Normal']}, operation='DOT_PRODUCT').outputs['Value']; edge = q.math('SUBTRACT', 1., dt); n1 = nz(q, 7, 9, .7, c); chip = q.math('ADD', q.math('MULTIPLY', edge, 9.), q.math('MULTIPLY', q.math('SUBTRACT', n1, .5), 1.9)); k1 = q.ramp(chip, (.27, 0.), (.29, 1.)); k0 = q.ramp(chip, (.17, 0.), (.19, 1.)); rust = q.ramp(nz(q, 16, 8, .7, c), (.35, '#5a2410'), (.65, '#b5591f')); stl = '#a9adb0'; r2 = q.ramp(nz(q, 4, 6, .6, c), (.48, 1.), (.54, 0.)); met = q.mix(r2, stl, rust); paint = q.ramp(nz(q, 3, 5, .6, c), (.3, '#4b5a33'), (.7, '#6b7c4b')); b = q.mix(k1, q.mix(k0, paint, '#a8552f'), met); up = q('ShaderNodeSeparateXYZ', {0: geo.outputs['Normal']}).outputs[2]; dust = q.math('MULTIPLY', q.ramp(up, (.6, 0.), (.95, 1.)), q.ramp(nz(q, 5, 6, .6, c), (.35, 0.), (.7, .75))); return dict(base=q.mix(dust, b, '#b8a888'), rough=q.math('ADD', .48, q.math('MULTIPLY', dust, .4)), bump=q.math('SUBTRACT', 1., k0))
         m = mat('#5b6b3f', .5, nodes=n, bs=.35); st = metal('#8f9498', .35); box((0, 0, .42), (1.9, .9, .78), m, bevel=.035); box((0, 0, .93), (1.96, .96, .26), m, bevel=.045); tube([(-.42, 0, 1.05), (-.40, 0, 1.28), (.40, 0, 1.28), (.42, 0, 1.05)], .035, m); [box((x, -.48, .80), (.2, .06, .30), st, bevel=.015) for x in (-.55, .55)]; text('U.S. 1943', (0, -.455, .36), .24, mat('#e8e2c8', .7), ext=.002)
     stage(ex, '#8c8778', loc=(-1.5, -4.2, 1.9), target=(0, 0, .62), lens=62)
 

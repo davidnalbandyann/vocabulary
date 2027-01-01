@@ -59,7 +59,7 @@ def text(t, loc, s=.5, m=None, rot=(pi/2, 0, 0), ext=.05, bev=0., font='Bricolag
 def tube(pts, r, m=None, cyclic=False, res=8, smooth=True, radii=None):
     """A round tube through points."""
     cu = D_().curves.new('c', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = res; cu.use_fill_caps = True; s = cu.splines.new('NURBS' if smooth else 'POLY'); s.points.add(len(pts)-1)
-    for i, (p, q) in enumerate(zip(s.points, pts)): p.co = (*q, 1); p.radius = 1 if radii is None else radii[i]
+    for i, (p, q) in enumerate(zip(s.points, pts)): p.co = (*q, 1); p.radius = 1 if radii is None else float(np.interp(i/max(1, len(pts)-1), np.linspace(0, 1, len(radii)), radii))
     s.use_cyclic_u = cyclic
     if smooth: s.order_u = 4; s.use_endpoint_u = not cyclic; cu.resolution_u = 8
     o = D_().objects.new('c', cu); b3d.C.scene.collection.objects.link(o)
@@ -119,6 +119,15 @@ def anim3d(slug, scene, bad, good, dur=2.4, fps=12, e=1., spp=10, h=450, post=No
             x = view(render(f'{slug}-{q}-{int(g)}-{t:.3f}', lambda: b(g, t), 476, round(h/1.5), spp, **kw)['rgb'], e, .04); return post(x, g, t) if post else x
         f.__module__ = b.__module__; kit.anim(slug, scene, bad, good, h, dur, fps)(f); return b
     return deco
+
+def world(c, s=1.):
+    """One even color of light from everywhere."""
+    w = b3d.C.scene.world or D_().worlds.new('w'); b3d.C.scene.world = w; w.use_nodes = True; t = w.node_tree; b = next((n for n in t.nodes if n.type == 'BACKGROUND'), None) or t.nodes.new('ShaderNodeBackground'); o = next((n for n in t.nodes if n.type == 'OUTPUT_WORLD'), None) or t.nodes.new('ShaderNodeOutputWorld'); b.inputs[0].default_value = col(c); b.inputs[1].default_value = s; t.links.new(b.outputs[0], o.inputs[0])
+def ground(c): return box((0, 0, -.05), (60, 60, .1), mat(c, .85), bevel=0)
+
+def camera(loc, target, lens=50.):
+    """Aims a new camera at a point and returns it."""
+    cam(loc, target, lens); return b3d.C.scene.camera
 
 # ---------- textures ----------
 def image(a, data=False, name='t'):

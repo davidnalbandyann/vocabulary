@@ -16,8 +16,6 @@ def car(loc, c, rot=0., s=.1):
     for (l, w, h, zz, m) in ((4.2, 1.8, .75, .65, mat(c, .2, Coat_Weight=1.)), (2.2, 1.6, .65, 1.25, mat('#1a2026', .1))): o = box((*T(0, 0), z+zz*s), (l*s, w*s, h*s), m, bevel=.18*s); o.rotation_euler = (0, 0, rot)
     for a in (-1.3, 1.3):
         for b in (-.85, .85): cyl((*T(a*s, b*s), z+.33*s), .33*s, .2*s, mat('#111', .8), 16, rot=(pi/2, 0, rot))
-def cam(loc, target, lens, **k):
-    c = camera(loc, target, lens); [setattr(c.data, a, v) for a, v in k.items()]; return c
 
 @pair3d('tilt-shift', 'A toy town seen from above', 'Normal lens: a city street from a tower', 'Tilt-shift blur: the same city becomes a toy', e=1.05, spp=64)
 def _(g):

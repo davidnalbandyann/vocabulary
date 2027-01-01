@@ -75,7 +75,7 @@ def lowogre(ratio=.022, n=110, loc=(0, 0, 1.38)):
     F, lo, d, P = ogre(2, n, raw=True); o = skin(F, lo, d, None, loc); mod(o, 'DECIMATE', ratio=ratio); bake_mods(o); active(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.008); bpy.ops.object.mode_set(mode='OBJECT'); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; return o
 def highogre(loc=(0, 0, 1.38), n=190): F, lo, d, P = ogre(3, n, raw=True); return skin(F, lo, d, mat('#888'), loc)
 EY = lambda: [(ball((s*.285, -.60, 1.505), .112, mat('#e8b93a', .08, Coat_Weight=1.), 32), ball((s*.275, -.693, 1.502), .032, mat('#0a0806', .1), 24, (1, .7, 1.3))) for s in (-1, 1)]
-@pair3d('high-to-low-bake', 'A game ogre with about 1,700 triangles', 'The low-poly mesh alone: soft and blurry', 'The sculpt baked into a normal map', e=1.)
+@pair3d('high-to-low-bake', 'A game ogre with about 2,100 triangles', 'The low-poly mesh alone: soft and blurry', 'The sculpt baked into a normal map', e=1.)
 def _(g):
     def ex():
         o = lowogre(); print('TRIS', len(o.data.polygons)); m = ogreskin()
