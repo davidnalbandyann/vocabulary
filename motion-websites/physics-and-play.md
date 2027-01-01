@@ -27,8 +27,6 @@ nothing moves.
 
 **Neighboring words:** *rigid body* (an object that doesn't bend), *collider* (its invisible collision shape), *restitution* (how much it bounces)
 
-**See it on a real site:** [Donut](https://motionsites.ai/design/donut-folio), [Figgo](https://motionsites.ai/design/toy-crowd) (a crowd of loose toys)
-
 <sub>[Example source](examples/physics-and-play.pairs)</sub>
 
 ## Rope simulation

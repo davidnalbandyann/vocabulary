@@ -284,41 +284,6 @@ The choice of terms follows techniques seen on [MotionSites](https://motionsites
 <!-- scroll-storytelling:end -->
 
 
-<!-- physics-and-play:start -->
-
-## Physics and play
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [Berrybell](https://motionsites.ai/design/parfait-builder) | Live configurator | Read |
-| [Briolu](https://motionsites.ai/design/puff-flavour-reveal) | Mesh slicing | Read |
-| [Dimel](https://motionsites.ai/design/dimel-table-lamps) | Diegetic interface | Read |
-| [Donut](https://motionsites.ai/design/donut-folio) | Physics pile | Read |
-| [Emberpod Chilli Crisp](https://motionsites.ai/design/emberpod-chilli-crisp) | Mesh slicing | Read |
-| [Figgo](https://motionsites.ai/design/toy-crowd) | Physics pile | Read |
-| [Google, Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | Hand tracking | Read |
-| [Halloway](https://motionsites.ai/design/rover-folio) | Drivable page | Read |
-| [Isvarn](https://motionsites.ai/design/gear-shift-showroom) | Diegetic interface | Read |
-| [MDN, Detecting device orientation](https://developer.mozilla.org/en-US/docs/Web/API/Device_orientation_events/Detecting_device_orientation) | Gyroscope control | Read |
-| [MDN, WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) | Multiplayer cursors | Read |
-| [MDN, keydown](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event) | Easter egg | Read |
-| [Matter.js, Body](https://brm.io/matter-js/docs/classes/Body.html) | Physics pile | Read |
-| [Mizzle](https://motionsites.ai/design/mizzle-raincoat-rail) | Rope simulation | Read |
-| [Ocean Phone](https://motionsites.ai/design/ocean-phone) | Easter egg, Diegetic interface | Read |
-| [Photo Glass](https://motionsites.ai/design/photo-glass) | Mesh slicing | Read |
-| [Protein Snap Shop](https://motionsites.ai/design/protein-snap-shop) | Live configurator | Read |
-| [Rally Car Showroom](https://motionsites.ai/design/rally-car-showroom) | Drivable page | Read |
-| [Reelcut](https://motionsites.ai/design/video-editor) | Rope simulation | Read |
-| [Slotbag](https://motionsites.ai/design/bag-slots) | Slot reel | Read |
-| [Torvane](https://motionsites.ai/design/big-wave-rider) | Drivable page | Read |
-| [W3C, WCAG 2.2, Audio Control](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) | Attract mode | Read |
-| [W3C, WCAG 2.2, Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) | Drivable page | Read |
-| [W3C, WCAG 2.2, Motion Actuation](https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html) | Gyroscope control | Read |
-| [W3C, WCAG 2.2, Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) | Diegetic interface | Read |
-| [Yogurt Cup Builder](https://motionsites.ai/design/yogurt-cup-builder) | Live configurator | Read |
-
-<!-- physics-and-play:end -->
-
 <!-- lenses-and-portals:start -->
 
 ## Lenses and portals
@@ -397,3 +362,36 @@ The choice of terms follows techniques seen on [MotionSites](https://motionsites
 | [W3C, WCAG 2.2, Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Perspective crawl | Read |
 
 <!-- experimental-type:end -->
+
+<!-- physics-and-play:start -->
+
+## Physics and play
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Berrybell](https://motionsites.ai/design/parfait-builder) | Live configurator | Read |
+| [Briolu](https://motionsites.ai/design/puff-flavour-reveal) | Mesh slicing | Read |
+| [Dimel](https://motionsites.ai/design/dimel-table-lamps) | Diegetic interface | Read |
+| [Emberpod Chilli Crisp](https://motionsites.ai/design/emberpod-chilli-crisp) | Mesh slicing | Read |
+| [Google, Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | Hand tracking | Read |
+| [Halloway](https://motionsites.ai/design/rover-folio) | Drivable page | Read |
+| [Isvarn](https://motionsites.ai/design/gear-shift-showroom) | Diegetic interface | Read |
+| [MDN, Detecting device orientation](https://developer.mozilla.org/en-US/docs/Web/API/Device_orientation_events/Detecting_device_orientation) | Gyroscope control | Read |
+| [MDN, WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) | Multiplayer cursors | Read |
+| [MDN, keydown](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event) | Easter egg | Read |
+| [Matter.js, Body](https://brm.io/matter-js/docs/classes/Body.html) | Physics pile | Read |
+| [Mizzle](https://motionsites.ai/design/mizzle-raincoat-rail) | Rope simulation | Read |
+| [Ocean Phone](https://motionsites.ai/design/ocean-phone) | Easter egg, Diegetic interface | Read |
+| [Photo Glass](https://motionsites.ai/design/photo-glass) | Mesh slicing | Read |
+| [Protein Snap Shop](https://motionsites.ai/design/protein-snap-shop) | Live configurator | Read |
+| [Rally Car Showroom](https://motionsites.ai/design/rally-car-showroom) | Drivable page | Read |
+| [Reelcut](https://motionsites.ai/design/video-editor) | Rope simulation | Read |
+| [Slotbag](https://motionsites.ai/design/bag-slots) | Slot reel | Read |
+| [Torvane](https://motionsites.ai/design/big-wave-rider) | Drivable page | Read |
+| [W3C, WCAG 2.2, Audio Control](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) | Attract mode | Read |
+| [W3C, WCAG 2.2, Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) | Drivable page | Read |
+| [W3C, WCAG 2.2, Motion Actuation](https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html) | Gyroscope control | Read |
+| [W3C, WCAG 2.2, Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) | Diegetic interface | Read |
+| [Yogurt Cup Builder](https://motionsites.ai/design/yogurt-cup-builder) | Live configurator | Read |
+
+<!-- physics-and-play:end -->
