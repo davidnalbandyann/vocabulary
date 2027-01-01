@@ -1,0 +1,255 @@
+# Canary release | canary-release | =yaml
+bad: Everyone gets the new version at once
+good: 1%, look, 10%, look, then everyone
+I: Giving a new version to a few users first and comparing it with the old one.
+W: Use it for every service with enough traffic to compare.
+S: Google describes a canary as a partial and time-limited deployment with an evaluation ([[E:workbook/canarying-releases|Canarying Releases]]).
+R: 1%, 10%, 50%, and 100%, with 10 to 30 minutes each.
+P: Roll out at 1, 10, 50, and 100% with 15 minutes each. Compare errors and p95 with the old version, and roll back automatically if they're worse.
+N: *blue-green* (two complete environments), *progressive delivery* (the general idea), *bake time* (the waiting time)
+---
+deploy:
+  strategy: all-at-once
+  then: watch the phone
+=====
+deploy:
+  steps: [1%, 10%, 50%, 100%]
+  wait: 15m
+  compare_with_old:
+    errors: not more than +0.1%
+    p95: not more than +10%
+  if_worse: roll back automatically
+
+# Expand and contract | expand-contract | =md
+bad: Renames the column: old servers crash
+good: Add, copy, switch, and only then remove
+I: Changing a database or an API in several small steps, each of which works with the old and the new code.
+W: Use it for every rename, split, and type change without downtime.
+R: each step is its own deployment, and you can go back after each.
+P: Plan this rename as expand and contract: every step as its own deployment, with the SQL, the code change, and the way back.
+N: *parallel change* (another name), *backfill* (filling old rows), *dual write* (writing both for a while)
+---
+**Monday, 14:00**
+
+`ALTER TABLE member RENAME name TO full_name;`
+
+Then deploy the new code.
+
+*(4 minutes of errors)*
+=====
+1. Add the new column `full_name`
+2. Code writes both, reads the old one
+3. Copy the old rows in batches of 1,000
+4. Code reads the new one
+5. Code writes only the new one
+6. A week later: remove `name`
+
+# Feature flag | feature-flag | =ts
+bad: Deploying and launching are the same moment
+good: The code is there, the switch decides
+I: A switch that turns a feature on or off without a new deployment.
+W: Use it for risky changes, gradual launches, and emergencies.
+R: every flag has an owner and an end date. Remove it 2 to 4 weeks after the full launch.
+P: Put the new search behind a flag, off by default, with stable assignment per user, an owner, an expiry date, and a test for both states.
+N: *kill switch* (turns it off in an emergency), *dark launch* (runs without being visible), *flag debt* (old flags nobody removes)
+---
+export async function search(q: string) {
+  return newSearch(q);
+}
+=====
+// owner: search team, remove by 2026-07-01
+export async function search(q: string, u: User) {
+  return flags.isOn("new-search", u.id)
+    ? newSearch(q)
+    : oldSearch(q);
+}
+
+# Test double | test-double | =ts
+bad: Tests only its own fakes
+good: Fakes only what's outside
+I: A substitute for a real part in a test.
+W: Use it for email, payments, time, and chance. Use the real thing for your own code and, if possible, for the database.
+R: if a test breaks although the behavior is the same, there are too many fakes.
+P: Replace only the email sender and the clock. Use the real database in a container. Assert the result, not the calls.
+N: *stub* (gives fixed answers), *mock* (checks the calls), *fake* (a simple working version)
+---
+test("order", async () => {
+  const db = { save: vi.fn() };
+  await placeOrder(db, { sku: "rope" });
+  expect(db.save).toHaveBeenCalledOnce();
+});
+=====
+test("an order lowers the stock", async () => {
+  const db = await startRealDatabase();
+  const mail = new FakeMailbox();
+  await db.addStock("rope", 5);
+
+  await placeOrder(db, mail,
+    { sku: "rope", qty: 2 });
+
+  expect(await db.stock("rope")).toBe(3);
+  expect(mail.sent[0].subject)
+    .toMatch(/thank you/i);
+});
+
+# Contract test | contract-test | =ts
+bad: Both sides are green, together they fail
+good: The provider proves that it keeps the promise
+I: A test that checks whether a service still returns what its users rely on.
+W: Use it between teams that deploy separately.
+S: in consumer-driven contract testing, the consumer's tests write the contract and the provider verifies it ([[X:https://docs.pact.io/|Pact, Introduction]]).
+P: Add consumer-driven contract tests between web and stock. The provider's CI must fail if it removes a field that a consumer uses.
+N: *consumer* (the one who asks), *provider* (the one who answers), *integration test* (really runs both)
+---
+// web team
+const stock = async () => ({ amount: 3 });
+
+// stock team renamed it: { quantity: 3 }
+// all tests green
+=====
+// written by the web team,
+// run by the stock team in every build
+test("web needs amount as a number", async () => {
+  const r = await stockApi.get("/stock/rope");
+  expect(r.status).toBe(200);
+  expect(r.body).toMatchObject({
+    amount: expect.any(Number),
+  });
+});
+
+# Property-based test | property-based-test | =ts
+bad: Three examples that came to mind
+good: A rule, tried with 1,000 random inputs
+I: A test that describes a rule and lets the computer search for inputs that break it.
+W: Use it for conversions, sorting, money, dates, and parsers.
+S: fast-check generates the inputs and shrinks failing ones to a small example ([[X:https://fast-check.dev/docs/introduction/|fast-check, Introduction]]).
+R: good rules: there and back again gives the same, the sum stays equal, and the order doesn't matter.
+P: Write property-based tests for splitting a bill: the parts always add up to the total, no two parts differ by more than 1 cent, and none is negative.
+N: *shrinking* (finding the smallest failing example), *invariant* (the rule), *fuzzing* (throwing random data at it)
+---
+test("split", () => {
+  expect(split(900, 3)).toEqual([300, 300, 300]);
+  expect(split(100, 2)).toEqual([50, 50]);
+});
+=====
+test("no cent gets lost", () => {
+  fc.assert(fc.property(
+    fc.nat(1_000_000),
+    fc.integer({ min: 1, max: 50 }),
+    (cents, people) => {
+      const parts = split(cents, people);
+      const sum = parts.reduce((a, b) => a + b, 0);
+      expect(sum).toBe(cents);
+    }));
+});
+
+# Mutation test | mutation-testing | =text
+bad: 100% covered, and nobody checks anything
+good: Errors are planted. Do the tests notice?
+I: Making small errors in the code on purpose to see whether the tests find them.
+W: Use it for the most important code, such as prices and permissions.
+S: Stryker calls errors that no test notices "survived" ([[X:https://stryker-mutator.io/docs/|Stryker Mutator]]).
+R: aim for about 80% found in core code, not in everything.
+P: Run mutation tests on the pricing module, list the surviving mutants, and write one test for each that matters.
+N: *mutant* (code with a planted error), *survived* (not noticed), *code coverage* (only says which lines ran)
+---
+Coverage: 100%
+
+test("discount", () => { discount(100, 20) })
+                         // no expect at all
+=====
+discount.ts
+
+- if (age >= 65)
++ if (age >  65)      SURVIVED
+
+-> no test for somebody who is exactly 65
+
+# Immutable artifact | immutable-artifact | =yaml
+bad: Built three times, three different results
+good: Built once, and the same file goes everywhere
+I: One finished package that moves unchanged from test to production.
+W: Use it for every deployment.
+S: the Twelve-Factor App strictly separates build, release, and run ([[X:https://12factor.net/build-release-run|Build, release, run]]).
+R: name it by its content hash, not by "latest". Settings come from outside.
+P: Build the image once per commit, promote it by digest from staging to production, and inject the config at runtime. No rebuild per environment.
+N: *artifact* (the finished package), *digest* (the hash of an image), *promotion* (moving it to the next stage)
+---
+staging:
+  - npm install
+  - npm run build
+production:
+  - npm install      # other versions by now
+  - npm run build
+=====
+build:
+  - npm ci
+  - npm run build
+  - push image  -> shop@sha256:7d1f...
+staging:
+  - run shop@sha256:7d1f...
+production:
+  - run shop@sha256:7d1f...
+
+# Rollback plan | rollback-plan | =md
+bad: "If something breaks, we'll see"
+good: When, how, who, and how long it takes
+I: A decision made before the launch about when and how you go back.
+W: Write it for every deployment that isn't completely harmless.
+R: going back should take under 5 minutes, and you should have practiced it.
+P: Write the rollback plan: the numbers that trigger it, the exact command, what happens with data written in the meantime, and who decides.
+N: *roll forward* (repairing with a new version), *trigger* (the number that decides), *point of no return* (after that there's no way back)
+---
+**Launch on Thursday**
+
+If there are problems, we'll write in the chat.
+=====
+**Launch on Thursday, 10:00**
+
+**Back if:** errors over 1% for 5 min, or p95 over 900 ms
+
+**How:** `flag off new-checkout` (10 s, tested on Tuesday)
+
+**Data:** new orders stay readable for the old version
+
+**Who decides:** whoever is on call, without asking
+
+# Trunk-based development | trunk-based-development | =mermaid
+bad: Seven weeks apart, then the big merge
+good: Small changes meet every day
+I: Everyone merges small changes into one main branch at least daily.
+W: Use it with automatic tests and feature flags.
+S: DORA describes it as three or fewer active branches, merging at least once a day, without code freezes ([[X:https://dora.dev/capabilities/trunk-based-development/|DORA, Trunk-based development]]).
+R: changes under about 200 lines and branches younger than a day.
+P: Split this feature into changes under 200 lines. Each can go to main on its own, hidden behind a flag until the last one.
+N: *long-lived branch* (weeks apart from the main one), *merge conflict* (two changes in the same place), *small batch* (less risk per step)
+---
+gitGraph
+  commit
+  branch big-feature
+  commit
+  commit
+  checkout main
+  commit
+  commit
+  checkout big-feature
+  commit
+  commit
+  checkout main
+  commit
+  merge big-feature tag: "3 days of conflicts"
+=====
+gitGraph
+  commit
+  branch part-1
+  commit
+  checkout main
+  merge part-1
+  branch part-2
+  commit
+  checkout main
+  merge part-2
+  branch part-3
+  commit
+  checkout main
+  merge part-3 tag: "flag on"

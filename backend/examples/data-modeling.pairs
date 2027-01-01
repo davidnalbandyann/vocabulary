@@ -1,0 +1,269 @@
+# Check constraint | check-constraint | =sql
+bad: Only the app knows the rules
+good: The table refuses nonsense
+I: A rule stored in the table that every row must fulfill.
+W: Use it for everything that must never be wrong, no matter which program writes.
+S: constraints give you control over the data in your tables, and a violation raises an error ([[H:ddl-constraints|Constraints]]).
+P: Add check constraints for every rule that can be tested in one row: positive amounts, end after start, allowed states.
+N: *invariant* (something that's always true), *NOT NULL* (must be filled), *data integrity* (data without contradictions)
+---
+CREATE TABLE rental (
+  id bigint PRIMARY KEY,
+  starts date,
+  ends date,
+  cents int
+);
+=====
+CREATE TABLE rental (
+  id bigint PRIMARY KEY,
+  starts date NOT NULL,
+  ends date NOT NULL,
+  cents int NOT NULL CHECK (cents >= 0),
+  CHECK (ends >= starts)
+);
+
+# Normalization | normalization | =sql
+bad: The address stands in 300 orders
+good: Every fact stands in one place
+I: Arranging tables so that every fact is stored only once.
+W: Start with it in every transactional database. Copy data on purpose later, only if you've measured a problem.
+R: aim for the third normal form: every column depends on the key, the whole key, and nothing but the key.
+P: Normalize this schema to third normal form, and list every place where the same fact is stored twice today.
+N: *update anomaly* (one copy changes, the others don't), *denormalization* (copying on purpose), *functional dependency* (one value determines another)
+---
+CREATE TABLE orders (
+  id bigint PRIMARY KEY,
+  customer_name text,
+  customer_city text,
+  items text   -- 'rope x2, hook x5'
+);
+=====
+CREATE TABLE customer (
+  id bigint PRIMARY KEY,
+  name text NOT NULL,
+  city text NOT NULL
+);
+CREATE TABLE orders (
+  id bigint PRIMARY KEY,
+  customer_id bigint NOT NULL REFERENCES customer
+);
+CREATE TABLE order_item (
+  order_id bigint REFERENCES orders,
+  sku text,
+  quantity int NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (order_id, sku)
+);
+
+# Point-in-time snapshot | price-snapshot | =sql
+bad: Old invoices change with the price list
+good: The invoice keeps the price of that day
+I: Copying a value into a record because it must stay as it was at that time.
+W: Use it for prices, tax rates, addresses on invoices, and accepted terms.
+R: ask of every reference: "if this changes tomorrow, should the old record change too?"
+P: Snapshot unit price, currency, and tax rate into the order line at the time of purchase. Keep the product reference only for links.
+N: *historical fact* (what was true then), *reference data* (what's true now), *denormalization* (this one is on purpose)
+---
+SELECT i.quantity * p.cents AS total
+FROM order_item i
+JOIN product p ON p.id = i.product_id;
+=====
+CREATE TABLE order_line (
+  order_id bigint,
+  product_id bigint,
+  quantity int NOT NULL,
+  unit_cents int NOT NULL,  -- price of that day
+  PRIMARY KEY (order_id, product_id)
+);
+
+# Surrogate key | surrogate-key | =sql
+bad: The email is the key, until she marries
+good: A neutral key, and the email is only unique
+I: A made-up identifier without meaning, used instead of a real-world value.
+W: Use it for people, products, and everything whose real names can change.
+R: bigint identity inside the database, or UUIDs if several systems create records.
+S: PostgreSQL recommends identity columns in the SQL standard form `GENERATED ... AS IDENTITY` ([[H:ddl-identity-columns|Identity Columns]]).
+P: Use a surrogate primary key everywhere, and protect the natural key with a unique constraint.
+N: *natural key* (a real value such as an ISBN), *primary key* (the official identifier), *unique constraint* (no doubles)
+---
+CREATE TABLE member (
+  email text PRIMARY KEY,
+  name text
+);
+=====
+CREATE TABLE member (
+  id bigint GENERATED ALWAYS AS IDENTITY
+    PRIMARY KEY,
+  email text NOT NULL UNIQUE,
+  name text NOT NULL
+);
+
+# Time-ordered UUID | uuid-v7 | =text
+bad: Random: new rows land all over the index
+good: Sorted by time: new rows go to the end
+I: A unique ID that starts with the time, so newer IDs sort after older ones.
+W: Use it when several servers create IDs and the table is large.
+S: version 7 begins with a Unix timestamp in milliseconds, and it's recommended over versions 1 and 6 if possible ([[Q:rfc9562|RFC 9562]]).
+R: it shows when a record was created, so don't use it where that's a secret.
+P: Use UUIDv7 primary keys, stored as the uuid type and not as text. Use a separate random token for public links.
+N: *UUIDv4* (fully random), *index locality* (neighbors lie next to each other), *B-tree* (the usual index)
+---
+UUIDv4, three rows in a row:
+
+f47ac10b-58cc-4372-a567-0e02b2c3d479
+0b9c6c1e-7a5d-4f0e-9d53-6a3f1f2f8a11
+9e107d9d-372b-4d3c-b1d0-4c6a8a1c0f52
+=====
+UUIDv7, three rows in a row:
+
+01962f3a-5c10-7cc3-98c4-dc0c0c07398f
+01962f3a-5c2e-7a41-b0f3-1d9be6a2c7e4
+01962f3a-5c55-7e08-8a6d-52c3f0b1d9aa
+
+# Soft delete | soft-delete | =sql
+bad: Gone is gone, and all the links with it
+good: Marked as deleted, and the email is free again
+I: Marking a row as deleted instead of removing it.
+W: Use it where people want to undo, or other records still point to the row. For personal data, you may have to delete it for real.
+S: a partial index covers only the rows that fulfill a condition ([[H:indexes-partial|Partial Indexes]]).
+R: delete for real after 30 to 90 days.
+P: Soft delete with deleted_at, a partial unique index on active rows, a view for active rows, and a job that purges after 30 days.
+N: *tombstone* (the mark of a deleted thing), *purge* (deleting for real), *partial index* (covers only some rows)
+---
+DELETE FROM account WHERE id = 42;
+=====
+ALTER TABLE account
+  ADD COLUMN deleted_at timestamptz;
+
+CREATE UNIQUE INDEX account_email_active
+  ON account (email)
+  WHERE deleted_at IS NULL;
+
+UPDATE account SET deleted_at = now()
+WHERE id = 42;
+
+# Event sourcing | event-sourcing | =json
+bad: 40 in stock. Why? Nobody knows
+good: Every change is kept, the sum is 40
+I: Storing everything that happened, and calculating the current state from it.
+W: Use it for money, stock, and everything that must be explained later. For most other things it's too much work.
+R: events are in the past tense and never change. Save a snapshot every few hundred events.
+P: Model stock as append-only events in the past tense, with who, when, and why. Build the current quantity as a projection that can be rebuilt.
+N: *projection* (a state calculated from events), *append-only* (only adding, never changing), *audit log* (only for reading later)
+---
+{"sku": "rope-10m", "stock": 40}
+=====
+[
+  {"type": "Received", "qty": 50, "by": "Ana"},
+  {"type": "Sold",     "qty": 12, "order": 881},
+  {"type": "Returned", "qty": 3,  "order": 874},
+  {"type": "Damaged",  "qty": 1,  "by": "Leo"}
+]
+
+# State machine | state-machine-model | =mermaid
+bad: Any state can become any other
+good: Only the allowed ways exist
+I: A list of the states a thing can have and the allowed changes between them.
+W: Use it for orders, payments, tickets, and everything with a status.
+R: if you have three yes-or-no columns such as paid, shipped, and canceled, you need this.
+P: Replace the boolean flags with one status and a table of allowed transitions. Reject everything else and log each transition.
+N: *transition* (the change), *terminal state* (the end), *illegal state* (a mix that mustn't exist)
+---
+flowchart LR
+  paid <--> shipped
+  shipped <--> canceled
+  canceled <--> paid
+  paid <--> refunded
+  refunded <--> shipped
+=====
+stateDiagram-v2
+  [*] --> placed
+  placed --> paid
+  placed --> canceled
+  paid --> shipped
+  paid --> refunded
+  shipped --> delivered
+  delivered --> [*]
+
+# Money as integer | money-as-integer | =js
+bad: 0.1 + 0.2 isn't 0.3
+good: Count cents, and name the currency
+I: Storing amounts in the smallest unit of the currency, or as exact decimals, never as floating-point numbers.
+W: Use it for all money, in the database, in the API, and in the code.
+S: PostgreSQL recommends `numeric` for amounts that must be exact, and floating-point types are inexact ([[H:datatype-numeric|Numeric Types]]).
+R: the yen has no decimals and the Kuwaiti dinar has three, so always store the currency.
+P: Store money as integer minor units plus an ISO 4217 currency code. Never use floats. Define one rounding rule and one place for it.
+N: *minor unit* (cents, for example), *rounding rule* (what happens to half a cent), *ISO 4217* (the three-letter currency codes)
+---
+const total = 0.1 + 0.2;
+// 0.30000000000000004
+
+const price = { amount: 19.9 };
+=====
+const total = 10 + 20;
+// 30 cents
+
+const price = { amount: 1990, currency: "EUR" };
+
+# Tenant isolation | tenant-isolation | =sql
+bad: One forgotten WHERE shows all clinics
+good: The database itself keeps them apart
+I: Making sure that one customer can never see another customer's data.
+W: Use it in every product where several companies share a database.
+S: with row security on, normal access needs a policy, and without any policy nothing is visible. Table owners normally bypass it, unless FORCE is set ([[H:ddl-rowsecurity|Row Security Policies]]).
+P: Add tenant_id to every table, as the first index column, and enforce it with row level security. Write a test in which tenant A asks for data of tenant B.
+N: *multi-tenancy* (many customers, one system), *row level security* (rules per row), *noisy neighbor* (one customer slows down the others)
+---
+-- every query has to remember this
+SELECT * FROM patient
+WHERE clinic_id = 7;
+=====
+ALTER TABLE patient ENABLE ROW LEVEL SECURITY;
+ALTER TABLE patient FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY only_own_clinic ON patient
+  USING (clinic_id =
+    current_setting('app.clinic_id')::bigint);
+
+# Exclusion constraint | exclusion-constraint | =sql
+bad: First checked, then booked: both get room 4
+good: Overlapping bookings are impossible
+I: A rule that two rows may not overlap, for example in time.
+W: Use it for rooms, shifts, rental cars, and prices with validity dates.
+S: the constraint makes sure that if any two rows are compared, at least one of the comparisons is false ([[H:ddl-constraints|Exclusion Constraints]]).
+P: Prevent double bookings in the database with an exclusion constraint on room and time range. Turn the error into a friendly message.
+N: *range type* (a start and end in one value), *race condition* (two at the same moment), *half-open interval* (includes the start, not the end)
+---
+SELECT count(*) FROM booking
+WHERE room = 4
+  AND starts < '11:00' AND ends > '10:00';
+-- 0, so book it. So does the other user.
+=====
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+CREATE TABLE booking (
+  room int,
+  during tstzrange,
+  EXCLUDE USING gist (
+    room WITH =,
+    during WITH &&
+  )
+);
+
+# Time zone storage | time-zone-storage | =sql
+bad: 9:00. But whose 9:00?
+good: A real moment, and the place separately
+I: Saving past events as an exact moment, and future appointments with the local time and the zone.
+W: Use it for everything with a clock, before you have users in two zones.
+S: PostgreSQL converts `timestamptz` to UTC inside and shows it in the session's zone ([[H:datatype-datetime|Date/Time Types]]).
+P: Store events as timestamptz. Store future appointments as local time plus IANA zone, because daylight saving rules can change.
+N: *UTC* (the reference time), *IANA zone* (such as Europe/Lisbon), *DST* (daylight saving time)
+---
+CREATE TABLE concert (
+  starts timestamp   -- 2026-07-04 21:00
+);
+=====
+CREATE TABLE concert (
+  starts_local timestamp NOT NULL,
+  zone text NOT NULL,   -- 'Europe/Lisbon'
+  sold_out_at timestamptz
+);

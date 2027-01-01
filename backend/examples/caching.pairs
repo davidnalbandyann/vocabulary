@@ -1,0 +1,203 @@
+# Cache-aside | cache-aside | =ts
+bad: Every visit asks the slow database
+good: Look in the cache first, fill it if empty
+I: The application looks in the cache first and, if nothing is there, reads from the source and stores the result.
+W: Use it for data that's read far more often than it changes.
+R: worth it from a hit rate of about 80%. Always set a lifetime.
+P: Add cache-aside for the product page with a 60 s lifetime. If the cache is down, read from the database and don't fail.
+N: *cache hit* (found), *cache miss* (not found), *hit rate* (the share of hits)
+---
+async function getTide(port: string) {
+  return db.loadTide(port);   // 180 ms
+}
+=====
+async function getTide(port: string) {
+  const key = `tide:v1:${port}`;
+  const hit = await cache.get(key);   // 1 ms
+  if (hit) return JSON.parse(hit);
+
+  const tide = await db.loadTide(port);
+  await cache.set(key,
+    JSON.stringify(tide), "EX", 60);
+  return tide;
+}
+
+# Cache stampede | cache-stampede | =ts
+bad: The entry expires: 900 requests hit the database
+good: One fetches it, 899 wait for the same answer
+I: Many requests recalculating the same expired entry at the same moment.
+W: Protect every expensive and popular entry against it.
+R: one calculation per key at a time. Refresh popular entries shortly before they expire.
+P: Prevent cache stampedes: coalesce parallel misses per key, and refresh hot keys in the background at 80% of their lifetime.
+N: *thundering herd* (everyone runs at once), *request coalescing* (many questions, one answer), *single flight* (the same idea in Go)
+---
+async function getMenu() {
+  const hit = await cache.get("menu");
+  if (hit) return hit;
+  return fillMenu();   // 4 s, for every request
+}
+=====
+let running: Promise<Menu> | undefined;
+
+async function getMenu() {
+  const hit = await cache.get("menu");
+  if (hit) return hit;
+  running ??= fillMenu().finally(() => {
+    running = undefined;
+  });
+  return running;   // all wait for the same one
+}
+
+# TTL jitter | ttl-jitter | =ts
+bad: 10,000 entries expire in the same second
+good: They expire spread over a minute
+I: Adding a small random time to each lifetime.
+W: Use it whenever many entries are created at once, such as after a deployment.
+R: ± 10 to 20% of the lifetime.
+P: Add 20% random jitter to all cache lifetimes, so keys warmed up together don't expire together.
+N: *TTL* (time to live, the lifetime), *expiry* (the end of it), *load spike* (the sudden rush)
+---
+await cache.set(key, value, "EX", 300);
+=====
+const ttl = 300 + Math.floor(Math.random() * 60);
+await cache.set(key, value, "EX", ttl);
+
+# Cache key design | cache-key-design | =ts
+bad: Ana sees Ben's shopping cart
+good: The key names everything the answer depends on
+I: Choosing the name of an entry so that it contains everything that changes the answer.
+W: Check every cached answer: does it depend on the user, language, currency, or version?
+R: pattern `thing:version:id:variant`. If in doubt about personal data, don't cache it in shared caches.
+P: List everything this response depends on, put it all into the cache key, and add a schema version, so a deployment never reads old shapes.
+N: *cache poisoning* (wrong content in a shared cache), *variant* (one version of the answer), *namespace* (a prefix against collisions)
+---
+await cache.get("cart");
+await cache.get(`price:${sku}`);
+=====
+await cache.get(`cart:v3:${userId}`);
+await cache.get(`price:v3:${sku}:${currency}`);
+
+# Cache-Control directives | cache-control | =http
+bad: no-cache doesn't mean "don't store"
+good: Each answer gets the rule it needs
+I: Words in a response header that say who may store it and for how long.
+W: Set it on every response. Without it, browsers guess.
+S: `no-store` forbids storing. `no-cache` allows it but demands a check before reuse. `private` keeps it out of shared caches ([[M:Web/HTTP/Reference/Headers/Cache-Control|Cache-Control]]).
+R: one year and immutable for files with a hash in the name, and no-cache for HTML.
+P: Set Cache-Control per type: hashed files one year and immutable, HTML no-cache, account pages private and no-store.
+N: *fresh* (may be used without asking), *stale* (too old), *shared cache* (a CDN or proxy for many people)
+---
+GET /app.9f3c1.js
+Cache-Control: no-cache
+
+GET /account
+Cache-Control: max-age=3600
+=====
+GET /app.9f3c1.js
+Cache-Control: max-age=31536000, immutable
+
+GET /account
+Cache-Control: private, no-store
+
+# Event-based invalidation | cache-invalidation | =ts
+bad: The new price shows after an hour
+good: Saving the price clears the entry
+I: Removing a cache entry as soon as the data behind it changes.
+W: Use it when old data would do harm. Keep a lifetime anyway, in case an event is lost.
+R: delete the entry instead of writing the new value, and do it after the commit.
+P: Invalidate by event after the commit, delete rather than overwrite, and keep a 10-minute lifetime as a safety net.
+N: *purge* (removing at the CDN), *tag* (removes many entries together), *stale read* (reading an old value)
+---
+await db.setPrice(sku, 1990);
+// cache keeps the old price for 1 hour
+=====
+await db.setPrice(sku, 1990);   // committed
+await cache.del(`price:v3:${sku}:EUR`);
+
+# Negative caching | negative-caching | =ts
+bad: A million questions about what doesn't exist
+good: "Not there" is remembered too
+I: Storing the fact that something doesn't exist.
+W: Use it for lookups by ID, usernames, and DNS, especially against bots that guess addresses.
+S: DNS does this too, with a time limit set by the zone ([[Q:rfc2308|RFC 2308]]).
+R: much shorter than for real entries, about 10 to 60 s.
+P: Cache "not found" for 30 s with its own marker value, and clear it when the item is created.
+N: *cache penetration* (requests that always miss), *sentinel value* (a special marker), *Bloom filter* (says "surely not there")
+---
+async function getUser(key: string, name: string) {
+  const hit = await cache.get(key);
+  if (hit) return JSON.parse(hit);
+  const user = await db.findUser(name);
+  if (user) await cache.set(
+    key, JSON.stringify(user), "EX", 300);
+  return user;
+}
+=====
+async function getUser(key: string, name: string) {
+  const hit = await cache.get(key);
+  if (hit === "NONE") return null;
+  if (hit) return JSON.parse(hit);
+  const user = await db.findUser(name);
+  await cache.set(key,
+    user ? JSON.stringify(user) : "NONE",
+    "EX", user ? 300 : 30);
+  return user;
+}
+
+# Write-through and write-behind | write-through | =mermaid
+bad: Write-behind for payments: a crash eats them
+good: Write-through: done only when it's stored
+I: Write-through saves to cache and database before it answers. Write-behind answers at once and saves later.
+W: Use write-through for everything important. Use write-behind for counters and measurements that may get lost.
+R: write-behind every 1 to 10 s or every few hundred changes.
+P: Use write-behind only for view counts, flushed every 5 s. Everything with money is written through.
+N: *durability* (survives a crash), *flush* (writing out what's collected), *write coalescing* (many changes become one)
+---
+sequenceDiagram
+  App->>Cache: payment
+  Cache-->>App: done
+  Note over Cache: power failure
+  Cache--xDatabase: never arrives
+=====
+sequenceDiagram
+  App->>Cache: payment
+  Cache->>Database: payment
+  Database-->>Cache: stored
+  Cache-->>App: done
+
+# Eviction policy | eviction-policy | =text
+bad: Full cache: new entries are refused
+good: Full cache: what nobody uses goes first
+I: The rule for which entries leave when the cache is full.
+W: Set it on purpose, and set a memory limit too.
+S: Redis doesn't evict with `noeviction` and returns errors for writes. `allkeys-lru` removes the least recently used keys ([[X:https://redis.io/docs/latest/develop/reference/eviction/|Redis, Key eviction]]).
+R: LRU as a start, and LFU if a few entries stay popular for a long time.
+P: Limit the cache to 2 GB with allkeys-lfu. Alert when evictions rise and the hit rate falls.
+N: *LRU* (least recently used goes first), *LFU* (least often used goes first), *working set* (what's really needed)
+---
+maxmemory 2gb
+maxmemory-policy noeviction
+
+-> OOM command not allowed when used memory
+   > 'maxmemory'
+=====
+maxmemory 2gb
+maxmemory-policy allkeys-lru
+
+-> the key nobody has read since Tuesday
+   makes room
+
+# Content-addressed file | content-hash-url | =html
+bad: After the update, people see the old style
+good: New content, new name, cached forever
+I: A file name that contains a hash of its content.
+W: Use it for scripts, styles, fonts, and images that your build creates.
+R: 8 to 20 characters of the hash. Never change a file under the same name.
+P: Put a content hash into every static file name, cache them for a year as immutable, and keep the files of the last 3 versions.
+N: *cache busting* (forcing a new version), *immutable* (never changes), *fingerprint* (another word for the hash)
+---
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js?new=2"></script>
+=====
+<link rel="stylesheet" href="/style.b81f02.css">
+<script src="/app.9f3c1e.js"></script>

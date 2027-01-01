@@ -1,0 +1,211 @@
+# Race condition | race-condition | =ts
+bad: Two buy the last ticket
+good: The check and the change are one step
+I: A bug in which the result depends on who happens to be faster.
+W: Look for it wherever code reads something, decides, and then writes.
+R: move the condition into the write itself, and check how many rows changed.
+P: Find check-then-act races in this code. Make each one atomic in a single statement, and write a test with 50 parallel buyers.
+N: *atomic* (can't be split), *check-then-act* (the risky pattern), *interleaving* (the order in which steps mix)
+---
+const { left } = await db.one(
+  "SELECT seats AS left FROM show WHERE id = $1",
+  [id]);
+if (left > 0) {
+  await db.run(
+    "UPDATE show SET seats = $2 WHERE id = $1",
+    [id, left - 1]);
+}
+=====
+const sold = await db.run(
+  `UPDATE show SET seats = seats - 1
+   WHERE id = $1 AND seats > 0`, [id]);
+
+if (sold.rowCount === 0) throw new SoldOut();
+
+# Optimistic locking | optimistic-locking | =sql
+bad: The second save wipes out the first
+good: The second save notices and asks
+I: Saving only if nobody else has changed the record since you read it.
+W: Use it for forms and documents, where conflicts are rare.
+R: one version column. On a conflict, show both versions or try again at most 3 times.
+P: Add a version column, update only if it matches, and answer 409 with the current data if no row was changed.
+N: *pessimistic locking* (locking before you start), *version column* (a counter of changes), *conflict* (two changed the same thing)
+---
+UPDATE recipe
+SET title = 'Plum cake'
+WHERE id = 5;
+=====
+UPDATE recipe
+SET title = 'Plum cake', version = version + 1
+WHERE id = 5 AND version = 12;
+-- 0 rows: someone was faster, load again
+
+# Pessimistic locking | pessimistic-locking | =sql
+bad: Both read 100 and both withdraw 80
+good: The second one waits until the first is done
+I: Locking a record first, so nobody else can change it until you've finished.
+W: Use it when conflicts are common and a retry is expensive.
+S: FOR UPDATE locks the selected rows against changes by others until the transaction ends ([[H:explicit-locking|Explicit Locking]]).
+R: lock late, release early, and never ask another service while you hold a lock.
+P: Lock the account row with SELECT FOR UPDATE, check the balance, withdraw, and commit. Lock timeout 2 s.
+N: *row lock* (only this row), *lock contention* (many wait for it), *critical section* (the protected part)
+---
+BEGIN;
+SELECT cents FROM purse WHERE id = 1;
+-- app: 100 >= 80, fine
+UPDATE purse SET cents = 20 WHERE id = 1;
+COMMIT;
+=====
+BEGIN;
+SELECT cents FROM purse WHERE id = 1 FOR UPDATE;
+-- app: 100 >= 80, fine
+UPDATE purse SET cents = cents - 80 WHERE id = 1;
+COMMIT;
+
+# Deadlock | deadlock | =mermaid
+bad: Each holds what the other one needs
+good: Everyone locks in the same order
+I: Two tasks that wait for each other forever.
+W: Think of it whenever a transaction locks more than one thing.
+S: the best defense is to acquire locks on several objects in a consistent order ([[H:explicit-locking|Deadlocks]]).
+P: Sort the account IDs before locking, so that all transfers lock in the same order. Retry on SQLSTATE 40P01.
+N: *lock ordering* (always the same order), *circular wait* (the ring of waiting tasks), *victim* (the transaction that's canceled)
+---
+sequenceDiagram
+  Transfer A->>Account 1: locks
+  Transfer B->>Account 2: locks
+  Transfer A->>Account 2: waits for B
+  Transfer B->>Account 1: waits for A
+  Note over Account 1,Account 2: nobody can move
+=====
+sequenceDiagram
+  Transfer A->>Account 1: locks
+  Transfer B->>Account 1: waits
+  Transfer A->>Account 2: locks
+  Transfer A->>Account 1: done, releases
+  Transfer B->>Account 1: locks
+
+# Queue with SKIP LOCKED | skip-locked-queue | =sql
+bad: Five workers wait for the same job
+good: Each worker takes the next free one
+I: Workers that skip jobs already taken by others.
+W: Use it for a job queue in the database you already have, before you add another system.
+S: SKIP LOCKED gives an inconsistent view of the data, so it isn't for general use, but it suits queue-like tables with several consumers ([[H:sql-select|SELECT]]).
+R: fine for up to some thousand jobs per second.
+P: Build a job queue in PostgreSQL with FOR UPDATE SKIP LOCKED, attempts, run_at, and a last_error column. Move a job to failed after 5 attempts.
+N: *worker* (a program that does jobs), *visibility timeout* (when a job becomes free again), *poison message* (a job that always fails)
+---
+SELECT * FROM job
+WHERE done = false
+ORDER BY id
+LIMIT 1
+FOR UPDATE;
+=====
+SELECT * FROM job
+WHERE done = false
+ORDER BY id
+LIMIT 1
+FOR UPDATE SKIP LOCKED;
+
+# Bounded concurrency | bounded-concurrency | =ts
+bad: 5,000 requests at the same moment
+good: Never more than 8 at once
+I: Setting a limit on how many tasks run at the same time.
+W: Use it for every loop that calls a network, a disk, or a database.
+R: start with 5 to 10 per target and raise it while you measure.
+P: Process the list with at most 8 in parallel, keep the order of results, and collect the errors instead of stopping at the first.
+N: *semaphore* (a counter of free places), *worker pool* (a fixed number of workers), *fan-out* (one task becomes many)
+---
+await Promise.all(
+  photos.map(p => makeThumbnail(p)));
+=====
+const rest = [...photos];
+
+await Promise.all(Array.from({ length: 8 },
+  async () => {
+    for (let p; (p = rest.shift());)
+      await makeThumbnail(p);
+  }));
+
+# Backpressure | backpressure | =ts
+bad: Reads faster than it can write, memory fills up
+good: Reading waits until writing is done
+I: A slow receiver making a fast sender wait.
+W: Use it for streams, uploads, and queues.
+S: `pipeline` from `node:stream/promises` connects streams and cleans up after errors ([[X:https://nodejs.org/api/stream.html|Node.js, Stream]]).
+R: every queue has a maximum length, and a decision about what happens when it's reached.
+P: Stream the export with backpressure. Memory must stay under 100 MB for a 20 GB file. Show me how you measured it.
+N: *bounded queue* (a queue with a limit), *load shedding* (refusing work), *buffer* (the space in between)
+---
+const all = await readFile("whales.csv");
+res.end(convert(all));   // 20 GB in memory
+=====
+await pipeline(
+  createReadStream("whales.csv"),
+  convertRows(),
+  res,
+);
+
+# Blocking the event loop | event-loop-blocking | =ts
+bad: One large calculation, and everyone waits
+good: The calculation moves to another thread
+I: Long work on the only thread of a server, during which nobody else gets an answer.
+W: Watch out for it in Node.js, with large JSON, password hashing, pictures, and bad regular expressions.
+S: Node.js advises keeping the work for each client small, and names JSON and regular expressions as risks ([[X:https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop|Node.js, Don't Block the Event Loop]]).
+R: no task over about 50 ms on the main thread.
+P: Move the PDF creation into a worker thread, and alert if event loop delay goes above 100 ms at the 99th percentile.
+N: *event loop* (takes one task after the other), *worker thread* (a second thread), *CPU-bound* (limited by calculating, not waiting)
+---
+app.post("/login", (req, res) => {
+  const h = scryptSync(req.body.pw, salt, 64);
+  res.json({ ok: same(h) });
+});
+=====
+app.post("/login", async (req, res) => {
+  const h = await scryptP(req.body.pw, salt, 64);
+  res.json({ ok: same(h) });
+});
+
+# Cancellation | cancellation-propagation | =ts
+bad: She left, and the server keeps calculating
+good: The stop signal reaches every step
+I: Passing on a stop signal to everything that was started for a request.
+W: Use it for slow queries, calls to other services, and generated text.
+S: `AbortSignal.any()` combines several signals, and `AbortSignal.timeout()` makes one with a time limit ([[M:Web/API/AbortSignal|AbortSignal]]).
+P: Create one abort signal per request from the client's disconnect and a 10 s limit, and pass it to every query and fetch.
+N: *abort signal* (the object that says stop), *deadline* (a time limit for everything), *orphaned work* (nobody waits for it)
+---
+app.get("/route", async (req, res) => {
+  const map = await fetch(MAPS);
+  res.json(await plan(await map.json()));
+});
+=====
+app.get("/route", async (req, res) => {
+  const gone = new AbortController();
+  res.on("close", () => gone.abort());
+  const signal = AbortSignal.any(
+    [gone.signal, AbortSignal.timeout(10_000)]);
+
+  const map = await fetch(MAPS, { signal });
+  res.json(await plan(await map.json(), signal));
+});
+
+# Lease | lease-lock | =text
+bad: The worker dies, the lock stays forever
+good: The lock runs out, and old holders are refused
+I: A lock that ends by itself after some time unless it's renewed.
+W: Use it for jobs that only one server may do.
+R: 10 to 30 s, renewed after a third of the time. Give out a rising number with every lease, and let the storage refuse old numbers.
+P: Replace the lock with a 15 s lease, renew it every 5 s, and check a fencing token at every write.
+N: *fencing token* (a rising number against late writers), *leader election* (choosing who's in charge), *heartbeat* ("I'm still alive")
+---
+Worker A: takes the lock
+Worker A: crashes
+Worker B: waits...
+Worker B: still waits on Friday
+=====
+Worker A: lease for 15 s, token 33
+Worker A: freezes
+Worker B: lease for 15 s, token 34, writes
+Worker A: wakes up, writes with token 33
+Storage:  refused, 34 was already here

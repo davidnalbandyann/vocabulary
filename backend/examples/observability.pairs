@@ -1,0 +1,237 @@
+# Structured logging | structured-logging | =json
+bad: A sentence that only people can read
+good: Fields you can search and count
+I: Writing log entries as named fields instead of sentences.
+W: Use it in every service.
+R: one entry per request with everything you know, and never with passwords, tokens, or full card numbers.
+P: Log one JSON event per request with trace_id, route, status, duration_ms, user_id, and the error type. List the fields that must never be logged.
+N: *log level* (how important it is), *cardinality* (how many different values), *redaction* (blacking out secrets)
+---
+"Oh no, order failed for Ana after a while!!"
+=====
+{
+  "time": "2026-05-04T09:12:31.412Z",
+  "level": "error",
+  "message": "order failed",
+  "order_id": 881,
+  "error": "card_declined",
+  "duration_ms": 2140,
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736"
+}
+
+# Distributed trace | distributed-trace | =text
+bad: Every service says: "It wasn't me"
+good: One picture shows who was slow
+I: The path of one request through all services, with the time for each step.
+W: Use it as soon as a request touches more than one service.
+S: a trace consists of spans with a parent, a start, and an end ([[T:concepts/signals/traces|OpenTelemetry, Traces]]). The `traceparent` header carries the ID between services ([[X:https://www.w3.org/TR/trace-context/|W3C Trace Context]]).
+P: Add OpenTelemetry tracing to all three services, pass traceparent on through the queue, and name spans after the operation and not after the ID.
+N: *span* (one step), *trace ID* (the number of the journey), *context propagation* (handing the ID on)
+---
+web:     POST /orders took 2140 ms
+orders:  all good here
+stock:   all good here
+payment: all good here
+=====
+POST /orders            |===================| 2140
+  orders.save           |=|                    90
+  stock.reserve           |=|                 110
+  payment.charge            |==============| 1890
+    dns.lookup              |============|   1620
+
+# Percentile | latency-percentile | =text
+bad: The average hides the slow ones
+good: One in a hundred waits over 6 s
+I: The value below which a certain share of measurements lies. p95 means 95% are faster.
+W: Use it for all response times instead of the average.
+S: Google recommends percentiles, because averages can hide a long tail of slow requests ([[E:sre-book/service-level-objectives|Service Level Objectives]]).
+R: p50 for the normal case, p95 and p99 for the unlucky ones. You can't average percentiles.
+P: Report p50, p95, and p99 per route, calculated from histograms across all servers, and never the average of the servers' percentiles.
+N: *long tail* (the few very slow ones), *median* (p50), *histogram* (counts per time range)
+---
+Response time
+
+average   240 ms
+
+"Looks fine."
+=====
+Response time
+
+p50       120 ms
+p95       480 ms
+p99     6,300 ms
+
+"1 in 100 waits for more than 6 seconds."
+
+# Symptom-based alert | symptom-based-alert | =yaml
+bad: Wakes someone because the CPU is at 90%
+good: Wakes someone because nobody can pay
+I: An alert about what users notice, not about one of many possible causes.
+W: Use it for everything that wakes people at night. Causes belong on the dashboard.
+S: Google recommends that pages be urgent, important, actionable, and real ([[E:sre-book/monitoring-distributed-systems|Monitoring Distributed Systems]]).
+P: Rewrite these alerts: page only for symptoms users notice, each with an impact sentence, a runbook link, and a clear first step. Everything else becomes a ticket.
+N: *page* (an alert that wakes you), *alert fatigue* (too many, so nobody reacts), *actionable* (there's something to do)
+---
+alert: HighCpu
+when: cpu > 90%
+text: CPU is high on web-3
+=====
+alert: PeopleCannotPay
+when: failed payments > 5% for 5 minutes
+text: About 1 in 12 payments fails
+impact: 40 lost orders per minute
+first_step: https://runbook.example/payments
+
+# Burn rate alert | burn-rate-alert | =yaml
+bad: Rings at each small hiccup
+good: Rings if the month's budget melts away
+I: An alert about how fast the allowed failures are being used up.
+W: Use it once you have a target in numbers (an SLO).
+S: Google suggests paging at a burn rate of 14.4 over 1 hour, which is 2% of a 30-day budget, with a short 5-minute window so that it ends quickly ([[E:workbook/alerting-on-slos|Alerting on SLOs]]).
+P: Create multiwindow burn rate alerts for a 99.9% SLO: page at 14.4× over 1 h and 5 min, page at 6× over 6 h and 30 min, ticket at 1× over 3 days.
+N: *error budget* (the allowed failures), *multiwindow* (a long and a short period), *reset time* (how long it rings afterward)
+---
+alert: AnyErrors
+when: errors > 1%
+for: 1m
+=====
+alert: BudgetBurnsFast     # SLO 99.9%, 30 days
+when:
+  - error_ratio[1h] > 14.4 * 0.001
+  - error_ratio[5m] > 14.4 * 0.001
+means: 2% of the month is gone in one hour
+
+# Cardinality | metric-cardinality | =ts
+bad: One time series per customer: 2 million
+good: 60 time series, and the customer is in the log
+I: The number of different label combinations in a metric.
+W: Check it before adding any label. IDs, emails, and full addresses belong in logs and traces.
+S: Prometheus warns against labels with high cardinality, such as user IDs or email addresses ([[X:https://prometheus.io/docs/practices/naming/|Prometheus, Naming]]).
+R: under about 10 to 100 values per label.
+P: Limit labels to route template, method, and status class. Give me the number of time series that results. Put user_id into the log event.
+N: *label* (a property of a metric), *time series* (one line in the chart), *route template* (/books/:id instead of /books/42)
+---
+requests.add(1, {
+  path: req.path,          // /books/42, /books/43
+  user_id: req.user.id,    // 2 million people
+});
+=====
+requests.add(1, {
+  route: req.route.path,   // /books/:id
+  method: req.method,
+  status: `${Math.floor(res.statusCode / 100)}xx`,
+});
+log.info("request", { user_id: req.user.id });
+
+# Four golden signals | golden-signals | =md
+bad: 64 charts, and no answer
+good: Four rows that say how it's going
+I: Latency, traffic, errors, and saturation: the four things to measure first.
+W: Start every service dashboard with them.
+S: they come from Google's SRE book ([[E:sre-book/monitoring-distributed-systems|The Four Golden Signals]]).
+R: one dashboard, one screen, no scrolling.
+P: Build one dashboard per service with the four golden signals on top, the SLO as a line, and deployments as vertical marks.
+N: *saturation* (how full it is), *RED* (rate, errors, duration), *USE* (utilization, saturation, errors, for machines)
+---
+**Dashboard "Server new (2) FINAL"**
+
+Disk inodes · Threads · GC count · Load 1 · Load 5 · Load 15 · Swap · Open files · ... *(56 more)*
+=====
+**Checkout, last hour**
+
+| | now | normal |
+| --- | --- | --- |
+| Latency p95 | **1,900 ms** | 420 ms |
+| Traffic | 310/s | 300/s |
+| Errors | 0.1% | 0.1% |
+| Saturation: connections | **98%** | 40% |
+
+# Runbook | runbook | =md
+bad: "Ask Jens"
+good: Steps that work at 3 a.m.
+I: Short instructions for one particular alert.
+W: Write one for each alert that can wake someone. Update it after each use.
+R: one page: what does the user notice, how do I check it, how do I stop it, and whom do I call?
+P: Write a runbook for this alert: impact, 3 checks with exact commands, the fastest safe way to stop the damage, and when to escalate.
+N: *mitigation* (stopping the damage), *escalation* (getting more help), *on call* (whose turn it is)
+---
+**Payments broken**
+
+Usually it's the cache. Jens knows more.
+
+*(Jens left in 2023.)*
+=====
+**Payments fail**
+
+**People notice:** "Payment not possible"
+
+1. Provider down? → status page link
+2. Yes → `flag set pay-provider backup`
+3. No → last deployment under 1 h old? `deploy rollback pay`
+4. No change after 15 min → call the payments on-call
+
+# Blameless postmortem | blameless-postmortem | =md
+bad: "Human error: Tim must be more careful"
+good: Why could one command do this?
+I: A report after a failure that looks for causes in the system and not for a guilty person.
+W: Write it after every outage users noticed, within a week.
+S: Google's postmortems assume that everyone had good intentions and did the right thing with the information they had ([[E:sre-book/postmortem-culture|Postmortem Culture]]).
+P: Write a blameless postmortem: impact in numbers, timeline, contributing causes, what went well, and at most 5 actions, each with an owner and a date.
+N: *contributing factor* (one of several causes), *action item* (what will change), *timeline* (what happened when)
+---
+**Cause:** Tim deleted the wrong database.
+
+**Action:** Tim will be more careful.
+=====
+**Impact:** 41 min, 2,300 orders lost
+
+**Causes:** Test and production look the same. The command doesn't ask. The alert came after 19 min.
+
+**Actions**
+- Red prompt in production (Ola, 12 May)
+- Deleting needs a second person (Kim, 20 May)
+
+# Correlation ID | correlation-id | =ts
+bad: Which of the 9,000 lines belongs to Ana?
+good: One number leads through all services
+I: One ID that's written into every log line of the same request.
+W: Use it in every service, and show it to people in error messages.
+R: take over the trace ID if you have tracing. Otherwise create a UUID at the entrance.
+P: Create or accept a request ID at the edge, put it into every log line and outgoing call, and show it on the error page so support can search for it.
+N: *request ID* (the same for one service), *trace ID* (the standard version), *async local storage* (keeps it during the request)
+---
+log.error("payment failed");
+
+res.status(500).send("Something went wrong");
+=====
+const id = req.headers["x-request-id"]
+  ?? crypto.randomUUID();
+
+log.error("payment failed", { request_id: id });
+
+res.status(500).send(
+  `Payment failed. Tell support this code: ${id}`);
+
+# Synthetic check | synthetic-check | =ts
+bad: At night nobody visits, nobody notices
+good: A robot buys a book every minute
+I: An automatic test visitor who regularly does something important in the real system.
+W: Use it for logins and payments, and for times with little traffic.
+R: every 1 to 5 minutes from at least 2 places. Ring only if 2 in a row fail.
+P: Run a synthetic checkout every minute from 3 regions with a test card, exclude it from statistics, and alert after 2 failures in a row.
+N: *real user monitoring* (measures real visitors), *uptime check* (only asks if the page answers), *canary* (the bird that warns you)
+---
+test("home page answers", async ({ page }) => {
+  await page.goto("https://shop.example");
+});
+=====
+test("buy a book", async ({ page }) => {
+  await page.goto("https://shop.example/books/1");
+  await page.getByRole("button",
+    { name: "Add to cart" }).click();
+  await page.getByRole("link",
+    { name: "Checkout" }).click();
+  await payWithTestCard(page);
+  await expect(page.getByRole("heading",
+    { name: "Thank you" })).toBeVisible();
+});

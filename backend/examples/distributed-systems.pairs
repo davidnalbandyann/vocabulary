@@ -1,0 +1,235 @@
+# At-least-once delivery | at-least-once-delivery | =ts
+bad: The message comes twice, so does the package
+good: Seen before? Then do nothing
+I: A queue that guarantees every message arrives, but perhaps more than once.
+W: Assume it for almost every queue and every webhook.
+R: save the message ID and the change in the same transaction, and keep the IDs for at least as long as the queue may repeat messages.
+P: Assume at-least-once delivery. Make the consumer idempotent: store the message ID with a unique constraint in the same transaction as the change.
+N: *idempotent consumer* (handles doubles), *acknowledgment* ("done, you can delete it"), *at-most-once* (may lose messages)
+---
+queue.on("order.paid", async (msg) => {
+  await shipParcel(msg.orderId);
+});
+=====
+queue.on("order.paid", async (msg) => {
+  await db.transaction(async (tx) => {
+    const isNew = await tx.run(
+      `INSERT INTO seen (id) VALUES ($1)
+       ON CONFLICT DO NOTHING`, [msg.id]);
+    if (isNew.rowCount === 0) return;
+    await tx.createShipment(msg.orderId);
+  });
+});
+
+# Transactional outbox | transactional-outbox | =ts
+bad: Saved, then crashed: nobody hears about it
+good: The message is saved together with the order
+I: Writing a message into a table in the same transaction as the data, and sending it from there.
+W: Use it whenever a database change and a message must not drift apart.
+R: a separate process sends open rows every second or reads the database log. Expect doubles.
+P: Use a transactional outbox: write order and event in one transaction, a relay publishes unsent rows in order, and consumers are idempotent.
+N: *dual write* (writing to two places without protection), *relay* (the process that sends), *change data capture* (reading the log of the database)
+---
+await db.saveOrder(order);
+// crash here: the stock never hears about it
+await queue.publish("order.created", order);
+=====
+await db.transaction(async (tx) => {
+  await tx.saveOrder(order);
+  await tx.insert("outbox", {
+    type: "order.created",
+    body: order,
+  });
+});
+// a relay sends the rows from "outbox"
+
+# Saga | saga-pattern | =mermaid
+bad: Hotel failed, but the flight stays booked
+good: Each step knows how to undo itself
+I: A chain of steps in several services, in which each step has an action that undoes it.
+W: Use it when one process touches several systems that can't share a transaction.
+R: put the step that's hardest to undo last.
+P: Design the booking as a saga: flight, hotel, payment. Define the compensation for each step, what happens if the compensation fails, and where the state is stored.
+N: *compensation* (the undoing step), *orchestrator* (one place directs the steps), *choreography* (services react to events)
+---
+flowchart LR
+  A[Book flight ✓] --> B[Book hotel ✗] --> C[Error page]
+  A -.-> D[Flight still booked and paid]
+=====
+flowchart LR
+  A[Book flight ✓] --> B[Book hotel ✗]
+  B --> C[Cancel flight ✓]
+  C --> D[Tell the traveler: nothing was charged]
+
+# Timeout budget | timeout-budget | =text
+bad: The user has gone, the services still work
+good: Each call gets only the time that's left
+I: One time limit for a whole request, handed down to every service involved.
+W: Use it as soon as a request passes through more than two services.
+S: Google's SRE book recommends passing deadlines on, so that servers don't waste work on requests that have already failed ([[E:sre-book/addressing-cascading-failures|Addressing Cascading Failures]]).
+R: inner limits are always shorter than outer ones.
+P: Propagate a deadline: 2 s at the edge, every service subtracts what it has used and refuses work if less than 50 ms is left.
+N: *deadline propagation* (handing the limit down), *cascading failure* (one failure brings down the next), *timeout* (the limit of one call)
+---
+App      waits  2 s
+Gateway  waits 30 s
+Orders   waits 30 s
+Stock    answers after 9 s, to nobody
+=====
+App      2000 ms in total
+Gateway  used  50, hands on 1950
+Orders   used 300, hands on 1650
+Stock    1650 ms left, or it stops
+
+# Circuit breaker | circuit-breaker | =mermaid
+bad: Every request waits for a dead service
+good: After a few failures, stop asking for a while
+I: A switch that stops calls to a failing service and tries again later with a few test calls.
+W: Use it for calls to other services, if you have a useful answer without them.
+R: open at 50% failures over at least 20 calls, wait 30 s, then let 3 test calls through.
+P: Wrap the recommendations in a circuit breaker: opens at 50% errors in 10 s, half-open after 30 s, and shows bestsellers while it's open.
+N: *open* (no calls go through), *half-open* (a few tests), *fallback* (the answer without the service)
+---
+flowchart LR
+  A[1,000 requests] -->|each waits 30 s| B[Dead service]
+  B --> C[Shop is down too]
+=====
+stateDiagram-v2
+  Closed --> Open: 50% of calls fail
+  Open --> HalfOpen: after 30 s
+  HalfOpen --> Closed: test calls work
+  HalfOpen --> Open: test call fails
+
+# Exponential backoff with jitter | exponential-backoff | =ts
+bad: 1,000 clients come back in the same second
+good: They wait longer and at different times
+I: Waiting longer after each failed attempt, plus a random part.
+W: Use it for all automatic retries, and only for requests that may be repeated.
+S: Google recommends randomized exponential backoff and a limit on the number of retries ([[E:sre-book/addressing-cascading-failures|Addressing Cascading Failures]]).
+R: 3 to 5 attempts, starting at 100 to 200 ms, never longer than about 20 s, and random between 0 and the limit.
+P: Retry only 429, 502, 503, 504, and network errors, at most 4 times, with full jitter and a base of 200 ms. Respect Retry-After.
+N: *full jitter* (random from 0 to the limit), *retry storm* (retries make the failure worse), *retry budget* (at most 10% extra requests)
+---
+for (let i = 0; i < 10; i++) {
+  try { return await call(); }
+  catch { await sleep(1000); }
+}
+=====
+for (let i = 0; ; i++) {
+  try { return await call(); }
+  catch (e) {
+    if (i >= 3 || !isTemporary(e)) throw e;
+    const max = Math.min(20_000, 200 * 2 ** i);
+    await sleep(Math.random() * max);
+  }
+}
+
+# Eventual consistency | eventual-consistency | =md
+bad: "Saved!" and the old name is still there
+good: The own change is visible at once
+I: Copies of data that may differ for a moment but become the same in the end.
+W: Accept it for likes, search, and feeds. Don't accept it for balances and permissions.
+R: say how late it may be, for example 5 s, and measure it.
+P: The search index is eventually consistent with a target of under 5 s. Show people their own changes at once, and write down which screens may be stale.
+N: *strong consistency* (everyone sees the newest), *stale read* (an old value), *convergence* (becoming the same)
+---
+Mira changes her name to "Mira Stone".
+
+**Saved!**
+
+Profile: Mira Steen
+=====
+Mira changes her name to "Mira Stone".
+
+**Saved!** In search, it may take a few seconds.
+
+Profile: Mira Stone *(read from the main database for her)*
+
+# CAP trade-off | cap-tradeoff | =md
+bad: "We want all three"
+good: A decision for each feature
+I: If the network between servers breaks, you can answer with possibly old data or refuse to answer.
+W: Decide it for each feature, not for the whole system.
+R: ask: "What's worse here, a wrong answer or none?"
+P: For each feature, decide what happens during a network split: refuse or answer with old data. Give the reason in one sentence.
+N: *partition* (the servers can't reach each other), *availability* (every request gets an answer), *linearizable* (looks like a single copy)
+---
+"The system must always be available, always be up to date, and survive every network failure."
+=====
+| Feature | If the network splits |
+| --- | --- |
+| Seat booking | refuse: two people on one seat is worse |
+| Seat map | show it, with "as of 12:04" |
+| Reviews | accept and merge later |
+
+# Quorum | quorum | =mermaid
+bad: Two halves, two bosses
+good: Only the side with the majority goes on
+I: The minimum number of servers that must agree before something counts.
+W: Use it for choosing a leader and for data that mustn't split.
+R: a majority: 2 of 3 or 3 of 5. An even number brings no extra safety.
+P: Run 5 nodes in 3 zones with a majority quorum. Explain what happens if one zone fails and if two fail.
+N: *split brain* (two leaders at once), *consensus* (agreeing in spite of failures), *Raft* (a well-known method for it)
+---
+flowchart LR
+  subgraph Left
+    A[Server 1: leader]
+  end
+  subgraph Right
+    B[Server 2: leader too]
+  end
+  A x--x B
+=====
+flowchart LR
+  subgraph Left
+    A[Server 1: 1 of 3, stops]
+  end
+  subgraph Right
+    B[Server 2: leader, 2 of 3]
+    C[Server 3]
+    B --- C
+  end
+  A x--x B
+
+# Consistent hashing | consistent-hashing | =text
+bad: One more server: 75% of the keys move
+good: One more server: only its share moves
+I: A way of assigning keys to servers so that few keys move when a server is added or removed.
+W: Use it for caches and databases that are spread over several servers.
+R: 100 to 200 virtual points per server, for an even spread.
+P: Assign keys with consistent hashing and 150 virtual nodes per server. Show how many keys move when a fourth server is added.
+N: *virtual node* (one of many points of a server), *rebalancing* (moving data), *hot key* (one key that everybody wants)
+---
+server = hash(key) % number_of_servers
+
+key   hash  3 servers  4 servers
+owl     17      2          1      moved
+fox     22      1          2      moved
+elk     31      1          3      moved
+bee     36      0          0
+=====
+ring: A at 10, B at 20, C at 40, new: D at 25
+
+key   hash  3 servers  4 servers
+owl     17      B          B
+fox     22      C          D      moved
+elk     31      C          C
+bee     36      C          C
+
+# Dead letter queue | dead-letter-queue | =mermaid
+bad: One broken message blocks everyone
+good: After 5 attempts, it's put aside
+I: A separate place for messages that failed too often.
+W: Set one up for every queue, with an alert and a way to send messages back.
+R: 3 to 5 attempts, then aside. The alert goes off at the first message.
+P: Add a dead letter queue after 5 attempts, keep the error and the original message, alert at count over 0, and build a replay command.
+N: *poison message* (always fails), *replay* (sending it again), *triage* (looking through and deciding)
+---
+flowchart LR
+  Q[Order 881: date is broken] --> W[Worker] -->|fails, again and again| Q
+  N[412 good orders wait behind it] -.-> Q
+=====
+flowchart LR
+  Q[Orders] --> W[Worker] --> D[Done: 412]
+  W -->|after 5 attempts| L[Dead letters: order 881]
+  L --> A[Alert, fix, replay]

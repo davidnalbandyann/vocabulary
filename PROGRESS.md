@@ -108,18 +108,18 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Platform formats](video-content/platform-formats.md): 9 terms
 - [x] [Retention](video-content/retention.md): 10 terms
 
-## Backend (0 terms)
+## Backend (111 terms)
 
-- [ ] [API design](backend/api-design.md): 0 terms
-- [ ] [Data modeling](backend/data-modeling.md): 0 terms
-- [ ] [Databases](backend/databases.md): 0 terms
-- [ ] [Caching](backend/caching.md): 0 terms
-- [ ] [Concurrency](backend/concurrency.md): 0 terms
-- [ ] [Distributed systems](backend/distributed-systems.md): 0 terms
-- [ ] [Auth and security](backend/auth-and-security.md): 0 terms
-- [ ] [Reliability and scaling](backend/reliability-and-scaling.md): 0 terms
-- [ ] [Observability](backend/observability.md): 0 terms
-- [ ] [Testing and deployment](backend/testing-and-deployment.md): 0 terms
+- [x] [API design](backend/api-design.md): 12 terms
+- [x] [Data modeling](backend/data-modeling.md): 12 terms
+- [x] [Databases](backend/databases.md): 11 terms
+- [x] [Caching](backend/caching.md): 10 terms
+- [x] [Concurrency](backend/concurrency.md): 10 terms
+- [x] [Distributed systems](backend/distributed-systems.md): 11 terms
+- [x] [Auth and security](backend/auth-and-security.md): 12 terms
+- [x] [Reliability and scaling](backend/reliability-and-scaling.md): 11 terms
+- [x] [Observability](backend/observability.md): 11 terms
+- [x] [Testing and deployment](backend/testing-and-deployment.md): 11 terms
 
 ## Product (0 terms)
 

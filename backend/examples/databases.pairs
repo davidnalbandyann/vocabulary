@@ -1,0 +1,249 @@
+# Composite index | composite-index | =sql
+bad: The index starts with the wrong column
+good: First what's equal, then what's sorted
+I: An index over several columns, in which the order of the columns matters.
+W: Use it for queries that filter by one thing and sort by another.
+S: a multicolumn B-tree index is most efficient when there are constraints on its leading columns ([[H:indexes-multicolumn|Multicolumn Indexes]]).
+R: equality columns first, then the range or sort column.
+P: Create a composite index for this query: equality columns first, then the sort column in the same direction. Show EXPLAIN before and after.
+N: *leftmost prefix* (the first columns of the index), *selectivity* (how few rows match), *covering index* (holds everything that's needed)
+---
+CREATE INDEX ON message (sent_at, chat_id);
+
+SELECT * FROM message
+WHERE chat_id = 9
+ORDER BY sent_at DESC LIMIT 30;
+=====
+CREATE INDEX ON message (chat_id, sent_at DESC);
+
+SELECT * FROM message
+WHERE chat_id = 9
+ORDER BY sent_at DESC LIMIT 30;
+
+# N+1 query | n-plus-one | =ts
+bad: 1 query for the list, then 50 more
+good: 2 queries, however long the list is
+I: One query for a list, followed by one more query for each item in it.
+W: Look for it wherever a loop touches the database. Object-relational mappers hide it well.
+R: the number of queries must not grow with the number of rows.
+P: Find the N+1 query, load the authors in one batch, and add a test that fails if the request needs more than 3 queries.
+N: *eager loading* (loading related data at once), *batching* (collecting questions), *DataLoader* (a tool that batches)
+---
+const books = await db.query(
+  "SELECT * FROM book LIMIT 50");
+
+for (const b of books) {
+  b.author = await db.query(
+    "SELECT * FROM author WHERE id = $1",
+    [b.author_id]);
+}
+=====
+const books = await db.query(
+  "SELECT * FROM book LIMIT 50");
+
+const authors = await db.query(
+  "SELECT * FROM author WHERE id = ANY($1)",
+  [books.map(b => b.author_id)]);
+
+const byId = new Map(authors.map(a => [a.id, a]));
+for (const b of books)
+  b.author = byId.get(b.author_id);
+
+# Query plan | query-plan | =text
+bad: "The database is slow today"
+good: The plan names the slow step
+I: The steps a database takes for a query, with the cost and time of each.
+W: Read it before you add any index.
+S: EXPLAIN ANALYZE really runs the query and shows true row counts and times ([[H:using-explain|Using EXPLAIN]]).
+R: look for a large gap between estimated and real rows, and for many rows removed by a filter.
+P: Run EXPLAIN (ANALYZE, BUFFERS) for this query. Name the most expensive step, why it's expensive, and one change.
+N: *sequential scan* (reads the whole table), *estimate* (how many rows are expected), *statistics* (what the planner knows)
+---
+Query takes 1.9 s. Added a bigger server.
+Query takes 1.7 s.
+=====
+Seq Scan on message
+  (actual time=0.03..1874 rows=30 loops=1)
+  Filter: (chat_id = 9)
+  Rows Removed by Filter: 9999970
+Execution Time: 1874.512 ms
+
+-- reads 10 million rows to keep 30:
+-- an index on chat_id is missing
+
+# Transaction | database-transaction | =sql
+bad: Crash in between: the money has vanished
+good: Both steps or none
+I: A group of changes that succeed together or not at all.
+W: Use it when several rows must agree. Keep it short, and never wait for another service inside it.
+S: the steps in between aren't visible to other transactions, and if something fails, none of them affects the database ([[H:tutorial-transactions|Transactions]]).
+R: under about 100 ms.
+P: Put both updates into one transaction, move the email out of it, and roll back if the balance would fall below zero.
+N: *atomicity* (all or nothing), *commit* (makes it final), *rollback* (takes it back)
+---
+UPDATE purse SET cents = cents - 500 WHERE id = 1;
+-- the server crashes here
+UPDATE purse SET cents = cents + 500 WHERE id = 2;
+=====
+BEGIN;
+UPDATE purse SET cents = cents - 500 WHERE id = 1;
+UPDATE purse SET cents = cents + 500 WHERE id = 2;
+COMMIT;
+
+# Isolation level | isolation-level | =sql
+bad: Both doctors go home at the same time
+good: The second one gets an error and tries again
+I: How much parallel transactions may notice of each other.
+W: Choose it on purpose where a decision depends on other rows.
+S: Read Committed is PostgreSQL's default. Serializable behaves as if the transactions ran one after the other, and applications must be ready to retry ([[H:transaction-iso|Transaction Isolation]]).
+P: Run the on-call change as SERIALIZABLE and retry up to 3 times on SQLSTATE 40001.
+N: *write skew* (two correct changes that are wrong together), *dirty read* (seeing unfinished changes), *serialization failure* (please try again)
+---
+BEGIN;
+SELECT count(*) FROM on_call;   -- 2, so I may go
+DELETE FROM on_call WHERE doctor = 'Ada';
+COMMIT;
+-- Bo does the same in parallel: nobody is left
+=====
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+SELECT count(*) FROM on_call;   -- 2, so I may go
+DELETE FROM on_call WHERE doctor = 'Ada';
+COMMIT;
+-- Bo gets error 40001, tries again, sees 1
+
+# Online migration | online-migration | =sql
+bad: Locks the table while the index is built
+good: People keep writing while it's built
+I: Changing a table while the application goes on working.
+W: Use it for every change to a large or busy table.
+S: a normal index build blocks writes to the table, and CONCURRENTLY doesn't, but it takes longer and can't run inside a transaction ([[H:sql-createindex|CREATE INDEX]]).
+R: set a lock_timeout of 1 to 5 s, so a waiting change doesn't hold up everyone else.
+P: Write the migration without blocking writes: lock_timeout of 2 s, CREATE INDEX CONCURRENTLY, and the constraint as NOT VALID, validated later.
+N: *lock queue* (others wait behind the waiting one), *backfill* (filling old rows), *expand and contract* (adding first, removing later)
+---
+CREATE INDEX message_author ON message (author_id);
+
+ALTER TABLE message
+  ADD FOREIGN KEY (author_id) REFERENCES author;
+=====
+SET lock_timeout = '2s';
+CREATE INDEX CONCURRENTLY message_author
+  ON message (author_id);
+ALTER TABLE message
+  ADD CONSTRAINT message_author_fk
+  FOREIGN KEY (author_id) REFERENCES author
+  NOT VALID;
+ALTER TABLE message
+  VALIDATE CONSTRAINT message_author_fk;
+
+# Connection pool | connection-pool | =ts
+bad: A new connection for every request
+good: Ten connections that take turns
+I: A small set of open database connections shared by all requests.
+W: Use it in every server. With serverless functions, put a pooler in between.
+R: start with about 2 × CPU cores of the database server. More connections often make it slower, not faster.
+P: Use one pool per process with max 10, a 2 s wait limit for a connection, and count the waiting requests as a metric.
+N: *pool exhaustion* (all are taken), *pooler* (a separate program, such as PgBouncer), *idle timeout* (closing unused ones)
+---
+app.get("/tides", async (req, res) => {
+  const client = new Client(config);
+  await client.connect();
+  const r = await client.query(SQL);
+  res.json(r.rows);
+});
+=====
+const pool = new Pool({
+  ...config,
+  max: 10,
+  connectionTimeoutMillis: 2000,
+});
+
+app.get("/tides", async (req, res) => {
+  const r = await pool.query(SQL);
+  res.json(r.rows);
+});
+
+# Upsert | upsert | =sql
+bad: Look first, then insert: two at once crash
+good: One statement that does both
+I: One command that inserts a row, or updates it if it already exists.
+W: Use it for counters, settings, synchronization, and everything that may arrive twice.
+S: ON CONFLICT DO UPDATE guarantees an atomic insert or update, even under heavy load ([[H:sql-insert|INSERT]]).
+P: Replace the check-then-insert with INSERT ... ON CONFLICT DO UPDATE, based on a unique constraint.
+N: *atomic* (can't be split), *check-then-act* (the risky pattern), *merge* (a more general command)
+---
+SELECT 1 FROM visit WHERE page = '/bees';
+-- nothing found
+INSERT INTO visit (page, hits) VALUES ('/bees', 1);
+-- error, if someone was faster
+=====
+INSERT INTO visit (page, hits)
+VALUES ('/bees', 1)
+ON CONFLICT (page)
+DO UPDATE SET hits = visit.hits + 1;
+
+# Read replica | read-replica | =mermaid
+bad: Reports and orders fight for one server
+good: Reports read from a copy
+I: A copy of the database that only answers reading queries.
+W: Use it for reports, search, and read-heavy products.
+S: PostgreSQL's streaming replication is asynchronous by default, so there's a small delay ([[H:warm-standby|Log-Shipping Standby Servers]]).
+R: read your own fresh changes from the main server, or wait until the copy has caught up.
+P: Send reports to the replica. After a write, read from the primary for 5 s for this user. Alert at a lag over 10 s.
+N: *replication lag* (how far the copy is behind), *primary* (the server that writes), *read-your-writes* (seeing your own change at once)
+---
+flowchart LR
+  A[Shop] -->|orders| P[(Primary)]
+  R[Yearly report] -->|12 min query| P
+=====
+flowchart LR
+  A[Shop] -->|orders| P[(Primary)]
+  P -.->|copies, slightly late| C[(Replica)]
+  R[Yearly report] -->|12 min query| C
+
+# Partitioning | partitioning | =sql
+bad: Deleting old rows takes all night
+good: Old months are dropped in a moment
+I: Splitting one large table into parts, for example by month.
+W: Use it for logs, measurements, and events that are deleted by age.
+S: as a rule of thumb, it's worthwhile once the table is larger than the server's memory ([[H:ddl-partitioning|Table Partitioning]]).
+P: Partition the readings by month, create partitions 3 months ahead, and drop those older than 13 months.
+N: *partition pruning* (skipping parts that don't matter), *retention* (how long data is kept), *sharding* (spreading over several servers)
+---
+CREATE TABLE reading (
+  sensor int, at timestamptz, celsius real
+);
+DELETE FROM reading WHERE at < '2025-01-01';
+-- 400 million rows, 6 hours
+=====
+CREATE TABLE reading (
+  sensor int, at timestamptz, celsius real
+) PARTITION BY RANGE (at);
+
+CREATE TABLE reading_2025_01
+  PARTITION OF reading
+  FOR VALUES FROM ('2025-01-01') TO ('2025-02-01');
+
+DROP TABLE reading_2025_01;   -- a moment
+
+# Point-in-time recovery | point-in-time-recovery | =text
+bad: Last night's copy: today is lost
+good: Back to one second before the mistake
+I: Restoring a database to any chosen moment.
+W: Use it for every database that matters, and practice restoring.
+S: PostgreSQL combines a base backup with the archived write-ahead log for this ([[H:continuous-archiving|Continuous Archiving and PITR]]).
+R: test a full restore at least every 3 months, and write down how long it took.
+P: Set up base backups every day and continuous WAL archiving for 14 days. Write a restore runbook and a monthly automatic restore test.
+N: *RPO* (how much data you may lose), *RTO* (how long it may take), *write-ahead log* (the diary of all changes)
+---
+02:00  nightly dump
+14:07  someone runs DELETE without WHERE
+14:30  restore the dump
+
+lost: 12 hours of orders
+=====
+02:00  base backup, then a log of every change
+14:07:31  someone runs DELETE without WHERE
+14:30  restore to 14:07:30
+
+lost: 1 second of orders

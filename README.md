@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-886 terms so far.
+997 terms so far.
 
 ### [Design](design/README.md)
 
@@ -36,7 +36,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Backend](backend/README.md)
 
-0 terms: [API design](backend/api-design.md) · [Data modeling](backend/data-modeling.md) · [Databases](backend/databases.md) · [Caching](backend/caching.md) · [Concurrency](backend/concurrency.md) · [Distributed systems](backend/distributed-systems.md) · [Auth and security](backend/auth-and-security.md) · [Reliability and scaling](backend/reliability-and-scaling.md) · [Observability](backend/observability.md) · [Testing and deployment](backend/testing-and-deployment.md)
+111 terms: [API design](backend/api-design.md) · [Data modeling](backend/data-modeling.md) · [Databases](backend/databases.md) · [Caching](backend/caching.md) · [Concurrency](backend/concurrency.md) · [Distributed systems](backend/distributed-systems.md) · [Auth and security](backend/auth-and-security.md) · [Reliability and scaling](backend/reliability-and-scaling.md) · [Observability](backend/observability.md) · [Testing and deployment](backend/testing-and-deployment.md)
 
 ### [Product](product/README.md)
 
