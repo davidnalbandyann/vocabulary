@@ -6,7 +6,7 @@ W: Use it for any realistic interior, cave, or alley. Skip it for flat, stylized
 S: Godot offers it baked (LightmapGI), semi-real-time (VoxelGI, SDFGI), and per screen (SSIL), each with a different cost ([[G:3d/global_illumination/introduction_to_global_illumination|Introduction to global illumination]]).
 R: a still scene can use baked GI. Moving suns, doors, and destruction need real-time GI.
 P: Light the tavern with one sunbeam through the left window and real global illumination, so the floor patch bounces warm light onto the barrels, ceiling beams, and back wall. No hidden fill lights.
-N: *direct light* (straight from the source), *Lumen* (Unreal's hybrid GI), *surfel GI* (GI stored on small surface discs)
+N: *bounce light* (the everyday name), *Lumen* (Unreal's hybrid GI), *surfel GI* (GI stored on small surface discs)
 # Color bleeding | color-bleeding
 L: the left side of the urn and the floor by the curtain. The curtain is equally red on both sides.
 I: Colored light that spills from one surface onto its neighbor when light bounces.

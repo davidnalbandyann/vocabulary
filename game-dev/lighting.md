@@ -24,7 +24,7 @@ the floor patch bounces warm light onto the barrels, ceiling beams, and back wal
 fill lights.
 ```
 
-**Neighboring words:** *direct light* (straight from the source), *Lumen* (Unreal's hybrid GI), *surfel GI* (GI stored on small surface discs)
+**Neighboring words:** *bounce light* (the everyday name), *Lumen* (Unreal's hybrid GI), *surfel GI* (GI stored on small surface discs)
 
 <sub>[Example source](examples/lighting.py)</sub>
 

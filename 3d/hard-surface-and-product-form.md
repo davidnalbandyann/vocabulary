@@ -363,3 +363,55 @@ rubber for the grip, and brushed steel for the chuck. Put each break on a real s
 **Neighboring words:** *CMF* (color, material, finish), *overmold* (soft rubber molded onto hard plastic), *accent part* (one small part in a strong color)
 
 <sub>[Example source](examples/hard_surface_and_product_form.py)</sub>
+
+## Micro-bevel
+
+![A hi-fi amplifier cut from aluminum. Bad: 8 mm rounding everywhere: soft, like soap. Good: 1 mm micro-bevels: crisp, with a bright hairline.](images/hard-surface-and-product-form/micro-bevel.png)
+
+**Look at:** the edges of the front plate and the knobs. On the right they stay sharp, with one thin bright line.
+
+**What it is:** A tiny rounding, often under 1 mm, that keeps an edge crisp but lets it catch light.
+
+**When to use it:** Use it on machined metal, electronics, furniture, and glass, where a wide bevel would look like a toy.
+
+**Typical value:**
+
+- **Sourced:** a slight rounding helps an edge catch the highlights that you would also see in real life ([Blender Manual, Bevel Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/bevel.html)).
+- **Rule of thumb:** 0.3 to 1 mm on machined metal and electronics, and 1 to 2 mm on wood. In the final picture, the bright line should be one to two pixels wide.
+
+**Prompt phrase:**
+
+```text
+Give every edge of the aluminum amplifier a 1 mm micro-bevel with 3 segments. Keep the faces
+flat, so each edge draws one thin highlight.
+```
+
+**Neighboring words:** *bevel* (any cut or rounded edge), *hairline highlight* (the thin bright line), *bevel shader* (rounding faked in the material)
+
+<sub>[Example source](examples/hard_surface_and_product_form.py)</sub>
+
+## Panel seam
+
+![A small rescue ship in a hangar. Bad: One smooth hull: a plastic toy of any size. Good: Panel seams: built from plates, so it looks big.](images/hard-surface-and-product-form/panel-seams.png)
+
+**Look at:** the body and the wings. On the right, thin lines split them into plates, and some plates are slightly darker.
+
+**What it is:** A thin groove where two plates of a body meet, which shows how the object was built.
+
+**When to use it:** Use it on ships, planes, robots, and machines to show size. Small plates make an object look large.
+
+**Typical value:**
+
+- **Sourced:** model builders ink these grooves so they stand out, and call it panel lining ([Wikipedia, Gundam model](https://en.wikipedia.org/wiki/Gundam_model)).
+- **Rule of thumb:** keep one seam width on the whole object. Follow the shape, mix large and small plates, and change the tone of each plate by only 3 to 8%.
+
+**Prompt phrase:**
+
+```text
+Divide the hull into plates with 5 mm panel seams that follow its curve. Make some plates 5%
+darker, and leave the nose almost free of seams.
+```
+
+**Neighboring words:** *shut line* (the gap around a part that opens), *panel lining* (darkening the grooves), *plating* (the pattern of plates)
+
+<sub>[Example source](examples/hard_surface_and_product_form.py)</sub>

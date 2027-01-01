@@ -23,6 +23,14 @@ S: Unity's custom curve has toe and shoulder controls ([[U:Post-Processing-Tonem
 R: start with a small toe, about 0.2 of the range, and a long shoulder.
 P: Use a filmic curve with a short toe, a straight middle, and a long shoulder, so faces keep contrast and the sky doesn't burn out.
 N: *toe* (the dark end of the curve), *shoulder* (the bright end), *contrast* (how steep the middle is)
+# ACES tone mapping | aces-tone-mapping
+L: the wall and the blade. On the right the dark parts are truly dark, so the hot metal looks brighter.
+I: A film industry color standard whose output curve gives deep blacks, strong contrast, and soft highlights.
+W: Use it for a punchy movie look with fire, sun, and night lights. Choose AgX or a neutral curve when exact brand colors matter.
+S: Unity describes its version as more contrasted than the neutral curve, with an effect on hue and saturation ([[D:https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-tonemapping.html|Unity URP, Tonemapping]]).
+R: set the exposure after you turn it on, since many scenes need about half a stop more. Check strong blues and reds, which can shift in hue.
+P: Tone map the forge with ACES and raise the exposure by half a stop. Keep the walls nearly black, the sparks orange, and only the blade's core white.
+N: *RRT + ODT* (the two steps of the ACES 1 output), *ACEScg* (the color space for rendering), *Reinhard* (a simple, flatter curve)
 # AgX | agx
 L: the strongest colors. On the left they turn to flat neon. On the right they fade toward white.
 I: A tone mapping method that makes very bright colors pale, as on film.

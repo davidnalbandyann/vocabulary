@@ -100,3 +100,19 @@ S: bump is the least accurate method, and it uses the least memory ([[B:render/m
 R: if the detail is taller than about 1% of the object, or touches the outline, displace it.
 P: Use true displacement for the cobblestones, 5 cm high, and a bump map for the small grain on each stone.
 N: *height map* (the picture that drives both), *silhouette* (the outline), *adaptive subdivision* (adds faces only where the camera needs them)
+# Surface imperfections | surface-imperfections
+L: the dome and the collar. On the right, dents bend the reflections, and dark spots and scratches break the shine.
+I: The small faults that every real object has: dents, scratches, dust, stains, and uneven gloss.
+W: Use them on every close-up, even on new things. A new object has fewer and smaller ones, not zero.
+S: real machined surfaces differ from perfectly flat in three ways: direction of the marks, roughness, and waviness ([[D:https://en.wikipedia.org/wiki/Surface_finish|Wikipedia, Surface finish]]).
+R: work at three sizes: a few dents, some scratches, and fine haze everywhere. If you notice a fault before the object, cut it by half.
+P: Add surface imperfections to the brass helmet: three shallow dents, hairline scratches in random directions, dark tarnish around the bolts, and uneven gloss between 0.05 and 0.4.
+N: *roughness breakup* (changes in gloss only), *tarnish* (a dark film on metal), *waviness* (slow bends in a surface that should be flat)
+# Weathering | weathering
+L: where the rust is. On the right it starts under the top rail and runs down. On the left it could be anywhere.
+I: The marks that sun, rain, salt, and years leave on an object, placed where they would really appear.
+W: Use it on anything that lives outdoors: ships, signs, trucks, walls, and robots.
+S: model builders use the same word for paint work that makes a model look worn and shows bare metal under the paint ([[D:https://en.wikipedia.org/wiki/Gundam_model|Wikipedia, Gundam model]]).
+R: give every mark a cause. Water runs down, sun fades the top, mud climbs from the ground, and hands polish the handles.
+P: Weather the red container like ten years at sea: rust streaks running down from the top rail, paint faded by about 50% on the upper third, and dried mud on the lowest 20 cm.
+N: *streaking* (stains pulled down by rain), *sun fading* (color lost to light), *patina* (a surface that aged beautifully)

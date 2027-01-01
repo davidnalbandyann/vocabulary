@@ -100,3 +100,46 @@ def _(g):
         H_ = ndi.gaussian_filter(H_, .8); pad = np.where(M_, 0, -ndi.distance_transform_edt(~M_)*px); F = np.abs(zs)[None, None, :]-(H_+np.maximum(pad, -.3))[..., None]; F = ndi.gaussian_filter(F, (.7, .7, .7)); from skimage import measure
         v, fc, _, _ = measure.marching_cubes(np.pad(F, 1, constant_values=.2), 0.); v -= 1; V = np.stack([(v[:, 1]-w/2)*px, v[:, 2]*(.8/(n-1))-.40, (h/2-v[:, 0])*px+1.05], 1); o = fastmesh(V, fc, metal('#ff5fa2', .10)); o = outward(o) or o; [setattr(p, 'use_smooth', True) for p in o.data.polygons]; [tube([(x, .0, .45), (x+.05, .05, .0), (x-.04, .1, -.3)], .008, mat('#fff', .5), res=6) for x in (-1.05, 0, 1.05)]; [softbox((x, -3.6, 3.2), (0, 0, 1), .7, 1.8, 130) for x in (-2.4, 2.6)]
     stage(ex, '#9fd0e8', loc=(-.5, -5.0, 1.6), target=(0, 0, .98), lens=63)
+
+@pair3d('procedural-clutter', 'A wizard\'s bookshelf, filled by a script', 'Random points: things float and cut each other', 'Rules: stand, lean, stack, and stay on the shelf', e=1.05, spp=44)
+def _(g):
+    def ex():
+        r = random.Random(11); W_ = wood('#3a2114', '#7a4b2a'); X0, X1 = -1.42, 1.42; rows = (.10, .86, 1.62); C_ = ['#7d2e2a', '#2f5147', '#3a4468', '#b08a3e', '#6a4a33', '#8d7a5c', '#53304a', '#c7b48c']
+        [box((0, .1, z-.03), (3.0, .62, .06), W_, bevel=.008) for z in rows+(2.38,)]; [box((s*1.49, .1, 1.22), (.07, .62, 2.50), W_, bevel=.008) for s in (-1, 1)]; box((0, .43, 1.22), (3.0, .04, 2.5), wood('#24140c', '#4a2c1a'), bevel=0)
+        paper = mat('#e6d9b8', .9); cork = mat('#a87b4a', .9); mt = {c: mat(c, .55) for c in C_}; gls = [mat(c, .05, Transmission_Weight=.85, IOR=1.45) for c in ('#3f8f6a', '#c98a2e', '#4a78b0')]
+        def put(f, loc, rot=(0, 0, 0)):
+            b4 = set(D_().objects); e = bpy.data.objects.new('r', None); b3d.C.scene.collection.objects.link(e); f(); [setattr(o, 'parent', e) for o in D_().objects if o not in b4 and o is not e]; e.location = loc; e.rotation_euler = rot
+        def book(t, h, d, c): box((0, 0, h/2), (t, d, h), mt[c], bevel=.006); box((0, .012, h/2+.006), (t*.72, d*.94, h), paper, bevel=0); [box((0, -d/2-.001, h*k), (t*1.01, .006, .014), mt['#b08a3e'], bevel=0) for k in (.2, .8)]
+        def jar(s, k): lathe((0, 0, 0), [(1e-3, 0), (.95*s, 0), (s, .1*s), (s, 1.9*s), (.55*s, 2.4*s), (.55*s, 2.7*s), (1e-3, 2.7*s)], gls[k], 40); cyl((0, 0, 2.85*s), .50*s, .4*s, cork, 24); box((0, -s*1.0, 1.1*s), (1.0*s, .012, .7*s), paper, bevel=0)
+        def skull(): ball((0, 0, .17), .15, mat('#e5dcc3', .6), 40, (.9, 1.1, .95)); box((0, -.07, .05), (.15, .14, .10), mat('#e5dcc3', .6), bevel=.025); [ball((s*.055, -.145, .16), .038, mat('#1a120c', .9), 20) for s in (-1, 1)]
+        def candle(): cyl((0, 0, .015), .10, .03, metal('#b98a3e', .25), 40); cyl((0, 0, .15), .045, .24, mat('#f1e6cc', .5, Subsurface_Weight=.4, Subsurface_Scale=.05), 32); ball((0, 0, .31), .022, glow('#ffb04a', 30), 16, (1, 1, 1.9))
+        I = []  # (row, x, y, z, rotation, maker)
+        for k, z in enumerate(rows):
+            x = X0+.03; n = 0
+            while x < X1-.16:
+                u = r.random()
+                if u < .58:
+                    for _ in range(r.randint(3, 6)):
+                        t, h, d, c = r.uniform(.045, .10), r.uniform(.36, .58), r.uniform(.30, .38), r.choice(C_)
+                        if x+t > X1-.16: break
+                        I.append((x+t/2, -.16+d/2+r.uniform(0, .05), z, (0, 0, 0), lambda t=t, h=h, d=d, c=c: book(t, h, d, c))); x += t+.004
+                    a = r.uniform(.16, .30); t, h, d, c = .06, .46, .34, r.choice(C_)
+                    if x+h*math.sin(a)+t < X1: I.append((x+h*math.sin(a)+t/2*math.cos(a), .02, z+t/2*math.sin(a), (0, -a, 0), lambda t=t, h=h, d=d, c=c: book(t, h, d, c))); x += h*math.sin(a)+t+.05
+                elif u < .76:
+                    zz = z; b_ = .46
+                    if x+b_ > X1: break
+                    for _ in range(r.randint(2, 4)): t, c = r.uniform(.05, .09), r.choice(C_); q = r.uniform(-.12, .12); I.append((x+b_/2-.20, .02, zz+t/2, (0, pi/2, q), lambda t=t, c=c: book(t, .40, .30, c))); zz += t+.002
+                    if r.random() < .6 and zz < z+.28: I.append((x+b_/2, .02, zz, (0, 0, r.uniform(-.5, .5)), skull))
+                    x += b_+.05
+                elif u < .93:
+                    for _ in range(r.randint(1, 3)):
+                        s = r.uniform(.07, .115)
+                        if x+2*s > X1: break
+                        I.append((x+s, r.uniform(-.06, .10), z, (0, 0, r.uniform(-.5, .5)), lambda s=s, k_=r.randrange(3): jar(s, k_))); x += 2*s+r.uniform(.01, .05)
+                else: I.append((x+.11, -.08, z, (0, 0, 0), candle)); x += .26
+        q = random.Random(3)
+        for x, y, z, rot, f in I:
+            if g: put(f, (x, y, z), rot)
+            else: put(f, (q.uniform(X0+.15, X1-.15), q.uniform(-.1, .12), q.uniform(.14, 2.0)), (q.uniform(-.5, .5), q.uniform(-.9, .9), q.uniform(-.6, .6)))
+        light('AREA', (-.6, -2.6, 2.9), (0, 0, 1.2), 90, '#ffcf96', 1.2)
+    stage(ex, '#4b4036', key=170, rim=60, fill=40, loc=(-.35, -5.0, 1.5), target=(0, 0, 1.24), lens=62)

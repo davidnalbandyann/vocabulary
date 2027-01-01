@@ -335,3 +335,55 @@ each stone.
 **Neighboring words:** *height map* (the picture that drives both), *silhouette* (the outline), *adaptive subdivision* (adds faces only where the camera needs them)
 
 <sub>[Example source](examples/materials_and_look_development.py)</sub>
+
+## Surface imperfections
+
+![A brass diving helmet in a harbor museum. Bad: Factory perfect: a shiny toy, just computed. Good: Dents, scratches, haze, and tarnish: a real one.](images/materials-and-look-development/surface-imperfections.png)
+
+**Look at:** the dome and the collar. On the right, dents bend the reflections, and dark spots and scratches break the shine.
+
+**What it is:** The small faults that every real object has: dents, scratches, dust, stains, and uneven gloss.
+
+**When to use it:** Use them on every close-up, even on new things. A new object has fewer and smaller ones, not zero.
+
+**Typical value:**
+
+- **Sourced:** real machined surfaces differ from perfectly flat in three ways: direction of the marks, roughness, and waviness ([Wikipedia, Surface finish](https://en.wikipedia.org/wiki/Surface_finish)).
+- **Rule of thumb:** work at three sizes: a few dents, some scratches, and fine haze everywhere. If you notice a fault before the object, cut it by half.
+
+**Prompt phrase:**
+
+```text
+Add surface imperfections to the brass helmet: three shallow dents, hairline scratches in
+random directions, dark tarnish around the bolts, and uneven gloss between 0.05 and 0.4.
+```
+
+**Neighboring words:** *roughness breakup* (changes in gloss only), *tarnish* (a dark film on metal), *waviness* (slow bends in a surface that should be flat)
+
+<sub>[Example source](examples/materials_and_look_development.py)</sub>
+
+## Weathering
+
+![A shipping container after ten years at sea. Bad: Random rust: brown spots without a cause. Good: Rust runs down, sun fades the top, mud climbs.](images/materials-and-look-development/weathering.png)
+
+**Look at:** where the rust is. On the right it starts under the top rail and runs down. On the left it could be anywhere.
+
+**What it is:** The marks that sun, rain, salt, and years leave on an object, placed where they would really appear.
+
+**When to use it:** Use it on anything that lives outdoors: ships, signs, trucks, walls, and robots.
+
+**Typical value:**
+
+- **Sourced:** model builders use the same word for paint work that makes a model look worn and shows bare metal under the paint ([Wikipedia, Gundam model](https://en.wikipedia.org/wiki/Gundam_model)).
+- **Rule of thumb:** give every mark a cause. Water runs down, sun fades the top, mud climbs from the ground, and hands polish the handles.
+
+**Prompt phrase:**
+
+```text
+Weather the red container like ten years at sea: rust streaks running down from the top
+rail, paint faded by about 50% on the upper third, and dried mud on the lowest 20 cm.
+```
+
+**Neighboring words:** *streaking* (stains pulled down by rain), *sun fading* (color lost to light), *patina* (a surface that aged beautifully)
+
+<sub>[Example source](examples/materials_and_look_development.py)</sub>

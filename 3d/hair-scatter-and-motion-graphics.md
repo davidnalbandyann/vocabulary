@@ -203,3 +203,30 @@ seam, and a glossy pink metal.
 **Neighboring words:** *inflate* (to push a surface out), *pucker* (small folds at a seam), *cloth pressure* (the simulation that does this)
 
 <sub>[Example source](examples/hair_scatter_and_motion_graphics.py)</sub>
+
+## Procedural clutter
+
+![A wizard's bookshelf, filled by a script. Bad: Random points: things float and cut each other. Good: Rules: stand, lean, stack, and stay on the shelf.](images/hair-scatter-and-motion-graphics/procedural-clutter.png)
+
+**Look at:** the books. Both shelves hold the same objects. On the right each one stands, leans, or lies on something.
+
+**What it is:** Many small objects placed by rules instead of by hand, so that a place looks used.
+
+**When to use it:** Use it for shelves, desks, kitchens, workshops, and streets, where placing each thing by hand takes too long.
+
+**Typical value:**
+
+- **Sourced:** Blender can keep a minimum distance between scattered points, and can drop solid objects with a rigid body simulation ([Blender Manual, Distribute Points on Faces](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html), [Blender Manual, Rigid Body](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html)).
+- **Rule of thumb:** four rules do most of the work: objects rest on a surface, never cut each other, form small groups, and leave some space empty. Then move the five most visible ones by hand.
+
+**Prompt phrase:**
+
+```text
+Fill the wizard's bookshelf with procedural clutter: runs of 3 to 6 books with the last one
+leaning, flat stacks of 2 to 4 with a skull on some of them, and one candle. Nothing floats
+or intersects. Leave 15% of each shelf empty.
+```
+
+**Neighboring words:** *set dressing* (the same job done by eye), *seed* (a number that gives the same layout again), *physics drop* (letting objects fall into place)
+
+<sub>[Example source](examples/hair_scatter_and_motion_graphics.py)</sub>

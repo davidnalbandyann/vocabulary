@@ -187,3 +187,37 @@ def _(g):
         cyl((.72, 0, 1.35), .24, .22, bk, rot=R, bevel=.03); lathe((.82, 0, 1.35), [(1e-3, 0), (.2, 0), (.2, .2), (.11, .36), (1e-3, .36)], st, rot=R); cyl((1.4, 0, 1.35), .035, .5, st, rot=R, bevel=.005)
         box((-.12, 0, .78), (.34, .30, .95), gr, rot=(0, .16, 0), bevel=.10); box((.12, 0, 1.02), (.12, .14, .2), rd, rot=(0, .16, 0), bevel=.03); box((-.15, 0, .22), (.92, .46, .34), bk, bevel=.07); box((-.15, 0, .41), (.84, .42, .06), y, bevel=.02); text('18V', (-.15, -.235, .16), .17, mat('#ffffff' if g else '#f2b01e', .5), ext=.004)
     stage(ex, '#8ea3ad', loc=(-1.0, -4.9, 1.7), target=(.2, 0, .82), lens=58)
+
+@pair3d('micro-bevel', 'A hi-fi amplifier cut from aluminum', '8 mm rounding everywhere: soft, like soap', '1 mm micro-bevels: crisp, with a bright hairline', e=1., spp=48)
+def _(g):
+    def ex():
+        b = .0055 if g else .045; al = mat('#b9bcc0', .26, metal=1.); dk = mat('#17191c', .38); br = metal('#c79a55', .22); B = lambda l, s, m=al, k=1.: box(l, s, m, bevel=min(b*k, min(s)*.46), seg=5)
+        B((0, .10, .50), (2.3, 1.25, .60), dk); B((0, -.56, .50), (2.44, .10, .72)); [B((-.95+i*.19, .14, .84), (.10, 1.05, .09), dk) for i in range(11)]
+        for x, r in ((.84, .225), (.36, .12), (.08, .12)):
+            cyl((x, -.70, .50), r, .24, al, 96, bevel=b, rot=(pi/2, 0, 0)); box((x, -.823, .50+r*.62), (.018, .012, r*.5), dk, bevel=0)
+        for x in (-.87, -.42): B((x, -.615, .55), (.40, .03, .30), dk, .6); box((x, -.632, .55), (.34, .006, .24), glow('#ffca7a', 1.5), bevel=0); tube([(x+.02, -.638, .46), (x+.09 if x < -.5 else x+.05, -.638, .63)], .005, dk, smooth=False)
+        [cyl((-1.02+i*.14, -.63, .26), .034, .07, br, 32, bevel=min(b, .012), rot=(pi/2, 0, 0)) for i in range(5)]; [cyl((x, y, .09), .12, .18, br, 64, bevel=min(b, .05)) for x in (-.95, .95) for y in (-.40, .55)]
+    stage(ex, '#5d6670', key=240, rim=260, loc=(-1.7, -4.5, 2.1), target=(0, -.05, .48), lens=66)
+
+def hull(seams, mode, a='#c9ccce', b='#aeb3b8'):
+    """Painted plates. mode 'tube' wraps the plates around the long axis, 'flat' lays them on a wing."""
+    def f(q):
+        s = q('ShaderNodeSeparateXYZ', {0: q('ShaderNodeTexCoord').outputs['Object']}); X, Y, Z = s.outputs
+        if not seams: return dict(base=col(a))
+        v = q('ShaderNodeCombineXYZ', {0: Z, 1: q.math('MULTIPLY', q.math('ARCTAN2', Y, X), .46)}) if mode == 'tube' else q('ShaderNodeCombineXYZ', {0: X, 1: Y})
+        big = q('ShaderNodeTexBrick', {'Vector': v, 'Color1': col(a), 'Color2': col(b), 'Mortar': col('#2a2e33'), 'Scale': 1., 'Mortar Size': .0036, 'Mortar Smooth': .1, 'Brick Width': .50, 'Row Height': .241}, offset=.37, offset_frequency=3, squash=.52, squash_frequency=2)
+        return dict(base=big.outputs[0], rough=q.math('ADD', .34, q.math('MULTIPLY', big.outputs[1], .4)), bump=q.math('MULTIPLY', big.outputs[1], -1.))
+    return mat(nodes=f, rough=.34, bs=.6)
+
+@pair3d('panel-seams', 'A small rescue ship in a hangar', 'One smooth hull: a plastic toy of any size', 'Panel seams: built from plates, so it looks big', e=1., spp=48)
+def _(g):
+    def ex():
+        T, F_ = hull(g, 'tube'), hull(g, 'flat'); og = mat('#e0662a', .35); dk = mat('#202429', .45); st = metal('#8d949c', .3); e = bpy.data.objects.new('r', None); b3d.C.scene.collection.objects.link(e); b4 = set(D_().objects)
+        R = ndi.gaussian_filter1d(np.interp(np.linspace(0, 1, 90), [0, .05, .2, .42, .7, .9, 1], [.03, .12, .27, .42, .44, .34, .28]), 3, mode='nearest'); Z = np.linspace(-1.6, 1.25, 90); o = lathe((0, 0, 0), [(1e-3, Z[0]-.02)]+list(zip(R, Z))+[(1e-3, Z[-1])], T, 128, rot=(0, pi/2, 0)); o.scale = (.78, 1.12, 1.)
+        ball((-.62, 0, .20), .30, mat('#0e2230', .04, Coat_Weight=1.), 64, (1.75, .78, .72)); torus((1.27, 0, 0), .27, .045, st, (0, pi/2, 0)); cyl((1.24, 0, 0), .24, .05, glow('#63c8ff', 5), 48, rot=(0, pi/2, 0))
+        for s in (-1, 1):
+            P = [(.05, s*.34), (1.05, s*.34), (1.22, s*1.38), (.72, s*1.38)]; V = [(x, y, -.05+h) for h in (-.03, .03) for x, y in P]; mesh(V, [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], F_, bevel=.012)
+            box((.97, s*1.40, -.02), (.72, .07, .30), og, bevel=.02); cyl((.60, s*.80, -.13), .11, .95, T, 48, rot=(0, pi/2, 0)); cyl((1.09, s*.80, -.13), .085, .04, glow('#63c8ff', 5), 32, rot=(0, pi/2, 0)); cyl((.10, s*.80, -.13), .07, .1, dk, 32, rot=(0, pi/2, 0))
+        mesh([(.55, -.03, .28), (1.2, -.03, .24), (1.32, -.03, .80), (1.05, -.03, .80), (.55, .03, .28), (1.2, .03, .24), (1.32, .03, .80), (1.05, .03, .80)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], og, bevel=.01)
+        [setattr(x, 'parent', e) for x in D_().objects if x not in b4 and x is not e]; e.location = (0, 0, .95); e.rotation_euler = (.0, .05, .42)
+    stage(ex, '#3c4652', key=330, rim=260, loc=(-1.6, -4.9, 2.9), target=(.12, 0, .90), lens=51)

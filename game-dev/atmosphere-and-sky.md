@@ -79,6 +79,32 @@ while trees within 20 m keep full color.
 
 <sub>[Example source](examples/atmosphere_and_sky.py)</sub>
 
+## Depth fog
+
+![A traveler in a forest 90 meters deep. Bad: Fog from 0 m: the traveler fades too. Good: Fog from 8 m: clear hero, trees fade in layers.](images/atmosphere-and-sky/depth-fog.png)
+
+**Look at:** the red cape and the trunks. On the right the traveler stays clear, and each row of trees is paler than the one before.
+
+**What it is:** Fog that gets thicker with distance from the camera, between a start and an end distance that you choose.
+
+**When to use it:** Use it to separate the subject from a busy background, to hide the far edge of a level, or to set a lonely mood.
+
+**Typical value:**
+
+- **Sourced:** Godot's depth fog has a begin, an end, and a curve. It calls this mode not physically accurate, but useful for artistic control ([Godot, Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html)).
+- **Rule of thumb:** start the fog just behind the subject and end it where the scene should disappear. Use the color of the sky at the horizon.
+
+**Prompt phrase:**
+
+```text
+Add depth fog that begins at 8 m, right behind the traveler, and ends at 60 m. Color it like
+the pale gray sky, so the trees fade in at least four layers.
+```
+
+**Neighboring words:** *height fog* (fog that changes with altitude), *linear fog* (an even ramp from start to end), *depth cue* (anything that shows distance)
+
+<sub>[Example source](examples/atmosphere_and_sky.py)</sub>
+
 ## Height fog
 
 ![The valley at dawn. Bad: Even fog: peaks and valley floor fade alike. Good: Height fog: thick by the lake, clear above it.](images/atmosphere-and-sky/height-fog.png)
@@ -179,7 +205,7 @@ Let the morning sun cut through the chapel windows as soft god rays: shadowed vo
 fog, low density, beams falling at 36 degrees onto the benches.
 ```
 
-**Neighboring words:** *light shaft* (Unreal's name), *crepuscular rays* (the weather word), *shadowed volumetrics* (the technique)
+**Neighboring words:** *light shaft* (Unreal's name), *crepuscular rays* (the weather word), *volumetric light* (any light you can see in the air)
 
 <sub>[Example source](examples/atmosphere_and_sky.py)</sub>
 

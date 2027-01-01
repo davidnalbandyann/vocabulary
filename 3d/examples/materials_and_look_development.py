@@ -143,3 +143,52 @@ def _(g):
         o.data.materials.append(mat('#888', .85, nodes=nn, bs=1.))
         if g: o.data.vertices.foreach_set('co', (n*(.84+.085*h)[:, None]).astype(np.float32).ravel()); o.data.update()
     stage(ex, '#7d8f86', key=420, fill=10, loc=(0, -4.9, 1.5), target=(0, 0, .96), lens=66)
+
+def scratch(q, rot, sc=26., th=.006):
+    """Hairline scratches in one direction: a thin slice through a stretched noise."""
+    v = q('ShaderNodeMapping', {0: TC_(q), 2: rot, 3: (1.3, sc, sc)}); n = nz(q, 1.6, 2, .5, v); d = q.math('ABSOLUTE', q.math('SUBTRACT', n, .5)); return q.ramp(d, (0., 1.), (th, 0.))
+def TC_(q): return q('ShaderNodeTexCoord').outputs['Object']
+
+@pair3d('surface-imperfections', 'A brass diving helmet in a harbor museum', 'Factory perfect: a shiny toy, just computed', 'Dents, scratches, haze, and tarnish: a real one', e=1., spp=48)
+def _(g):
+    def brass(q):
+        big = nz(q, 2.6, 4, .55); dent = q.ramp(nz(q, 3.4, 1, .4), (.56, 0.), (.74, 1.)); sc = q.math('MAXIMUM', q.math('MAXIMUM', scratch(q, (.3, .5, .2)), scratch(q, (1.1, -.4, 1.3), 30)), scratch(q, (-.6, .9, 2.2), 22)); hz_ = nz(q, 9, 6, .65); spot = q.ramp(nz(q, 7, 7, .7), (.56, 0.), (.68, 1.))
+        base = q.mix(q.math('MULTIPLY', spot, .75), q.mix(big, '#a86c26', '#d3a04c'), '#4a3317'); return dict(base=base, rough=q.math('ADD', q.math('ADD', q.math('MULTIPLY', hz_, .36), .02), q.math('ADD', q.math('MULTIPLY', spot, .25), q.math('MULTIPLY', sc, .2))), bump=q.math('ADD', q.math('MULTIPLY', dent, -1.0), q.math('MULTIPLY', sc, -.045)))
+    def ex():
+        m = mat(metal=1., nodes=brass, bs=.55) if g else mat('#c99640', .10, metal=1.); gl = mat('#0c1a1f', .04, Coat_Weight=1.)
+        ball((0, 0, 1.18), .74, m, 128, (1, 1, 1.04)); lathe((0, 0, 0), [(1e-3, 0), (.98, 0), (1.02, .05), (.98, .12), (.80, .30), (.66, .42), (.64, .52), (.70, .55), (.70, .62), (.60, .66), (1e-3, .66)], m, 128)
+        [ball((.90*math.cos(a), .90*math.sin(a), .215), .045, m, 20) for a in np.linspace(0, 2*pi, 20, endpoint=False)]
+        def port(az, el, r):
+            n = np.array((math.cos(el)*math.sin(az), -math.cos(el)*math.cos(az), math.sin(el))); c = np.array((0, 0, 1.2)); rt = (pi/2-el, 0, az); P = tuple(c+n*.72); torus(P, r, .055, m, rt, 96); cyl(tuple(c+n*.745), r, .05, gl, 64, rot=rt); u = np.array((math.cos(az), math.sin(az), 0)); v = np.cross(n, u)
+            [ball(tuple(c+n*.765+r*(u*math.cos(a)+v*math.sin(a))), .024, m, 16) for a in np.linspace(0, 2*pi, 8, endpoint=False)]
+            return c, n, u, v
+        port(0, 0, .30); port(1.25, 0, .22); port(-1.25, 0, .22); c, n, u, v = port(0, .98, .19)
+        tube([(.55, .3, 1.62), (.72, .36, 1.84), (.95, .40, 1.86)], .07, m); cyl((.97, .40, 1.86), .10, .08, m, 32, rot=(0, pi/2, 0))
+    stage(ex, '#3b5560', key=300, rim=240, loc=(-1.3, -4.9, 1.9), target=(0, 0, .96), lens=56)
+
+@pair3d('weathering', 'A shipping container after ten years at sea', 'Random rust: brown spots without a cause', 'Rust runs down, sun fades the top, mud climbs', e=1., spp=40)
+def _(g):
+    def paint(c, pale):
+        def f(q):
+            s = q('ShaderNodeSeparateXYZ', {0: q('ShaderNodeNewGeometry').outputs[0]}); X, Y, Z = s.outputs; fine = nz(q, 9, 8, .7); rust = q.mix(nz(q, 14, 6, .7), '#3d1a0b', '#8a4218')
+            if not g: r = q.ramp(nz(q, 4.2, 6, .62), (.55, 0.), (.60, 1.)); return dict(base=q.mix(r, c, rust), rough=q.math('ADD', .42, q.math('MULTIPLY', r, .45)), bump=q.math('MULTIPLY', r, .3))
+            u = q('ShaderNodeCombineXYZ', {0: q.math('ADD', X, q.math('MULTIPLY', Y, .8))}); thin = nz(q, 8.5, 4, .6, u); ln = nz(q, 2.3, 2, .5, u); top = q.math('SUBTRACT', 1.34, Z)
+            reach = q.math('MULTIPLY', q.ramp(ln, (.34, .30), (.60, 1.)), 1.15); st = q.math('MULTIPLY', q.ramp(thin, (.50, 0.), (.55, 1.)), q.ramp(q.math('SUBTRACT', reach, top), (0., 0.), (.30, 1.))); edge = q.ramp(q.math('ADD', top, q.math('MULTIPLY', fine, .28)), (.16, 1.), (.24, 0.)); low = q.ramp(q.math('ADD', Z, q.math('MULTIPLY', fine, .42)), (.38, 1.), (.56, 0.))
+            r = q.math('MINIMUM', 1., q.math('ADD', q.math('MULTIPLY', st, .96), q.math('MULTIPLY', edge, .9))); fade = q.math('MULTIPLY', q.ramp(Z, (.45, 0.), (1., 1.)), .42)
+            base = q.mix(q.math('MULTIPLY', low, .85), q.mix(r, q.mix(fade, c, pale), rust), '#5b4c3a'); return dict(base=base, rough=q.math('ADD', .42, q.math('MULTIPLY', q.math('MAXIMUM', r, low), .45)), bump=q.math('MULTIPLY', r, .3))
+        return mat(nodes=f, bs=.3)
+    def ex():
+        m = paint('#b3261c', '#d08a76'); w = paint('#f3eee2', '#d9d2c4'); L, D__, z0, z1 = 1.45, .62, .14, 1.30
+        def wall(a, b, n):
+            a, b = np.array(a), np.array(b); t = (b-a)/np.linalg.norm(b-a); o = np.array((t[1], -t[0])); V = []; u = []
+            for i in range(n): u += [(i+.0)/n, (i+.30)/n, (i+.50)/n, (i+.80)/n]
+            for k, q in enumerate(u+[1.]): d = -.045 if (k % 4) in (2, 3) and q < 1 else 0.; p = a+(b-a)*q+o*d; V += [(p[0], p[1], z0), (p[0], p[1], z1)]
+            mesh(V, [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(len(V)//2-1)], m)
+        wall((-L, -D__), (L, -D__), 15); wall((-L, D__), (-L, -D__), 6); box((0, 0, 1.30), (2*L, 2*D__, .03), m, bevel=0)
+        for y in (-D__, D__): box((0, y, z1+.02), (2*L+.06, .10, .12), m, bevel=.01); box((0, y, z0-.03), (2*L+.06, .10, .14), m, bevel=.01)
+        for x in (-L, L):
+            box((x, 0, z1+.02), (.10, 2*D__, .12), m, bevel=.01); box((x, 0, z0-.03), (.10, 2*D__, .14), m, bevel=.01)
+            for y in (-D__, D__): box((x, y, .72), (.13, .13, 1.2), m, bevel=.012); [box((x, y, z), (.17, .17, .13), m, bevel=.015) for z in (.10, 1.34)]
+        text('NORDHAV', (.05, -D__-.012, .62), .44, w, ext=.004); text('NHV 204 817', (1.28, -D__-.012, 1.10), .11, w, ext=.004, align='RIGHT')
+        box((0, .2, -.006), (9, 7, .05), stone('#5a5d5e', '#85888a', 1.2, .9, .2), bevel=0)
+    b3d.reset(); world('#a9bccb', .75); ex(); box((0, 9, 3.), (60, .1, 7.), mat('#7f97a8', .9), bevel=0); light('SUN', (-4, -5, 6), (0, 0, 0), 3.4, '#ffe9cb', .03); box((0, 0, -.06), (60, 60, .05), stone('#5a5d5e', '#85888a', 1.2, .9, .2), bevel=0); camera((-2.5, -4.6, 1.75), (0, 0, .66), 50)

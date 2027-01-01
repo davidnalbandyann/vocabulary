@@ -69,7 +69,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Effects](motion-design/effects.md): 11 terms
 - [x] [Remotion terms](motion-design/remotion-terms.md): 7 terms
 
-## Game dev (319 terms)
+## Game dev (321 terms)
 
 - [x] [Lighting](game-dev/lighting.md): 29 terms
 - [x] [Shadows and occlusion](game-dev/shadows-and-occlusion.md): 19 terms
@@ -77,10 +77,10 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Ray tracing](game-dev/ray-tracing.md): 12 terms
 - [x] [Materials and surfaces](game-dev/materials-and-surfaces.md): 28 terms
 - [x] [Geometry and detail](game-dev/geometry-and-detail.md): 21 terms
-- [x] [Atmosphere and sky](game-dev/atmosphere-and-sky.md): 19 terms
+- [x] [Atmosphere and sky](game-dev/atmosphere-and-sky.md): 20 terms
 - [x] [Water](game-dev/water.md): 11 terms
 - [x] [Foliage and nature](game-dev/foliage-and-nature.md): 16 terms
-- [x] [Post-processing and camera](game-dev/post-processing-and-camera.md): 23 terms
+- [x] [Post-processing and camera](game-dev/post-processing-and-camera.md): 24 terms
 - [x] [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md): 14 terms
 - [x] [Animation and characters](game-dev/animation-and-characters.md): 24 terms
 - [x] [VFX and physics](game-dev/vfx-and-physics.md): 19 terms
@@ -89,17 +89,17 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [World building](game-dev/world-building.md): 22 terms
 - [x] [Performance](game-dev/performance.md): 18 terms
 
-## 3D (127 terms)
+## 3D (132 terms)
 
 - [x] [Modeling and topology](3d/modeling-and-topology.md): 17 terms
-- [x] [Hard surface and product form](3d/hard-surface-and-product-form.md): 14 terms
+- [x] [Hard surface and product form](3d/hard-surface-and-product-form.md): 16 terms
 - [x] [Sculpting](3d/sculpting.md): 14 terms
 - [x] [UVs and baking](3d/uvs-and-baking.md): 14 terms
-- [x] [Materials and look development](3d/materials-and-look-development.md): 13 terms
+- [x] [Materials and look development](3d/materials-and-look-development.md): 15 terms
 - [x] [Studio lighting](3d/studio-lighting.md): 11 terms
 - [x] [Camera and rendering](3d/camera-and-rendering.md): 12 terms
 - [x] [Rigging and deformation](3d/rigging-and-deformation.md): 8 terms
-- [x] [Hair, scattering, and 3D type](3d/hair-scatter-and-motion-graphics.md): 8 terms
+- [x] [Hair, scattering, and 3D type](3d/hair-scatter-and-motion-graphics.md): 9 terms
 - [x] [Stylized looks and presentation](3d/stylized-and-presentation.md): 7 terms
 - [x] [Files and 3D printing](3d/files-and-3d-printing.md): 9 terms
 

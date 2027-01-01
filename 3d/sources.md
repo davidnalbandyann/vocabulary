@@ -10,6 +10,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html) | Sculpting: Sculpt resolution | Read |
 | [Blender Manual, Apply](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html) | Files and 3D printing: Apply scale | Read |
 | [Blender Manual, Armature Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/armature.html) | Rigging and deformation: Candy wrapper | Read |
+| [Blender Manual, Bevel Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/bevel.html) | Hard surface and product form: Micro-bevel | Read |
 | [Blender Manual, Bone Display](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/display.html) | Rigging and deformation: Control shapes | Read |
 | [Blender Manual, Boolean Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html) | Modeling and topology: Boolean | Read |
 | [Blender Manual, Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html) | Camera and rendering: Orthographic camera | Read |
@@ -18,7 +19,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Crease](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/crease.html) | Sculpting: Crease pinch | Read |
 | [Blender Manual, Curve Geometry](https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html) | Modeling and topology: Sweep | Read |
 | [Blender Manual, Displacement](https://docs.blender.org/manual/en/latest/render/materials/components/displacement.html) | Materials and look development: Displacement vs. bump | Read |
-| [Blender Manual, Distribute Points on Faces](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html) | Hair, scattering, and 3D type: Scatter collision | Read |
+| [Blender Manual, Distribute Points on Faces](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html) | Hair, scattering, and 3D type: Scatter collision, Procedural clutter | Read |
 | [Blender Manual, Glossary](https://docs.blender.org/manual/en/latest/glossary/index.html) | Modeling and topology: N-gon, Manifold mesh | Read |
 | [Blender Manual, Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html) | Hard surface and product form: Recess | Read |
 | [Blender Manual, Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html) | Rigging and deformation: Pole vector | Read |
@@ -32,6 +33,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html) | Materials and look development: Subsurface radius | Read |
 | [Blender Manual, Render Baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) | UVs and baking: Edge padding, High to low bake, Bake cage, Bake skew | Read |
 | [Blender Manual, Retopology](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html) | Modeling and topology: Retopology, Even edge spacing | Read |
+| [Blender Manual, Rigid Body](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html) | Hair, scattering, and 3D type: Procedural clutter | Read |
 | [Blender Manual, Sampling](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html) | Camera and rendering: Noise threshold, Over-denoising | Read |
 | [Blender Manual, Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html) | UVs and baking: UV seam, UV stretching | Read |
 | [Blender Manual, Shape Keys](https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html) | Rigging and deformation: Corrective shape | Read |
@@ -70,6 +72,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Wikipedia, Gesture drawing](https://en.wikipedia.org/wiki/Gesture_drawing) | Sculpting: Gesture | Read |
 | [Wikipedia, Gobo](https://en.wikipedia.org/wiki/Gobo_(lighting)) | Studio lighting: Gobo | Read |
 | [Wikipedia, Greeble](https://en.wikipedia.org/wiki/Greeble) | Hard surface and product form: Greebles | Read |
+| [Wikipedia, Gundam model](https://en.wikipedia.org/wiki/Gundam_model) | Materials and look development: Weathering; Hard surface and product form: Panel seam | Read |
 | [Wikipedia, Inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law) | Studio lighting: Light falloff | Read |
 | [Wikipedia, Knurling](https://en.wikipedia.org/wiki/Knurling) | Hard surface and product form: Knurling | Read |
 | [Wikipedia, List of refractive indices](https://en.wikipedia.org/wiki/List_of_refractive_indices) | Materials and look development: Index of refraction | Read |
@@ -79,4 +82,5 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Wikipedia, Relief](https://en.wikipedia.org/wiki/Relief) | Sculpting: Undercut | Read |
 | [Wikipedia, Softbox](https://en.wikipedia.org/wiki/Softbox) | Studio lighting: Softbox size | Read |
 | [Wikipedia, Squash and stretch](https://en.wikipedia.org/wiki/Squash_and_stretch) | Rigging and deformation: Volume preservation | Read |
+| [Wikipedia, Surface finish](https://en.wikipedia.org/wiki/Surface_finish) | Materials and look development: Surface imperfections | Read |
 | [Wikipedia, Three-point lighting](https://en.wikipedia.org/wiki/Three-point_lighting) | Studio lighting: Kicker | Read |

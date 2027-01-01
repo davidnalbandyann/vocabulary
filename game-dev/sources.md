@@ -2,7 +2,7 @@
 
 **Read** means the page or its source file was opened. **Excerpt** means only a search excerpt was seen, so it still needs a full read.
 
-Every picture was made for this repo with Blender, Python, and SVG. Many run the real algorithm, such as an actual shadow map. None is a screenshot from a game or an engine.
+Every picture was made for this repo with Blender, Python, and SVG. Many run the real algorithm, such as an actual shadow map. None is a screenshot from another program or site.
 
 | Source | Used for | Checked |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Godot, CSG tools](https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html) | World building: Blockout | Read |
 | [Godot, Collision shapes](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) | Geometry and detail: Collision proxy | Read |
 | [Godot, Controllers](https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html) | Game feel: Stick dead zone | Read |
+| [Godot, Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html) | Atmosphere and sky: Depth fog | Read |
 | [Godot, Environment and post-processing](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) | Post-processing and camera: AgX | Read |
 | [Godot, GPU optimization](https://docs.godotengine.org/en/stable/tutorials/performance/gpu_optimization.html) | Performance: Draw call batching | Read |
 | [Godot, General optimization](https://docs.godotengine.org/en/stable/tutorials/performance/general_optimization.html) | Performance: GPU profiling | Read |
@@ -123,7 +124,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Unity HDRP, Layered Lit material](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/layered-lit-material.md) | Materials and surfaces: Height-based blending, Snow accumulation | Read |
 | [Unity HDRP, Light Anchor](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/light-anchor.md) | Lighting: Rim light | Read |
 | [Unity HDRP, Light component](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/reference-light-component.md) | Lighting: Bounce card | Read |
-| [Unity HDRP, Lit material](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/lit-material-inspector-reference.md) | Atmosphere and sky: Heat shimmer; Materials and surfaces: Thin-film iridescence, Absorption | Read |
+| [Unity HDRP, Lit material](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/lit-material-inspector-reference.md) | Materials and surfaces: Thin-film iridescence, Absorption; Atmosphere and sky: Heat shimmer | Read |
 | [Unity HDRP, Mask and detail maps](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/Mask-Map-and-Detail-Map.md) | Materials and surfaces: Detail normal map | Read |
 | [Unity HDRP, Micro Shadows](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/Override-Micro-Shadows.md) | Shadows and occlusion: Micro-shadowing | Read |
 | [Unity HDRP, Motion blur](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/Post-Processing-Motion-Blur.md) | Post-processing and camera: Motion blur | Read |
@@ -156,6 +157,7 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Unity HDRP, Water settings](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/settings-and-properties-related-to-the-water-system.md) | Water: Depth-based water color | Read |
 | [Unity HDRP, Water system simulation](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/water-water-system-simulation.md) | Water: Ripples | Read |
 | [Unity HDRP, White balance](https://github.com/Unity-Technologies/Graphics/blob/master/Packages/com.unity.render-pipelines.high-definition/Documentation~/Post-Processing-White-Balance.md) | Post-processing and camera: White balance | Read |
+| [Unity URP, Tonemapping](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-tonemapping.html) | Post-processing and camera: ACES tone mapping | Read |
 | [Unity manual, Mipmap Streaming](https://docs.unity3d.com/Manual/TextureStreaming.html) | Geometry and detail: Texture streaming | Excerpt |
 | [Unity, Pooling and reusing objects](https://docs.unity.com/en-us/engine/6000.6/manual/analysis/performance-memory/managed-memory/optimizing-code-managed-memory/reusable-code) | Performance: Object pooling | Excerpt |
 | [University of Illinois, Erosion](https://cs418.cs.illinois.edu/website/text/erosion.html) | World building: Hydraulic erosion | Excerpt |

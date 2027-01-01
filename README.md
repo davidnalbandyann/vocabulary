@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1223 terms so far.
+1230 terms so far.
 
 ### [Design](design/README.md)
 
@@ -24,11 +24,11 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Game dev](game-dev/README.md)
 
-319 terms: [Lighting](game-dev/lighting.md) · [Shadows and occlusion](game-dev/shadows-and-occlusion.md) · [Reflections](game-dev/reflections.md) · [Ray tracing](game-dev/ray-tracing.md) · [Materials and surfaces](game-dev/materials-and-surfaces.md) · [Geometry and detail](game-dev/geometry-and-detail.md) · [Atmosphere and sky](game-dev/atmosphere-and-sky.md) · [Water](game-dev/water.md) · [Foliage and nature](game-dev/foliage-and-nature.md) · [Post-processing and camera](game-dev/post-processing-and-camera.md) · [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md) · [Animation and characters](game-dev/animation-and-characters.md) · [VFX and physics](game-dev/vfx-and-physics.md) · [Game feel](game-dev/game-feel.md) · [Audio](game-dev/audio.md) · [World building](game-dev/world-building.md) · [Performance](game-dev/performance.md)
+321 terms: [Lighting](game-dev/lighting.md) · [Shadows and occlusion](game-dev/shadows-and-occlusion.md) · [Reflections](game-dev/reflections.md) · [Ray tracing](game-dev/ray-tracing.md) · [Materials and surfaces](game-dev/materials-and-surfaces.md) · [Geometry and detail](game-dev/geometry-and-detail.md) · [Atmosphere and sky](game-dev/atmosphere-and-sky.md) · [Water](game-dev/water.md) · [Foliage and nature](game-dev/foliage-and-nature.md) · [Post-processing and camera](game-dev/post-processing-and-camera.md) · [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md) · [Animation and characters](game-dev/animation-and-characters.md) · [VFX and physics](game-dev/vfx-and-physics.md) · [Game feel](game-dev/game-feel.md) · [Audio](game-dev/audio.md) · [World building](game-dev/world-building.md) · [Performance](game-dev/performance.md)
 
 ### [3D](3d/README.md)
 
-127 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md) · [UVs and baking](3d/uvs-and-baking.md) · [Materials and look development](3d/materials-and-look-development.md) · [Studio lighting](3d/studio-lighting.md) · [Camera and rendering](3d/camera-and-rendering.md) · [Rigging and deformation](3d/rigging-and-deformation.md) · [Hair, scattering, and 3D type](3d/hair-scatter-and-motion-graphics.md) · [Stylized looks and presentation](3d/stylized-and-presentation.md) · [Files and 3D printing](3d/files-and-3d-printing.md)
+132 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md) · [UVs and baking](3d/uvs-and-baking.md) · [Materials and look development](3d/materials-and-look-development.md) · [Studio lighting](3d/studio-lighting.md) · [Camera and rendering](3d/camera-and-rendering.md) · [Rigging and deformation](3d/rigging-and-deformation.md) · [Hair, scattering, and 3D type](3d/hair-scatter-and-motion-graphics.md) · [Stylized looks and presentation](3d/stylized-and-presentation.md) · [Files and 3D printing](3d/files-and-3d-printing.md)
 
 ### [Frontend](frontend/README.md)
 

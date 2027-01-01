@@ -79,6 +79,32 @@ contrast and the sky doesn't burn out.
 
 <sub>[Example source](examples/post_processing_and_camera.py)</sub>
 
+## ACES tone mapping
+
+![A blacksmith pulls a sword from the fire. Bad: Reinhard: nothing clips, but all of it looks gray. Good: ACES: deep blacks, rich glow, white-hot core.](images/post-processing-and-camera/aces-tone-mapping.png)
+
+**Look at:** the wall and the blade. On the right the dark parts are truly dark, so the hot metal looks brighter.
+
+**What it is:** A film industry color standard whose output curve gives deep blacks, strong contrast, and soft highlights.
+
+**When to use it:** Use it for a punchy movie look with fire, sun, and night lights. Choose AgX or a neutral curve when exact brand colors matter.
+
+**Typical value:**
+
+- **Sourced:** Unity describes its version as more contrasted than the neutral curve, with an effect on hue and saturation ([Unity URP, Tonemapping](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-tonemapping.html)).
+- **Rule of thumb:** set the exposure after you turn it on, since many scenes need about half a stop more. Check strong blues and reds, which can shift in hue.
+
+**Prompt phrase:**
+
+```text
+Tone map the forge with ACES and raise the exposure by half a stop. Keep the walls nearly
+black, the sparks orange, and only the blade's core white.
+```
+
+**Neighboring words:** *RRT + ODT* (the two steps of the ACES 1 output), *ACEScg* (the color space for rendering), *Reinhard* (a simple, flatter curve)
+
+<sub>[Example source](examples/post_processing_and_camera.py)</sub>
+
 ## AgX
 
 ![A neon sign, very bright and very saturated. Bad: ACES: hot red turns orange, blue turns purple. Good: AgX: bright color fades to white, keeps its hue.](images/post-processing-and-camera/agx.png)

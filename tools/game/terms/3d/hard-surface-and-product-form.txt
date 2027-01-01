@@ -110,3 +110,19 @@ S: this work belongs to color, material, and finish (CMF), a field of industrial
 R: use two or three materials, and change them only at a real seam. Keep one of them on over half the surface.
 P: Split the drill into three materials: matte yellow plastic for the body, black textured rubber for the grip, and brushed steel for the chuck. Put each break on a real seam.
 N: *CMF* (color, material, finish), *overmold* (soft rubber molded onto hard plastic), *accent part* (one small part in a strong color)
+# Micro-bevel | micro-bevel
+L: the edges of the front plate and the knobs. On the right they stay sharp, with one thin bright line.
+I: A tiny rounding, often under 1 mm, that keeps an edge crisp but lets it catch light.
+W: Use it on machined metal, electronics, furniture, and glass, where a wide bevel would look like a toy.
+S: a slight rounding helps an edge catch the highlights that you would also see in real life ([[B:render/shader_nodes/input/bevel|Bevel Node]]).
+R: 0.3 to 1 mm on machined metal and electronics, and 1 to 2 mm on wood. In the final picture, the bright line should be one to two pixels wide.
+P: Give every edge of the aluminum amplifier a 1 mm micro-bevel with 3 segments. Keep the faces flat, so each edge draws one thin highlight.
+N: *bevel* (any cut or rounded edge), *hairline highlight* (the thin bright line), *bevel shader* (rounding faked in the material)
+# Panel seam | panel-seams
+L: the body and the wings. On the right, thin lines split them into plates, and some plates are slightly darker.
+I: A thin groove where two plates of a body meet, which shows how the object was built.
+W: Use it on ships, planes, robots, and machines to show size. Small plates make an object look large.
+S: model builders ink these grooves so they stand out, and call it panel lining ([[D:https://en.wikipedia.org/wiki/Gundam_model|Wikipedia, Gundam model]]).
+R: keep one seam width on the whole object. Follow the shape, mix large and small plates, and change the tone of each plate by only 3 to 8%.
+P: Divide the hull into plates with 5 mm panel seams that follow its curve. Make some plates 5% darker, and leave the nose almost free of seams.
+N: *shut line* (the gap around a part that opens), *panel lining* (darkening the grooves), *plating* (the pattern of plates)

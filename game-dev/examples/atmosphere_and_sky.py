@@ -195,3 +195,18 @@ def _(g):
         if not g: a, b = 14.6, 15
         X = lambda s: 104+s*88/15; P_ = [(X(s), y-52*smooth(a, b, np.float64(s))) for s in np.linspace(0, 60, 121)]; o += f'<text x="16" y="{y-8}" fill="#e8ecf4" font-weight="600">{n}</text><path d="M104 {y}H456" stroke="#3a4763"/><path d="M'+'L'.join(f'{p:.1f} {q:.1f}' for p, q in P_)+f'L456 {y}H104z" fill="{c}" fill-opacity=".28"/><path d="M'+'L'.join(f'{p:.1f} {q:.1f}' for p, q in P_)+f'" fill="none" stroke="{c}" stroke-width="3.5"/>'
     return svg(o)[..., :3]
+
+def deepwood():
+    """A traveler among tall trunks, 7 m away. The forest goes on for 90 m."""
+    import random; r = random.Random(12); reset('#c9d6d8', .9); bk = [stone(a, b, 1.2, .95) for a, b in (('#2e2721', '#5a4d40'), ('#3a3028', '#66594a'), ('#27231f', '#4d443a'))]; gr = mat('#3d4a26', .95, nodes=lambda g: dict(base=g.mix(nz(g, .9, 8, .7), '#2b3a1c', '#6b5a2e'), bump=nz(g, 7, 8, .7)), bs=.9)
+    heightfield(lambda X, Y: .35*np.sin(X*.23+Y*.11)*np.cos(Y*.17)*np.clip((np.abs(X)+np.maximum(Y-8, 0)*.3)/6, 0, 1), -60, 60, -6, 100, 260, gr); P = []
+    while len(P) < 210:
+        y = 3.2+86*r.random()**1.35; x = r.uniform(-1, 1)*(3.+y*.62)
+        if abs(x) < .9+.035*y and y < 30 or any((x-a)**2+(y-b)**2 < 1.9 for a, b in P): continue
+        P.append((x, y)); R = r.uniform(.16, .38); o = lathe((x, y, -.4), [(R*1.5, 0), (R*1.08, .55), (R*.95, 2.), (R*.72, 18)], r.choice(bk), 20); o.rotation_euler = (r.uniform(-.03, .03), r.uniform(-.04, .04), r.uniform(0, 6))
+        if y < 45 and r.random() < .7:
+            for _ in range(3): a, z = r.uniform(0, 6.28), r.uniform(3.2, 8); b = cyl((x+.5*math.cos(a), y+.5*math.sin(a), z), .025, 1.0, bk[0], 8); b.rotation_euler = (0, 1.25, a)
+    person((0, 7.0, 0), 1.75, rot=.35, cape='#b3161f'); light('SUN', (-3, -2, 8), (0, 0, 0), 1.1, '#fff2dc', .25); cam((0, 0, 1.55), (0, 8, 2.05), 38)
+@still('depth-fog', 'A traveler in a forest 90 meters deep', 'Fog from 0 m: the traveler fades too', 'Fog from 8 m: clear hero, trees fade in layers')
+def _(g):
+    r = shot('deepwood', deepwood, ('z', 'pos'), spp=40); D = np.where(r['z'] < 5000, np.linalg.norm(r['pos']-np.array([0, 0, 1.55]), axis=-1, keepdims=True), 1e5); a = np.clip((D-8)/(62-8), 0, 1)**.62 if g else np.clip(D/20, 0, 1)**.62; return view(r['rgb']*(1-a)+a*np.array([.60, .68, .69]), 1., .03)

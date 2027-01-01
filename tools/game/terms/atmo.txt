@@ -23,6 +23,14 @@ S: in Unity it comes with the physical sky, so distant objects and sky share the
 R: cut contrast by half about every 2 km on a clear day. Small game worlds need far more haze than real ones.
 P: Add aerial perspective so the far peaks lose half their contrast and shift to pale blue, while trees within 20 m keep full color.
 N: *extinction* (light lost on the way), *in-scatter* (light added on the way), *depth cue* (anything that shows distance)
+# Depth fog | depth-fog
+L: the red cape and the trunks. On the right the traveler stays clear, and each row of trees is paler than the one before.
+I: Fog that gets thicker with distance from the camera, between a start and an end distance that you choose.
+W: Use it to separate the subject from a busy background, to hide the far edge of a level, or to set a lonely mood.
+S: Godot's depth fog has a begin, an end, and a curve. It calls this mode not physically accurate, but useful for artistic control ([[D:https://docs.godotengine.org/en/stable/classes/class_environment.html|Godot, Environment]]).
+R: start the fog just behind the subject and end it where the scene should disappear. Use the color of the sky at the horizon.
+P: Add depth fog that begins at 8 m, right behind the traveler, and ends at 60 m. Color it like the pale gray sky, so the trees fade in at least four layers.
+N: *height fog* (fog that changes with altitude), *linear fog* (an even ramp from start to end), *depth cue* (anything that shows distance)
 # Height fog | height-fog
 L: the mountain tops. Fog lies in the valley and leaves them clear.
 I: Fog that is thickest near the ground and thins out as you go up.
@@ -54,7 +62,7 @@ W: Use them for churches, forests, and dramatic entrances. They need something t
 S: Unity draws them by letting shadows shape the volumetric fog ([[U:reference-volumetric-lighting|Volumetric lighting]]).
 R: keep beams only slightly brighter than the wall behind. If you notice them first, cut them by half.
 P: Let the morning sun cut through the chapel windows as soft god rays: shadowed volumetric fog, low density, beams falling at 36 degrees onto the benches.
-N: *light shaft* (Unreal's name), *crepuscular rays* (the weather word), *shadowed volumetrics* (the technique)
+N: *light shaft* (Unreal's name), *crepuscular rays* (the weather word), *volumetric light* (any light you can see in the air)
 # Ray march jitter | ray-march-jitter
 L: the edges of the beams. Both sides use only 8 steps.
 I: Starting each pixel's ray at a slightly different depth, so big steps don't line up into slices.

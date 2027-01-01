@@ -136,3 +136,23 @@ def _(g):
     for i, n in enumerate(L):
         y = 20+i*56; ok = (n not in hd) or not seen; seen |= n == 'Tone mapping'; c = '#e0a13a' if n == 'Tone mapping' else '#2f7fd6' if n in hd else '#6a5acd'; bad = (n in hd and not ok) or (not g and n == 'Film grain'); o += rect(96, y, 300, 42, c, 9, 1, '#ff5a4f' if bad else None, 4)+txt(246, y+28, n, 19, '#fff', 'middle')+(arrow(246, y+43, 246, y+55, '#8793a5', 2) if i < 5 else '')+(txt(410, y+28, 'late' if n in hd else 'early', 16, '#ff8a80') if bad else '')
     return svg(o+(line(76, 24, 76, 176, '#5fb4ff', 4)+f'<text transform="translate(60 104) rotate(-90)" font-size="15" font-weight="600" fill="#5fb4ff" text-anchor="middle">HDR light</text>'+line(76, 246, 76, 340, '#a99cff', 4)+f'<text transform="translate(60 292) rotate(-90)" font-size="15" font-weight="600" fill="#a99cff" text-anchor="middle">Display</text>' if g else ''), W, H)[..., :3]
+
+def forge():
+    """A white-hot sword on an anvil, with sparks. The light spans many stops."""
+    from scenes import reset, box, cyl, ball, mesh, mat, metal, stone, wood, glow, light, cam, torus, nz
+    import math, random
+    reset('#1a2438', .22); r = random.Random(6); st = mat('#4b4e54', .38, metal=1.); wl = stone('#3d3a3a', '#6b6460', 1.4)
+    box((0, 2.2, 1.6), (9, .2, 4.4), wl, bevel=0); box((0, 0, -.05), (9, 8, .1), stone('#2f2b29', '#57504a'), bevel=0); cyl((0, 0, .26), .46, .52, wood('#3a2415', '#6e4a2c', axis=2), 48)
+    box((0, 0, .60), (.72, .44, .16), st, bevel=.03); box((0, 0, .76), (.44, .28, .22), st, bevel=.03); box((.06, 0, .96), (1.10, .40, .20), st, bevel=.025); ball((-.62, 0, .99), .15, st, 48, (2.1, 1.0, .62))
+    def hot(g):
+        x = g('ShaderNodeSeparateXYZ', {0: g('ShaderNodeTexCoord').outputs['Object']}).outputs[0]; return g.ramp(g.math('ADD', x, g.math('MULTIPLY', nz(g, 9, 3), .16)), (.18, '#ffd9a0'), (.40, '#ff9a3a'), (.66, '#ff3a08'), (.92, '#3a0802'))
+    def blade():
+        m = mat('#1a1513', .5); t = m.node_tree; p = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); from b3d import N; g = N(t); h = hot(g); t.links.new(h.outputs[0] if hasattr(h, 'outputs') else h, p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 26; return m
+    L, w = 1.45, .075; P = [(-L, 0, 0), (-L+.22, -w, 0), (.95, -w, 0), (.95, w, 0), (-L+.22, w, 0)]; V = P+[(-L+.22, 0, .022), (.95, 0, .022)]; o = mesh(V, [(0, 1, 5), (1, 2, 6, 5), (0, 5, 4), (5, 6, 3, 4), (2, 3, 6), (0, 4, 3, 2, 1)], blade()); o.location = (.25, 0, 1.075); o.rotation_euler = (0, 0, .16)
+    a = .16; c = (.25+1.02*math.cos(a), 1.02*math.sin(a), 1.085); box(c, (.07, .42, .07), metal('#b08a4a', .3), rot=(0, 0, a), bevel=.015); cyl((.25+1.27*math.cos(a), 1.27*math.sin(a), 1.085), .038, .42, mat('#3a1f14', .8), 24, rot=(0, math.pi/2, a)); ball((.25+1.51*math.cos(a), 1.51*math.sin(a), 1.085), .065, metal('#b08a4a', .3), 24)
+    sp = glow('#ffb050', 60); q = glow('#ff6a18', 22)
+    for _ in range(90): an = r.uniform(.1, 3.0); d = abs(r.gauss(0, .55))+.08; z = 1.1+d*math.sin(an)*1.15-.45*d*d; ball((-.35+d*math.cos(an)*1.35, r.uniform(-.35, .25), max(.03, z)), r.uniform(.004, .013), sp if r.random() < .5 else q, 8)
+    light('AREA', (-.35, -.1, 1.6), (-.3, .6, .6), 46, '#ff7a2a', .5); light('AREA', (-.3, -.9, 1.35), (.0, 0, .8), 22, '#ff8a3a', .4); light('AREA', (3.4, -2.2, 3.4), (0, 0, .8), 90, '#7fa4ff', 1.2); cam((-.35, -4.2, 1.75), (.0, 0, .98), 50)
+@still('aces-tone-mapping', 'A blacksmith pulls a sword from the fire', 'Reinhard: nothing clips, but all of it looks gray', 'ACES: deep blacks, rich glow, white-hot core')
+def _(g):
+    import scenes; x = bloom(scenes.shot('forge-sword', forge, spp=64)['rgb'], .06)*1.9; return aces(x, .75) if g else srgb(x/(1+x))

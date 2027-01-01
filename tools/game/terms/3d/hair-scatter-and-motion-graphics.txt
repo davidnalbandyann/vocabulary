@@ -58,3 +58,11 @@ W: Use it for parties, launches, and playful titles.
 R: the thickest point is about half as deep as the stroke is wide. Wrinkles belong at the seam only.
 P: Inflate WOW like foil balloons: full pillow shapes, a flat seam, short wrinkles along the seam, and a glossy pink metal.
 N: *inflate* (to push a surface out), *pucker* (small folds at a seam), *cloth pressure* (the simulation that does this)
+# Procedural clutter | procedural-clutter
+L: the books. Both shelves hold the same objects. On the right each one stands, leans, or lies on something.
+I: Many small objects placed by rules instead of by hand, so that a place looks used.
+W: Use it for shelves, desks, kitchens, workshops, and streets, where placing each thing by hand takes too long.
+S: Blender can keep a minimum distance between scattered points, and can drop solid objects with a rigid body simulation ([[B:modeling/geometry_nodes/point/distribute_points_on_faces|Distribute Points on Faces]], [[B:physics/rigid_body/introduction|Rigid Body]]).
+R: four rules do most of the work: objects rest on a surface, never cut each other, form small groups, and leave some space empty. Then move the five most visible ones by hand.
+P: Fill the wizard's bookshelf with procedural clutter: runs of 3 to 6 books with the last one leaning, flat stacks of 2 to 4 with a skull on some of them, and one candle. Nothing floats or intersects. Leave 15% of each shelf empty.
+N: *set dressing* (the same job done by eye), *seed* (a number that gives the same layout again), *physics drop* (letting objects fall into place)
