@@ -13,8 +13,8 @@ def _(g):
         # the seam cuts the picture: both sides of the cut lose a strip and shift against each other
         lab = tubeuv(lambda b: .468, .78, m, z0=.22, u0=0. if g else .5)
         if not g: q = lab.data.uv_layers[0].data; n = 96; w = np.empty(len(q)*2, np.float32); q.foreach_get('uv', w); w = w.reshape(-1, 2); t = w[:, 0]-.5; w[:, 0] = .5+.065+t*.87+0*t; w[:, 1] += .05*(t-.5); q.foreach_set('uv', w.ravel())
-        lab.rotation_euler = (0, 0, .03 if g else .18); cyl((0, 0, 2.2), .15, .24, mat('#c8432b', .35), bevel=.02); box((1.1, .25, .03), (.9, .6, .06), wood(), bevel=.01); ball((1.0, .2, .15), .11, mat('#5d6b2a', .3), 32, (1, 1, 1.25)); ball((1.25, .28, .14), .1, mat('#3e4a1e', .3), 32, (1.2, 1, 1))
-    stage(ex, '#d9c3a0', loc=(0, -5.2, 1.8), target=(.05, 0, 1.08), lens=58)
+        lab.rotation_euler = (0, 0, pi+.03 if g else .18); cyl((0, 0, 2.2), .15, .24, mat('#c8432b', .35), bevel=.02); box((1.1, .25, .03), (.9, .6, .06), wood(), bevel=.01); ball((1.0, .2, .15), .11, mat('#5d6b2a', .3), 32, (1, 1, 1.25)); ball((1.25, .28, .14), .1, mat('#3e4a1e', .3), 32, (1.2, 1, 1))
+    stage(ex, '#d9c3a0', loc=(0, -5.6, 1.8), target=(.08, 0, 1.16), lens=52)
 
 @pair3d('uv-stretching', 'A test checker on a porcelain vase', 'Projected from the front: tiles smear on the sides', 'Unwrapped: every tile is square and the same size', e=1.)
 def _(g):
@@ -33,10 +33,10 @@ def crate(px, pad, size=1.3, loc=(0, 0, .67), rot=.55):
     if pad: ix = ndi.distance_transform_edt(~M_, return_distances=False, return_indices=True); A = A[ix[0], ix[1]]
     m = texmat(A, .5); h = size/2; faces = [((-h, -h, -h), (1, 0, 0), (0, 0, 1)), ((h, -h, -h), (0, 1, 0), (0, 0, 1)), ((h, h, -h), (-1, 0, 0), (0, 0, 1)), ((-h, h, -h), (0, -1, 0), (0, 0, 1)), ((-h, -h, h), (1, 0, 0), (0, 1, 0)), ((-h, h, -h), (1, 0, 0), (0, -1, 0))]; v = []; F = []; UV = []
     for i, (o, a, b) in enumerate(faces):
-        o, a, b = map(np.array, (o, a, b)); k = len(v); v += [tuple(o), tuple(o+a*size), tuple(o+a*size+b*size), tuple(o+b*size)]; F.append((k, k+1, k+2, k+3)); cx, cy = i % 3, i//3; e = 0.; u0, u1 = (cx*n+gap-e)/(3*n), (cx*n+gap+s+e)/(3*n); w1, w0 = 1-(cy*n+gap-e)/(2*n), 1-(cy*n+gap+s+e)/(2*n); UV += [(u0, w0), (u1, w0), (u1, w1), (u0, w1)]
+        o, a, b = map(np.array, (o, a, b)); k = len(v); v += [tuple(o), tuple(o+a*size), tuple(o+a*size+b*size), tuple(o+b*size)]; F.append((k, k+1, k+2, k+3)); cx, cy = i % 3, i//3; e = 1.3; u0, u1 = (cx*n+gap-e)/(3*n), (cx*n+gap+s+e)/(3*n); w1, w0 = 1-(cy*n+gap-e)/(2*n), 1-(cy*n+gap+s+e)/(2*n); UV += [(u0, w0), (u1, w0), (u1, w1), (u0, w1)]
     o = uvs(mesh(v, F, m, loc), UV); o.rotation_euler = (0, 0, rot); return o
 @pair3d('edge-padding', 'A cargo crate, seen with a small version of its texture', 'No padding: black lines bleed in at every edge', 'Padding: each island spills its own color outward', e=1.)
-def _(g): stage(lambda: (crate(46, g), crate(46, g, .8, (1.25, .5, .41), 1.1)), '#7f95a5', loc=(0, -4.9, 2.3), target=(.15, 0, .68), lens=58)
+def _(g): stage(lambda: (crate(72, g), crate(72, g, .8, (1.25, .5, .41), 1.1)), '#7f95a5', loc=(0, -4.9, 2.3), target=(.15, 0, .68), lens=58)
 
 @pair3d('udim', 'The wing of a model airplane, close to the camera', 'One 1K tile for the whole plane: blurry marks', 'UDIM: the wing gets its own row of sharp tiles', e=1.)
 def _(g):
@@ -56,12 +56,12 @@ def _(g):
             n, k = 64, 40; v = []; 
             for j in range(k+1):
                 for i in range(n+1): t = 2*pi*i/n; p = .08*pi+.70*pi*j/k if 0 else pi*.80*j/k; v.append((1.08*math.sin(p)*math.sin(t), math.sin(p)*math.cos(t)*.86*(1+.0*p), 1.02*math.cos(p)))
-            F = [(j*(n+1)+i, (j+1)*(n+1)+i, (j+1)*(n+1)+i+1, j*(n+1)+i+1) for j in range(k) for i in range(n)]; V = np.array(v); keep = [f for f in F if not (V[list(f)].mean(0)[0] > .58 and -.52 < V[list(f)].mean(0)[2] < .36)]; o = mesh(v, keep, m, loc, smooth=True); flip = -1 if (side < 0 and g) else 1; uvs(o, lambda f, q: (.5+flip*v[q][0]*.44-.02, .5+v[q][2]*.48)); o.rotation_euler = (0, 0, 0 if side > 0 else pi-.0); mod(o, 'SOLIDIFY', thickness=.06); vs_ = ball((loc[0], loc[1], loc[2]), .93, mat('#0c1018', .04, Coat_Weight=1.), 48, (1.08, .86, 1)); return o
+            F = [(j*(n+1)+i, (j+1)*(n+1)+i, (j+1)*(n+1)+i+1, j*(n+1)+i+1) for j in range(k) for i in range(n)]; V = np.array(v); keep = [f for f in F if not (V[list(f)].mean(0)[0] > .58 and -.52 < V[list(f)].mean(0)[2] < .36)]; o = mesh(v, keep, m, loc, smooth=True); flip = -1 if (side < 0 and g) else 1; uvs(o, lambda f, q: (.5+flip*v[q][0]*.44-.02, .5+v[q][2]*.48)); o.rotation_euler = (0, 0, 0 if side > 0 else pi-.0); mod(o, 'WELD', merge_threshold=1e-4); mod(o, 'SOLIDIFY', thickness=.06); vs_ = ball((loc[0], loc[1], loc[2]), .93, mat('#0c1018', .04, Coat_Weight=1.), 48, (1.08, .86, 1)); return o
         helmet((-1.05, 0, .95), 1); helmet((1.05, 0, .95), -1)
-    stage(ex, '#9fb1bd', loc=(0, -6.2, 1.5), target=(0, 0, .88), lens=54)
+    stage(ex, '#9fb1bd', loc=(0, -7.6, 1.7), target=(0, 0, .90), lens=50)
 
 # ---- real bakes: high-poly ogre to a small mesh
-def bake(hi, lo_, kind='NORMAL', px=1024, ext=.06, cage=True, margin=16, cageobj=None):
+def bake(hi, lo_, kind='NORMAL', px=1024, ext=.06, cage=False, margin=16, cageobj=None):
     """Runs a real Cycles bake from hi to lo_ and returns the picture."""
     s = b3d.C.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.cycles.samples = 1 if kind == 'NORMAL' else 32; i = D_().images.new('bk', px, px, float_buffer=True); i.colorspace_settings.name = 'Non-Color'; m = D_().materials.new('bk'); m.use_nodes = True; n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = i; m.node_tree.nodes.active = n; lo_.data.materials.clear(); lo_.data.materials.append(m)
     bpy.ops.object.select_all(action='DESELECT'); hi.select_set(True); lo_.select_set(True); b3d.C.view_layer.objects.active = lo_; k = dict(use_cage=cage, cage_extrusion=ext) if cage else dict(use_cage=False, cage_extrusion=ext, max_ray_distance=ext*2); bpy.ops.object.bake(type=kind, use_selected_to_active=True, margin=margin, **k); return i
@@ -75,11 +75,11 @@ def lowogre(ratio=.022, n=110, loc=(0, 0, 1.38)):
     F, lo, d, P = ogre(2, n, raw=True); o = skin(F, lo, d, None, loc); mod(o, 'DECIMATE', ratio=ratio); bake_mods(o); active(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.008); bpy.ops.object.mode_set(mode='OBJECT'); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; return o
 def highogre(loc=(0, 0, 1.38), n=190): F, lo, d, P = ogre(3, n, raw=True); return skin(F, lo, d, mat('#888'), loc)
 EY = lambda: [(ball((s*.285, -.60, 1.505), .112, mat('#e8b93a', .08, Coat_Weight=1.), 32), ball((s*.275, -.693, 1.502), .032, mat('#0a0806', .1), 24, (1, .7, 1.3))) for s in (-1, 1)]
-@pair3d('high-to-low-bake', 'A game ogre with about 1,700 triangles', 'The low-poly mesh alone: soft and blurry', 'The same mesh with the sculpt baked into a normal map', e=1.)
+@pair3d('high-to-low-bake', 'A game ogre with about 1,700 triangles', 'The low-poly mesh alone: soft and blurry', 'The sculpt baked into a normal map', e=1.)
 def _(g):
     def ex():
         o = lowogre(); print('TRIS', len(o.data.polygons)); m = ogreskin()
-        if g: h = highogre(); i = bake(h, o, px=2048, ext=.05); h.hide_render = True; m = bakedmat(i, '#6f8a5a', .42, Subsurface_Weight=.1, Subsurface_Radius=(.1, .05, .03), Subsurface_Scale=.3)
+        if g: h = highogre(); i = bake(h, o, px=2048, ext=.05, cage=True); h.hide_render = True; m = bakedmat(i, '#6f8a5a', .42, Subsurface_Weight=.1, Subsurface_Radius=(.1, .05, .03), Subsurface_Scale=.3)
         o.data.materials.clear(); o.data.materials.append(m); EY()
     stage(ex, loc=(-1.5, -5.2, 1.7), target=(0, 0, 1.36), lens=60)
 def plate(loc, m=None, hi=True):
@@ -87,7 +87,7 @@ def plate(loc, m=None, hi=True):
     o = [box(loc, (1.7, .3, 1.7), m, bevel=0)]
     return o
 def hatch(hi):
-    V = []; m = mat('#888'); L = [box((0, 0, 1), (1.6, .30, 1.6), m, bevel=.03)]; L += [lathe((x, -.15, z), [(1e-3, .0), (.085, .0), (.085, .10), (.06, .13), (1e-3, .13)], m, 24, rot=(pi/2, 0, 0)) for x in (-.62, .62) for z in (.38, 1.62)]; L += [lathe((0, -.14, 1), [(.30, 0), (.30, .11), (.36, .13), (.42, .11), (.42, 0)], m, 64, rot=(pi/2, 0, 0)), box((0, -.17, 1), (.5, .10, .09), m, bevel=.02), box((0, -.17, 1), (.09, .10, .5), m, bevel=.02)]; [L.append(box((x, -.16, 1), (.05, .06, 1.1), m, bevel=.02)) for x in (-.5, .5)]
+    V = []; m = mat('#888'); L = [box((0, 0, 1), (1.6, .30, 1.6), m, bevel=.03)]; L += [lathe((x, -.15, z), [(1e-3, .0), (.085, .0), (.085, .10), (.06, .13), (1e-3, .13)], m, 24, rot=(pi/2, 0, 0)) for x in (-.62, .62) for z in (.38, 1.62)]; L += [lathe((0, -.14, 1), [(.42, 0), (.42, .11), (.36, .13), (.30, .11), (.30, 0)], m, 64, rot=(pi/2, 0, 0)), box((0, -.17, 1), (.5, .10, .09), m, bevel=.02), box((0, -.17, 1), (.09, .10, .5), m, bevel=.02)]; [L.append(box((x, -.16, 1), (.05, .06, 1.1), m, bevel=.02)) for x in (-.5, .5)]
     for o in L: bake_mods(o)
     bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; b3d.C.view_layer.objects.active = L[0]; bpy.ops.object.join(); return b3d.C.object
 def block(hard, n=1):
@@ -105,9 +105,9 @@ HC = dict(loc=(-1.3, -4.5, 1.9), target=(0, 0, 1.0), lens=64)
 def _(g):
     def ex(): h = hatch(True); o = block(True); i = bake(h, o, px=1024, ext=.20 if g else .045); h.hide_render = True; hatchshot(o, bakedmat(i, '#8f9aa6', **STEEL))
     stage(ex, '#6d675c', **HC)
-@pair3d('bake-skew', 'The same hatch. Only the normals of the block changed', 'Averaged normals: round bolts lean and the wheel warps', 'Flat face normals: every bolt stays upright', e=1.)
+@pair3d('bake-skew', 'The same hatch. Only the normals of the block changed', 'Averaged normals: the round bolts lean outward', 'Flat face normals: every bolt stays upright', e=1.)
 def _(g):
-    def ex(): h = hatch(True); o = block(g); i = bake(h, o, px=1024, ext=.20); h.hide_render = True; hatchshot(o, bakedmat(i, '#8f9aa6', **STEEL))
+    def ex(): h = hatch(True); o = block(g); i = bake(h, o, px=1024, ext=.20, cage=not g); h.hide_render = True; hatchshot(o, bakedmat(i, '#8f9aa6', **STEEL))
     stage(ex, '#6d675c', **HC)
 @pair3d('normal-map-handedness', 'The same normal map read by two engines', 'Green channel flipped: bolts look like holes', 'Green channel matches: bolts stand out', e=1.)
 def _(g):
@@ -143,43 +143,38 @@ def _(g):
         a_, b = W_/2, H_/2; side([(-a_, -b), (a_, -b), (a_-w, -b+w), (-a_+w, -b+w)], True); side([(-a_+w, b-w), (a_-w, b-w), (a_, b), (-a_, b)], True); side([(-a_, -b), (-a_+w, -b+w), (-a_+w, b-w), (-a_, b)], False); side([(a_-w, -b+w), (a_, -b), (a_, b), (a_-w, b-w)], False)
         art = svg('<rect width="476" height="360" fill="#e9c98f"/><circle cx="330" cy="120" r="54" fill="#e4572e"/><path d="M0 240Q120 130 240 220T476 190V360H0z" fill="#2f6f73"/><path d="M0 290Q150 210 280 280T476 260V360H0z" fill="#17393f"/>', 952, 720)[..., :3]; q = mesh([(-a_+w, .03, -b+w), (a_-w, .03, -b+w), (a_-w, .03, b-w), (-a_+w, .03, b-w)], [(0, 1, 2, 3)], texmat(art, .7), (0, 0, 1.12)); uvs(q, [(0, 0), (1, 0), (1, 1), (0, 1)]); box((0, .25, 1.2), (5, .1, 3.2), mat('#a9b5a6', .9), bevel=0)
     stage(ex, '#a9b5a6', loc=(-.7, -4.8, 1.5), target=(0, 0, 1.1), lens=60)
-@pair3d('straightened-uvs', 'A climbing rope in an S-curve, 96 pixels of texture', 'Curved island: diagonal threads break into steps', 'Straight island: threads run with the pixels', e=1.)
+@pair3d('straightened-uvs', 'A toy race track and one straight road texture', 'Curved island: the lane marks ignore the bend', 'Straightened island: the marks follow the bend', e=1.)
 def _(g):
     def ex():
-        n, k = 260, 20; P = lambda t: np.array([-1.5+3.0*t, .0, 1.1+.62*math.sin(t*2*pi)]); ts = np.linspace(0, 1, n+1); R = .30; v = []; 
-        for t in ts:
-            p = P(t); d = P(t+1e-3)-P(t-1e-3); d /= np.linalg.norm(d); u = np.array([-d[2], 0, d[0]]); v += [tuple(p+R*(math.cos(a)*u+math.sin(a)*np.array([0, -1., 0]))) for a in np.linspace(0, pi, k+1)]
-        F = [(j*(k+1)+i, j*(k+1)+i+1, (j+1)*(k+1)+i+1, (j+1)*(k+1)+i) for j in range(n) for i in range(k)]; px = 30; L = 5.3
-        sg = svg(''.join(f'<path d="M{x} 0L{x+60} 476" stroke="{c}" stroke-width="{w}"/>' for x, c, w in ()), 32, 32) if 0 else None
-        if g: y, x = np.mgrid[0:px, 0:int(px*L*3)]; f = (x/px+y/px*.9) % 1
-        else: w_, h_ = 330, 190; yy, xx = np.mgrid[0:h_, 0:w_]; 
-        pal = np.array([[.93, .36, .16], [.98, .90, .75], [.12, .22, .38]], np.float32); col_ = lambda f: pal[np.where(f < .5, 0, np.where(f < .75, 1, 2))]
-        V = np.array(v)
-        if g: A = col_(f); m = texmat(A, .8, interp='Closest'); o = mesh(v, F, m, smooth=True); uvs(o, lambda q, i: ((i//(k+1))/n, 1-(i % (k+1))/k))
-        else:
-            x0, x1, z0, z1 = -1.9, 1.9, .05, 2.15; X = x0+(xx+.5)/w_*(x1-x0); Z = z1-(yy+.5)/h_*(z1-z0); tt = np.linspace(0, 1, 800); C_ = np.array([P(t) for t in tt])[:, [0, 2]]; dd = ((X[..., None]-C_[:, 0])**2+(Z[..., None]-C_[:, 1])**2); i = dd.argmin(-1); tg = np.gradient(C_, axis=0); tg /= np.linalg.norm(tg, axis=1)[:, None]; s = (X-C_[i, 0])*-tg[i, 1]+(Z-C_[i, 1])*tg[i, 0]; f = (tt[i]*L*3+(1-np.arccos(np.clip(s/R, -1, 1))/pi)*-.9) % 1; A = col_(f); m = texmat(A.astype(np.float32), .8, interp='Closest'); o = mesh(v, F, m, smooth=True); uvs(o, lambda q, i: ((V[i, 0]-x0)/(x1-x0), (V[i, 2]-z0)/(z1-z0)))
-    stage(ex, '#6f8f86', loc=(0, -4.6, 1.3), target=(0, 0, 1.1), lens=60)
-@pair3d('bake-bit-depth', 'A chrome kettle with a smooth swelling, baked as a normal map', '8-bit map: reflections break into steps', '16-bit map: reflections flow', e=.9)
+        a = svg('<rect width="476" height="476" fill="#43474e"/><rect x="0" y="0" width="476" height="40" fill="#e9e5da"/><rect x="0" y="436" width="476" height="40" fill="#e9e5da"/>'+''.join(f'<rect x="{x}" y="0" width="60" height="40" fill="#d9372b"/><rect x="{x}" y="436" width="60" height="40" fill="#d9372b"/>' for x in (0, 119, 238, 357))+'<rect x="60" y="226" width="130" height="24" fill="#f6c945"/><rect x="298" y="226" width="130" height="24" fill="#f6c945"/>', 1024, 1024)[..., :3]; m = texmat(a, .8); n = 240; t = np.linspace(-.1, 1.1, n+1); P_ = np.stack([-2.3+4.6*t, .95*np.sin(t*2*pi)*1.0], 1); d = np.gradient(P_, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; nn = np.stack([-d[:, 1], d[:, 0]], 1); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]); w = .46; K = 10; v = []; UV = []
+        for i in range(n+1):
+            for j in range(K+1): s_ = (j/K*2-1); q = P_[i]+nn[i]*w*s_; v.append((q[0], q[1], .05)); UV.append((L[i]/.92, (s_+1)/2) if g else (q[0]/.92, q[1]/.92+.5))
+        uvs(mesh(v, [(i*(K+1)+j, (i+1)*(K+1)+j, (i+1)*(K+1)+j+1, i*(K+1)+j+1) for i in range(n) for j in range(K)], m), lambda f, q: UV[q])
+        for k, c in ((.30, '#2f6fd0'), (.74, '#f2f2ee')):
+            i = int((k+.1)/1.2*n); x, y = P_[i]-nn[i]*.20; r = math.atan2(d[i, 1], d[i, 0]); R_ = lambda a, b: (x+a*math.cos(r)-b*math.sin(r), y+a*math.sin(r)+b*math.cos(r)); pt = mat(c, .15, Coat_Weight=1.)
+            for lx, l, W_, h, z, mm in ((0, .62, .26, .11, .155, pt), (-.04, .30, .21, .10, .25, mat('#12161b', .05))): o = box((*R_(lx, 0), z), (l, W_, h), mm, bevel=.04); o.rotation_euler = (0, 0, r)
+            for q in (-.19, .19):
+                for z in (-.13, .13): cyl((*R_(q, z), .11), .065, .05, mat('#0c0c0d', .8), 24, rot=(pi/2, 0, r))
+        [pine((x, y, 0), h, i) for i, (x, y, h) in enumerate(((-1.1, -.75, .7), (1.2, .55, .8), (-.2, 1.25, .7), (2.0, .9, .6), (-2.1, 1.1, .8)))]
+    stage(ex, '#7fae72', loc=(0, -4.4, 3.5), target=(0, .05, .0), lens=52)
+@pair3d('bake-bit-depth', 'A mirror tray with a very gentle dent, stored in a normal map', '8-bit map: the reflected lights turn into stairs', '16-bit map: the reflected lights flow', e=.95)
 def _(g):
     def ex():
-        k = 1024; y, x = np.mgrid[0:k, 0:k]/k; h = .05*np.exp(-(((x-.5)/.17)**2+((y-.5)/.24)**2))+.022*np.sin(y*pi*2)*np.cos(x*pi*4); gy, gx = np.gradient(h*k); nn = np.stack([-gx*1.0, gy*1.0, np.ones_like(h)], -1); nn /= np.linalg.norm(nn, axis=-1, keepdims=True); a = nn*.5+.5
-        if not g: a = np.round(a*62)/62
-        i = D_().images.new('n', k, k, float_buffer=True); i.colorspace_settings.name = 'Non-Color'; q = np.ones((k, k, 4), np.float32); q[..., :3] = a[::-1]; i.pixels.foreach_set(q.ravel()); R = lambda b: float(np.interp(b, [0, .05, .45, .8, 1], [.80, .86, .88, .72, .42])); Rs = ndi.gaussian_filter1d(np.array([R(t) for t in np.linspace(0, 1, 61)]), 4, mode='nearest'); R2 = lambda b: float(np.interp(b, np.linspace(0, 1, 61), Rs)); m = bakedmat(i, '#e4e7eb', .03, metal=1.); tubeuv(R2, 1.45, m, k=60, u0=-.5, su=2.); s = metal('#22252a', .4); cyl((0, 0, 1.47), .40, .06, s); ball((0, 0, 1.58), .09, s, 24); tube([(-.72, 0, 1.30), (-.8, 0, 1.9), (0, 0, 2.15), (.8, 0, 1.9), (.72, 0, 1.30)], .05, s)
-        for x in (-2.4, -.9, .6, 2.1): softbox((x, -5.5, 2.4), (0, 0, .9), .5, 3.2, 90)
-    stage(ex, '#8d8f94', loc=(0, -4.9, 1.7), target=(0, 0, 1.02), lens=58, key=40)
+        k = 1024; y, x = np.mgrid[0:k, 0:k]/k; h = .0105*np.exp(-(((x-.5)/.20)**2+((y-.46)/.20)**2))+.0016*np.sin(y*pi*3)*np.cos(x*pi*4); gy, gx = np.gradient(h*k); nn = np.stack([-gx, gy, np.ones_like(h)], -1); nn /= np.linalg.norm(nn, axis=-1, keepdims=True); a = nn*.5+.5
+        if not g: a = np.round(a*255)/255
+        i = D_().images.new('n', k, k, float_buffer=True); i.colorspace_settings.name = 'Non-Color'; q = np.ones((k, k, 4), np.float32); q[..., :3] = a[::-1]; i.pixels.foreach_set(q.ravel()); m = bakedmat(i, '#dfe3e8', .0, metal=1.); n = 128; v = [(0, 0, .3)]+[(1.55*math.cos(t), 1.55*math.sin(t), .3) for t in np.linspace(0, 2*pi, n, endpoint=False)]; uvs(mesh(v, [(0, 1+j, 1+(j+1) % n) for j in range(n)], m), lambda f, q: (v[q][0]/3.1+.5, v[q][1]/3.1+.5)); torus((0, 0, .31), 1.55, .06, metal('#c98f4a', .15)); cyl((0, 0, .14), 1.4, .28, mat('#3a2a20', .5), 96)
+        for j, c in enumerate(('#ff8a4a', '#ffffff', '#57b6ff', '#ffffff', '#ffd25a')): o = box((-2.0+j*1.0, 2.6, 2.3), (.34, .05, 3.6), glow(c, 2.2), bevel=0); o.visible_camera = False
+    stage(ex, '#23262c', key=60, rim=30, fill=4, env=.08, loc=(0, -3.5, 2.5), target=(0, .0, .28), lens=46)
 
 # ---- drawn: packing
-def shoe(k):
-    """Islands of a sneaker as polygons: name, color, points in a unit box, size."""
-    return
-@still('uv-packing', 'The texture of one sneaker. Both hold the same parts', 'Loose islands: 38% used, so every part is blurry', 'Tight packing: 84% used, parts are 1.5x sharper')
+@still('uv-packing', 'The texture of one sneaker. Both hold the same parts', 'Loose islands: 30% used, so every part is blurry', 'Tight packing: 66% used, parts are 1.5x sharper')
 def _(g):
     o = rect(0, 0, 476, 360, '#1a2029'); s = 318; X0, Y0 = 20, 21; o += rect(X0, Y0, s, s, '#0d1117', 4, 1, '#59677c', 2)+''.join(line(X0+s*i/8, Y0, X0+s*i/8, Y0+s, '#232c39', 1)+line(X0, Y0+s*i/8, X0+s, Y0+s*i/8, '#232c39', 1) for i in range(1, 8))
     sole = 'M0 20Q4 0 30 2Q56 8 84 4Q108 0 116 18Q118 38 92 38Q60 32 30 38Q2 40 0 20Z'; up = 'M0 46Q2 8 34 2Q60 0 74 16L120 30Q128 46 120 52H6Z'; tong = 'M0 0H30L26 62Q14 70 4 62Z'; heel = 'M0 0H44Q48 24 40 44H4Q-4 22 0 0Z'; strip = 'M0 0H132V13H0Z'
     def put(d, x, y, k, c, r=0, fx=1): return f'<g transform="translate({X0+x*s:.1f} {Y0+y*s:.1f}) scale({k*s/100*fx:.3f} {k*s/100:.3f}) rotate({r})"><path d="{d}" fill="{c}" stroke="#fff" stroke-opacity=".75" stroke-width="{1.4/(k*s/100):.2f}"/></g>'
     A, B, C_, D1, E = '#e4572e', '#f3a712', '#3c91e6', '#57c785', '#b07be0'
-    L = [(sole, .05, .05, A, 0), (sole, .10, .82, A, 0), (up, .55, .10, B, 0), (up, .52, .52, B, 0), (tong, .07, .36, C_, 0), (heel, .30, .36, D1, 0), (strip, .55, .88, E, 0), (strip, .06, .68, E, 0)]
+    L = [(sole, .05, .05, A, 0), (sole, .10, .82, A, 0), (up, .55, .10, B, 0), (up, .52, .52, B, 0), (tong, .07, .36, C_, 0), (tong, .17, .36, C_, 0), (heel, .31, .36, D1, 0), (strip, .55, .88, E, 0), (strip, .06, .68, E, 0)]
     if not g: k = .33; o += ''.join(put(d, x, y, k, c, r) for d, x, y, c, r in L)
-    else: k = .50*1.0; T = [(sole, .015, .015, A, 0), (sole, .015, .225, A, 0), (up, .015, .435, B, 0), (up, .015, .715, B, 0), (tong, .665, .445, C_, 0), (heel, .715, .015 if 0 else .80, D1, 0), (strip, .700, .012, E, 90), (strip, .785, .012, E, 90)]; T = [(d, x+(.07 if d is strip else 0), y, c, r) for d, x, y, c, r in T]; o += ''.join(put(d, x, y, k, c, r) for d, x, y, c, r in T)
-    z = 13 if g else 20; o += txt(356, 40, 'On the shoe', 14, '#aab6c8'); sw = svg('<rect width="476" height="476" fill="#f3a712"/><path d="M0 120h476M0 240h476M0 360h476" stroke="#7a3f06" stroke-width="16" stroke-dasharray="40 24"/><text x="238" y="316" font-family="Bricolage" font-weight="800" font-size="150" text-anchor="middle" fill="#1b2a4a">AERO</text>', 476, 476)[..., :3]; n = 44 if g else 24; lo = np.asarray(Image.fromarray(to8(sw)).resize((n, n), Image.BOX), np.float32)/255
-    im = svg(o, W, H)[..., :3]; kx = W/476; w = int(104*kx); a, b = int(52*kx), int(356*kx); im[a:a+w, b:b+w] = nearest(lo, w, w); return draw(im, txt(356, 186, f'{"44" if g else "24"} pixels wide', 13, '#aab6c8'))
+    else: k = .50; o += ''.join(put(d, x, y, k, c, r) for d, x, y, c, r in [(sole, .012, .012, A, 0), (sole, .012, .222, A, 0), (up, .012, .432, B, 0), (up, .012, .710, B, 0), (strip, .704, .012, E, 90), (strip, .779, .012, E, 90), (tong, .800, .012, C_, 0), (tong, .800, .360, C_, 0), (heel, .700, .740, D1, 0)])
+    z = 13 if g else 20; o += txt(356, 40, 'On the shoe', 14, '#aab6c8'); sw = svg('<rect width="476" height="476" fill="#f3a712"/><path d="M0 120h476M0 240h476M0 360h476" stroke="#7a3f06" stroke-width="16" stroke-dasharray="40 24"/><text x="238" y="316" font-family="Bricolage" font-weight="800" font-size="150" text-anchor="middle" fill="#1b2a4a">AERO</text>', 476, 476)[..., :3]; n = 36 if g else 24; lo = np.asarray(Image.fromarray(to8(sw)).resize((n, n), Image.BOX), np.float32)/255
+    im = svg(o, W, H)[..., :3]; kx = W/476; w = int(104*kx); a, b = int(52*kx), int(356*kx); im[a:a+w, b:b+w] = nearest(lo, w, w); return draw(im, txt(356, 186, f'{"36" if g else "24"} pixels wide', 13, '#aab6c8'))

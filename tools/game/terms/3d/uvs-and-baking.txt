@@ -20,8 +20,8 @@ L: the empty space. The right layout fills the square, so each part gets more pi
 I: Arranging the flat pieces so they fill the texture with little wasted space.
 W: Do it last, after seams and sizes are final.
 S: the packer keeps a set margin between pieces while it fills the space ([[B:modeling/meshes/uv/editing|UV Editing]]).
-R: fill about 75% to 85% of the square. Give the face or logo more space than the sole.
-P: Repack the sneaker UVs to fill at least 80% of the 0 to 1 square, with 8 pixels between islands at 2K.
+R: fill at least 65% of the square, and 80% when the pieces are simple. Give the face or logo more space than the sole.
+P: Repack the sneaker UVs to fill at least 70% of the 0 to 1 square, with 8 pixels between islands at 2K.
 N: *UV island* (one flat piece), *texel density* (texture pixels per meter), *0 to 1 space* (the square that holds the texture)
 # Edge padding | edge-padding
 L: the edges of the crate. The black lines on the left come from the empty texture next to each piece.
@@ -93,16 +93,16 @@ R: wood grain runs along the longest side of each piece. In clothes it runs alon
 P: Rotate the UV islands so the wood grain runs along the length of every frame piece and meets at the 45-degree corners.
 N: *UV rotation* (turning an island), *anisotropy* (shine that depends on direction), *miter joint* (a corner cut at 45 degrees)
 # Straightened UVs | straightened-uvs
-L: the threads of the rope. On the left they turn into steps.
+L: the yellow lane marks and the striped curbs. On the left they run straight on while the road bends.
 I: Making a curved piece perfectly straight in the flat layout, in line with the pixel grid.
-W: Use it on ropes, belts, hoses, edges, and trims.
+W: Use it on roads, rivers, ropes, belts, and hoses.
 R: a little stretching is a fair price for clean lines, as long as it stays under about 10%.
-P: Straighten the rope's UV island into one horizontal strip, so the threads line up with the pixels and can repeat.
+P: Straighten the track's UV island into one horizontal strip, so the lane marks and curbs follow every bend and repeat cleanly.
 N: *rectify* (the tool name in some programs), *aliasing* (stair steps on slanted lines), *trim sheet* (a shared strip texture)
 # Bake bit depth | bake-bit-depth
-L: the reflections. On the left they break into rings and steps.
+L: the edges of the reflected lights. On the left they break into small stairs.
 I: The number of brightness levels stored for each channel of a baked map.
 W: Raise it for normal and height maps on smooth, shiny surfaces.
 R: bake in 16-bit, which has 65,536 levels per channel. 8-bit has only 256. If the final file must be 8-bit, add a little noise before you convert it.
-P: Bake the kettle's normal map in 16-bit, save it as PNG or EXR, and dither it if you have to convert to 8-bit.
+P: Bake the tray's normal map in 16-bit, save it as PNG or EXR, and dither it if you have to convert to 8-bit.
 N: *banding* (visible steps in a gradient), *dithering* (hiding steps with noise), *quantization* (rounding to fixed levels)

@@ -1,0 +1,53 @@
+@stylized-and-presentation Stylized looks and presentation
+# Toon ramp | toon-ramp
+L: the edge between light and shade. On the right it is one clean line.
+I: Replacing smooth shading with two or three flat tones.
+W: Use it for cartoons, app mascots, and games with an anime look.
+S: a color ramp with the Constant setting jumps from one color to the next with no blend ([[B:interface/controls/templates/color_ramp|Color Ramp]]).
+R: two tones for most parts, and a third only for shine. Make the shade cooler, not just darker.
+P: Shade the fox with a two-step toon ramp: full orange in the light, a cooler brown-orange in the shade, and a hard edge.
+N: *cel shading* (the name from hand-drawn film), *ramp* (a strip of colors that replaces shading), *shadow color* (the tone of the shaded side)
+# Inverted hull | inverted-hull
+L: the paws and the tail. The dark line separates orange from orange.
+I: An outline made from a slightly larger copy of the model, turned inside out and painted dark.
+W: Use it for toon characters, selected objects, and sticker looks.
+R: make the line about 1% to 2% of the character's height, and thinner around the face.
+P: Add an inverted-hull outline in dark purple, 2.5 cm thick on the body and thinner around the eyes. Every part needs its own line.
+N: *outline pass* (lines drawn after the render), *Freestyle* (a line renderer), *line weight* (how thick a line is)
+# Clay render | clay-render
+L: the seat and the legs. In gray you notice the curve first, not the stripes.
+I: A render in which everything has one plain matte gray.
+W: Use it to review shape and light before you spend time on materials, or to show work in a portfolio.
+R: use a gray of about 60% to 75% brightness, a matte surface, and one soft key light.
+P: Give me a clay render of the chair: one warm gray for everything, a matte surface, one large softbox, and the same camera as the final shot.
+N: *wireframe render* (shows the mesh lines), *blockout* (a rough first model), *ambient occlusion pass* (soft shade in the corners)
+# Matcap | matcap
+L: the wrinkles. Both pictures have no lamp in the scene at all.
+I: A picture of a lit ball that gives each surface direction its color.
+W: Use it while sculpting, for quick previews, and for stylized web 3D that must run fast.
+S: in Blender's viewport, a MatCap is a material capture that lights the objects ([[B:editors/3dview/display/shading|Viewport Shading]]).
+R: pick a red wax or gray clay picture with one soft highlight. Don't use it when lights must move.
+P: Use a red wax matcap in the sculpting view, so every fold shows without any light setup.
+N: *lit sphere* (the older name), *viewport shading* (how the work view looks), *unlit* (no light calculation at all)
+# Cutaway | cutaway
+L: the open corner. The orange cut surface tells you that the machine was sliced.
+I: Removing a part of the outside to show what is inside.
+W: Use it for machines, buildings, bodies, and product pages.
+R: cut away about a quarter, color the cut surface in one bright flat tone, and keep the inside parts whole.
+P: Cut away the front corner of the coffee machine. Show boiler, pump, pipes, and water tank, and paint every cut face in bright orange.
+N: *cross-section* (a flat slice through everything), *ghosting* (a see-through shell), *section plane* (the tool that makes the cut)
+# Material variants | color-material-variants
+L: the position of the four kettles. On the right only the finish changes.
+I: Showing the same object in several finishes, with everything else locked.
+W: Use it for shops, color choices, and client reviews.
+S: for 3D shop models, glTF has an extension that stores several material variants in one file ([[D:https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_variants/README.md|Khronos, KHR_materials_variants]]).
+R: lock camera, light, and pose. Three to six variants fit in one view.
+P: Render the kettle in four finishes: cream gloss, matte black, copper, green gloss. Same camera, same light, same angle, equal gaps.
+N: *colorway* (one color version), *configurator* (a page that lets you switch), *look development* (finding the right finish)
+# Turntable | turntable
+L: the camera model. On the left you can't study any side. On the right you see every side for the same time.
+I: A looping shot in which the object makes one full turn at constant speed.
+W: Use it to present a model, in portfolios, and on product pages.
+R: 4 to 10 seconds for one turn, the camera slightly above the object, and no easing, so that it loops cleanly.
+P: Make a turntable: one full turn in 6 seconds at constant speed, camera fixed 15 degrees above, and a first frame that matches the last.
+N: *orbit* (the camera moves instead), *hero shot* (the single best angle), *seamless loop* (the end runs into the start)

@@ -61,7 +61,7 @@ def _(g):
 def _(g):
     def ex():
         F, lo, d, P = ogre(3, 210, raw=True, pore=.35)
-        if not g: F2 = ogre(2, 210, raw=True)[0]; F = F2+ndi.gaussian_filter(F-F2, 3.4)*1.5
+        if not g: F2 = ogre(2, 210, raw=True)[0]; F = F2+np.clip(ndi.gaussian_filter(np.clip(F-F2, 0, .04), 3.)*4.5, 0, .045)
         skin(F, lo, d, clay('#9d8a76', .5), UP); eyes()
     bust(ex, loc=(-.7, -3.9, 1.95), target=(0, 0, 1.68), lens=105, fill=10)
 
@@ -79,7 +79,7 @@ def _(g):
     def ex():
         F, lo, d, (x, y, z) = ogre(3, 210, raw=True, pore=0., wrinkle=.9); r = np.random.default_rng(3); N_ = lambda s: (lambda q: q/q.std())(ndi.gaussian_filter(r.standard_normal(F.shape).astype(np.float32), s)); X = np.abs(x); fine, mid = N_(.9), N_(2.)
         if g: fore = smooth(.42, .6, z); nose = np.exp(-(X/.2)**2)*smooth(.2, .0, z)*smooth(-.34, -.22, z); ck = np.exp(-((X-.45)/.2)**2-((z+.1)/.25)**2); lid = np.exp(-((X-.29)/.2)**2-((z-.13)/.17)**2); jaw = smooth(-.3, -.6, z); k = np.clip(1-lid*1.4, 0, 1); F = F+k*(np.clip(mid, -.6, 2.5)*(.0075*fore+.010*jaw+.002)+np.clip(fine, 0, 3)*(.009*nose+.0055*ck+.0015)); rough = None
-        else: F = F+np.clip(mid, -.6, 2.5)*.0075
+        else: F = F+np.clip(N_(3.), -1, 2.5)*.017
         def sk(q):
             p = q('ShaderNodeSeparateXYZ', {0: q('ShaderNodeTexCoord').outputs['Object']}); return dict(rough=q.ramp(p.outputs[2], (.42, .5), (.50, .28), (.60, .62)) if g else .5)
         skin(F, lo, d, mat('#6f8a5a', .45, nodes=sk, Subsurface_Weight=.2, Subsurface_Radius=(.1, .05, .03), Subsurface_Scale=.4), UP); eyes(); [tube([(s*a, b, UP[2]+c) for a, b, c in ((.19, -.70, -.50), (.20, -.80, -.42), (.215, -.84, -.32), (.205, -.84, -.20))], .05, mat('#e9dcb8', .3), radii=(1.1, 1, .75, .12)) for s in (-1, 1)]
@@ -88,11 +88,11 @@ def _(g):
 @pair3d('sculpt-resolution', 'The same strokes on two meshes', 'Voxel size too big: eyelids and lips turn to steps', 'Voxel size under a third of the smallest form', e=1.)
 def _(g): bust(lambda: ogre(3, 175 if g else 34, clay('#b0704f'), loc=UP))
 
-@pair3d('cavity-mask', 'A bronze ogre bust', 'One flat metal: the detail disappears', 'Cavity mask: dark in the folds, worn on top', e=1.05)
+@pair3d('cavity-mask', 'A bronze ogre bust', 'One flat metal: the detail disappears', 'Cavity mask: green in the folds, bare on top', e=1.05)
 def _(g):
     def ex():
         F, lo, d, P = ogre(3, 180, raw=True); o = skin(F, lo, d, None, UP); v = np.empty(len(o.data.vertices)*3, np.float32); o.data.vertices.foreach_get('co', v); v = (v.reshape(-1, 3)-np.array(lo))/d; B = ndi.gaussian_filter(F, 2.2)-F; cv = ndi.map_coordinates(B, v.T, order=1)+.6*ndi.map_coordinates(ndi.gaussian_filter(F, 7)-F, v.T, order=1); cv = np.clip((cv-np.median(cv))/(np.percentile(cv, 96)-np.percentile(cv, 4))+.5, 0, 1); a = o.data.attributes.new('cav', 'FLOAT', 'POINT'); a.data.foreach_set('value', cv.astype(np.float32))
-        def n(q): c = q('ShaderNodeAttribute', attribute_name='cav').outputs['Fac']; return dict(base=q.ramp(c, (.12, '#1d120a'), (.45, '#6b4423'), (.62, '#8a5a2c'), (.95, '#f0c27a')), rough=q.ramp(c, (.3, .75), (.9, .18)))
+        def n(q): c = q('ShaderNodeAttribute', attribute_name='cav').outputs['Fac']; return dict(base=q.ramp(c, (.30, '#1f4a42'), (.44, '#3f8a78'), (.52, '#5a3a1c'), (.66, '#b0742f'), (.9, '#ffd48a')), rough=q.ramp(c, (.44, .9), (.8, .2)), metal=q.ramp(c, (.44, 0.), (.54, 1.)))
         o.data.materials.append(mat('#7a4e28', .35, 1., nodes=n if g else None))
     bust(ex, '#4a4f57', key=320, rim=260)
 
@@ -105,17 +105,14 @@ def _(g):
         m = cloth('#8d2436', 30); hooks = [(-.85, 1.95), (.85, 1.95)]
         if not g: o = heightfield(lambda X, Y: .07*np.sin(X*17), -.95, .95, -.95, .95, 130, m); o.rotation_euler = (pi/2, 0, 0); o.location = (0, 0, 1.02)
         else:
-            X = 64; wv = 1.0; u = np.linspace(0, 1, X); pos = np.stack(np.meshgrid(u, u), -1).reshape(-1, 2); P = np.stack([(pos[:, 0]-.5)*1.7, .05*np.sin(pos[:, 0]*9+pos[:, 1]*4)*pos[:, 0], 1.95-pos[:, 1]*1.95], 1); Q = P.copy(); L = 2.15/(X-1); idx = np.arange(X*X).reshape(X, X); S_ = [(idx[:, :-1].ravel(), idx[:, 1:].ravel(), L), (idx[:-1].ravel(), idx[1:].ravel(), L), (idx[:-1, :-1].ravel(), idx[1:, 1:].ravel(), L*2**.5), (idx[1:, :-1].ravel(), idx[:-1, 1:].ravel(), L*2**.5), (idx[:, :-2].ravel(), idx[:, 2:].ravel(), L*2*.98)]; pinned = [idx[0, 0], idx[0, 1], idx[0, -1], idx[0, -2]]; fix = {pinned[0]: (-.85, 0, 1.95), pinned[1]: (-.83, 0, 1.95), pinned[2]: (.85, 0, 1.95), pinned[3]: (.83, 0, 1.95)}; cnt = np.zeros(X*X)
-            for a, b, _ in S_[:4]: np.add.at(cnt, a, 1); np.add.at(cnt, b, 1)
-            for it in range(900):
-                V = (P-Q)*.97; Q = P.copy(); P = P+V+np.array([0, .0, -.0006]); P[:, 1] += .00025*math.sin(it*.03)*(it < 500)
-                for _ in range(6):
-                    D2 = np.zeros_like(P)
-                    for a, b, l in S_[:4]: e = P[b]-P[a]; q = np.linalg.norm(e, axis=1)+1e-9; w = ((q-l)/q*.5)[:, None]*e; np.add.at(D2, a, w); np.add.at(D2, b, -w)
-                    P += D2/cnt[:, None]*1.7
-                    for k, c in fix.items(): P[k] = c
-            F = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4); o = fastmesh(P, F, m); mod(o, 'SUBSURF', levels=2, render_levels=2); o.location = (0, 0, .12)
-        z = 1.95+(.12 if g else .02); cyl((0, .0, z+.09), .03, 2.3, metal('#b08a4a', .3), rot=(0, pi/2, 0)); [torus((x, 0, z+.03), .07, .014, metal('#d9b36a', .25), (pi/2, 0, 0)) for x in ((-.85, .85))]
+            n, k = 90, 110; v = []  # swag: every fold is a hanging curve that ends at a hook
+            for j in range(k+1):
+                t = j/k; sag = .04+1.25*t**1.15
+                for i in range(n+1): u = i/n; w = math.sin(pi*u); h = (math.cosh(4.4*(u-.5))-1)/(math.cosh(2.2)-1); v.append(((u-.5)*1.7, -.02-.16*max(w, 0)**.7*(.35+.65*t)*(.55+.45*math.sin(t*2*pi*6.5+.5*math.sin(u*5)))-.10*w*t, 1.95-sag*(1-h)-.05*t))
+            mesh(v, [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(k) for i in range(n)], m, smooth=True)
+            for s in (-1, 1):  # tails: pipe folds that fan out below each hook
+                v = [(s*(.85+(u-.35)*.52*min(1, .12+t*1.1)), .06-.055*min(1, .25+t)*math.sin(u*2*pi*3.5), 1.97-t*(1.55+.25*u)) for t in np.linspace(0, 1, 61) for u in np.linspace(0, 1, 91)]; mesh(v, [(j*91+i, j*91+i+1, (j+1)*91+i+1, (j+1)*91+i) for j in range(60) for i in range(90)], m, smooth=True)
+        z = 1.97; cyl((0, .0, z+.09), .03, 2.3, metal('#b08a4a', .3), rot=(0, pi/2, 0)); [torus((x, 0, z+.03), .07, .014, metal('#d9b36a', .25), (pi/2, 0, 0)) for x in ((-.85, .85))]
         box((0, 1.0, 1.2), (5, .1, 3), mat('#cdbfa6', .9), bevel=0)
     stage(ex, '#cdbfa6', loc=(-1.0, -5.0, 1.5), target=(0, 0, 1.12), lens=56)
 
@@ -125,7 +122,7 @@ def rockf(cut, n=120, seed=4, loc=(0, 0, 0), m=None, s=1.):
         for i in range(26): v = r.normal(size=3); v[2] = v[2]*.8+.1; v /= np.linalg.norm(v); e = r.uniform(.56, .80); F = smax(F, x*v[0]+y*v[1]+(z-.75)*v[2]-e, .012)
         F = F+nq(1.2)*.0022; c = nq(7); F = F+.035*np.exp(-(c/.05)**2)*(nq(12) > .3)
     else: F = F+nq(9)*.055+nq(4)*.018+nq(1.5)*.004
-    F = np.maximum(F, -z); return skin(F, lo, d, m, loc)
+    b = .42 if cut else 0.; F = np.maximum(F, b-z); k = 1.45 if cut else 1.; o = skin(F, lo, d, m, (loc[0], loc[1], loc[2]-b*k)); o.scale = (k,)*3; return o
 @pair3d('planar-cuts', 'A granite boulder', 'Bubbly noise: it looks like popcorn or dough', 'Planar cuts: flat breaks that meet in hard edges', e=1.)
 def _(g):
     def ex(): rockf(g, 150, m=stone('#5d5f62', '#8f9193', 1.2, .85, .2)); [pine((x, y, 0), h, i) for i, (x, y, h) in enumerate(((-1.35, .9, 1.0), (1.4, .7, .8), (1.1, 1.1, 1.2)))]

@@ -77,13 +77,13 @@ R: the voxel should be about a third of the smallest form you want. Halving it g
 P: Remesh the head with a voxel size of 3 mm for the features. Then go to 1 mm for the wrinkles.
 N: *voxel* (a tiny cube of space), *dynamic topology* (adds points only where you sculpt), *multiresolution* (several levels stored in one mesh)
 # Cavity mask | cavity-mask
-L: the folds and the raised skin. Dark metal sits low, and bright metal shows on top.
+L: the folds and the raised skin. Green patina sits low, and bright metal shows on top.
 I: A black and white map that separates the low parts of a surface from the high parts.
 W: Use it for patina on bronze, dirt in cracks, and worn paint on raised edges.
 S: Blender can build a mask straight from the cavities of a sculpt ([[B:sculpt_paint/sculpting/editing/mask|Mask]]).
 R: keep it subtle on skin (about 20% to 30%) and strong on old metal (up to 80%).
-P: Use a cavity mask on the bronze: near-black patina in the folds, bare polished metal on the nose, brow, and cheekbones.
-N: *curvature map* (a similar baked map), *ambient occlusion* (soft shade in tight places), *patina* (the dark layer on old metal)
+P: Use a cavity mask on the bronze: green patina in the folds, bare polished metal on the nose, brow, and cheekbones.
+N: *curvature map* (a similar baked map), *ambient occlusion* (soft shade in tight places), *patina* (the thin layer that forms on old metal)
 # Tension folds | tension-folds
 L: where the folds begin. On the right they start at the hooks and fall from there.
 I: Folds that run out from the points where cloth is held or pulled.

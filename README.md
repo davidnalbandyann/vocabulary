@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1127 terms so far.
+1141 terms so far.
 
 ### [Design](design/README.md)
 
@@ -28,7 +28,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [3D](3d/README.md)
 
-31 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md)
+45 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md)
 
 ### [Frontend](frontend/README.md)
 

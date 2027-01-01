@@ -87,10 +87,11 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [World building](game-dev/world-building.md): 22 terms
 - [x] [Performance](game-dev/performance.md): 18 terms
 
-## 3D (31 terms)
+## 3D (45 terms)
 
 - [x] [Modeling and topology](3d/modeling-and-topology.md): 17 terms
 - [x] [Hard surface and product form](3d/hard-surface-and-product-form.md): 14 terms
+- [x] [Sculpting](3d/sculpting.md): 14 terms
 
 ## Frontend (115 terms)
 

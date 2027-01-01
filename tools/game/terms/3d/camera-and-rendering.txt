@@ -1,0 +1,95 @@
+@camera-and-rendering Camera and rendering
+# Tilt-shift miniature | tilt-shift
+L: the front and the back of the town. Both blur, so your eye reads the houses as toys.
+I: Blurring the top and bottom of a wide scene so it looks like a small model.
+W: Use it on cities, factories, maps, and explainer shots seen from above.
+S: the blur imitates the shallow focus of close-up photography ([[D:https://en.wikipedia.org/wiki/Miniature_faking|Wikipedia, Miniature faking]]).
+R: look down at 30 to 45 degrees, keep about a fifth of the frame sharp, and raise the color strength slightly.
+P: Render the city as a tilt-shift miniature: camera 40 degrees down, one sharp band through the main square, strong blur in front and behind.
+N: *miniature faking* (the formal name), *focus plane* (the sharp layer), *diorama* (a small model scene)
+# Two-point perspective | two-point-perspective
+L: the edges of the tower. On the left they lean together. On the right they stand straight.
+I: Keeping the camera level and sliding the lens, so all vertical lines stay vertical.
+W: Use it for buildings, rooms, shelves, and product fronts.
+S: a tall building seems to fall away when you tilt the camera up. Shift lenses fix that ([[D:https://en.wikipedia.org/wiki/Perspective_control|Wikipedia, Perspective control]]).
+R: place the camera at 1.5 m with zero tilt, and frame with lens shift only.
+P: Render the tower in two-point perspective: camera level at eye height, lens shifted up, every vertical edge parallel to the frame.
+N: *lens shift* (sliding the picture on the sensor), *keystone* (walls that lean in), *vanishing point* (where parallel lines meet)
+# Orthographic camera | orthographic-camera
+L: the two walls and the floor. On the right, opposite edges run parallel.
+I: A camera with no perspective, so size does not change with distance.
+W: Use it for isometric icons, app illustrations, game maps, and technical views.
+S: in this mode parallel lines look parallel and don't meet ([[B:render/cameras|Cameras]]).
+R: for a true isometric view, turn the camera 45 degrees and tilt it down 35.3 degrees.
+P: Render the room with an orthographic camera, turned 45 degrees and tilted down 35.3 degrees. Keep the same angle for every icon in the set.
+N: *isometric* (all three axes look equally long), *perspective camera* (far things look smaller), *axonometric* (the whole family of such views)
+# Macro depth of field | macro-depth-of-field
+L: the far end of the leaf and the flowers. On the right only the ladybug's head is sharp.
+I: Very thin focus, as in photos of very small things.
+W: Use it to make a subject look a few millimeters wide.
+S: limited depth of field is an important limit in macro photography ([[D:https://en.wikipedia.org/wiki/Macro_photography|Wikipedia, Macro photography]]).
+R: keep only 5% to 20% of the subject sharp, and put the focus on the nearest eye.
+P: Render it as a macro photo: 100 mm lens, focus on the ladybug's head, sharp zone about 2 mm deep, and the flowers melted into color.
+N: *bokeh* (the look of the blur), *aperture* (the opening that controls it), *focus stacking* (joining many sharp slices)
+# Hero angle | hero-angle
+L: the legs and the head. The same toy towers over you on the right.
+I: A low camera with a wide lens that makes a subject look large and powerful.
+W: Use it for covers, shoes, cars, robots, and game characters.
+R: put the camera at 5% to 20% of the subject's height, with a 20 to 28 mm lens.
+P: Shoot the robot from ankle height with a 24 mm lens, close to its feet, so the head sits high in the frame against the sky.
+N: *low angle* (a camera looking up), *forced perspective* (using distance to fake size), *foreshortening* (near parts look larger)
+# Light bounces | light-bounces
+L: the ceiling and the back wall. Without bounces they get no light at all.
+I: How many times a ray of light may hit a surface and go on.
+W: Raise it for white rooms, glass, and mirrors. Lower it to save time outdoors.
+S: Blender lets you limit diffuse, glossy, and transmission bounces separately ([[B:render/cycles/render_settings/light_paths|Light Paths]]).
+R: 4 for outdoor scenes, 8 for rooms, and 12 or more for stacked glass.
+P: Use 8 diffuse bounces for the attic so the sun patch on the floor lights the ceiling. Keep glossy at 4.
+N: *global illumination* (light that bounces around), *indirect light* (light after the first hit), *ambient light* (a flat fake for it)
+# Noise threshold | noise-threshold
+L: the walls and the sofa. The grain on the left comes from too few light samples.
+I: A limit that tells the renderer to work on each area until it is clean enough.
+W: Use it instead of guessing one sample number for the whole picture.
+S: with the threshold on, Cycles uses adaptive sampling ([[B:render/cycles/render_settings/sampling|Sampling]]).
+R: 0.1 for previews, 0.01 for final pictures, and a cap of 1,000 to 4,000 samples.
+P: Set the noise threshold to 0.01 with a cap of 2,000 samples, then denoise. Dark corners should get the most samples.
+N: *samples* (light rays per pixel), *adaptive sampling* (more rays where needed), *fireflies* (single very bright dots)
+# Over-denoising | over-denoising
+L: the letter and the fur. On the left the words are smeared, and the fur looks painted.
+I: Cleaning a picture that has too little information, so the cleaner invents smooth shapes.
+W: Check it on text, hair, fabric, and grain before the final render.
+S: denoising gives a less noisy picture without more samples ([[B:render/cycles/render_settings/sampling|Sampling]]).
+R: the picture should already be readable before denoising. Below about 64 samples, fine texture is at risk.
+P: Render 200 samples before denoising, give the denoiser the color and normal passes, and compare the letter at 100% zoom.
+N: *denoiser* (the cleaning tool), *albedo pass* (a flat color guide), *smearing* (detail wiped away)
+# Shadow catcher | shadow-catcher
+L: the floor under the chair. Without the shadow you can't tell where it stands.
+I: An invisible floor that keeps only the shadow that falls on it.
+W: Use it to place 3D products into photos and videos, or to export a product with a soft shadow.
+S: in Blender it is an object setting, and a render pass can store the shadow separately ([[B:render/cycles/object_settings/object_data|Object Data]]).
+R: match the direction and softness of the shadows that are already in the photo.
+P: Add a shadow catcher under the chair, and match the sun direction and the shadow softness of the floor photo.
+N: *contact shadow* (the dark line where things touch), *holdout* (an object that cuts a hole), *compositing* (joining pictures in layers)
+# Overscan | frame-overscan
+L: the corners. After the shot is turned straight, the left one has nothing left to show.
+I: Rendering a little more than the final frame, so there is spare picture at the edges.
+W: Use it before stabilizing, camera shake, lens distortion, or reframing.
+R: 5% to 10% extra on each axis. Use more when the camera moves a lot.
+P: Render with 10% overscan on all sides. Apply the shake and the lens distortion in compositing, then crop to 1920 by 1080.
+N: *crop* (cutting the edges), *safe area* (the part everyone sees), *handles* (spare frames before and after a shot)
+# Cryptomatte | cryptomatte
+L: the balloon with orange and cream stripes, and the small one at the back. On the left, they turn blue too.
+I: A render layer that stores an exact mask for every object.
+W: Turn it on for every final render, so that you can recolor or fix one thing later.
+S: it makes masks for single objects or materials, with support for motion blur and depth of field ([[D:https://en.wikipedia.org/wiki/Cryptomatte|Wikipedia, Cryptomatte]]).
+R: save object and material masks. Use clear object names, because you pick by name later.
+P: Export Cryptomatte passes for objects and materials, then turn only the front balloon blue in compositing.
+N: *matte* (a black and white mask), *ID pass* (an older version with rough edges), *color key* (a mask made from a color)
+# Light groups | render-in-layers
+L: the screen and the mug. On the right they keep their brightness when the lamp goes down.
+I: Saving the light of each lamp in its own layer, so you can mix them after the render.
+W: Use it when a client may ask for a mood change, or for a day and a night version.
+S: Blender can change the color and strength of single lights this way without a new render ([[B:render/layers/passes|Passes]]).
+R: three to five groups are enough: key, practical lights, screens, sky.
+P: Put the lamp, the screen, and the window in separate light groups, so I can dim the lamp by two stops without a new render.
+N: *render pass* (any separate layer of a render), *relighting* (changing light later), *stop* (doubling or halving the light)

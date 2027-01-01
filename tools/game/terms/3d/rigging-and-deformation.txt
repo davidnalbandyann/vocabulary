@@ -1,0 +1,64 @@
+@rigging-and-deformation Rigging and deformation
+# Weight painting | weight-painting
+L: the color borders. Hard borders make corners. Soft blends make a curve.
+I: Deciding how strongly each bone moves each point of the model.
+W: Do it after the bones are in place, and test every joint at its limit.
+S: in Blender blue means no influence, and red means full influence ([[B:sculpt_paint/weight_paint/introduction|Weight Paint]]).
+R: blend over about half a bone on each side for tails, and over a much shorter zone for elbows.
+P: Smooth the tail weights so each point is shared by two neighboring bones, with no hard border between colors.
+N: *skinning* (binding a mesh to bones), *influence* (one bone's share), *normalize* (make all shares add up to 1)
+# Joint placement | joint-placement
+L: the bends next to the dots. On the left the finger bends where there is no knuckle.
+I: Putting each bone's pivot exactly where the real joint turns.
+W: Check it before you paint weights. Weights can't fix a wrong pivot.
+R: in a finger the first segment is the longest. Place each joint slightly toward the back of the finger, not in the middle.
+P: Move the finger joints to the knuckles: 44% and 74% of the length. Keep the segments straight when it bends.
+N: *pivot* (the point of rotation), *bone roll* (how a bone is turned on its own axis), *bind pose* (the pose in which bones are attached)
+# Corrective shape | corrective-shape
+L: the elbow and the upper arm. On the right there is a sharp bone and a full muscle.
+I: A sculpted fix that fades in when a joint reaches a certain angle.
+W: Use it on elbows, knees, shoulders, hips, and fists.
+S: Blender's shape keys are meant for facial expressions and for corrective poses ([[B:animation/shape_keys/introduction|Shape Keys]]).
+R: sculpt the fix at 90 degrees and at the limit of the joint, and drive it with the joint's angle.
+P: Add a corrective shape for the elbow that fades in from 60 to 120 degrees: push the elbow bone out and swell the biceps.
+N: *shape key* (a stored version of a mesh), *pose space deformation* (shapes driven by pose), *driver* (one value that controls another)
+# Candy wrapper | candy-wrapper
+L: the wrist and the blue lines. On the left the whole turn happens in one place, and the arm pinches shut.
+I: The ugly pinch when a limb turns on its own axis and only one joint carries the turn.
+W: Look for it on wrists, forearms, upper arms, and necks.
+S: without volume preservation, a joint can shrink to almost nothing at 180 degrees ([[B:modeling/modifiers/deform/armature|Armature Modifier]]).
+R: share the turn over two to four extra bones along the forearm.
+P: Add four twist bones to the forearm. At the wrist use 100% of the turn, then 75%, 50%, and 25% toward the elbow.
+N: *twist bone* (a helper that takes part of a turn), *linear skinning* (the simple method that causes this), *dual quaternion* (a method that keeps volume)
+# Pole vector | pole-vector
+L: the knees. The pink dots on the right show where they must point.
+I: A target point that tells a bent leg or arm which way its knee or elbow should face.
+W: Use it on every arm or leg that is moved by its hand or foot.
+S: the pole target decides how the arm is rotated, after its end point fixes the position of the hand ([[B:animation/constraints/tracking/ik_solver|Inverse Kinematics]]).
+R: place it at about one leg length in front of the knee, and let it follow the foot.
+P: Add pole targets in front of both knees so they point over the toes in the crouch. Keep hips and feet where they are.
+N: *inverse kinematics* (moving a limb from its end), *pole angle* (a correction for the direction), *knee pop* (a sudden jump when a leg gets straight)
+# Volume preservation | volume-preservation
+L: the width of the ball. On the left it only got flatter, so rubber has vanished.
+I: Making a shape wider when it gets flatter, so that it keeps the same amount of material.
+W: Use it on balls, bellies, cheeks, tails, and jelly.
+S: old animators found that shapes must keep their overall volume when they squash and stretch ([[D:https://en.wikipedia.org/wiki/Squash_and_stretch|Wikipedia, Squash and stretch]]).
+R: when the height is multiplied by s, multiply the width and the depth by 1 divided by the square root of s.
+P: Squash the ball to 52% of its height on impact and widen it to 139%, so the volume stays the same.
+N: *squash and stretch* (the animation principle), *jiggle* (soft movement after a hit), *scale constraint* (a rule that links two sizes)
+# Control shapes | control-shape
+L: the boxes and rings. On the right you can tell what each one moves without a label.
+I: Simple outlines around a character that the animator grabs instead of the bones.
+W: Use them on any rig that another person has to animate.
+S: Blender can draw a bone as any object you choose ([[B:animation/armatures/bones/properties/display|Bone Display]]).
+R: one color for each side of the body, and one for the center. Keep every shape outside the skin.
+P: Give the rig control shapes: yellow rings for the spine, blue boxes for the left hand and foot, red for the right, and one white circle on the floor.
+N: *rig* (bones plus controls), *master control* (moves everything), *locked channel* (a setting that nobody should change)
+# Facial action units | facs
+L: the eyes and the cheeks. Cover the mouths. Only the right face still smiles.
+I: Numbered basic movements of the face that build every expression.
+W: Use them to direct a face with precision instead of writing "happy".
+S: in this system AU6 raises the cheeks, and a sincere smile joins it with the smile muscle of the mouth ([[D:https://en.wikipedia.org/wiki/Facial_Action_Coding_System|Wikipedia, Facial Action Coding System]]).
+R: combine two to four units for each expression, and make one side slightly stronger.
+P: Make the smile sincere: AU12 at 70% and AU6 at 60%, with raised cheeks, narrowed eyes, and small wrinkles at the outer corners.
+N: *blend shape* (a stored face shape), *Duchenne smile* (a smile that reaches the eyes), *micro-expression* (a very short one)

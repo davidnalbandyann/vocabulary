@@ -1,0 +1,83 @@
+@studio-lighting Studio lighting
+# Softbox size | softbox-size
+L: the shine on the vase and the edge of its shadow.
+I: How large the light looks from the object. That decides how soft the shadows and the shine are.
+W: Set this before you touch brightness.
+S: the larger a softbox is compared with the subject, the softer its light ([[D:https://en.wikipedia.org/wiki/Softbox|Wikipedia, Softbox]]).
+R: for soft light, make it at least as large as the object, and place it about one to two widths away.
+P: Light the vase with one 2 m softbox from the upper left, 2 m away. I want one long soft highlight and a shadow with no hard edge.
+N: *hard light* (a small or far source), *diffusion* (cloth that spreads light), *specular highlight* (the reflection of the light)
+# Strip light | strip-light
+L: the sides of the bottle. Two thin lines show its full outline.
+I: A long, narrow softbox that draws a clean line of light along an object.
+W: Use it on bottles, phones, cars, bodies, and anything dark and glossy.
+R: about 30 by 120 cm for a bottle. The line should run unbroken from shoulder to base.
+P: Put a strip light on each side of the bottle, slightly behind it. Each should draw one unbroken white line along the edge.
+N: *edge highlight* (light along a contour), *grid* (a honeycomb that narrows the light), *softbox* (the wider version)
+# Dark field lighting | dark-field-lighting
+L: the edges of the glass. They glow white against the black.
+I: Lighting glass from behind and the sides on a black background, so its edges turn bright.
+W: Use it for crystal, whisky, and perfume in a moody scene.
+R: keep the background directly behind the glass black, and put the lights just outside the frame.
+P: Shoot the wine glass in dark field: black background, two softboxes behind it to the left and right, and no front light.
+N: *rim light* (light from behind), *bright field* (the opposite setup), *low key* (a mostly dark picture)
+# Bright field lighting | bright-field-lighting
+L: the edges of the glass. They turn dark and clear against the white.
+I: Lighting glass with a white background while black cards at the sides give it dark edges.
+W: Use it for catalog photos of glasses, bottles, and lenses on white.
+R: put the black cards just outside the frame. Closer cards draw thicker lines.
+P: Shoot the glass in bright field: a glowing white backdrop, and black cards left and right, so the outline reads as a thin dark line.
+N: *dark field* (the opposite setup), *black card* (also called a flag), *high key* (a mostly bright picture)
+# Light linking | light-linking
+L: the wall. Both headphones get the same light, but only the left wall gets it too.
+I: Choosing which objects a light may touch.
+W: Use it to lift a product without lighting the set, or to add a rim to one person only.
+S: Blender lists it as a way to give one object a light that breaks the laws of physics ([[B:render/lights/light_linking|Light Linking]]).
+R: use it for one or two lights at most. If shadows stop making sense, move the light instead.
+P: Link the key light to the headphones only, so the red wall stays two stops darker.
+N: *shadow linking* (choosing what casts a shadow), *flag* (the real-life way to block light), *light group* (lights you can mix after the render)
+# Light falloff | light-falloff
+L: the third cup. The first cup is equally bright in both pictures.
+I: How quickly light gets weaker with distance.
+W: Use a close light for drama and a far light to light a group evenly.
+S: this drop follows the inverse-square law, which photographers and stage lighters use ([[D:https://en.wikipedia.org/wiki/Inverse-square_law|Wikipedia, Inverse-square law]]).
+R: twice the distance leaves one quarter of the light. Move the lamp back to even out a row.
+P: Move the lamp to three times the distance and raise its power nine times, so all three cups get almost the same light.
+N: *inverse-square law* (the rule), *stop* (doubling or halving the light), *exposure* (how bright the picture is)
+# Gobo | gobo
+L: the wall. The leaves are never in the frame, but you know that they are there.
+I: A cut-out shape in front of a light that throws a pattern of shadow.
+W: Use it for window bars, leaves, blinds, and logos on plain walls.
+S: designers use stock patterns such as stars or leaves, and custom ones such as logos ([[D:https://en.wikipedia.org/wiki/Gobo_(lighting)|Wikipedia, Gobo]]).
+R: closer to the wall gives sharper edges. Cover about a third to half of the wall.
+P: Put a palm-leaf gobo in front of a hard, warm light from the upper left. Leaf shadows should cross the wall but not hide the pot.
+N: *cucoloris* (a cut-out with random holes), *light cookie* (the same idea in games), *dappled light* (light through trees)
+# Gradient light | gradient-light
+L: the reflections on the phone. On the right they fade from white to black.
+I: A light panel that fades from bright to dark, so reflections on glossy things fade too.
+W: Use it on phones, watches, cars, and anything flat and shiny.
+R: fade from full white to black over the full width of the panel.
+P: Use a light panel with a smooth fade from white to black. Each glossy face should show one soft gradient, with no hard-edged white block.
+N: *roll-off* (how a highlight fades), *scrim* (a sheet that spreads light), *light painting* (moving a light during the shot)
+# Kicker | kicker
+L: the right edge. One thin line separates the grinder from the black.
+I: A light from behind and the side that grazes the edge of a subject.
+W: Use it when a dark object sinks into a dark background.
+S: back lighting gives the subject a rim of light that separates it from the background ([[D:https://en.wikipedia.org/wiki/Three-point_lighting|Wikipedia, Three-point lighting]]).
+R: place it about 120 to 150 degrees around from the camera. Keep the line thin.
+P: Add a kicker behind the grinder on the right, and make a thin bright line on that edge only. Don't let it spill onto the front.
+N: *rim light* (light all around the edge), *hair light* (the same idea for people), *separation* (subject apart from background)
+# HDRI rotation | hdri-rotation
+L: the chrome shell. It is the same sky in both pictures, only turned.
+I: Turning a surrounding photo of a place until its sun or window lights the object well.
+W: Do it right after you load any environment picture.
+R: turn it in steps of 30 degrees. Start with the brightest spot about 45 degrees to one side of the camera.
+P: Rotate the HDRI so the sun sits 45 degrees to the left of the camera. I want one bright side, one shaded side, and a clear horizon line in the chrome.
+N: *HDRI* (a photo that stores real brightness), *environment light* (light from all around), *key direction* (where the main light comes from)
+# Practical light | practical-light
+L: the floor lamp. On the right it explains all the light in the room.
+I: A light source you can see in the picture, such as a lamp, a candle, or a screen.
+W: Use it in rooms, night scenes, and any place that should feel lived in.
+R: let the visible lamp look only a little brighter than its surroundings, and help it with a hidden light.
+P: Make the floor lamp the real source: a warm pool on the chair and wall, quick falloff, and a weak blue fill from the window.
+N: *motivated light* (light that seems to come from a visible source), *color temperature* (how warm or cool light is), *pool of light* (one lit area in the dark)

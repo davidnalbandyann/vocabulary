@@ -147,6 +147,7 @@ def fog(loc, size, density=.05, color='#ffffff', aniso=.4, nodes=None):
 # render -----------------------------------------------------------------
 PASSES = dict(z='use_pass_z', normal='use_pass_normal', vector='use_pass_vector', dd='use_pass_diffuse_direct', di='use_pass_diffuse_indirect', albedo='use_pass_diffuse_color', gd='use_pass_glossy_direct', gi='use_pass_glossy_indirect', gc='use_pass_glossy_color', ao='use_pass_ambient_occlusion', emit='use_pass_emit', env='use_pass_environment', pos='use_pass_position')
 EXR = dict(z='Depth', normal='Normal', vector='Vector', dd='Diffuse Direct', di='Diffuse Indirect', albedo='Diffuse Color', gd='Glossy Direct', gi='Glossy Indirect', gc='Glossy Color', ao='Ambient Occlusion', emit='Emission', env='Environment', pos='Position')
+SET = []  # a scene builder may append functions that change render settings for its own image
 def load(f): return {k: v.astype(np.float32) for k, v in np.load(f).items()}
 def render(key, build, w=W, h=H, spp=48, passes=(), denoise=True, bounces=8, setup=None, frame=None, clamp=8.):
     """Builds the scene only on a cache miss. Returns {'rgb': HDR, pass: array}."""
@@ -160,6 +161,7 @@ def render(key, build, w=W, h=H, spp=48, passes=(), denoise=True, bounces=8, set
     s.render.resolution_x = w; s.render.resolution_y = h; s.render.resolution_percentage = 100; s.render.use_persistent_data = True; vl = s.view_layers[0]
     for p in passes: setattr(vl, PASSES[p], True)
     if setup: setup(s)
+    while SET: SET.pop(0)(s)
     if frame is not None: s.frame_set(frame)
     i = s.render.image_settings
     if hasattr(i, 'media_type'): i.media_type = 'MULTI_LAYER_IMAGE'
