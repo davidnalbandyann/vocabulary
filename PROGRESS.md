@@ -12,7 +12,7 @@ Work through the folders in the order below, one area at a time. For each area:
    - `# Term | slug | height | milliseconds` for a GIF, with a script that draws the moment `t`
    - `# Term | slug | =sql` for two code samples split by `=====`. Use `=md` for writing and `=mermaid` for diagrams
 
-   Then come the lines `bad:`, `good:`, `scene:`, `L:` (look at), `I:` (what it is), `W:` (when to use it), `S:` (sourced value), `R:` (rule of thumb), `P:` (prompt phrase), and `N:` (neighboring words). Copy [video-content/examples/lighting.pairs](video-content/examples/lighting.pairs) or [backend/examples/databases.pairs](backend/examples/databases.pairs).
+   Then come the lines `bad:`, `good:`, `scene:`, `L:` (look at), `I:` (what it is), `W:` (when to use it), `S:` (sourced value), `R:` (rule of thumb), `P:` (prompt phrase), and `N:` (neighboring words). Motion websites adds `V:`, links to MotionSites designs written as `[[Z:design-slug|Name]]`. Copy [video-content/examples/lighting.pairs](video-content/examples/lighting.pairs) or [backend/examples/databases.pairs](backend/examples/databases.pairs).
 3. Run `node tools/pairs.cjs <folder>/<area>`. It renders what changed and writes the area file. Don't edit the text between the `pairs` marks by hand.
 4. Look at every image. For a GIF, use `tools/contact-sheet.sh` to see its frames. Fix any pair where the difference isn't obvious.
 5. Set the area's first line to `<!-- status: done -->`, run `npm run index`, commit, and push.
@@ -22,6 +22,8 @@ For game dev, the text lives in `tools/game/terms/<area>.txt` and the example co
 The 3D folder works the same way: the text is in `tools/game/terms/3d/<area>.txt`, the scenes are in `3d/examples/<area>.py`, and shared models are in `3d/examples/props.py`. A 3D term may share its name with a game dev term, but no other folders may repeat one. Add a new area to the list in `tools/build-index.cjs`.
 
 Run `npm run check` before every commit. It finds duplicates, broken links, missing pictures, and missing parts of a term, and it parses every code sample and diagram.
+
+The motion websites folder takes its terms from techniques seen on [MotionSites](https://motionsites.ai). Link to a design only after reading its page, and never copy its pictures, films, or prompts. Blender renders the shared scenes with `motion-websites/examples/assets.py`.
 
 ## The bar
 
@@ -39,7 +41,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
 - [x] Samples approved, then a game dev folder added from the requested list
 - [x] 2. GitHub repo created and pushed
-- [ ] 3. All folders have finished areas. Game dev reached 300 terms, 3D covers eleven areas, and the others can still grow
+- [ ] 3. All folders have finished areas. Game dev reached 300 terms, 3D covers eleven areas, motion websites eight, and the others can still grow
 - [x] 4. Check script written, problems fixed, final counts reported
 - [x] 5. Skill in `tools/skill/vocabulary/`, to be copied to `~/.claude/skills/`
 
@@ -69,7 +71,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Effects](motion-design/effects.md): 11 terms
 - [x] [Remotion terms](motion-design/remotion-terms.md): 7 terms
 
-## Motion websites (71 terms)
+## Motion websites (81 terms)
 
 - [x] [Scroll storytelling](motion-websites/scroll-storytelling.md): 14 terms
 - [x] [Scroll camera](motion-websites/scroll-camera.md): 9 terms
@@ -78,7 +80,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Galleries and sliders](motion-websites/galleries-and-sliders.md): 12 terms
 - [x] [Heroes and type](motion-websites/heroes-and-type.md): 8 terms
 - [x] [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md): 8 terms
-- [ ] [Transitions and delivery](motion-websites/transitions-and-delivery.md): 0 terms
+- [x] [Transitions and delivery](motion-websites/transitions-and-delivery.md): 10 terms
 
 ## Game dev (321 terms)
 

@@ -1,6 +1,6 @@
 ---
 name: vocabulary
-description: Precise professional terms with bad and good examples for design, motion design, frontend, game dev, 3D, video content, backend, and product. Use it when the user asks to design, polish, animate, build, review, script, edit, or specify something, or says something vague such as "make it pop", "cleaner", "smoother", "more professional", or "faster".
+description: Precise professional terms with bad and good examples for design, motion design, motion websites, frontend, game dev, 3D, video content, backend, and product. Use it when the user asks to design, polish, animate, build, review, script, edit, or specify something, or says something vague such as "make it pop", "cleaner", "smoother", "more professional", or "faster".
 ---
 
 # Vocabulary
@@ -23,11 +23,14 @@ grep -rn --include='*.md' -i "^## .*shadow" ~/vocabulary --exclude-dir=node_modu
 
 ## Areas
 
+For landing pages with scroll, cursor, 3D, or WebGL effects, start in `motion-websites/`. For general easing and timing, use `motion-design/`.
+
 | Folder | Files |
 | --- | --- |
 | `design/` | `color.md`, `component-states.md`, `critique.md`, `hierarchy-and-spacing.md`, `imagery-and-icons.md`, `layout-and-grids.md`, `light-depth-texture.md`, `typography.md`, `ui-patterns.md`, `visual-styles.md` |
 | `motion-design/` | `animation-principles.md`, `camera-and-depth.md`, `choreography-and-stagger.md`, `easing.md`, `effects.md`, `kinetic-type.md`, `remotion-terms.md`, `springs.md`, `timing.md`, `transitions.md` |
 | `frontend/` | `components.md`, `css-layout.md`, `forms-and-errors.md`, `performance.md`, `rendering-strategies.md`, `responsive-design.md`, `semantic-html-and-accessibility.md`, `state-and-data-fetching.md`, `testing.md`, `web-animation.md` |
+| `motion-websites/` | `scroll-storytelling.md`, `scroll-camera.md`, `product-stage.md`, `cursor-and-touch.md`, `galleries-and-sliders.md`, `heroes-and-type.md`, `webgl-and-backgrounds.md`, `transitions-and-delivery.md` |
 | `game-dev/` | `animation-and-characters.md`, `anti-aliasing-and-upscaling.md`, `atmosphere-and-sky.md`, `audio.md`, `foliage-and-nature.md`, `game-feel.md`, `geometry-and-detail.md`, `lighting.md`, `materials-and-surfaces.md`, `performance.md`, `post-processing-and-camera.md`, `ray-tracing.md`, `reflections.md`, `shadows-and-occlusion.md`, `vfx-and-physics.md`, `water.md`, `world-building.md` |
 | `3d/` | `modeling-and-topology.md`, `hard-surface-and-product-form.md`, `sculpting.md`, `uvs-and-baking.md`, `materials-and-look-development.md`, `studio-lighting.md`, `camera-and-rendering.md`, `rigging-and-deformation.md`, `hair-scatter-and-motion-graphics.md`, `stylized-and-presentation.md`, `files-and-3d-printing.md` |
 | `video-content/` | `color-grading.md`, `editing-and-pacing.md`, `hooks.md`, `lighting.md`, `platform-formats.md`, `retention.md`, `scripting.md`, `shots-and-framing.md`, `sound.md`, `story-structure.md` |

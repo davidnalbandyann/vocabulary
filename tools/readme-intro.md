@@ -47,6 +47,8 @@ npm run render:stills -- typography
 npm run render:motion -- easing
 ```
 
+Motion websites works the same way. Its terms come from techniques seen on [MotionSites](https://motionsites.ai), and each one links to designs there that use it. The examples are our own: no picture, film, or prompt was copied. Their 3D scenes come from `motion-websites/examples/assets.py`, which runs in Blender.
+
 You need Chrome and `ffmpeg`. Set `BROWSER_PATH` if Chrome isn't found. Remotion is free for individuals and small teams; check its license before using it at a larger company.
 
 Game dev and 3D pictures are made with real algorithms in Python, and with 3D scenes rendered in Blender. The first run takes a while because it renders every scene.

@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1301 terms so far.
+1311 terms so far.
 
 ### [Design](design/README.md)
 
@@ -24,7 +24,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Motion websites](motion-websites/README.md)
 
-71 terms: [Scroll storytelling](motion-websites/scroll-storytelling.md) · [Scroll camera](motion-websites/scroll-camera.md) · [Product stage](motion-websites/product-stage.md) · [Cursor and touch](motion-websites/cursor-and-touch.md) · [Galleries and sliders](motion-websites/galleries-and-sliders.md) · [Heroes and type](motion-websites/heroes-and-type.md) · [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md) · [Transitions and delivery](motion-websites/transitions-and-delivery.md)
+81 terms: [Scroll storytelling](motion-websites/scroll-storytelling.md) · [Scroll camera](motion-websites/scroll-camera.md) · [Product stage](motion-websites/product-stage.md) · [Cursor and touch](motion-websites/cursor-and-touch.md) · [Galleries and sliders](motion-websites/galleries-and-sliders.md) · [Heroes and type](motion-websites/heroes-and-type.md) · [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md) · [Transitions and delivery](motion-websites/transitions-and-delivery.md)
 
 ### [Game dev](game-dev/README.md)
 
@@ -83,6 +83,8 @@ npm run render:stills -- typography
 ```bash
 npm run render:motion -- easing
 ```
+
+Motion websites works the same way. Its terms come from techniques seen on [MotionSites](https://motionsites.ai), and each one links to designs there that use it. The examples are our own: no picture, film, or prompt was copied. Their 3D scenes come from `motion-websites/examples/assets.py`, which runs in Blender.
 
 You need Chrome and `ffmpeg`. Set `BROWSER_PATH` if Chrome isn't found. Remotion is free for individuals and small teams; check its license before using it at a larger company.
 

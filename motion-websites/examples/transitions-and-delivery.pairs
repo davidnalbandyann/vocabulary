@@ -1,0 +1,158 @@
+# Page curtain | page-curtain | 320 | 3600 20
+bad: The old page blinks out, white, then the new one
+good: A curved sheet covers one page, uncovers the next
+scene: Moving from the menu to the kitchen on a ramen bar's site
+L: the moment between the pages. On the left it's an empty white screen.
+I: A colored sheet that slides over the old page and then off the new one, hiding the change.
+W: Use it between pages that share a strong brand color, when the next page needs a moment to load.
+S: the View Transition API animates between two pages or states in the browser itself ([[M:Web/API/View_Transition_API|View Transition API]]).
+R: 400 to 600 ms to cover and the same to uncover. Move on as soon as the page is ready, and never add waiting time for the effect.
+P: Cover the page from below with a red sheet whose top edge curves by 90 px. Swap the pages underneath, then lift the sheet off the top. 500 ms each way, and a plain fade for reduced motion.
+N: *wipe* (a hard edge that moves), *stair wipe* (several sheets), *view transition* (the browser's own tool)
+V: [[Z:sky-tear|Skytear]] (a torn edge opens the next scene), [[Z:coffee-spiral-scroll|Coffee Spiral]] (a drop opens the page)
+<style>svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const pg=i=>i?`<rect width="476" height="320" fill="#16324f"/><text x="28" y="86" fill="#ffe9c9" style="font:800 58px var(--bri);letter-spacing:-.04em">The kitchen</text><path d="M300 150h130v130H300z" fill="#2b557d"/><path d="M318 200h94l-10 70h-74z" fill="#c9d3dc"/><path d="M310 192h110v12H310z" fill="#eef3f7"/><g stroke="#ffe9c9" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"><path d="M340 176q-10-14 0-26t0-26M366 176q-10-14 0-26t0-26M392 176q-10-14 0-26t0-26"/></g><text x="28" y="140" fill="#ffe9c9" style="font:500 21px var(--dm)">The broth cooks for</text><text x="28" y="168" fill="#ffe9c9" style="font:500 21px var(--dm)">eighteen hours.</text>`:`<rect width="476" height="320" fill="#ffe9c9"/><text x="28" y="86" fill="#3b1410" style="font:800 58px var(--bri);letter-spacing:-.04em">The menu</text><path d="M236 190h212q-8 92-106 92T236 190z" fill="#c62f25"/><ellipse cx="342" cy="190" rx="106" ry="28" fill="#f4b04a"/><path d="M262 188q20-16 40 0t40 0 40 0 40 0M272 200q20-14 40 0t40 0 40 0" stroke="#fff3d6" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="378" cy="180" rx="24" ry="13" fill="#fff"/><ellipse cx="378" cy="180" rx="11" ry="7" fill="#ff9a1f"/><text x="28" y="140" fill="#3b1410" style="font:500 21px var(--dm)">Four bowls.</text><text x="28" y="168" fill="#3b1410" style="font:500 21px var(--dm)">No substitutions.</text>`;const D=1800,n=Math.floor(t/D)%2,x=t%D;let h;if(G){const a=E.io(clamp((x-600)/520)),b=E.io(clamp((x-1150)/520)),y1=M(420,-20,a),c1=90*Math.sin(a*Math.PI),y2=M(420,-110,b),c2=90*Math.sin(b*Math.PI);h=pg(x<1140?n:1-n)+(a>0&&b<1?`<path fill="#e5342a" d="M0 ${y1}Q238 ${y1-c1*1.6} 476 ${y1}V${b>0?y2:420}Q238 ${(b>0?y2:420)-c2*1.6} 0 ${b>0?y2:420}z"/>`:'')}else h=x<800?pg(n):x<1250?'<rect width="476" height="320" fill="#fff"/>':pg(1-n);$('svg').innerHTML=h</script>
+
+# Stair wipe | stair-wipe | 310 | 3400 20
+bad: One flat panel crosses: like a slide show
+good: Six strips follow each other like stairs
+scene: Two exhibitions on a museum site
+L: the edge of the change. On the right it's a staircase that walks across the picture.
+I: A change made of several strips that move one shortly after another.
+W: Use it between chapters or pages with a graphic, architectural look.
+R: 5 to 8 strips, each 400 to 500 ms long, starting 50 to 80 ms apart. Keep the whole change under 1 second.
+P: Split the screen into 6 columns. Each one rises from the bottom in 450 ms, 60 ms after the one before it, and carries the next picture. Keep the whole change under 800 ms.
+N: *stagger* (the delay between neighbors), *blinds* (strips that turn), *page curtain* (one sheet instead of many)
+V: [[Z:bento-morph-studio|Sonu Studio]] (tiles that move one after another), [[Z:archviz-studio|Litho]]
+<style>.pair-panel{background:#f3e9da!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="310" viewBox="0 0 476 310"></svg>
+<script>const art=i=>i?'<rect width="476" height="310" fill="#1d3fbb"/><circle cx="330" cy="140" r="112" fill="#ffcc2e"/><path d="M330 28a112 112 0 0 1 0 224z" fill="#ff6b3d"/><path d="M0 310L150 120 300 310z" fill="#0c1d66"/><text x="26" y="82" fill="#fff" style="font:900 74px var(--osw)">SUN</text>':'<rect width="476" height="310" fill="#ffb3c7"/><path d="M180 310V150a110 110 0 0 1 220 0v160z" fill="#d1224f"/><path d="M225 310V165a65 65 0 0 1 130 0v145z" fill="#5b0f2c"/><circle cx="420" cy="62" r="34" fill="#fff"/><text x="26" y="82" fill="#5b0f2c" style="font:900 74px var(--osw)">DOOR</text>';const D=1700,n=Math.floor(t/D)%2,x=t%D,id=G?'g':'b',N_=G?6:1,w=476/N_;let cl='';for(let i=0;i<N_;i++){const q=E.io(clamp((x-650-(G?i*65:0))/(G?460:800)));cl+=`<rect x="${i*w-.3}" y="${310*(1-q)}" width="${w+.6}" height="311"/>`}$('svg').innerHTML=`<defs><clipPath id="w${id}">${cl}</clipPath></defs>${art(n)}<g clip-path="url(#w${id})">${art(1-n)}</g>`</script>
+
+# Shared image transition | shared-image-transition | 320 | 3800 14
+bad: You click a picture, and another page appears
+good: The picture itself grows into the new page
+scene: From a list of houses to one house
+L: the picture you click. On the right it never leaves the screen.
+I: A picture that flies from its place on the first page to its place on the next one.
+W: Use it from a gallery to a detail page, and back again the same way.
+S: an element keeps its identity through its view-transition-name, which must be unique on the page ([[M:Web/CSS/Reference/Properties/view-transition-name|view-transition-name]]).
+R: 400 to 600 ms with an ease-in-out. Show the new text only when the picture has nearly landed.
+P: When a card is clicked, morph its picture into the full-width header of the detail page in 500 ms. The other cards fade out in 150 ms, and the text fades in at the end. The back button plays it in reverse.
+N: *view transition* (the browser's own tool), *container transform* (the whole card becomes the page), *FLIP* (the older technique)
+V: [[Z:portfolio-reel-ring|Mira Solene]] (click a picture and it opens into a wall), [[Z:archviz-studio|Litho]]
+<style>.pair-panel{background:#f4f1ea!important}.cd{position:absolute;border-radius:12px;overflow:hidden}.cd img{position:absolute;inset:0;width:100%;height:100%}.tt{position:absolute;left:24px;top:226px;font:400 44px/46px var(--ins);color:#1f1b16}.tt small{display:block;font:500 17px/26px var(--dm);color:#4f4840}</style>
+<div class="cd"><img src="photos/village.jpg"></div><div class="cd"><img src="photos/temple.jpg"></div><div class="cd"><img src="photos/tavern.jpg"></div><div class="cd"><img src="photos/lake.jpg"></div><div class="tt">House by the lake<small>Two beds, one stove, no neighbors</small></div>
+<script>const Q=[[20,20,212,134],[244,20,212,134],[20,166,212,134],[244,166,212,134]],op=x=>G?E.io(clamp((x-900)/560))-E.io(clamp((x-2900)/560)):(x>1050&&x<3050?1:0),q=op(t),f=[0,0,476,214];$$('.cd').forEach((e,i)=>{const a=Q[i],b=i==3?a.map((v,k)=>M(v,f[k],q)):a;Object.assign(e.style,{left:b[0]+'px',top:b[1]+'px',width:b[2]+'px',height:b[3]+'px',zIndex:i==3?2:1,borderRadius:M(12,0,i==3?q:0)+'px'});e.style.opacity=i==3?1:clamp(1-q*3)});const s=G?clamp(q*5-4):q;$('.tt').style.opacity=s;$('.tt').style.transform=`translateY(${G?(1-s)*12:0}px)`;const go=E.io(clamp((t-200)/500))-E.io(clamp((t-2000)/500)),k=clamp((t-3200)/400);CU(M(200,340,E.io(clamp((t-150)/600)))-310*E.io(clamp((t-1900)/700))+170*E.io(clamp((t-3150)/500)),M(110,230,E.io(clamp((t-150)/600)))-205*E.io(clamp((t-1900)/700))+85*E.io(clamp((t-3150)/500)),t>850&&t<960||t>2820&&t<2920)</script>
+
+# Section color shift | section-color-shift | 320 | 3800 20
+bad: Hard edges: each section is its own box
+good: The whole page changes color as you arrive
+scene: The three harvests of an olive farm
+L: the background at the moment a new section arrives. There's no line on the right.
+I: The background of the whole page fading to a new color when the next section takes over.
+W: Use it on stories with three to five chapters that have their own mood.
+S: the Intersection Observer API tells a page when an element enters the screen, without listening to every scroll event ([[M:Web/API/Intersection_Observer_API|Intersection Observer API]]).
+R: fade for 400 to 700 ms when the section reaches the middle. Check the text contrast in every color and halfway between two colors.
+P: When a chapter reaches the middle of the screen, fade the color of the page and the text together over 600 ms: cream, then olive, then night blue. Text stays at 4.5 to 1 or better.
+N: *trigger line* (where the change starts), *theme swap* (changing all colors together), *color world* (one product, one palette)
+V: [[Z:coffee-spiral-scroll|Coffee Spiral]], [[Z:puff-flavour-reveal|Briolu]] (each flavor brings its own color)
+<style>.bg{position:absolute;inset:0}.st{position:absolute;left:0;top:0;width:476px}.se{position:absolute;left:0;width:476px;height:320px}.se b{position:absolute;left:28px;top:60px;font:400 70px/64px var(--ins);white-space:pre-line}.se svg{position:absolute;right:26px;top:50px}</style>
+<div class="bg"></div><div class="st"></div>
+<script>const C=[['#f6edd3','#2f3a12'],['#73852b','#fffbe6'],['#14213d','#f3e6b8']],W_=['Green\nharvest','Ripe\nharvest','Night\nharvest'],F=['#9bb53c','#4a2a4f','#1d1026'];if(!$('.se'))$('.st').innerHTML=C.map((c,i)=>`<div class="se" style="top:${i*320}px"><b>${W_[i]}</b><svg width="190" height="220" viewBox="0 0 190 220"><path d="M20 200Q90 110 168 14" stroke="#7b6a3a" stroke-width="7" fill="none" stroke-linecap="round"/>${[[52,160,-20],[84,122,60],[112,88,-30],[138,54,50]].map(([x,y,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0q34-26 70 0-36 24-70 0z" fill="${i==1?'#cfd98a':'#5f7a2c'}"/>`).join('')}<ellipse cx="70" cy="172" rx="22" ry="29" fill="${F[i]}" transform="rotate(20 70 172)"/><ellipse cx="128" cy="126" rx="22" ry="29" fill="${F[i]}" transform="rotate(-14 128 126)"/><ellipse cx="62" cy="163" rx="5" ry="9" fill="#fff" opacity=".6"/><ellipse cx="121" cy="116" rx="5" ry="9" fill="#fff" opacity=".6"/></svg></div>`).join('');const pos=x=>{const a=E.io(clamp((x-500)/800)),b=E.io(clamp((x-1700)/800)),c=E.io(clamp((x-2900)/800));return a+b-2*c},u=pos(t),hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mx=(a,b,q)=>{const A1=hx(a),B1=hx(b);return`rgb(${A1.map((v,i)=>Math.round(M(v,B1[i],q)))})`},i=Math.min(1,Math.floor(u)),q=E.io(clamp((u-i-.3)/.4));T('.st',`translateY(${-u*320}px)`);SB(u/2);$('.bg').style.background=mx(C[i][0],C[i+1][0],q);$$('.se').forEach((e,k)=>{e.style.background=G?'none':C[k][0];e.querySelector('b').style.color=G?mx(C[i][1],C[i+1][1],q):C[k][1]})</script>
+
+# Smart header | smart-header | 320 | 3800 16
+bad: The header always takes its strip of the screen
+good: It hides on the way down, returns on the way up
+scene: A long story in a magazine on a phone
+L: the header at the moment the scrolling turns around.
+I: A header that slides away when you scroll down and comes back as soon as you scroll up.
+W: Use it on long pages and on phones, where height is precious. Keep it visible while it has keyboard focus.
+S: a fixed header must not cover the element that has keyboard focus ([[W:focus-not-obscured-minimum|Focus Not Obscured]]).
+R: hide after 60 to 100 px on the way down, and return after 5 to 10 px on the way up. Move for 200 to 300 ms.
+P: Hide the header after 80 px of scrolling down, and bring it back after 8 px of scrolling up, each in 250 ms. It stays while focus is inside it and always shows at the top of the page.
+N: *sticky header* (it always stays), *headroom* (the name of a known script), *scroll direction* (the signal behind it)
+V: [[Z:anchor-ai|Anchor]], [[Z:finflow|FinFlow]]
+<style>.pair-panel{background:#fff8ef!important}.ar{position:absolute;left:0;top:0;width:476px}.ar p{position:absolute;left:28px;width:410px;margin:0;font:400 27px/37px var(--ins);color:#2a1d12}.ar img{position:absolute;left:28px;width:420px;height:190px;object-fit:cover;border-radius:10px}.hd{position:absolute;left:0;right:0;top:0;height:76px;background:#e0452b;color:#fff;font:900 36px/76px var(--osw);padding-left:28px;letter-spacing:.02em}.hd i{position:absolute;right:28px;top:27px;width:32px;height:4px;background:#fff;box-shadow:0 9px #fff,0 18px #fff}</style>
+<div class="ar"><p style="top:100px">The last ferry left at six. By seven, everyone on the island knew that the baker had not been on it.</p><img src="photos/lake-dusk.jpg" style="top:232px"><p style="top:442px">His oven was still warm, and there were two cups on the table. One of them had never been used.</p><p style="top:576px">“He hates tea,” said his sister, and she sat down to wait.</p><img src="photos/lantern.jpg" style="top:680px"></div><div class="hd">ISLAND NEWS<i></i></div>
+<script>const y=x=>400*E.io(clamp((x-400)/1400))-130*E.io(clamp((x-2050)/500))-270*E.io(clamp((x-2900)/700));T('.ar',`translateY(${-y(t)}px)`);SB(y(t)/400);const h=E.io(clamp((t-760)/260))-E.io(clamp((t-2130)/260));T('.hd',`translateY(${G?-80*h:0}px)`)</script>
+
+# Poster frame | poster-frame | 310 | 3400 14
+bad: A black box until the film has loaded
+good: A still picture at once, then it starts to move
+scene: The first screen of a lighthouse hotel on a slow phone
+L: the first second. Both films start at the same time, but only the right one looks ready.
+I: A still picture that stands in for a film until the film can play.
+W: Use it on every background film. For reduced motion or saved data, show the poster alone.
+S: the poster attribute names the picture to show while the video downloads ([[M:Web/HTML/Reference/Elements/video|video]]).
+R: export the first frame of the film as AVIF or WebP, under 100 to 150 KB, so the film starts without a jump.
+P: Give the hero film a poster made from its first frame, under 120 KB as AVIF. Load the poster first and the film after it, and keep the poster for reduced motion.
+N: *first frame* (what the poster should show), *Largest Contentful Paint* (the speed value that the poster improves), *blur-up* (a small blurred preview)
+V: [[Z:vineyard-ops|Vineyard Ops]], [[Z:safari-lodge|Savarra]] (films as the first screen)
+<style>.pair-panel{background:#000!important}.f0{position:absolute;left:0;top:0;width:476px;height:300px;transform:scale(1.04);background:url(photos/site-flight.webp) 0 0/2856px 1800px}.h{position:absolute;left:26px;bottom:20px;font:400 56px/54px var(--ins);color:#fff;text-shadow:0 2px 14px #0008}.sp{position:absolute;left:222px;top:110px;width:32px;height:32px;border:4px solid #fff4;border-top-color:#fff;border-radius:50%}.good .sp{display:none}</style>
+<div class="f0"></div><div class="sp"></div><div class="h">Light on,<br>phone off</div>
+<script>const s=1400;FR('.f0',t<s?4:4+(t-s)/2000*13,6,476,300);if(!G)$('.f0').style.opacity=t<s?0:1;$('.sp').style.transform=`rotate(${t*.5}deg)`;$('.sp').style.opacity=t<s?1:0</script>
+
+# Keyframe interval | keyframe-interval | 320 | 3600 20
+bad: One full frame in twelve: scrolling stutters
+good: Every frame is complete: it follows your hand
+scene: A perfume bottle turned by scrolling through a film
+L: how the bottle turns while the scrollbar moves evenly. On the left it waits and jumps.
+I: How often a video stores a complete picture, as opposed to only the changes since the last one.
+W: Ask for it whenever a film is controlled by scrolling. Videos made for normal playing have too few complete frames.
+S: in FFmpeg the option is called -g, the size of the group of pictures, and its general default is 12 ([[D:https://ffmpeg.org/ffmpeg-codecs.html|FFmpeg Codecs]]).
+R: 1 for films that are scrubbed, which makes the file 2 to 5 times as large. An image sequence on a canvas is the other way.
+P: Encode the scroll film so that every frame is a keyframe (-g 1), 1280 px wide, without sound, under 8 MB. Seek with currentTime, at most once per animation frame.
+N: *GOP* (group of pictures, the distance between complete frames), *scroll scrubbing* (the effect it serves), *image sequence* (single pictures instead of a film)
+V: [[Z:iris-perfume-turn|Isolvie]] (a bottle that turns as you scroll), [[Z:headphone-scroll|Hushwave]]
+<style>.pair-panel{background:linear-gradient(#ffd9c7,#f5a58d)!important}.f0{position:absolute;left:118px;top:0;width:240px;height:320px;background:url(photos/site-bottle.webp) 0 0/5760px 320px}.tl{position:absolute;left:28px;right:28px;bottom:16px;height:16px;display:flex;gap:2px}.tl i{flex:1;border-radius:2px;background:#fff8}.tl i.k{background:#8d1b12}.tl u{position:absolute;top:-5px;width:4px;height:26px;border-radius:2px;background:#1c0906}</style>
+<div class="f0"></div><div class="tl"></div>
+<script>if(!$('.tl i'))$('.tl').innerHTML=Array.from({length:37},(_,i)=>`<i class="${G||i%12==0?'k':''}"></i>`).join('')+'<u></u>';const u=PP(t,3600,.08),f=u*36,k=G?Math.round(f):Math.round(f/12)*12;SB(u);FR('.f0',(k*24/36)%24,24,240,320);$('.tl u').style.left=u*416+'px'</script>
+
+# Pixel ratio cap | pixel-ratio-cap | 320 | 3000 20
+bad: Every pixel of the phone: 9 times the work
+good: Capped at 2: looks the same, runs smoothly
+scene: Two 3D gears on a new phone
+L: how the gears turn. Both look equally sharp, but the left ones stutter (slowed down here so you can see it).
+I: A limit on how many real pixels a 3D scene draws for each CSS pixel.
+W: Set it in every WebGL scene. Phones with a ratio of 3 have to draw nine pixels for each CSS pixel.
+S: in three.js, setPixelRatio sets this value ([[N:WebGLRenderer|WebGLRenderer]]).
+R: 2 at most, and 1 to 1.5 for scenes with heavy effects. A ratio of 3 means 2.25 times as many pixels as a ratio of 2.
+P: Cap the renderer at a pixel ratio of 2. If the scene stays under 50 frames per second for one second, lower it to 1.5 and then to 1.
+N: *device pixel ratio* (real pixels for each CSS pixel), *fill rate* (how many pixels the chip can draw), *adaptive quality* (lowering detail when it's slow)
+V: [[Z:breathwork-particle-landing|Ondel]], [[Z:freight-globe|Kvline]] (3D scenes that also run on phones)
+<style>.pair-panel{background:radial-gradient(circle at 50% 40%,#ffe08a,#f2952c)!important}svg{position:absolute;inset:0}.n{position:absolute;left:24px;bottom:14px;font:800 40px/44px var(--bri);letter-spacing:-.03em;color:#3a1a00}.n small{font:600 19px var(--dm);letter-spacing:0;margin-left:8px}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg><div class="n">{{19|60}}<small>frames per second</small></div>
+<script>const q=G?t:Math.floor(t/250)*250,a=q/3000*90,gr=(x,y,r,n,c,d,s)=>{let o='';for(let i=0;i<n;i++)o+=`<rect x="${-r*.13}" y="${-r*1.2}" width="${r*.26}" height="${r*.4}" rx="${r*.05}" transform="rotate(${i*360/n})"/>`;return`<g transform="translate(${x} ${y}) rotate(${s})"><g fill="${d}" transform="translate(0 0)">${o}<circle r="${r}"/></g><circle r="${r*.8}" fill="${c}"/><g fill="${d}">${[0,1,2,3,4].map(i=>`<circle r="${r*.17}" cx="${Math.cos(i*1.2566)*r*.5}" cy="${Math.sin(i*1.2566)*r*.5}"/>`).join('')}</g><circle r="${r*.2}" fill="#fff3d0"/></g>`};$('svg').innerHTML=gr(190,138,82,12,'#d8492f','#7a1f12',a*(360/12*4)/120)+gr(330,138,49,8,'#2e7f86','#0f4247',-a*(360/8*4)/120*1.0+22.5)</script>
+
+# Offscreen pause | offscreen-pause | 320 | 3800 20
+bad: The 3D scene keeps running where nobody sees it
+good: It stops when it leaves the screen
+scene: A page with a 3D hero, and the power it uses
+L: the red bar after the scene has left the top of the screen.
+I: Stopping an animation while it's outside the visible screen, and starting it again when it returns.
+W: Use it for every WebGL scene, looping film, and endless animation.
+S: browsers pause requestAnimationFrame in background tabs, but not for an element that has only scrolled out of view ([[M:Web/API/Window/requestAnimationFrame|requestAnimationFrame]]).
+R: stop when nothing of the scene is visible, and start 100 to 200 px before it comes back, so nobody sees it wake up.
+P: Watch each canvas and film with an IntersectionObserver and a margin of 150 px. Outside it, stop the render loop and pause the film. Continue from the same moment when it returns.
+N: *render loop* (drawing again and again), *Intersection Observer* (the tool that reports visibility), *on-demand rendering* (drawing only when something changed)
+V: [[Z:voxel-portfolio|Marran]], [[Z:freight-globe|Kvline]] (long pages with live 3D scenes)
+<style>.pair-panel{background:#101426!important}.v{position:absolute;left:20px;top:16px;width:300px;height:288px;border-radius:16px;overflow:hidden;background:#f6f1e6}.v svg{position:absolute;left:0;top:0}.m{position:absolute;left:346px;top:16px;width:110px;height:288px}.m b{display:block;font:700 20px/24px var(--dm);color:#fff}.m i{position:absolute;left:0;bottom:0;width:110px;border-radius:12px;background:linear-gradient(#ff5a3c,#ffb03c)}.m u{position:absolute;left:0;bottom:0;width:110px;height:226px;border-radius:12px;background:#ffffff1a}</style>
+<div class="v"><svg width="300" height="720" viewBox="0 0 300 720"></svg></div><div class="m"><b>Battery use</b><u></u><i></i></div>
+<script>const y=330*(E.io(clamp((t-700)/800))-E.io(clamp((t-2700)/800))),vis=y<272,a=t/3800*6.283;let bl='';for(let i=0;i<14;i++){const an=a*2+i*.449*2,z=Math.sin(an),x=150+Math.cos(an)*92,yy=142+z*30+Math.sin(a*2+i)*10;bl+=`<circle data-z="${z}" cx="${x}" cy="${yy}" r="${13+z*5}" fill="${['#ffd23f','#ff6b4a','#4ae0c0'][i%3]}" opacity="${.65+.35*z}"/>`}$('.v svg').innerHTML=`<rect width="300" height="272" fill="#3a1f8f"/><circle cx="150" cy="142" r="48" fill="#b79bff"/><circle cx="134" cy="124" r="14" fill="#fff" opacity=".6"/>${bl}<g fill="#2a2233"><text x="22" y="336" style="font:800 32px var(--bri);letter-spacing:-.03em">How it works</text><g fill="#cfc4b2">${[360,384,408,432].map((q,i)=>`<rect x="22" y="${q}" width="${[250,232,244,150][i]}" height="11" rx="5"/>`).join('')}</g><rect x="22" y="468" width="120" height="96" rx="12" fill="#ffb36b"/><rect x="156" y="468" width="120" height="96" rx="12" fill="#7fc8a9"/></g>`;$('.v svg').style.transform=`translateY(${-y}px)`;const on=G?E.io(clamp((312-y)/50)):1;$('.m i').style.height=M(14,206+10*Math.sin(t/95),on)+'px'</script>
+
+# Footer reveal | footer-reveal | 320 | 3600 18
+bad: The footer is pushed in from below
+good: The page lifts like a lid: it was there all along
+scene: The end of the page of a soap maker
+L: the big name. On the right it stands still while the page slides up off it.
+I: A footer that lies fixed behind the page and is uncovered when the last section scrolls away.
+W: Use it to end a brand page with a strong picture, a large name, or a call to action.
+S: in CSS, position: sticky with bottom: 0 can keep the footer at the lower edge behind the page ([[M:Web/CSS/Reference/Properties/position|position]]).
+R: the footer must fit the screen, so keep it at 60 to 100vh and switch the effect off on very low screens. Give the page a shadow or rounded lower corners.
+P: Fix the footer behind the page at 80vh. The last section has 32 px rounded lower corners and slides up to uncover it, while the name in the footer grows from 92 to 100%.
+N: *curtain reveal* (another name for it), *stacking cards* (the same idea the other way around), *sticky footer* (always visible, something else)
+V: [[Z:orris-footer|Orris]] (a moody website ending), [[Z:snow-footer|Snow Footer]] (a giant 2026 behind a snow ridge)
+<style>.ft{position:absolute;left:0;top:0;width:476px;height:320px;background:#0d3b3e;overflow:hidden}.ft b{position:absolute;left:0;right:0;top:30px;text-align:center;font:400 168px/170px var(--ins);letter-spacing:-.03em;color:#f7d9c4}.ft svg{position:absolute;left:0;top:0}.ft span{position:absolute;left:28px;right:28px;bottom:18px;display:flex;justify-content:space-between;font:600 18px var(--dm);color:#f7d9c4}.pg{position:absolute;left:0;top:0;width:476px;height:320px;background:#f9e4d6}.good .pg{border-radius:0 0 32px 32px;box-shadow:0 16px 40px #0008}.pg p{position:absolute;left:28px;top:54px;margin:0;width:420px;font:400 52px/54px var(--ins);color:#4a1f16}.pg i{position:absolute;right:46px;bottom:30px;width:150px;height:84px;border-radius:30px;background:#eb8f78;box-shadow:inset -8px -10px 0 #cf6e58,inset 8px 8px 0 #f7b5a3}</style>
+<div class="ft"><b>Savon</b><svg width="476" height="320" viewBox="0 0 476 320"></svg><span><u style="text-decoration:none">Shops</u><u style="text-decoration:none">Letters</u><u style="text-decoration:none">Visit us</u></span></div><div class="pg"><p>Forty days to dry. Four minutes to love.</p><i></i></div>
+<script>const u=PP(t,3600,.14);SB(u);T('.pg',`translateY(${-u*320}px)`);T('.ft',G?'':`translateY(${(1-u)*320}px)`);T('.ft b',G?`scale(${M(.92,1,u)})`:'');const a=t/3600*6.283;$('.ft svg').innerHTML=Array.from({length:16},(_,i)=>`<circle cx="${20+R(i)*436}" cy="${196+R(i+9)*50+6*Math.sin(a+i)}" r="${6+R(i+20)*16}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`).join('')</script>

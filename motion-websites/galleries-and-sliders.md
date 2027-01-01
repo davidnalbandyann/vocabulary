@@ -53,7 +53,7 @@ follows drags with damping, and darkens the items at the back to 45%.
 
 **Neighboring words:** *cylinder gallery* (pictures bent around a tube), *infinite loop* (no end), *turntable* (one object that turns)
 
-**See it on a real site:** [Portfolio Reel Ring](https://motionsites.ai/design/portfolio-reel-ring), [Varren Club](https://motionsites.ai/design/unzip-lookbook) (a turning ring of looks), [Redline Panther](https://motionsites.ai/design/redline-panther-racer) (a ring of jackets)
+**See it on a real site:** [Mira Solene](https://motionsites.ai/design/portfolio-reel-ring), [Varren Club](https://motionsites.ai/design/unzip-lookbook) (a turning ring of looks), [Redline Panther](https://motionsites.ai/design/redline-panther-racer) (a ring of jackets)
 
 <sub>[Example source](examples/galleries-and-sliders.pairs)</sub>
 
@@ -331,7 +331,7 @@ spiral together, so one project after another arrives at the front, straight and
 
 **Neighboring words:** *spiral staircase* (the picture to think of), *ring carousel* (flat, without height), *cylinder mapping* (placing things around a tube)
 
-**See it on a real site:** [Glass Spiral Portfolio](https://motionsites.ai/design/glass-spiral-portfolio), [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll)
+**See it on a real site:** [Rimholt](https://motionsites.ai/design/glass-spiral-portfolio), [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll)
 
 <sub>[Example source](examples/galleries-and-sliders.pairs)</sub>
 <!-- pairs:end -->

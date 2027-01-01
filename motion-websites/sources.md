@@ -1,5 +1,7 @@
 # Motion websites sources
 
+The choice of terms follows techniques seen on [MotionSites](https://motionsites.ai), a public library of animated website designs. Its pages are linked as real examples. Nothing was copied from them: every picture and film here was made for this repo.
+
 
 <!-- cursor-and-touch:start -->
 
@@ -38,45 +40,6 @@
 <!-- cursor-and-touch:end -->
 
 
-<!-- scroll-storytelling:start -->
-
-## Scroll storytelling
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll) | Scroll scrubbing | Read |
-| [Deepfrost](https://motionsites.ai/design/cabin-tour) | Scroll cue | Read |
-| [Dimel](https://motionsites.ai/design/dimel-table-lamps) | Scroll snapping | Read |
-| [Emberbun](https://motionsites.ai/design/burger-stack) | Scroll distance | Read |
-| [Flyway](https://motionsites.ai/design/bird-migration) | Chapter rail | Read |
-| [Fudge Brownie](https://motionsites.ai/design/waffle-layer-scroll) | Scroll distance | Read |
-| [GSAP, ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) | Scroll scrubbing, Pinned section, Scroll distance, Scroll velocity skew | Read |
-| [GSAP, SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) | Scroll-lit text | Read |
-| [Halvane](https://motionsites.ai/design/diamond-journey) | Scroll dwell, Chapter rail | Read |
-| [Hushwave](https://motionsites.ai/design/headphone-scroll) | Pinned section | Read |
-| [Ibex](https://motionsites.ai/design/alpine-home) | Scroll cue | Read |
-| [Isolvie](https://motionsites.ai/design/iris-perfume-turn) | Scroll scrubbing | Read |
-| [Kerbside](https://motionsites.ai/design/streetwear-drop-landing) | Pinned section, Scroll smoothing, Horizontal scroll section, Scroll velocity skew | Read |
-| [Lenis, README](https://raw.githubusercontent.com/darkroomengineering/lenis/main/README.md) | Scroll smoothing | Read |
-| [MDN, Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | Trigger line | Read |
-| [MDN, position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position) | Pinned section, Stacking cards | Read |
-| [MDN, scroll-snap-type](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type) | Scroll snapping | Read |
-| [NN/g, Scrolljacking 101](https://www.nngroup.com/articles/scrolljacking-101/) | Scroll hijacking | Read |
-| [Neural Studio](https://motionsites.ai/design/neural-studio-scroll) | Scroll smoothing | Read |
-| [Orchard Pie](https://motionsites.ai/design/orchard-pie-scroll) | Scroll distance | Read |
-| [Pendant Lamp](https://motionsites.ai/design/pendant-lamp) | Scroll snapping | Read |
-| [Phosphor](https://motionsites.ai/design/crt-dive) | Scroll-lit text | Read |
-| [Planwise](https://motionsites.ai/design/growth-analytics) | Stacking cards, Trigger line | Read |
-| [Saltlight](https://motionsites.ai/design/tide-collection) | Horizontal scroll section | Read |
-| [Sapheira](https://motionsites.ai/design/ring-journey) | Scroll-lit text | Read |
-| [Stridr](https://motionsites.ai/design/stridr) | Scroll velocity skew | Read |
-| [Vineyard Ops](https://motionsites.ai/design/vineyard-ops) | Trigger line | Read |
-| [W3C, WCAG 2.2, Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Scroll cue | Read |
-| [Wildline](https://motionsites.ai/design/wildlife-series) | Scroll dwell | Read |
-| [Winter Squares](https://motionsites.ai/design/winter-squares) | Stacking cards | Read |
-
-<!-- scroll-storytelling:end -->
-
 <!-- product-stage:start -->
 
 ## Product stage
@@ -110,42 +73,6 @@
 
 <!-- product-stage:end -->
 
-
-<!-- galleries-and-sliders:start -->
-
-## Galleries and sliders
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [Book Archive](https://motionsites.ai/design/book-archive) | Scatter to grid | Read |
-| [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll) | Helix gallery | Read |
-| [Dropday](https://motionsites.ai/design/outfit-drop) | Swipe deck | Read |
-| [Folio](https://motionsites.ai/design/book-library) | Infinite canvas, Scatter to grid | Read |
-| [GSAP, Flip](https://gsap.com/docs/v3/Plugins/Flip/) | Bento morph | Read |
-| [Glass Spiral Portfolio](https://motionsites.ai/design/glass-spiral-portfolio) | Helix gallery | Read |
-| [Kerbside](https://motionsites.ai/design/streetwear-drop-landing) | Focus lineup, Scatter to grid | Read |
-| [Kilnhouse](https://motionsites.ai/design/ceramics-shop) | Hover accordion | Read |
-| [Learnly](https://motionsites.ai/design/learnly) | Hover accordion | Read |
-| [Loopwell](https://motionsites.ai/design/bouquet-ribbon-slider) | Progress segments | Read |
-| [MDN, perspective](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective) | Coverflow | Read |
-| [Miro-Vel](https://motionsites.ai/design/fashion-tunnel-grid) | Infinite canvas | Read |
-| [Mochi](https://motionsites.ai/design/vinyl-toy-slider) | Coverflow | Read |
-| [Mycelia](https://motionsites.ai/design/mushroom-species-slider) | Swipe deck | Read |
-| [Petale](https://motionsites.ai/design/bag-carousel) | Coverflow | Read |
-| [Portfolio Reel Ring](https://motionsites.ai/design/portfolio-reel-ring) | Ring carousel | Read |
-| [Redline Panther](https://motionsites.ai/design/redline-panther-racer) | Ring carousel | Read |
-| [Shadeorb](https://motionsites.ai/design/lens-grid) | Sphere gallery | Read |
-| [Sonu Studio](https://motionsites.ai/design/bento-morph-studio) | Bento morph | Read |
-| [Tarrow](https://motionsites.ai/design/workwear-store) | Focus lineup | Read |
-| [Vante](https://motionsites.ai/design/vante-ribbon-hero) | Lens edge | Read |
-| [Vanto](https://motionsites.ai/design/fashion-lineup) | Focus lineup | Read |
-| [Varren Club](https://motionsites.ai/design/unzip-lookbook) | Ring carousel | Read |
-| [Velune](https://motionsites.ai/design/lens-card-slider) | Lens edge, Progress segments | Read |
-| [W3C, WCAG 2.2, Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Infinite canvas, Swipe deck | Read |
-| [W3C, WCAG 2.2, Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Progress segments | Read |
-| [three.js, InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html) | Sphere gallery | Read |
-
-<!-- galleries-and-sliders:end -->
 
 <!-- heroes-and-type:start -->
 
@@ -245,3 +172,113 @@
 | [three.js, Points](https://threejs.org/docs/pages/Points.html) | Particle morph | Read |
 
 <!-- webgl-and-backgrounds:end -->
+
+<!-- transitions-and-delivery:start -->
+
+## Transitions and delivery
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Anchor](https://motionsites.ai/design/anchor-ai) | Smart header | Read |
+| [Briolu](https://motionsites.ai/design/puff-flavour-reveal) | Section color shift | Read |
+| [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll) | Page curtain, Section color shift | Read |
+| [FFmpeg Codecs](https://ffmpeg.org/ffmpeg-codecs.html) | Keyframe interval | Read |
+| [FinFlow](https://motionsites.ai/design/finflow) | Smart header | Read |
+| [Hushwave](https://motionsites.ai/design/headphone-scroll) | Keyframe interval | Read |
+| [Isolvie](https://motionsites.ai/design/iris-perfume-turn) | Keyframe interval | Read |
+| [Kvline](https://motionsites.ai/design/freight-globe) | Pixel ratio cap, Offscreen pause | Read |
+| [Litho](https://motionsites.ai/design/archviz-studio) | Stair wipe, Shared image transition | Read |
+| [MDN, Intersection Observer API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | Section color shift | Read |
+| [MDN, View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) | Page curtain | Read |
+| [MDN, position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position) | Footer reveal | Read |
+| [MDN, requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) | Offscreen pause | Read |
+| [MDN, video](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video) | Poster frame | Read |
+| [MDN, view-transition-name](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name) | Shared image transition | Read |
+| [Marran](https://motionsites.ai/design/voxel-portfolio) | Offscreen pause | Read |
+| [Mira Solene](https://motionsites.ai/design/portfolio-reel-ring) | Shared image transition | Read |
+| [Ondel](https://motionsites.ai/design/breathwork-particle-landing) | Pixel ratio cap | Read |
+| [Orris](https://motionsites.ai/design/orris-footer) | Footer reveal | Read |
+| [Savarra](https://motionsites.ai/design/safari-lodge) | Poster frame | Read |
+| [Skytear](https://motionsites.ai/design/sky-tear) | Page curtain | Read |
+| [Snow Footer](https://motionsites.ai/design/snow-footer) | Footer reveal | Read |
+| [Sonu Studio](https://motionsites.ai/design/bento-morph-studio) | Stair wipe | Read |
+| [Vineyard Ops](https://motionsites.ai/design/vineyard-ops) | Poster frame | Read |
+| [W3C, WCAG 2.2, Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | Smart header | Read |
+| [three.js, WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html) | Pixel ratio cap | Read |
+
+<!-- transitions-and-delivery:end -->
+
+<!-- galleries-and-sliders:start -->
+
+## Galleries and sliders
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Book Archive](https://motionsites.ai/design/book-archive) | Scatter to grid | Read |
+| [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll) | Helix gallery | Read |
+| [Dropday](https://motionsites.ai/design/outfit-drop) | Swipe deck | Read |
+| [Folio](https://motionsites.ai/design/book-library) | Infinite canvas, Scatter to grid | Read |
+| [GSAP, Flip](https://gsap.com/docs/v3/Plugins/Flip/) | Bento morph | Read |
+| [Kerbside](https://motionsites.ai/design/streetwear-drop-landing) | Focus lineup, Scatter to grid | Read |
+| [Kilnhouse](https://motionsites.ai/design/ceramics-shop) | Hover accordion | Read |
+| [Learnly](https://motionsites.ai/design/learnly) | Hover accordion | Read |
+| [Loopwell](https://motionsites.ai/design/bouquet-ribbon-slider) | Progress segments | Read |
+| [MDN, perspective](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective) | Coverflow | Read |
+| [Mira Solene](https://motionsites.ai/design/portfolio-reel-ring) | Ring carousel | Read |
+| [Miro-Vel](https://motionsites.ai/design/fashion-tunnel-grid) | Infinite canvas | Read |
+| [Mochi](https://motionsites.ai/design/vinyl-toy-slider) | Coverflow | Read |
+| [Mycelia](https://motionsites.ai/design/mushroom-species-slider) | Swipe deck | Read |
+| [Petale](https://motionsites.ai/design/bag-carousel) | Coverflow | Read |
+| [Redline Panther](https://motionsites.ai/design/redline-panther-racer) | Ring carousel | Read |
+| [Rimholt](https://motionsites.ai/design/glass-spiral-portfolio) | Helix gallery | Read |
+| [Shadeorb](https://motionsites.ai/design/lens-grid) | Sphere gallery | Read |
+| [Sonu Studio](https://motionsites.ai/design/bento-morph-studio) | Bento morph | Read |
+| [Tarrow](https://motionsites.ai/design/workwear-store) | Focus lineup | Read |
+| [Vante](https://motionsites.ai/design/vante-ribbon-hero) | Lens edge | Read |
+| [Vanto](https://motionsites.ai/design/fashion-lineup) | Focus lineup | Read |
+| [Varren Club](https://motionsites.ai/design/unzip-lookbook) | Ring carousel | Read |
+| [Velune](https://motionsites.ai/design/lens-card-slider) | Lens edge, Progress segments | Read |
+| [W3C, WCAG 2.2, Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Infinite canvas, Swipe deck | Read |
+| [W3C, WCAG 2.2, Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Progress segments | Read |
+| [three.js, InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html) | Sphere gallery | Read |
+
+<!-- galleries-and-sliders:end -->
+
+<!-- scroll-storytelling:start -->
+
+## Scroll storytelling
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Coffee Spiral](https://motionsites.ai/design/coffee-spiral-scroll) | Scroll scrubbing | Read |
+| [Deepfrost](https://motionsites.ai/design/cabin-tour) | Scroll cue | Read |
+| [Dimel](https://motionsites.ai/design/dimel-table-lamps) | Scroll snapping | Read |
+| [Emberbun](https://motionsites.ai/design/burger-stack) | Scroll distance | Read |
+| [Flyway](https://motionsites.ai/design/bird-migration) | Chapter rail | Read |
+| [Fudge Brownie](https://motionsites.ai/design/waffle-layer-scroll) | Scroll distance | Read |
+| [GSAP, ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) | Scroll scrubbing, Pinned section, Scroll distance, Scroll velocity skew | Read |
+| [GSAP, SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) | Scroll-lit text | Read |
+| [Halvane](https://motionsites.ai/design/diamond-journey) | Scroll dwell, Chapter rail | Read |
+| [Hushwave](https://motionsites.ai/design/headphone-scroll) | Pinned section | Read |
+| [Ibex](https://motionsites.ai/design/alpine-home) | Scroll cue | Read |
+| [Isolvie](https://motionsites.ai/design/iris-perfume-turn) | Scroll scrubbing | Read |
+| [Kerbside](https://motionsites.ai/design/streetwear-drop-landing) | Pinned section, Scroll smoothing, Horizontal scroll section, Scroll velocity skew | Read |
+| [Lenis, README](https://raw.githubusercontent.com/darkroomengineering/lenis/main/README.md) | Scroll smoothing | Read |
+| [MDN, Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) | Trigger line | Read |
+| [MDN, position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position) | Pinned section, Stacking cards | Read |
+| [MDN, scroll-snap-type](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type) | Scroll snapping | Read |
+| [NN/g, Scrolljacking 101](https://www.nngroup.com/articles/scrolljacking-101/) | Scroll hijacking | Read |
+| [Neural Studio](https://motionsites.ai/design/neural-studio-scroll) | Scroll smoothing | Read |
+| [Orchard Pie](https://motionsites.ai/design/orchard-pie-scroll) | Scroll distance | Read |
+| [Pendant Lamp](https://motionsites.ai/design/pendant-lamp) | Scroll snapping | Read |
+| [Phosphor](https://motionsites.ai/design/crt-dive) | Scroll-lit text | Read |
+| [Planwise](https://motionsites.ai/design/growth-analytics) | Stacking cards, Trigger line | Read |
+| [Saltlight](https://motionsites.ai/design/tide-collection) | Horizontal scroll section | Read |
+| [Sapheira](https://motionsites.ai/design/ring-journey) | Scroll-lit text | Read |
+| [Stridr](https://motionsites.ai/design/stridr) | Scroll velocity skew | Read |
+| [Vineyard Ops](https://motionsites.ai/design/vineyard-ops) | Trigger line | Read |
+| [W3C, WCAG 2.2, Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Scroll cue | Read |
+| [Wildline](https://motionsites.ai/design/wildlife-series) | Scroll dwell | Read |
+| [Winter Squares](https://motionsites.ai/design/winter-squares) | Stacking cards | Read |
+
+<!-- scroll-storytelling:end -->
