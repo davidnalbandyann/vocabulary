@@ -1,0 +1,183 @@
+# Liquid glass | liquid-glass | 320 | 3600 12
+bad: Blur and gray: a flat sticker
+good: The rim bends the picture, like a real drop
+scene: Player controls over a slideshow of travel photos
+L: the edge of the glass. On the right, lines curve as they pass under it.
+I: A see-through control that bends and brightens what's behind it, as thick polished glass does.
+W: Use it for a few floating controls over photos or film. It's too restless for text and for long lists.
+S: backdrop-filter changes what lies behind an element, for example with a blur ([[M:Web/CSS/Reference/Properties/backdrop-filter|backdrop-filter]]). The bending needs a displacement filter or a shader on top.
+R: bend only the outer 15 to 25 px, blur by 2 to 6 px at most, and add a thin bright rim at the top left. Check the icons against light and dark pictures.
+P: Make the player bar out of liquid glass: clear in the middle, the outer 20 px bend the background by up to 30 px, a 1 px bright rim, and a soft shadow. Icons stay pure white with a dark halo.
+N: *glassmorphism* (the flat, blurred version), *refraction* (the bending of light), *specular rim* (the bright edge)
+V: [[Z:liquid-glass-agency|Glaze]], [[Z:design-world|Glasscube]] (a glass cube bends the words)
+<style>canvas{position:absolute;inset:0}.pair-panel>img{position:absolute;opacity:0;width:4px;height:4px}svg{position:absolute;inset:0}</style>
+<img src="photos/village.jpg"><img src="photos/castle.jpg"><img src="photos/wheel.jpg"><canvas width="476" height="320"></canvas><svg width="476" height="320" viewBox="0 0 476 320"><g fill="#fff" style="filter:drop-shadow(0 1px 3px #0009)"><path d="M222 138l42 24-42 24z"/><path d="M132 148l-24 14 24 14v-28M108 162M106 148h-5v28h5zM344 148l24 14-24 14v-28M370 148h5v28h-5z"/></g></svg>
+<script>const I=$$('img'),a=TX('lg0',500,320,I[0]),b=TX('lg1',500,320,I[1]),c=TX('lg2',500,320,I[2]),q=[a,b,c],off=t/3600*1500,bg=(x,y)=>{const X=((x+off)%1500+1500)%1500,k=Math.floor(X/500);return SM(q[k],X-k*500,y)},hx=168,hy=52,rr=52,cx=238,cy=162;PX('canvas',(x,y)=>{const dx=x-cx,dy=y-cy,qx=Math.abs(dx)-hx+rr,qy=Math.abs(dy)-hy+rr,ax=Math.max(qx,0),ay=Math.max(qy,0),l=Math.hypot(ax,ay),d=l+Math.min(Math.max(qx,qy),0)-rr;if(d>0){const v=bg(x,y),s=d<26?1-.3*(1-d/26)*(dy>0?1:.5):1;return[v[0]*s,v[1]*s,v[2]*s]}if(!G){let r=0,g=0,u=0;for(let i=0;i<9;i++){const v=bg(x+(i%3-1)*11,y+(Math.floor(i/3)-1)*11);r+=v[0];g+=v[1];u+=v[2]}return[r/9*.55+96,g/9*.55+96,u/9*.55+98]}const nx=qx>0||qy>0?(l?ax/l*Math.sign(dx):0):0,ny=qx>0||qy>0?(l?ay/l*Math.sign(dy):Math.sign(dy)):Math.sign(dy)*(qy>qx?1:0),e=clamp(1+d/40),k=Math.pow(e,1.8)*-84;const v=bg(x+nx*k,y+ny*k),w=bg(x+nx*k*1.12,y+ny*k*1.12),li=clamp(-(nx*.5+ny*.85)),rim=d>-2.6?.3+.7*li:0,sh=Math.pow(e,4)*.2*li-.1*Math.pow(e,3)*clamp(ny);return[w[0]+255*(rim+sh)+10,v[1]+255*(rim+sh)+10,v[2]*1.02+255*(rim+sh)+12]})</script>
+
+# Fluted glass | fluted-glass | 300 | 3600 8
+bad: A plain blur: the scene turns to soup
+good: Glass ribs cut it into sharp, shifting strips
+scene: A bar behind a glass wall, on a hotel page
+L: one bottle or lamp as the room moves past. On the right it jumps from rib to rib.
+I: Glass with vertical ribs, where every rib shows its own small, squeezed slice of what's behind it.
+W: Use it to hide and hint at the same time: login pages, teasers, and backgrounds behind a headline.
+R: ribs of 16 to 40 px, each one showing 1.5 to 3 times its own width. Darken one side of each rib by 10 to 20%, and move the picture slowly.
+P: Put the film behind fluted glass: 28 px vertical ribs, each showing twice its width of the picture, with a soft dark edge on the right of every rib. The film drifts sideways at 15 px per second.
+N: *reeded glass* (another name for it), *lenticular* (ribs that show different pictures from different angles), *frosted glass* (an even blur)
+V: [[Z:ascend|Ascend]] (a ribbed glass arch)
+<style>canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.h{position:absolute;left:0;right:0;top:112px;text-align:center;font:400 92px/92px var(--ins);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 24px #0007}</style>
+<img src="photos/site-cafe.webp"><canvas width="476" height="320"></canvas><div class="h">Room 9</div>
+<script>const q=TX('fg',714,320,(g)=>{const i=$('img');g.filter='saturate(1.25) brightness(1.15)';g.drawImage(i,7*476,4*300,476,300,-20,-60,754,475)}),o=119+105*Math.sin(t/3600*6.283),w=34;PX('canvas',(x,y)=>{if(!G){let r=0,g=0,b=0;for(let i=0;i<9;i++){const v=SM(q,x+o+(i%3-1)*17,y+(Math.floor(i/3)-1)*17);r+=v[0];g+=v[1];b+=v[2]}return[r/9,g/9,b/9]}const k=Math.floor(x/w),f=x/w-k-.5,c=(k+.5)*w,X=c+o+f*w*2.7*(1+.5*Math.abs(f)),v=SM(q,X,y),s=1.06-.34*Math.pow(clamp(f+.5),5)-.1*Math.pow(clamp(.5-f),8),l=f<-.36&&f>-.44?26:0;return[v[0]*s+l,v[1]*s+l,v[2]*s+l]})</script>
+
+# Holographic foil | holographic-foil | 340 | 3600 15
+bad: The same colors from every side: printed paper
+good: Rainbows run across it as the card tilts
+scene: A rare card from a game about deep sea animals
+L: the color bands. They follow the angle of the card, and the animal stays readable.
+I: A shiny layer whose rainbow colors shift with the viewing angle, as on a rare trading card.
+W: Use it for rewards, tickets, membership cards, and launches. One shiny thing for each screen.
+S: blend modes such as color-dodge let a rainbow layer brighten only the light parts below it ([[M:Web/CSS/Reference/Properties/mix-blend-mode|mix-blend-mode]]).
+R: tilt by 10 to 18 degrees at most. Move the bands 2 to 3 times as far as the pointer, at 30 to 60% strength, and mask the foil so the main figure stays calm.
+P: Give the card a holographic foil. Diagonal rainbow bands in color-dodge move against the pointer, with fine sparkle dots and a soft glare spot. The card tilts up to 15 degrees, and the animal itself has no foil.
+N: *iridescence* (color that depends on the angle), *glare* (the soft white light spot), *foil mask* (where the shine is allowed)
+<style>.pair-panel{background:#12142b!important}.s{position:absolute;inset:0;perspective:800px}.c{position:absolute;left:131px;top:16px;width:214px;height:306px;border-radius:16px;overflow:hidden;background:#f7d85c;box-shadow:0 20px 40px #000a}.in{position:absolute;inset:9px;border-radius:9px;overflow:hidden;background:linear-gradient(#2a55b4,#163274)}.fo,.sp,.gl{position:absolute;inset:0}.fo{mix-blend-mode:color-dodge}.sp{mix-blend-mode:color-dodge}.in svg{position:absolute;left:0;top:0}.bad .sp{display:none}</style>
+<div class="s"><div class="c"><div class="in"><div class="fo"></div><div class="sp"></div><svg width="196" height="288" viewBox="0 0 196 288"><path d="M0 0h196v38H0zM0 222h196v66H0z" fill="#06122f" opacity=".82"/><text x="12" y="27" fill="#fff" style="font:800 21px var(--bri);letter-spacing:-.03em">Lantern Eel</text><text x="184" y="27" text-anchor="end" fill="#ffd84a" style="font:800 20px var(--bri)">90</text><path d="M150 84q-34-34-76 0T58 176t92-8 20-30-24-22-34 12" fill="none" stroke="#04102a" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 84q-34-34-76 0T58 176t92-8 20-30-24-22-34 12" fill="none" stroke="#1cc8a8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 84q-34-34-76 0T58 176t92-8 20-30-24-22-34 12" fill="none" stroke="#b8ffe9" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/><circle cx="153" cy="80" r="7" fill="#fff"/><circle cx="155" cy="80" r="4" fill="#111"/><path d="M158 72q12-30-14-22" stroke="#1cc8a8" stroke-width="4" fill="none"/><circle cx="142" cy="50" r="7" fill="#fff6a8"/><text x="12" y="248" fill="#fff" style="font:700 15px var(--dm)">Night light</text><text x="12" y="270" fill="#bcd0ff" style="font:500 13px var(--dm)">Finds the way home for two.</text></svg><div class="gl"></div></div></div></div>
+<script>const a=t/3600*6.283,x=Math.sin(a),y=Math.sin(a*2+.8)*.8;T('.c',`rotateY(${x*19}deg) rotateX(${-y*13}deg)`);const px=50+x*42,py=50+y*40;$('.fo').style.background=G?`repeating-linear-gradient(${112+x*8}deg,#ff5a7a 0%,#ffd84a 7%,#5aff9a 14%,#4ad0ff 21%,#8a6bff 28%,#ff5a7a 35%) ${px*3}% ${py*3}%/300% 300%`:'linear-gradient(112deg,#ff5a7a,#ffd84a,#5aff9a,#4ad0ff,#8a6bff)';$('.fo').style.opacity=G?.74:.3;if(G)$('.sp').style.background=`radial-gradient(circle,#fff 0 1.2px,transparent 2px) ${px*.9}px ${py*.9}px/15px 17px,radial-gradient(circle,#fff 0 1px,transparent 1.8px) ${-px*.7}px ${-py*.6}px/23px 19px`,$('.sp').style.opacity=.55;$('.gl').style.background=G?`radial-gradient(circle at ${px}% ${py}%,#ffffffb0,#ffffff18 32%,#00000038 90%)`:'none'</script>
+
+# Portal scene | portal-scene | 330 | 3600 15
+bad: A picture in a door frame: flat as a poster
+good: The door is a real opening into another world
+scene: A door in the desert, on the page of a fantasy book
+L: the edges of the door as you move sideways. On the right more of the sea appears behind the frame.
+I: An opening in a 3D scene through which you look into a completely different scene with its own depth.
+W: Use it for before and after, for entering a product world, and as a link that shows where it leads.
+S: the three.js helper library Drei has a MeshPortalMaterial. Its blend value goes from 0, the outside scene, to 1, the scene behind the door ([[D:https://drei.docs.pmnd.rs/portals/mesh-portal-material|Drei, MeshPortalMaterial]]).
+R: move the camera 10 to 20 degrees sideways so the depth shows. To enter, fly in for 900 to 1400 ms and switch worlds when the frame leaves the screen.
+P: Put a door into the desert that opens into an underwater world with its own light and depth. Moving the pointer shifts the view through the door. A click flies through it in 1.2 s, and the sea becomes the page.
+N: *stencil* (a mask that decides where something is drawn), *render target* (a picture drawn in the background), *parallax* (the depth you feel while moving)
+V: [[Z:global-gateway|Gateway]] (a glowing doorway in a meadow), [[Z:relocation-card|Portale]], [[Z:open-agent|Meadowdoor]]
+<style>svg{position:absolute;inset:0}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg>
+<script>const a=t/3600*6.283,c=Math.sin(a),id=G?'g':'b',dx=-c*52,k=G?1:0,L=(z)=>k*c*z,fish=(x,y,s,f,co)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path d="M-22 0q20-20 44 0-24 20-44 0zM-18 0l-16-12v24z" fill="${co}"/><circle cx="12" cy="-3" r="3" fill="#06263a"/></g>`;
+$('svg').innerHTML=`<defs><linearGradient id="sk${id}" x2="0" y2="1"><stop stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient><linearGradient id="se${id}" x2="0" y2="1"><stop stop-color="#48e0e4"/><stop offset=".55" stop-color="#0b6fa8"/><stop offset="1" stop-color="#06264f"/></linearGradient><clipPath id="dr${id}"><path d="M178 268V126a60 60 0 0 1 120 0v142z"/></clipPath></defs><rect width="476" height="330" fill="url(#sk${id})"/><circle cx="${382-c*10}" cy="66" r="30" fill="#fff4cf"/><path transform="translate(${-c*18} 0)" d="M-60 236q90-70 190-20t180-22 240 30v60H-60z" fill="#f0a866"/><path transform="translate(${-c*34} 0)" d="M-80 262q130-44 290-8t360-16v100H-80z" fill="#e08a45"/><g transform="translate(${dx} 0)"><path d="M178 268l-60 34h130l50-34z" fill="#a85a24" opacity=".6"/><g clip-path="url(#dr${id})"><g transform="translate(${L(120)} 0)"><rect x="-60" y="40" width="600" height="260" fill="url(#se${id})"/>${[0,1,2].map(i=>`<path d="M${190+i*50} 50l-34 200h40l14-200z" fill="#fff" opacity=".13"/>`).join('')}</g><g transform="translate(${L(74)} 0)"><path d="M-40 268V230q50-30 100-16 40-34 80 0t70-8 90 6 110-4v60z" fill="#0a4f86"/>${fish(252+20*Math.sin(a*2),118,.7,Math.cos(a*2)>0?1:-1,'#bdf6ff')}</g><g transform="translate(${L(30)} 0)"><path d="M80 268v-24q50-22 104-6t70-6 140 8v28z" fill="#083a68"/><g stroke="#ff5f8a" stroke-width="7" stroke-linecap="round" fill="none"><path d="M196 262v-34M196 246l-12-14M196 240l12-16M284 262v-26M284 250l11-13"/></g>${fish(226-28*Math.sin(a),174,1.25,Math.cos(a)<0?1:-1,'#ffb02e')}</g>${G?`<path d="M178 268V126a60 60 0 0 1 120 0v142" fill="none" stroke="#02101f" stroke-width="18" opacity=".35"/><path d="M${c>0?178:298} 60v210" stroke="#3b1a08" stroke-width="${Math.abs(c)*26}"/>`:''}</g><path d="M178 268V126a60 60 0 0 1 120 0v142" fill="none" stroke="#6b2d10" stroke-width="15"/><path d="M178 268V126a60 60 0 0 1 120 0v142" fill="none" stroke="#a9572a" stroke-width="5"/><path d="M164 266h148v11H164z" fill="#6b2d10"/></g>`</script>
+
+# Gravitational lensing | gravitational-lensing | 320 | 4000 12
+bad: A black circle in front of the stars
+good: It bends the light: the stars wrap around it
+scene: The first screen of a planetarium
+L: the letters and stars near the edge. On the right they stretch into a ring.
+I: Light bending around something very heavy, so the background curves around a black hole.
+W: Use it for space, mystery, and "everything leads here" moments. The effect works on text, too.
+S: a massive object warps space, so the light behind it bends, distorts, and gets magnified ([[D:https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/|NASA, Gravitational lenses]]).
+R: push pixels by the squared ring radius divided by their distance. Make the ring 1.5 to 2 times as wide as the black disk, and move it slowly, 20 to 40 px per second.
+P: Let a black hole drift across the headline. A shader bends everything behind it by r² / d into a bright ring, twice as wide as the dark disk. It follows the pointer with a 600 ms delay.
+N: *Einstein ring* (the full ring of bent light), *event horizon* (the dark edge), *accretion disk* (the glowing matter around it)
+V: [[Z:synthora-hero|Synthora]], [[Z:eclipsio|Eclipsio]] (glowing rings around a dark disk)
+<style>.pair-panel{background:#04030c!important}canvas{position:absolute;inset:0}.f{position:absolute;opacity:0;font:900 20px var(--osw)}</style>
+<canvas width="476" height="320"></canvas><span class="f">TIME</span>
+<script>const q=TX('lens',476,320,(g)=>{g.fillStyle='#07051a';g.fillRect(0,0,476,320);[['#5a2bd0',120,90,190],['#d0407a',350,230,200],['#ff9a4a',400,260,90],['#1a6fd0',60,280,150]].forEach(([c,x,y,r])=>{const k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,c+'aa');k.addColorStop(1,c+'00');g.fillStyle=k;g.fillRect(0,0,476,320)});for(let i=0;i<260;i++){g.fillStyle=['#fff','#ffe2b0','#bcd4ff'][i%3];g.globalAlpha=.4+.6*R(i+9);g.beginPath();g.arc(R(i)*476,R(i+500)*320,.5+R(i+70)*1.5,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='#fff';g.textAlign='center';g.font='900 176px "Oswald Variable"';g.fillText('TIME',238,226)}),a=t/4000*6.283,cx=238+150*Math.sin(a),cy=160+34*Math.sin(2*a),rs=34,re=66;PX('canvas',(x,y)=>{const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);if(d<rs)return[0,0,0];if(!G)return SM(q,x,y);const k=1-re*re/(d*d),v=SM(q,cx+dx*k,cy+dy*k),b=1+1.1*Math.exp(-Math.pow((d-re*.98)/10,2)),h=Math.exp(-(d-rs)/5)*(1+.45*Math.sin(Math.atan2(dy,dx)+a*2)),e=clamp((d-rs)/2);return[(v[0]*b+255*h)*e,(v[1]*b+190*h)*e,(v[2]*b+120*h)*e]})</script>
+
+# Kaleidoscope | kaleidoscope | 330 | 4000 10
+bad: The picture turns: still just a picture
+good: Mirrored wedges turn it into a living pattern
+scene: Glass and fruit, for a festival website
+L: the center. On the right every part has a mirrored twin.
+I: A picture cut into wedges that mirror each other around one point.
+W: Use it for music, festivals, fashion, and loading moments. Any photo with strong colors works.
+R: 6 to 12 wedges. Turn the pattern slowly, one turn in 20 to 40 seconds, and move the picture inside it at a different speed. Don't let it flash.
+P: Fold the film into a kaleidoscope with 10 mirrored wedges around the center. The pattern turns once in 30 s, and the picture inside drifts slowly, so new shapes keep growing from the middle.
+N: *radial symmetry* (equal parts around a center), *mirror fold* (the math that makes it), *mandala* (a drawn pattern of this kind)
+<style>canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.pair-panel{background:#123!important}</style>
+<img src="photos/vase.jpg"><canvas width="476" height="330"></canvas>
+<script>const q=TX('kal',600,600,g=>{g.fillStyle='#ff4d6d';g.fillRect(0,0,600,600);const C=['#ffd23f','#3ddbb4','#7c5cff','#ff8a3d','#fff1d6','#19305c','#ff4d6d','#2fb8ff'];for(let i=0;i<70;i++){g.save();g.translate(R(i)*600,R(i+100)*600);g.rotate(R(i+200)*6);g.fillStyle=C[i%8];const r=24+R(i+300)*56;g.beginPath();if(i%3==0)g.arc(0,0,r,0,7);else if(i%3==1){g.moveTo(-r,r*.6);g.lineTo(0,-r);g.lineTo(r,r*.6)}else g.rect(-r,-r*.35,r*2,r*.7);g.fill();g.fillStyle=C[(i+3)%8];g.beginPath();g.arc(0,0,r*.34,0,7);g.fill();g.restore()}}),a=t/4000*6.283,w=Math.PI/5;PX('canvas',(x,y)=>{const dx=x-238,dy=y-165;if(!G){const c=Math.cos(.25*Math.sin(a)),s=Math.sin(.25*Math.sin(a));return SM(q,300+dx*c-dy*s,300+dx*s+dy*c)}let d=Math.hypot(dx,dy),g=Math.atan2(dy,dx)+a/10*1;g=((g%w)+w)%w;if(g>w/2)g=w-g;const ox=300+120*Math.sin(a),oy=220+90*Math.cos(a),h=g+.9+.35*Math.sin(a);return SM(q,ox+Math.cos(h)*d*1.05,oy+Math.sin(h)*d*1.05)})</script>
+
+# Depth map parallax | depth-map-parallax | 300 | 3600 9
+bad: The whole photo slides: it's a flat print
+good: Near parts move more: you can look around
+scene: One single photo of a painted hall
+L: the floor and walls close to you, compared with the far end of the hall.
+I: Giving a flat photo depth by moving its near pixels more than its far ones, led by a gray depth picture.
+W: Use it for hero photos, album covers, and portraits when there's no 3D model.
+S: three.js can read such a gray picture as a displacementMap, which moves the points of a surface ([[N:MeshStandardMaterial|MeshStandardMaterial]]).
+R: move the nearest parts by 2 to 4% of the width and the farthest by nearly nothing. Blur the depth picture slightly, or edges will tear.
+P: Make a depth map of the hero photo and shift its pixels with the pointer: near parts up to 24 px, the far end 0 px, smoothed over 200 ms. Zoom in by 6% so no border shows.
+N: *depth map* (white is near, black is far), *2.5D* (flat layers with depth), *displacement* (moving pixels by a map)
+<style>canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.pair-panel{background:#210!important}</style>
+<img src="photos/gallery.jpg"><canvas width="476" height="320"></canvas>
+<script>const q=TX('dmp',520,393,(g)=>{g.filter='brightness(1.35)';g.drawImage($('img'),0,0,520,393)}),a=t/3600*6.283,mx=Math.sin(a),my=Math.sin(2*a)*.5,vx=260,vy=186;PX('canvas',(x,y)=>{let X=x*.86+55,Y=y*.86+60;if(!G)return SM(q,X+mx*22,Y+my*14);for(let i=0;i<3;i++){const d=Math.max(Math.abs(X-vx)/vx,Math.abs(Y-vy)/(vy+4)),n=Math.pow(clamp(d),1.1);X=x*.86+55+mx*(70*n-12);Y=y*.86+60+my*(56*n-10)}return SM(q,X,Y)});CU(238+mx*150,160+my*110)</script>
+
+# Tiny planet | tiny-planet | 320 | 4000 9
+bad: A wide panorama: only a slice fits
+good: The whole view curls up into a small planet
+scene: The mountain view of a hut in the Alps
+L: the horizon. On the right it's a closed circle, with the sky all around.
+I: A full panorama bent so that the ground becomes a little ball in the middle and the sky surrounds it.
+W: Use it for places: hotels, festivals, cities, hikes. It can unfold into the normal view on scroll.
+S: the math is a stereographic projection: points of a sphere are projected from its pole onto a flat plane ([[D:https://mathworld.wolfram.com/StereographicProjection.html|MathWorld, Stereographic projection]]).
+R: start from a 360 by 180 degree panorama, at least 6000 px wide, and give the planet 40 to 55% of the screen's height. Turn it once in 30 to 60 seconds.
+P: Show the 360 degree photo as a tiny planet that turns once in 40 s. On scroll it unfolds into the normal view at eye level within 120vh, without a cut.
+N: *equirectangular* (the flat 2 to 1 panorama format), *field of view* (how much you see at once), *little planet* (another name for it)
+<style>canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.pair-panel{background:#8bc!important}</style>
+<img src="photos/panorama.jpg"><canvas width="476" height="330"></canvas>
+<script>const q=TX('tp',1024,512,'img'),a=t/4000,W=(x,y)=>{x=((x%1024)+1024)%1024;if(x>1022.9)x=1022.9;return SM(q,x,y)};PX('canvas',(x,y)=>{if(!G)return W(x*.62+560,150+y*.62);const dx=x-238,dy=y-165,d=Math.hypot(dx,dy)/70,th=2*Math.atan(d*.72),lo=Math.atan2(dx,-dy)/6.2832+.5+a;return W(lo*1024,511-th/Math.PI*511)})</script>
+
+# CRT shader | crt-shader | 330 | 3600 15
+bad: Green text on black: too clean to believe
+good: Curved glass, scan lines, and a soft glow
+scene: The menu of an old space game, on a studio page
+L: a straight line near the corner, and the thin dark lines between the rows.
+I: Imitating an old tube screen, with its curve, lines, glow, and slightly separated colors.
+W: Use it for games, music, and retro technology, as a frame for a small part of the page.
+S: more than three flashes in one second can trigger seizures, so keep the flicker very weak ([[W:three-flashes-or-below-threshold|Three Flashes or Below Threshold]]).
+R: lines every 3 to 4 px at 20 to 35% strength, a curve of 3 to 8% at the corners, and flicker below 3%. Set body text outside the effect.
+P: Run the screen through a CRT shader: a 6% curve, scan lines every 3 px at 30%, red and blue pulled 1.5 px apart, a soft green glow, and dark corners. One bright band rolls down every 4 s.
+N: *scan lines* (the dark lines between rows), *phosphor glow* (light that lingers), *barrel distortion* (the outward curve)
+V: [[Z:crt-dive|Phosphor]] (you dive into an old glowing computer), [[Z:extra-turn-club|Extra Turn Club]] (someone climbs out of an arcade screen)
+<style>.pair-panel{background:#0a0b0a!important}canvas{position:absolute;inset:0}.f{position:absolute;opacity:0;font:400 20px var(--pix)}</style>
+<canvas width="476" height="330"></canvas><span class="f">STAR</span>
+<script>const o=p._c||(p._c=Object.assign(document.createElement('canvas'),{width:476,height:330})),g=o.getContext('2d',{willReadFrequently:true});g.fillStyle='#031208';g.fillRect(0,0,476,330);g.fillStyle='#5dff8f';g.textAlign='center';g.font='92px VT323';g.fillText('STAR MOTH',238,92);g.font='36px VT323';['START','2 PLAYERS','HIGH SCORE'].forEach((s,i)=>{const on=Math.floor(t/1200)%3==i;if(on){g.fillRect(140,136+i*44,196,38);g.fillStyle='#031208'}g.fillText(s,238,166+i*44);g.fillStyle='#5dff8f'});g.strokeStyle='#5dff8f';g.lineWidth=3;g.strokeRect(20,18,436,294);for(let i=0;i<7;i++){const x=(R(i)*436+t*.06*(1+i%2))%420+28,y=262+R(i+9)*38;g.fillRect(x,y,4,4)}const f=Math.floor(t/300)%2;[[64,150],[412,150]].forEach(([x,y])=>{g.fillRect(x-4,y-14,8,30);g.fillRect(x-(f?26:18),y-10-(f?6:0),(f?52:36),12);g.fillRect(x-14,y+6,28,8)});if(!G){const c=$('canvas').getContext('2d');c.drawImage(o,0,0)}else{const d={d:g.getImageData(0,0,476,330).data,w:476,h:330},gb=document.createElement('canvas');gb.width=476;gb.height=330;const h=gb.getContext('2d');h.filter='blur(7px)';h.drawImage(o,0,0);const b={d:h.getImageData(0,0,476,330).data,w:476,h:330},ro=(t/3600)*430-50;PX('canvas',(x,y)=>{let u=(x-238)/238,v=(y-165)/165;const k=1+.075*(u*u+v*v)+.02;u*=k;v*=k;if(Math.abs(u)>1||Math.abs(v)>1)return[6,7,6];const X=238+u*238,Y=165+v*165,c=SM(d,X,Y),r=SM(d,X-2,Y),q=SM(d,X+2,Y),w=SM(b,X,Y),s=.68+.32*Math.cos(y*2.094)+.0,vg=1-.45*Math.pow(Math.hypot(u,v)/1.35,3),rb=1+.35*Math.exp(-Math.pow((y-ro)/26,2));return[(r[0]*1.1+w[0]*.9)*s*vg*rb+6,(c[1]+w[1]*.95+8)*s*vg*rb+8,(q[2]*1.1+w[2]*.9)*s*vg*rb+8]})}</script>
+
+# World bending | world-bending | 320 | 3000 15
+bad: A flat road to a flat horizon
+good: The world rolls toward you over the edge
+scene: A delivery van's route on a parcel service page
+L: the horizon. On the right houses rise from behind it, as on a tiny planet.
+I: Curving a flat 3D world downward with distance, so everything appears over a near, round horizon.
+W: Use it for endless roads, games, and scroll journeys. It also hides where new objects appear.
+R: lower each point by its squared distance times a small factor, so the horizon sits at 40 to 55% of the height. Bend only the picture, not the collision world.
+P: Bend the whole street scene in the vertex shader: lower each point by distance² × 0.001. Houses roll up over the horizon as you scroll, and nothing ever pops in.
+N: *vertex shader* (the program that moves points), *pop-in* (things that appear suddenly), *draw distance* (how far you can see)
+V: [[Z:construction-firm|Construction Firm]] (a tipper truck drives through the story), [[Z:knitwear|Knitwear]] (a ball of yarn rolls through a wool world)
+<style>svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const k=G?.0009:0,f=300,cam=92,hz=G?42:118,tilt=0,z0=(t/3000)*120,pr=(x,y,z)=>{const Y=y-k*z*z*1.35,s=f/(z+60);return[238+x*s,hz+(cam-Y)*s*.78-tilt,s]},C=['#ff6b6b','#ffd166','#4ecdc4','#f78fb3','#a29bfe','#ffa94d'];let h=`<rect width="476" height="320" fill="#8fdcff"/><circle cx="90" cy="54" r="26" fill="#fff6c8"/><g fill="#fff"><path d="M300 52h80a16 16 0 0 0-8-30 24 24 0 0 0-44-4 18 18 0 0 0-28 34z"/><path d="M160 34h44a10 10 0 0 0-6-18 14 14 0 0 0-26-2 11 11 0 0 0-12 20z"/></g>`;const row=(x,z)=>pr(x,0,z).slice(0,2).map(v=>v.toFixed(1)).join(' '),zc=G?222:900,N=60,far=G?520:900,zs=Array.from({length:N+1},(_,i)=>-20+(zc+20)*Math.pow(i/N,1.6)),strip=(a,b,c)=>`<path d="M${zs.map(z=>row(a,z)).join('L')}L${[...zs].reverse().map(z=>row(b,z)).join('L')}z" fill="${c}"/>`;const bk=h;h='';h+=strip(-1400,1400,'#7bd66f')+strip(-58,58,'#4d5566')+strip(-62,-58,'#fff')+strip(58,62,'#fff');for(let i=0;i<26;i++){const z=i*40-(z0%40)-10;if(z<-18||z>zc)continue;const a=pr(-3,0,z),b=pr(3,0,z),c=pr(3,0,z+18),d=pr(-3,0,z+18);h+=`<path d="M${[a,b,c,d].map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join('L')}z" fill="#ffe08a"/>`}const ob=[];for(let i=0;i<22;i++)for(const s of[-1,1]){const z=i*40-(z0%40)+(s>0?20:0),id=((i+Math.floor(z0/40))%3+(s>0?3:0));if(z>-14&&z<far)ob.push([z,s,id])}ob.sort((a,b)=>b[0]-a[0]);const gr=h;h=bk;let gd=0;for(const[z,s,id]of ob){if(!gd&&z<zc){h+=gr;gd=1}const q=pr(s*104,0,z),w=q[2],n=id%3;h+=`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) scale(${w.toFixed(3)})">`+(n==1?`<path d="M-3-20h6V0h-6z" fill="#8a5a2b"/><path d="M-20-16L0-70 20-16z" fill="#2f9e5b"/><path d="M0-70L20-16H2z" fill="#25824a"/>`:`<path d="M-26-${44+n*8}h52V0h-52z" fill="${C[id]}"/><path d="M-32-${44+n*8}L0-${74+n*8} 32-${44+n*8}z" fill="#7a3b3b"/><path d="M-7-20H7V0H-7z" fill="#5a2a2a"/><path d="M-21-36h11v11h-11zM10-36h11v11H10z" fill="#fff3c0"/>`)+'</g>'}h+=`<g transform="translate(238 ${300+1.5*Math.sin(t/60)})"><ellipse cy="8" rx="56" ry="8" fill="#0003"/><rect x="-46" y="-2" width="18" height="14" rx="4" fill="#222"/><rect x="28" y="-2" width="18" height="14" rx="4" fill="#222"/><rect x="-50" y="-76" width="100" height="78" rx="12" fill="#ff7a1a"/><rect x="-38" y="-66" width="76" height="30" rx="6" fill="#33415c"/><path d="M0-34v34" stroke="#c95500" stroke-width="3"/><rect x="-46" y="-22" width="12" height="12" rx="3" fill="#ff3b3b"/><rect x="34" y="-22" width="12" height="12" rx="3" fill="#ff3b3b"/></g>`;$('svg').innerHTML=h</script>
+
+# Gaussian splatting | gaussian-splatting | 280 | 3000 8
+bad: A cloud of points: holes everywhere
+good: Soft blobs melt together into a real place
+scene: An old temple, walked through in the browser
+L: the gaps between the dots. On the right there are none, and the light stays soft.
+I: A real place, filmed with a camera and rebuilt from many thousands of soft, colored, stretched blobs.
+W: Use it for real rooms, food, and products that are hard to model. Use a 3D model when parts must move or change.
+S: the original research shows new views at 1080p in real time ([[D:https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/|Inria, 3D Gaussian Splatting]]).
+R: film slowly around the subject, 50 to 200 sharp pictures. For the web, aim for fewer than 1 million blobs and a file under 20 MB, and keep the camera near the filmed path.
+P: Show the temple as a compressed Gaussian splat with fewer than 800,000 blobs. Scrolling moves the camera 4 m along the filmed path, and a still picture stands in until it has loaded.
+N: *splat* (one soft blob), *photogrammetry* (building a solid mesh from photos), *point cloud* (only dots, without size)
+<style>canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}.pair-panel{background:#0c0805!important}</style>
+<img src="photos/temple.jpg"><canvas width="476" height="320"></canvas>
+<script>const q=TX('gs',476,360,g=>{g.filter='brightness(1.8) saturate(1.1)';g.drawImage($('img'),0,0,476,360)}),c=$('canvas').getContext('2d'),a=t/3000*6.283,mx=Math.sin(a)*26,zo=1.08+.1*Math.cos(a),vx=238,vy=176;const L=ONCE('gsl'+(q.d[5000]>0?1:0),()=>{const o=[];for(let i=0;i<15000;i++){const x=R(i*1.7)*476,y=R(i*2.3+.5)*360,d=clamp(Math.max(Math.abs(x-vx)/238,Math.abs(y-vy)/180));o.push([x,y,d,...SM(q,x,y).map(Math.round),R(i+.2)])}return o.sort((u,v)=>u[2]-v[2])});c.fillStyle='#0c0805';c.fillRect(0,0,476,320);const Z=zo;if(G){c.globalAlpha=1;c.save();c.filter='blur(5px)';const k=document.createElement('canvas');k.width=476;k.height=320;const g=k.getContext('2d');for(const[x,y,d,r,gg,b]of L){const X=238+(x-vx)*Z*(1+d*.1*(Z-1)*5)-mx*d,Y=150+(y-vy)*Z*(1+d*.1*(Z-1)*5);g.fillStyle=`rgb(${r},${gg},${b})`;g.globalAlpha=.9;g.beginPath();const e=Math.atan2(y-vy,x-vx);g.ellipse(X,Y,4.4+d*5,2.8+d*2.6,e,0,7);g.fill()}c.restore();c.filter='blur(1.8px)';c.drawImage(k,0,0);c.filter='none'}else L.forEach(([x,y,d,r,g,b],i)=>{if(i%2)return;const X=238+(x-vx)*Z*(1+d*.1*(Z-1)*5)-mx*d,Y=150+(y-vy)*Z*(1+d*.1*(Z-1)*5);c.fillStyle=`rgb(${r},${g},${b})`;c.fillRect(X,Y,2.4,2.4)})</script>
+
+# Anamorphosis | anamorphosis | 330 | 4000 18
+bad: A flat word that turns: nothing to discover
+good: Floating bits become a word from one angle only
+scene: The entrance page of a museum of illusions
+L: the moment when the bits line up. A second later the word is gone again.
+I: Scattered pieces that form a picture only when you look from one exact point.
+W: Use it for a reveal with a wow moment: a name, a logo, a hidden message.
+S: painters have used it for centuries. In Holbein's "The Ambassadors" a stretched shape becomes a skull when seen from the side ([[D:https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors|National Gallery, The Ambassadors]]).
+R: start 40 to 70 degrees away from the right point, slow down as you arrive, and hold the picture for at least 1 second. Keep the real word in the HTML for screen readers.
+P: Scatter 180 tiles in space so that they form the word HERE from one camera position only. Scrolling swings the camera 60 degrees into place, holds for 1 s, and then drifts on.
+N: *forced perspective* (size tricks with distance), *sweet spot* (the one right viewpoint), *optical illusion* (a picture that fools you)
+<style>.pair-panel{background:#ffdf4d!important}canvas{position:absolute;inset:0}.f{position:absolute;opacity:0;font:900 20px var(--osw)}</style>
+<canvas width="476" height="330"></canvas><span class="f">HERE</span>
+<script>const q=TX('ana',112,56,g=>{g.fillStyle='#fff';g.textAlign='center';g.font='900 50px "Oswald Variable"';g.fillText('HERE',56,47)}),c=$('canvas').getContext('2d'),C=['#e4202c','#1f3fd6','#12906a','#ff6a13','#7a22c9'];const B=[];for(let y=0;y<56;y+=4)for(let x=0;x<112;x+=4)if(q.d[((y+2)*112+x+2)*4+3]>110)B.push([(x+2-56)*3.7,(y+2-28)*3.7]);const a=t/4000*6.283,an=(G?1.15:1.15)*Math.pow(Math.abs(Math.cos(a)),1.6)*Math.sign(Math.cos(a)),D=760;const o=B.map((b,i)=>{const z=G?(R(i*1.3)-.5)*560:0,k=(D-z)/D,x=b[0]*k,y=b[1]*k,X=x*Math.cos(an)+z*Math.sin(an),Zz=-x*Math.sin(an)+z*Math.cos(an),s=D/(D-Zz);return[Zz,238+X*s,165+y*s,7.9*k*s,i,Math.cos(an)]}).sort((u,v)=>u[0]-v[0]);c.fillStyle='#ffdf4d';c.fillRect(0,0,476,330);for(const[z,x,y,r,i,w]of o){c.save();c.translate(x,y);c.scale(G?1:Math.max(.06,w),1);c.fillStyle=G?C[i%5]:'#1b1b1b';const e=G?1-Math.pow(Math.abs(w),6):0;c.rotate(e*(R(i)-.5)*2.4);c.fillRect(-r,-r,r*2,r*2);c.restore()}</script>

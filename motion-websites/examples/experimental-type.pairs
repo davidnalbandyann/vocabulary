@@ -1,0 +1,149 @@
+# Type cylinder | type-cylinder | 330 | 4000 18
+bad: A flat ribbon of words slides past
+good: The words wrap a drum: front big, back dark
+scene: The sale page of a skate shop
+L: the letters at the left and right edges. On the right they get narrow and turn away.
+I: Words wrapped around an invisible drum that turns, so you see their front and their back.
+W: Use it for sales, tours, and footers, or as a ring around a product.
+S: give every letter its own rotateY, then push it out with translateZ ([[M:Web/CSS/Reference/Values/transform-function/translateZ|translateZ()]]).
+R: 2 to 4 rings, each turning the other way, one turn in 8 to 20 seconds. Show the back at 15 to 35% brightness, and tilt the drum by 5 to 15 degrees.
+P: Wrap the words SALE in three stacked rings around an invisible drum, tilted by 10 degrees. The rings turn in opposite directions, one turn in 12 s, and the back shows through at 25% brightness.
+N: *marquee* (the flat, sliding version), *backface* (the rear of a turned element), *perspective* (how strong the depth looks)
+V: [[Z:sale-ring|Northline]], [[Z:kombucha-bottles|Sunbrew]]
+<style>.pair-panel{background:#ff2e4c!important}svg{position:absolute;inset:0}text{font:900 84px var(--osw);text-anchor:middle}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg>
+<script>const ws=['SALE*SALE*SALE*','ROLL*ROLL*ROLL*','SALE*SALE*SALE*'],r=196;let bk='',fr='';ws.forEach((w,j)=>{const n=w.length,dir=j%2?-1:1,o=dir*t/4000*6.2832/3*1;[...w].forEach((c,i)=>{const a=i/n*6.2832+o,s=Math.sin(a),z=Math.cos(a),y=112+j*84;if(!G){const W=62,tot=n*W,x=((i*W+dir*t/4000*tot/3+tot*2)%tot)-120;fr+=`<text x="${x.toFixed(1)}" y="${y}" fill="${j%2?'#ffe14d':'#fff'}">${c}</text>`;return}const sc=.80+.2*z,Y=y+z*22-0,X=238+s*r*(.9+.1*z),m=`<text transform="matrix(${(Math.abs(z)*sc*1.28*(z<0?-1:1)).toFixed(3)} ${(-s*.10*(z<0?1:1)).toFixed(3)} 0 ${sc.toFixed(3)} ${X.toFixed(1)} ${Y.toFixed(1)})" fill="${z<0?'#a80f2c':j%2?'#ffe14d':'#fff'}">${c}</text>`;if(z<0)bk+=m;else fr+=m})});$('svg').innerHTML=bk+fr</script>
+
+# Inflated type | inflated-type | 320 | 3600 15
+bad: Flat letters get bigger: only a zoom
+good: They fill with air, shine, and bump together
+scene: The first screen of a party balloon shop
+L: the inner corners of the letters. On the right they swell until the gaps close.
+I: Letters that look blown up like foil balloons, with round edges, highlights, and dents.
+W: Use it for one short, loud word of 3 to 6 letters: parties, sweets, toys, launches.
+S: SVG can light a soft edge like a surface with feSpecularLighting ([[M:Web/SVG/Reference/Element/feSpecularLighting|feSpecularLighting]]) and make letters thicker with feMorphology ([[M:Web/SVG/Reference/Element/feMorphology|feMorphology]]).
+R: blow up in 600 to 900 ms, overshoot by 5 to 10%, then sway slowly. Place one small, hard highlight at the top left and a colored glow at the bottom.
+P: Inflate the word PUFF like foil balloons: in 700 ms the letters swell until they touch, overshoot by 8%, and settle. Glossy pink foil, a hard highlight at the top left, and a soft orange glow from below.
+N: *balloon type* (the look itself), *specular highlight* (the bright spot), *squash and stretch* (giving way when it's pushed)
+V: [[Z:hover-ink|Imagine]]
+<style>.pair-panel{background:#8be0ff!important}canvas{position:absolute;inset:0}.f{position:absolute;opacity:0;font:800 20px var(--bri)}</style>
+<canvas width="476" height="320"></canvas><span class="f">PUFF</span>
+<script>const c=$('canvas').getContext('2d'),L=[['P',86],['U',188],['F',290],['F',384]],C=['#ff3f8e','#ff7a1f','#9a4dff','#ff3f8e'];c.fillStyle='#8be0ff';c.fillRect(0,0,476,320);c.textAlign='center';c.lineJoin='round';c.lineCap='round';const out=1-E.io(clamp((t-3150)/400));L.forEach(([l,x],i)=>{const q=clamp(S(Math.max(0,t-250-i*130),{stiffness:150,damping:11}),0,1.3)*out,sw=Math.sin(t/3600*12.566+i*1.4)*q,y=212-(G?10:0)*q+sw*5;c.save();c.translate(x,y);c.rotate((G?sw*.05:0));const sc=G?1:.72+.3*q;c.scale(sc,sc);c.font='800 158px "Bricolage Grotesque Variable"';if(!G){c.fillStyle=C[i];c.fillText(l,0,0);c.restore();return}const w=4+34*q,o=document.createElement('canvas');o.width=o.height=300;const g=o.getContext('2d');g.textAlign='center';g.lineJoin='round';g.font=c.font;g.translate(150,205);const lay=(W,f,dx,dy,bl)=>{g.filter=bl?`blur(${bl}px)`:'none';g.strokeStyle=f;g.fillStyle=f;g.lineWidth=Math.max(.5,W);g.strokeText(l,dx,dy);if(W>0)g.fillText(l,dx,dy)};lay(w,C[i],0,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=q>1?1:q;const dk=['#a80b52','#b83b00','#4a12b0','#a80b52'][i],li=['#ff86ba','#ffb35c','#c79bff','#ff86ba'][i];lay(w+2,dk,0,0,0);lay(w*.72,C[i],-3*q,-5*q,5);lay(w*.3,li,-4*q,-9*q,5);g.globalAlpha=q*.95>1?1:q*.95;g.filter='blur(1.4px)';g.strokeStyle='#fff';g.lineWidth=3.2;g.save();g.beginPath();g.rect(-150,-205,300,100);g.clip();g.translate(-7*q,-11*q);g.setLineDash([26,300]);g.strokeText(l,0,0);g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';c.filter='drop-shadow(0 10px 8px #1a5c8a55)';c.drawImage(o,-150,-205);c.restore()})</script>
+
+# Elastic type | elastic-type | 320 | 3600 18
+bad: The word moves as one stiff block
+good: It stretches like gum, then snaps back
+scene: The menu page of a pizza place
+L: the letters near the pointer. They stretch the most, and the word swings after the release.
+I: Letters that you can pull like rubber: they stretch toward the pointer and spring back.
+W: Use it for a big word at the top or bottom of a page, and for playful brands.
+R: the pull reaches 100 to 200 px to each side. Let it swing 2 to 3 times within 600 to 900 ms, and keep the word readable at rest.
+P: Make the word CHEESY elastic: dragging stretches the nearest letters up to 160 px toward the pointer, and the pull fades out over 180 px to each side. On release it springs back with 3 swings in 800 ms.
+N: *spring* (motion with swing), *falloff* (how the pull fades with distance), *soft body* (a full 3D object that gives way)
+<style>.pair-panel{background:#ffb800!important}canvas{position:absolute;inset:0}.f{position:absolute;opacity:0;font:900 20px var(--osw)}</style>
+<canvas width="476" height="320"></canvas><span class="f">CHEESY</span>
+<script>const q=TX('ela',476,320,g=>{g.fillStyle='#c4161c';g.textAlign='center';g.font='900 148px "Oswald Variable"';g.fillText('CHEESY',238,152)}),c=$('canvas').getContext('2d'),T1=1700,pl=t<T1?E.soft(clamp((t-400)/1000)):Math.exp(-(t-T1)/300)*Math.cos((t-T1)/1000*6.283*3.4),px=214+ (t<T1?26*Math.sin(t/300):26*Math.sin(T1/300)),dy=132*pl;c.fillStyle='#ffb800';c.fillRect(0,0,476,320);if(!G)c.drawImage(q.c,0,dy);else for(let x=0;x<476;x++){const f=Math.exp(-Math.pow((x-px)/78,2)),top=22,bot=158,e=dy*f;c.drawImage(q.c,x,top,1,bot-top,x,top+Math.min(0,e*.4),1,Math.max(10,bot-top+e*(e<0?.5:1)))}const cy=t<T1?150+dy*.96:150+132*.96*(1-E.io(clamp((t-T1-500)/900)));CU(px+(t>T1?0:0),cy+2,t>400&&t<T1)</script>
+
+# Sliced type | sliced-type | 320 | 3400 18
+bad: The word slides away in one piece
+good: Strips slide apart and show the next word
+scene: The collection page of a shoe label
+L: the thin cuts between the strips. Each strip starts a moment after the one above it.
+I: A word cut into strips that slide apart, often to change into another word.
+W: Use it for headline changes, hover effects on menus, and film titles.
+S: clip-path: inset() shows only one strip of each copy of the word ([[M:Web/CSS/Reference/Properties/clip-path|clip-path]]).
+R: 4 to 8 strips, 400 to 700 ms each, with 30 to 60 ms between them. Hide the copies from screen readers.
+P: Cut the headline into 6 strips. They slide out left and right in turn, 550 ms each with 45 ms between them, while the strips of the next word slide in from the other side.
+N: *split text* (cutting text into letters, words, or lines), *stagger* (the delay between parts), *offset* (how far each strip moves)
+<style>.pair-panel{background:#0e3bff!important}.w{position:absolute;left:0;right:0;top:62px;text-align:center;font:900 190px/196px var(--osw);letter-spacing:-.02em;color:#d8ff3e}</style>
+<div id="h"></div>
+<script>const N=6,D=1700,k=Math.floor(t/D),x=t%D,W=['FAST','LOUD'],a=W[k%2],b=W[(k+1)%2];let h='';for(let i=0;i<(G?N:1);i++){const u=E.io(clamp((x-650-(G?i*45:0))/620)),s=G?(i%2?1:-1):-1,cl=G?`clip-path:inset(${i/N*100}% -500px ${Math.max(0,100-(i+1)/N*100-.3)}% -500px);`:'';h+=`<div class="w" style="${cl}transform:translateX(${(s*u*500).toFixed(1)}px)">${a}</div><div class="w" style="${cl}transform:translateX(${(-s*(1-u)*500).toFixed(1)}px)">${b}</div>`}$('#h').innerHTML=h</script>
+
+# Reactive text wrap | reactive-text-wrap | 340 | 4000 15
+bad: The ball covers the words
+good: The words make room for it in every frame
+scene: An article about a famous goal
+L: the line breaks. On the right each line stops at the ball and goes on behind it.
+I: Text that flows around a moving object and breaks its lines anew all the time.
+W: Use it for stories, magazines, and toys on a page. Let it rest while people read for longer.
+S: CSS can wrap text around a shape with shape-outside, but only for floating elements ([[M:Web/CSS/Reference/Properties/shape-outside|shape-outside]]). To flow on both sides, measure the words in code.
+R: leave 12 to 20 px of air around the object, skip gaps narrower than 50 px, and use at most 150 to 250 words.
+P: Let the article flow around the football on both sides while I drag it. Keep 14 px of air, skip gaps under 50 px, and compute the lines anew in every frame without moving the heading.
+N: *shape-outside* (the CSS for it), *reflow* (calculating the layout again), *runaround* (the name in print)
+<style>.pair-panel{background:#f4f1e4!important}svg{position:absolute;inset:0}.f{position:absolute;opacity:0;font:600 17px var(--dm)}</style>
+<svg width="476" height="340" viewBox="0 0 476 340"></svg><span class="f">a</span>
+<script>const g=ONCE('mctx',()=>document.createElement('canvas').getContext('2d'));g.font='600 17px "DM Sans Variable"';const tx='Nobody in the stadium was sitting down. Ninety minutes were gone, the rain had stopped, and the ball lay still for a moment as if it were waiting for someone. Then she ran. One step, two steps, past the first player, past the second, with the whole street behind her. Her brother says he heard the shoe hit the leather from the last row. The keeper jumped to the left. The ball did not. It climbed over the wall, slowed down, thought about it, and dropped under the bar like a stone into a well. For one second it was quiet enough to hear the net. Then the city got very loud, and it stayed loud until the bakers came home.'.split(' '),a=t/4000*6.2832,bx=238+128*Math.sin(a),by=176+82*Math.sin(2*a),r=54,pd=12;let i=0,h='';for(let l=0;l<15;l++){const y=34+l*21,seg=[[22,454]];if(G){const d=Math.abs(y-6-by),R0=r+pd;if(d<R0){const w=Math.sqrt(R0*R0-d*d);seg.length=0;if(bx-w-22>50)seg.push([22,bx-w]);if(454-bx-w>50)seg.push([bx+w,454])}}for(const[x0,x1]of seg){let s='';while(i<tx.length){const n=s?s+' '+tx[i]:tx[i];if(g.measureText(n).width>x1-x0)break;s=n;i++}if(s)h+=`<text x="${x0.toFixed(1)}" y="${y}" fill="#1c2b22" style="font:600 17px var(--dm)">${s}</text>`}}const ro=bx*1.4;h+=`<ellipse cx="${bx}" cy="${by+r-2}" rx="0" ry="0"/><g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})"><g transform="rotate(${ro.toFixed(1)})"><circle r="${r}" fill="#fff" stroke="#1a1a1a" stroke-width="3"/><path d="M0-19L18-6 11 15-11 15-18-6z" fill="#1a1a1a"/>${[0,1,2,3,4].map(k=>`<g transform="rotate(${k*72})"><path d="M0-19V-37" stroke="#1a1a1a" stroke-width="3"/><path d="M0-37L15-43 12-52A53 53 0 0 0-12-52L-15-43z" fill="#1a1a1a"/></g>`).join('')}</g><circle r="${r-2}" fill="url(#bs${G?1:0})"/></g><defs><radialGradient id="bs${G?1:0}" cx=".35" cy=".3" r=".8"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".28"/></radialGradient></defs>`;$('svg').innerHTML=h</script>
+
+# Split-flap display | split-flap-display | 320 | 4000 18
+bad: The text just swaps: you miss the change
+good: Flaps clatter through the letters to the next one
+scene: The departures on the page of a night train
+L: the middle line of each letter. On the right the upper half falls down over the lower half.
+I: The old station board, where small flaps fall over one another until the right letter shows.
+W: Use it for departures, countdowns, prices, and lists of countries. It says travel at once.
+R: 40 to 70 ms for each flap, 4 to 10 flaps before the final letter, and 30 to 60 ms from one column to the next. Give screen readers only the final text.
+P: Build a split-flap board with 8 columns. On a change every letter flips through 5 to 8 flaps of 55 ms, the columns start 45 ms apart, and the last flap bounces a little.
+N: *Solari board* (named after a maker), *scramble reveal* (letters change without flaps), *flip clock* (the same thing for the time)
+<style>.pair-panel{background:#1d1f24!important}svg{position:absolute;inset:0}text{text-anchor:middle;font:700 72px var(--osw)}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const AB=' ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789',W=[['LISBON','22:15 '],['PRAGUE','23:40 ']],D=2000,k=Math.floor(t/D)%2,x=t%D,w=70,hh=118,id=G?'g':'b';let h=`<defs><clipPath id="up${id}"><rect x="-33" y="-${hh/2}" width="66" height="${hh/2-1}"/></clipPath><clipPath id="lo${id}"><rect x="-33" y="1" width="66" height="${hh/2-1}"/></clipPath></defs>`;const half=(c,u,sy,co,sh)=>`<g transform="scale(1 ${sy.toFixed(3)})"><g clip-path="url(#${u?'up':'lo'}${id})"><rect x="-33" y="${-hh/2}" width="66" height="${hh}" rx="8" fill="${u?'#34373f':'#2b2e35'}"/><text y="26" fill="${co}">${c}</text>${sh?`<rect x="-33" y="${-hh/2}" width="66" height="${hh}" fill="#000" opacity="${sh.toFixed(2)}"/>`:''}</g></g>`;for(let r=0;r<2;r++)for(let i=0;i<6;i++){const a=W[k][r][i],b=W[1-k][r][i],co=r?'#ffc933':'#fff',n=5+Math.floor(R(i*3+r*17)*4),st=700+i*50+r*130,d=62;let p0=b,p1=b,f=0;if(!G){p0=p1=x<1000?a:b}else{const q=(x-st)/d;if(q<0)p0=p1=a;else if(q<n){const s=Math.floor(q);const ch=j=>j<=0?a:j>=n?b:AB[1+Math.floor(R(j*7+i*13+r*5)*26)];p0=ch(s);p1=ch(s+1);f=q-s}}h+=`<g transform="translate(${63+i*w} ${92+r*136})">`+half(p1,1,1,co,0)+half(p0,0,1,co,f>.5?(f-.5)*.5:0)+(f>0?(f<.5?half(p0,1,1-f*2,co,f*.9):half(p1,0,f*2-1,co,(1-f)*.7)):'')+`<rect x="-35" y="-6" width="4" height="12" fill="#0c0d10"/><rect x="31" y="-6" width="4" height="12" fill="#0c0d10"/></g>`}$('svg').innerHTML=h</script>
+
+# Melting type | melting-type | 330 | 3800 15
+bad: The word fades out: it's just gone
+good: Drops swell, run down, and pull threads
+scene: The summer page of an ice cream shop
+L: the lower edges of the letters. Every drop has its own length and speed.
+I: Letters that go soft and run down the page in drops, as if the heat were too much.
+W: Use it for ice cream, music, summer, and horror. It's also a strong ending for a headline.
+R: start after 500 to 1000 ms of calm, so people can read the word. Use 6 to 12 drops of different widths, and let them speed up slowly, over 1500 to 2500 ms.
+P: Let the word SUNDAE melt: after 800 ms, 9 drops of different widths grow out of its lower edges and run down in 2 s with an ease-in. The letters sink by 10% and go soft. Scrolling back freezes them again.
+N: *goo filter* (the soft joining of shapes), *drip* (one running drop), *viscosity* (how thick a liquid is)
+V: [[Z:rubelle-strawberry-melt|Strawberry Melt]], [[Z:liquid-ripple-agency|Slhtte]]
+<style>.pair-panel{background:#fff0a8!important}svg{position:absolute;inset:0}text{font:800 128px var(--bri);letter-spacing:-.05em;text-anchor:middle}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg>
+<script>const id=G?'g':'b',u=clamp((t-700)/2400),out=E.io(clamp((t-3400)/350)),sz=[[64,15,.9],[88,8,.42],[140,13,.7],[182,10,1],[230,11,.5],[268,16,.85],[326,12,1.05],[352,8,.5],[402,15,.78]];let d='';if(G)sz.forEach(([x,w,l],i)=>{const q=E.quadIn(clamp(u*1.1-R(i)*.12)),L=q*235*l;if(L>1)d+=`<path d="M${x-w*.8} ${150}Q${x-w*.42} ${158+L*.15} ${x-w*.42} ${152+L*.5}L${x-w*.5} ${152+L}a${w*.55} ${w*.62} 0 0 0 ${w} 0L${x+w*.42} ${152+L*.5}Q${x+w*.42} ${158+L*.15} ${x+w*.8} 150z"/><circle cx="${x}" cy="${154+L}" r="${w*.62*clamp(q*4)}"/>`});const e=E.sine(u);$('svg').innerHTML=`<defs><filter id="go${id}" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="${G?(1+2.6*e).toFixed(2):0.01}"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/><feComposite in2="SourceGraphic" operator="over"/></filter><linearGradient id="ic${id}" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="320"><stop stop-color="#ff5c9a"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient></defs><g fill="url(#ic${id})" filter="url(#go${id})" opacity="${G?1-out:1-E.io(clamp((t-900)/1300))+out}"><text x="232" y="${160}" transform="translate(0 ${G?160*.0+e*16:0}) scale(1 ${1})">Sundae</text>${d}</g>${G&&out>0?`<text x="232" y="160" fill="url(#ic${id})" opacity="${out}">Sundae</text>`:''}`</script>
+
+# Perspective crawl | perspective-crawl | 330 | 4000 15
+bad: Credits roll straight up: flat as a list
+good: The text lies on a floor and flies off far away
+scene: The opening of a tale about a stolen cheese
+L: the size of the lines. On the right the nearest line is huge, and the farthest is tiny.
+I: A long text tipped back in space that glides away from the reader toward the horizon.
+W: Use it for story openings, launches, and jokes. Offer a skip button, and keep it short.
+S: text that starts by itself, moves for more than five seconds, and sits beside other content needs a way to pause it ([[W:pause-stop-hide|Pause, Stop, Hide]]).
+R: tilt by 50 to 60 degrees with a perspective of 300 to 500 px. Move one line every 1 to 1.5 seconds, and fade out the top quarter.
+P: Tip the intro text back by 55 degrees with a perspective of 400 px, so that it flies toward a starry horizon. One line passes every 1.2 s, the far quarter fades out, and a skip button sits at the bottom right.
+N: *vanishing point* (where the lines meet), *tilt* (the angle of the text), *fade mask* (the soft disappearing at the top)
+<style>.pair-panel{background:#0a0820!important}.st,.p{position:absolute;inset:0}.p{overflow:hidden}.good .p{perspective:330px;perspective-origin:50% 0%;-webkit-mask:linear-gradient(transparent 12%,#000 42%)}.in{position:absolute;left:38px;width:400px;top:0;text-align:center;font:800 32px/50px var(--bri);color:#ffd84a}.good .in{transform-origin:50% 330px}</style>
+<div class="st"></div><div class="p"><div class="in"></div></div>
+<script>const L=['A long time ago,','in a small kitchen,','a cheese went missing.','Nobody saw the mouse.','Nobody but the cat,','and the cat had a price:','one sardine a day.','So began the longest','night of the fridge.',''],n=L.length,v=t/4000*n*50*.5;if(!$('.st').innerHTML)$('.st').innerHTML=Array.from({length:70},(_,i)=>`<i style="position:absolute;left:${R(i)*476}px;top:${R(i+80)*330}px;width:${1+R(i+5)*2.4}px;height:${1+R(i+5)*2.4}px;border-radius:9px;background:#cfd6ff;opacity:${.35+.6*R(i+33)}"></i>`).join('');const el=$('.in');el.innerHTML=Array.from({length:30},(_,i)=>{const s=Math.floor(t/4000*0)+i;return`<div style="height:50px;white-space:nowrap">${L[(s)%n]}</div>`}).join('');const vv=t/4000*500;if(G)el.style.transform=`translateY(0px) rotateX(56deg) translateY(${-640-vv}px)`;else el.style.transform=`translateY(${-20-vv}px)`</script>
+
+# Envelope distortion | envelope-distortion | 320 | 3600 18
+bad: The word grows evenly: nothing happens
+good: The letters fill a moving, waving shape
+scene: The headline of a surf school
+L: the top and bottom edges. On the right the letters stretch to fill a wave.
+I: Bending a whole word into a shape, so every letter stretches to fill it.
+W: Use it for posters, 1970s looks, and logos, and let scroll speed or the pointer bend the shape.
+R: stretch a letter to 50 to 250% of its height at most. Use heavy, narrow letters, and only 1 or 2 waves across the word.
+P: Bend the word BIG SURF into a wave envelope: one wave along its top edge, heights from 60 to 230%, running from left to right in 3.6 s. Keep the lower edge nearly flat.
+N: *warp* (the same thing in drawing programs), *envelope* (the outer shape), *variable font* (letters with a real height axis)
+<style>.pair-panel{background:#ff7847!important}svg{position:absolute;inset:0}</style>
+<canvas width="476" height="320"></canvas><span class="f">BIG SURF</span>
+<style>canvas{position:absolute;inset:0}.f{position:absolute;opacity:0;font:900 20px var(--osw)}</style>
+<script>const q=TX('env',476,200,g=>{g.fillStyle='#fff3d6';g.textAlign='center';g.font='900 110px "Oswald Variable"';g.save();g.translate(238,180);const w=g.measureText('BIG SURF').width;g.scale(424/w,1.3);g.fillText('BIG SURF',0,0);g.restore()}),c=$('canvas').getContext('2d'),a=t/3600*6.2832;c.fillStyle='#ff7847';c.fillRect(0,0,476,320);const bb=(()=>{let lo=200,hi=0;for(let y=0;y<200;y++)for(let x=0;x<476;x+=2)if(q.d[(y*476+x)*4+3]>128){lo=Math.min(lo,y);hi=Math.max(hi,y)}return[lo,hi+1]})(),H=bb[1]-bb[0];if(H>0)for(let x=0;x<476;x++){const u=x/476;if(G){const T0=146-108*Math.sin(u*6.2832-a)-0,B0=284+14*Math.sin(u*6.2832-a+1.2);c.drawImage(q.c,x,bb[0],1,H,x,T0,1,B0-T0)}else{const k=1+.06*Math.sin(a);c.drawImage(q.c,238+(x-238)/k,bb[0],1,H,x,160-H*k/2,1,H*k)}}</script>
+
+# Rebus headline | rebus-headline | 320 | 3800 18
+bad: Only words: you read past them
+good: Small pictures take the place of letters
+scene: The first screen of a breakfast café
+L: the three pictures. Each one has the same height as the letters around it.
+I: A headline in which pictures replace letters or sit between words as part of the sentence.
+W: Use it for hero lines, posters, and agencies. It shows the product and the mood in a single line.
+R: 1 to 3 pictures, as tall as the capital letters or up to 30% taller. Bring each one in with a small spring, 120 to 200 ms apart, and give the heading the full text for screen readers.
+P: In the headline "Good morning", replace three of the letters o with a fried egg, a donut, and a sun. They pop in 150 ms apart with a small turn, wobble on hover, and the heading keeps its full text in an aria-label.
+N: *inline image* (a picture that sits in a line of text), *rebus* (a puzzle made of pictures), *alternative text* (what a screen reader says)
+V: [[Z:sticker-type|Lindqvist]], [[Z:poppy-type|Letterbloom]]
+<style>.pair-panel{background:#c9f0ff!important}svg{position:absolute;inset:0}text{font:800 112px var(--bri);letter-spacing:-.05em;fill:#16324f}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg><span class="f" style="position:absolute;opacity:0;font:800 20px var(--bri)">Good</span>
+<script>const g=ONCE('rbx',()=>document.createElement('canvas').getContext('2d')),out=E.in(clamp((t-3350)/350));g.font='800 112px "Bricolage Grotesque Variable"';g.letterSpacing='-5.6px';const egg='<path d="M-40 4C-46-22-20-42 4-38S40-26 42-2 26 38 2 38-36 30-40 4z" fill="#fff" stroke="#e2eef2" stroke-width="2"/><circle cx="2" cy="-2" r="18" fill="#ffb300"/><path d="M-8-8q5-8 13-6" stroke="#ffe59a" stroke-width="4" fill="none" stroke-linecap="round"/>',don='<circle r="38" fill="#d98a3d"/><circle r="33" fill="#ff6fa5"/><circle r="12" fill="#c9f0ff" stroke="#d98a3d" stroke-width="4"/><g stroke-width="4" stroke-linecap="round"><path d="M-20-14l6-4M18-18l4 6M-22 10l6 4M14 20l7-3M-2-25l7 1M24 4l1 6M-4 24l-6-1" stroke="#fff"/></g>',sun=`<g fill="#ff9d1c">${[0,1,2,3,4,5,6,7].map(k=>`<path transform="rotate(${k*45})" d="M-6-29L0-44 6-29z"/>`).join('')}</g><circle r="25" fill="#ffc933"/><circle cx="-8" cy="-4" r="3" fill="#16324f"/><circle cx="8" cy="-4" r="3" fill="#16324f"/><path d="M-8 6q8 8 16 0" stroke="#16324f" stroke-width="3" fill="none" stroke-linecap="round"/>`;const line=(s,x0,y,d0)=>{let x=x0,h='';[...s].forEach((ch,i)=>{const pic={1:egg,2:don,3:sun}[ch],c=pic?'o':ch,w=g.measureText(c).width+(pic&&G?14:0);const q=E.out(clamp((t-150-d0-i*35)/350));if(pic&&G){const k=Math.max(0,S(Math.max(0,t-700-(+ch)*170),{stiffness:190,damping:11})),ro=Math.sin(t/3800*12.566+ +ch)*7;h+=`<g transform="translate(${(x+w/2-2).toFixed(1)} ${y-32}) scale(${(k*(1-out)*(.96)).toFixed(3)}) rotate(${(ro+(1-k)*-120).toFixed(1)})">${pic}</g>`}else h+=`<text x="${x.toFixed(1)}" y="${y+(1-q)*30}" opacity="${q*(1-out)}">${c}</text>`;x+=w});return h};$('svg').innerHTML=line('G12d',76,136,0)+line('m3rning',G?14:22,254,150)</script>

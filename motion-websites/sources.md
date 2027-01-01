@@ -282,3 +282,118 @@ The choice of terms follows techniques seen on [MotionSites](https://motionsites
 | [Winter Squares](https://motionsites.ai/design/winter-squares) | Stacking cards | Read |
 
 <!-- scroll-storytelling:end -->
+
+
+<!-- physics-and-play:start -->
+
+## Physics and play
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Berrybell](https://motionsites.ai/design/parfait-builder) | Live configurator | Read |
+| [Briolu](https://motionsites.ai/design/puff-flavour-reveal) | Mesh slicing | Read |
+| [Dimel](https://motionsites.ai/design/dimel-table-lamps) | Diegetic interface | Read |
+| [Donut](https://motionsites.ai/design/donut-folio) | Physics pile | Read |
+| [Emberpod Chilli Crisp](https://motionsites.ai/design/emberpod-chilli-crisp) | Mesh slicing | Read |
+| [Figgo](https://motionsites.ai/design/toy-crowd) | Physics pile | Read |
+| [Google, Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) | Hand tracking | Read |
+| [Halloway](https://motionsites.ai/design/rover-folio) | Drivable page | Read |
+| [Isvarn](https://motionsites.ai/design/gear-shift-showroom) | Diegetic interface | Read |
+| [MDN, Detecting device orientation](https://developer.mozilla.org/en-US/docs/Web/API/Device_orientation_events/Detecting_device_orientation) | Gyroscope control | Read |
+| [MDN, WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) | Multiplayer cursors | Read |
+| [MDN, keydown](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event) | Easter egg | Read |
+| [Matter.js, Body](https://brm.io/matter-js/docs/classes/Body.html) | Physics pile | Read |
+| [Mizzle](https://motionsites.ai/design/mizzle-raincoat-rail) | Rope simulation | Read |
+| [Ocean Phone](https://motionsites.ai/design/ocean-phone) | Easter egg, Diegetic interface | Read |
+| [Photo Glass](https://motionsites.ai/design/photo-glass) | Mesh slicing | Read |
+| [Protein Snap Shop](https://motionsites.ai/design/protein-snap-shop) | Live configurator | Read |
+| [Rally Car Showroom](https://motionsites.ai/design/rally-car-showroom) | Drivable page | Read |
+| [Reelcut](https://motionsites.ai/design/video-editor) | Rope simulation | Read |
+| [Slotbag](https://motionsites.ai/design/bag-slots) | Slot reel | Read |
+| [Torvane](https://motionsites.ai/design/big-wave-rider) | Drivable page | Read |
+| [W3C, WCAG 2.2, Audio Control](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) | Attract mode | Read |
+| [W3C, WCAG 2.2, Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) | Drivable page | Read |
+| [W3C, WCAG 2.2, Motion Actuation](https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html) | Gyroscope control | Read |
+| [W3C, WCAG 2.2, Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html) | Diegetic interface | Read |
+| [Yogurt Cup Builder](https://motionsites.ai/design/yogurt-cup-builder) | Live configurator | Read |
+
+<!-- physics-and-play:end -->
+
+<!-- lenses-and-portals:start -->
+
+## Lenses and portals
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Ascend](https://motionsites.ai/design/ascend) | Fluted glass | Read |
+| [Construction Firm](https://motionsites.ai/design/construction-firm) | World bending | Read |
+| [Drei, MeshPortalMaterial](https://drei.docs.pmnd.rs/portals/mesh-portal-material) | Portal scene | Read |
+| [Eclipsio](https://motionsites.ai/design/eclipsio) | Gravitational lensing | Read |
+| [Extra Turn Club](https://motionsites.ai/design/extra-turn-club) | CRT shader | Read |
+| [Gateway](https://motionsites.ai/design/global-gateway) | Portal scene | Read |
+| [Glasscube](https://motionsites.ai/design/design-world) | Liquid glass | Read |
+| [Glaze](https://motionsites.ai/design/liquid-glass-agency) | Liquid glass | Read |
+| [Inria, 3D Gaussian Splatting](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) | Gaussian splatting | Read |
+| [Knitwear](https://motionsites.ai/design/knitwear) | World bending | Read |
+| [MDN, backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter) | Liquid glass | Read |
+| [MDN, mix-blend-mode](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mix-blend-mode) | Holographic foil | Read |
+| [MathWorld, Stereographic projection](https://mathworld.wolfram.com/StereographicProjection.html) | Tiny planet | Read |
+| [Meadowdoor](https://motionsites.ai/design/open-agent) | Portal scene | Read |
+| [NASA, Gravitational lenses](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/) | Gravitational lensing | Read |
+| [National Gallery, The Ambassadors](https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors) | Anamorphosis | Read |
+| [Phosphor](https://motionsites.ai/design/crt-dive) | CRT shader | Read |
+| [Portale](https://motionsites.ai/design/relocation-card) | Portal scene | Read |
+| [Synthora](https://motionsites.ai/design/synthora-hero) | Gravitational lensing | Read |
+| [W3C, WCAG 2.2, Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) | CRT shader | Read |
+| [three.js, MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html) | Depth map parallax | Read |
+
+<!-- lenses-and-portals:end -->
+
+<!-- generative-and-glitch:start -->
+
+## Generative and glitch
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Algorithmic Botany](http://algorithmicbotany.org/papers/) | L-system | Read |
+| [Ellsworth](https://motionsites.ai/design/dot-portrait) | Phyllotaxis | Read |
+| [Fuzzhollow](https://motionsites.ai/design/fuzzhollow-studio) | Audio-reactive visuals | Read |
+| [Inigo Quilez, smooth minimum](https://iquilezles.org/articles/smin/) | Smooth union | Read |
+| [Karl Sims, Reaction-Diffusion Tutorial](https://www.karlsims.com/rd.html) | Reaction-diffusion | Read |
+| [Letterbloom](https://motionsites.ai/design/poppy-type) | L-system | Read |
+| [MDN, AnalyserNode](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode) | Audio-reactive visuals | Read |
+| [MDN, fftSize](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/fftSize) | Audio-reactive visuals | Read |
+| [MathWorld, Game of Life](https://mathworld.wolfram.com/GameofLife.html) | Cellular automaton | Read |
+| [MathWorld, Moiré Pattern](https://mathworld.wolfram.com/MoirePattern.html) | Moiré | Read |
+| [MathWorld, Phyllotaxis](https://mathworld.wolfram.com/Phyllotaxis.html) | Phyllotaxis | Read |
+| [Orbshield](https://motionsites.ai/design/guardnet-demo) | Smooth union | Read |
+| [Ostra](https://motionsites.ai/design/photo-globe) | Phyllotaxis | Read |
+| [Paul Bourke, The Lorenz attractor](https://paulbourke.net/fractals/lorenz/) | Strange attractor | Read |
+| [Redhood](https://motionsites.ai/design/glitch-pulse) | Datamoshing | Read |
+| [Taskly](https://motionsites.ai/design/taskly-hero) | Smooth union | Read |
+| [Turntable](https://motionsites.ai/design/turntable) | Audio-reactive visuals | Read |
+| [three.js, WebGLRenderTarget](https://threejs.org/docs/pages/WebGLRenderTarget.html) | Feedback loop | Read |
+
+<!-- generative-and-glitch:end -->
+
+<!-- experimental-type:start -->
+
+## Experimental type
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Imagine](https://motionsites.ai/design/hover-ink) | Inflated type | Read |
+| [Letterbloom](https://motionsites.ai/design/poppy-type) | Rebus headline | Read |
+| [Lindqvist](https://motionsites.ai/design/sticker-type) | Rebus headline | Read |
+| [MDN, clip-path](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path) | Sliced type | Read |
+| [MDN, feMorphology](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feMorphology) | Inflated type | Read |
+| [MDN, feSpecularLighting](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feSpecularLighting) | Inflated type | Read |
+| [MDN, shape-outside](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside) | Reactive text wrap | Read |
+| [MDN, translateZ()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/transform-function/translateZ) | Type cylinder | Read |
+| [Northline](https://motionsites.ai/design/sale-ring) | Type cylinder | Read |
+| [Slhtte](https://motionsites.ai/design/liquid-ripple-agency) | Melting type | Read |
+| [Strawberry Melt](https://motionsites.ai/design/rubelle-strawberry-melt) | Melting type | Read |
+| [Sunbrew](https://motionsites.ai/design/kombucha-bottles) | Type cylinder | Read |
+| [W3C, WCAG 2.2, Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Perspective crawl | Read |
+
+<!-- experimental-type:end -->

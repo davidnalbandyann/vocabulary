@@ -13,7 +13,8 @@ const ease = {
   sine: (x: number) => 0.5 - Math.cos(Math.PI * x) / 2, quadIn: (x: number) => x * x, quadOut: (x: number) => 1 - (1 - x) ** 2, bez: Easing.bezier,
 };
 const NS = 'http://www.w3.org/2000/svg';
-const helpers = (p: HTMLElement) => {
+const tex: Record<string, any> = {};
+const helpers = (p: HTMLElement, ready: boolean) => {
   const $ = (s: string) => p.querySelector(s) as any, $$ = (s: string) => [...p.querySelectorAll(s)] as any[];
   return {
     $, $$, E: ease, S: springAt, clamp,
@@ -33,6 +34,20 @@ const helpers = (p: HTMLElement) => {
     CU: (x: number, y: number, down = false) => { let c = $('.cu'); if (!c) { c = document.createElement('div'); c.className = 'cu'; c.innerHTML = '<svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2v22l6-5 4 9 4-2-4-9h8z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'; p.appendChild(c); } c.style.transform = `translate(${x - 3}px,${y - 2}px) scale(${down ? .82 : 1})`; },
     SB: (u: number, size = .22) => { let c = $('.sbar'); if (!c) { c = document.createElement('div'); c.className = 'sbar'; c.innerHTML = '<i></i>'; p.appendChild(c); } const h = p.clientHeight - 8; c.firstChild.style.cssText = `height:${h * size}px;transform:translateY(${4 + clamp(u) * h * (1 - size)}px)`; },
     PP: (t: number, d: number, hold = .08) => { const x = clamp((1 - Math.abs(1 - 2 * ((t / d) % 1)) - hold) / (1 - 2 * hold)); return 0.5 - Math.cos(Math.PI * x) / 2; }, // there and back again, with a short rest at both ends
+    // Pixel helpers. TX makes a w x h texture from a picture (cropped to cover) or a drawing function; SM reads it between pixels; PX fills a canvas with f(x, y) => [r, g, b].
+    TX: (key: string, w: number, h: number, src: any) => {
+      if (tex[key]) return tex[key];
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!;
+      if (typeof src === 'function') src(g, c); else { const i = typeof src === 'string' ? $(src) : src, k = Math.max(w / i.naturalWidth, h / i.naturalHeight) || 1; g.drawImage(i, (w - i.naturalWidth * k) / 2, (h - i.naturalHeight * k) / 2, i.naturalWidth * k, i.naturalHeight * k); }
+      const o = {d: g.getImageData(0, 0, w, h).data, w, h, c}; if (ready) tex[key] = o; return o;
+    },
+    SM: (q: any, x: number, y: number) => {
+      x = clamp(x, 0, q.w - 1.001); y = clamp(y, 0, q.h - 1.001); const i = x | 0, j = y | 0, f = x - i, g = y - j, a = (j * q.w + i) * 4, b = a + q.w * 4, d = q.d;
+      return [0, 1, 2].map(k => (d[a + k] * (1 - f) + d[a + 4 + k] * f) * (1 - g) + (d[b + k] * (1 - f) + d[b + 4 + k] * f) * g);
+    },
+    PX: (c: any, f: (x: number, y: number) => number[]) => { if (typeof c === 'string') c = $(c); const g = c.getContext('2d'), w = c.width, h = c.height, o = g.createImageData(w, h); for (let y = 0, k = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = f(x, y); o.data[k++] = v[0]; o.data[k++] = v[1]; o.data[k++] = v[2]; o.data[k++] = 255; } g.putImageData(o, 0, 0); },
+    // Slow simulations: ONCE runs fn a single time per browser page and keeps the result.
+    ONCE: (key: string, fn: () => any) => tex[key] || (tex[key] = fn()),
     NS,
   };
 };
@@ -47,7 +62,7 @@ const Panel: React.FC<{html: string; js: string; good: boolean; height: number; 
       .then(() => new Promise(r => setTimeout(r, 60))).then(() => document.fonts.ready).then(() => { setReady(true); requestAnimationFrame(() => continueRender(wait)); });
   }, []);
   useLayoutEffect(() => {
-    const p = ref.current!, h = helpers(p), k = Object.keys(h);
+    const p = ref.current!, h = helpers(p, ready), k = Object.keys(h);
     (cache[js] ||= new Function('p', 'G', 't', ...k, js))(p, good, t, ...k.map(x => (h as any)[x]));
   }, [t, ready]);
   return <div className={`pair-panel ${good ? 'good' : 'bad'}`} style={{height}} ref={ref} />;

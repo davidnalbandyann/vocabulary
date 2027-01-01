@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1311 terms so far.
+1357 terms so far.
 
 ### [Design](design/README.md)
 
@@ -24,7 +24,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Motion websites](motion-websites/README.md)
 
-81 terms: [Scroll storytelling](motion-websites/scroll-storytelling.md) · [Scroll camera](motion-websites/scroll-camera.md) · [Product stage](motion-websites/product-stage.md) · [Cursor and touch](motion-websites/cursor-and-touch.md) · [Galleries and sliders](motion-websites/galleries-and-sliders.md) · [Heroes and type](motion-websites/heroes-and-type.md) · [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md) · [Transitions and delivery](motion-websites/transitions-and-delivery.md)
+127 terms: [Scroll storytelling](motion-websites/scroll-storytelling.md) · [Scroll camera](motion-websites/scroll-camera.md) · [Product stage](motion-websites/product-stage.md) · [Cursor and touch](motion-websites/cursor-and-touch.md) · [Galleries and sliders](motion-websites/galleries-and-sliders.md) · [Heroes and type](motion-websites/heroes-and-type.md) · [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md) · [Transitions and delivery](motion-websites/transitions-and-delivery.md) · [Physics and play](motion-websites/physics-and-play.md) · [Lenses and portals](motion-websites/lenses-and-portals.md) · [Generative and glitch](motion-websites/generative-and-glitch.md) · [Experimental type](motion-websites/experimental-type.md)
 
 ### [Game dev](game-dev/README.md)
 

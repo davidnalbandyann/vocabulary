@@ -1,0 +1,181 @@
+# Reaction-diffusion | reaction-diffusion | 320 | 4000 10
+bad: Random blotches: dirt on the screen
+good: Spots grow, touch, and split like coral
+scene: The background of a page for a swimwear label
+L: how the pattern keeps its rhythm while it grows. Every line has nearly the same width.
+I: A simulation of two chemicals that feed on each other and draw coral, leopard, or fingerprint patterns.
+W: Use it for living backgrounds, packaging, masks between pictures, and fashion or science brands.
+S: it has two main settings, feed and kill. Small changes to them give spots, stripes, or mazes ([[D:https://www.karlsims.com/rd.html|Karl Sims, Reaction-Diffusion Tutorial]]).
+R: feed 0.055 and kill 0.062 give coral. Run 8 to 20 small steps for each frame on a 512 px texture, and start from a few dots, a logo, or the pointer.
+P: Grow a Gray-Scott reaction-diffusion pattern over the hero in coral and cream, feed 0.055, kill 0.062. It starts from the letters of the logo, fills the screen in 12 s, and the pointer leaves new seeds.
+N: *Turing pattern* (the name in biology), *Gray-Scott model* (this pair of chemicals), *seed* (the dot where it starts)
+<style>.pair-panel{background:#fff1dc!important}canvas{position:absolute;inset:0;width:476px;height:320px}</style>
+<canvas width="476" height="320"></canvas>
+<script>const W=170,H=114,fr=ONCE('rdx',()=>{let a=new Float32Array(W*H).fill(1),b=new Float32Array(W*H);for(const[x,y]of[[40,38],[85,57],[130,76],[126,30],[46,84]])for(let j=-3;j<4;j++)for(let i=-3;i<4;i++)b[(y+j)*W+x+i]=1;const o=[];for(let f=0;f<40;f++){o.push(b.slice());for(let s=0;s<(f<4?60:115);s++){const na=new Float32Array(W*H),nb=new Float32Array(W*H);for(let y=0;y<H;y++){const u=((y+H-1)%H)*W,d=((y+1)%H)*W,c=y*W;for(let x=0;x<W;x++){const l=(x+W-1)%W,r=(x+1)%W,i=c+x,la=(a[c+l]+a[c+r]+a[u+x]+a[d+x])*.2+(a[u+l]+a[u+r]+a[d+l]+a[d+r])*.05-a[i],lb=(b[c+l]+b[c+r]+b[u+x]+b[d+x])*.2+(b[u+l]+b[u+r]+b[d+l]+b[d+r])*.05-b[i],q=a[i]*b[i]*b[i];na[i]=a[i]+la-q+.0545*(1-a[i]);nb[i]=b[i]+lb*.5+q-.1165*b[i]}}a=na;b=nb}}return o}),F=Math.min(39,Math.round(t/100)),q=fr[F],fade=clamp((t-3600)/300),bl=(x,y)=>{const u=x/2.8,v=y/2.807,i=Math.min(W-2,u|0),j=Math.min(H-2,v|0),f=u-i,g=v-j,k=j*W+i;return(q[k]*(1-f)+q[k+1]*f)*(1-g)+(q[k+W]*(1-f)+q[k+W+1]*f)*g};const n=(x,y,s)=>{const h=(i,j)=>R(i*12.9+j*78.2+s),sm=w=>w*w*(3-2*w),i=Math.floor(x),j=Math.floor(y),f=sm(x-i),g=sm(y-j);return M(M(h(i,j),h(i+1,j),f),M(h(i,j+1),h(i+1,j+1),f),g)};PX('canvas',(x,y)=>{let v;if(G)v=clamp((bl(x,y)-.17)*14);else{const z=n(x/26,y/26,1)*.6+n(x/11,y/11,F*.0+4)*.4;v=clamp((z-.78+.34*clamp(t/3200))*14)}v*=1-fade;return[M(255,255,v),M(241,78,v),M(220,80,v)]})</script>
+
+# Strange attractor | strange-attractor | 330 | 4000 14
+bad: A random scribble: a knot of wire
+good: One endless line that draws two wings
+scene: The first screen of a weather research lab
+L: the line on the right. It never repeats, and yet it never leaves its shape.
+I: A curve from a few simple formulas that never repeats but always stays within one beautiful form.
+W: Use it for science, music, and data brands, as a slow drawing or as a path for particles.
+S: the best-known one, by Lorenz, is often drawn with the values 10, 28, and 8/3 ([[D:https://paulbourke.net/fractals/lorenz/|Paul Bourke, The Lorenz attractor]]).
+R: 20,000 to 100,000 points, thin lines at 20 to 50% opacity, and one slow turn in 40 to 60 seconds. Color the line by speed.
+P: Draw a Lorenz attractor as a glowing line with 40,000 points. A bright head keeps flying along it, color follows speed from violet to apricot, and the whole shape turns once in 50 s.
+N: *chaos theory* (tiny changes with huge results), *butterfly effect* (its famous nickname), *trajectory* (the path that the point takes)
+<style>.pair-panel{background:#0b0717!important}canvas{position:absolute;inset:0}</style>
+<canvas width="476" height="330"></canvas>
+<script>const L=ONCE('lor',()=>{let x=.1,y=0,z=20;const o=[];for(let i=0;i<9000;i++){const d=.0045,dx=10*(y-x),dy=x*(28-z)-y,dz=x*y-8/3*z;x+=dx*d;y+=dy*d;z+=dz*d;if(i>1000)o.push([x,y,z-25,Math.hypot(dx,dy,dz)])}return o}),B=ONCE('scr',()=>{let x=0,y=0,z=0,a=0,b=0;return Array.from({length:8000},(_,i)=>{a+=(R(i)-.5)*.42;b+=(R(i+.5)-.5)*.42;x+=Math.cos(a)*.32-x*.008;y+=Math.sin(a)*Math.cos(b)*.32-y*.008;z+=Math.sin(b)*.32-z*.008;return[x*1.2,y*1.2,z*1.1,40+R(i>>6)*80]})}),q=G?L:B,c=$('canvas').getContext('2d'),a=t/4000*6.283,an=.45*Math.sin(a)-.6,u=E.sine(clamp(t/3000)),n=Math.floor(7999*u),out=1-clamp((t-3650)/330);c.fillStyle='#0b0717';c.fillRect(0,0,476,330);c.lineWidth=2.3;c.lineCap='round';const pr=v=>{const X=v[0]*Math.cos(an)-v[1]*Math.sin(an),Y=v[0]*Math.sin(an)+v[1]*Math.cos(an),s=1/(1+Y*.008);return[238+X*6.4*s,165-v[2]*5.8*s]};for(let i=0;i<n-8;i+=8){const s=clamp((q[i][3]-20)/190);c.strokeStyle=`rgb(${M(112,255,s)|0},${M(70,186,s)|0},${M(255,110,s)|0})`;c.globalAlpha=.62*out;c.beginPath();for(let k=0;k<=8;k+=2){const w=pr(q[i+k]);k?c.lineTo(w[0],w[1]):c.moveTo(w[0],w[1])}c.stroke()}if(n<7995&&n>2){const w=pr(q[n]);c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(w[0],w[1],5,0,7);c.fill()}c.globalAlpha=1</script>
+
+# L-system | l-system | 340 | 4000 18
+bad: A finished tree fades in
+good: It grows: trunk, branches, twigs, then blossom
+scene: The opening of a spring collection
+L: the tips. On the right every branch starts where the one before it ends.
+I: A short drawing rule that is applied again and again, until it becomes a plant.
+W: Use it for growing plants, cracks, coral, and ornament that should differ for every visitor.
+S: the method comes from Aristid Lindenmayer. The book "The Algorithmic Beauty of Plants" is free to read ([[D:http://algorithmicbotany.org/papers/|Algorithmic Botany]]).
+R: 5 to 8 generations, angles of 18 to 30 degrees, and each branch 70 to 85% as long as the last. Add 5 to 15% chance, so that no two branches are equal.
+P: Grow a blossoming tree with an L-system: 7 generations, 24 degrees, branches at 78% of the last length, and 10% chance. It grows from the trunk outward in 4 s, and the blossoms open last.
+N: *recursion* (a rule that calls itself), *fractal* (parts that look like the whole), *generation* (one round of the rule)
+V: [[Z:poppy-type|Letterbloom]] (words that sprout flowers as you type)
+<style>.pair-panel{background:#ffd9df!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="340" viewBox="0 0 476 340"></svg>
+<script>const tr=ONCE('ls1',()=>{const o=[];const g=(x,y,a,l,d,id)=>{const e=[x+Math.cos(a)*l,y+Math.sin(a)*l];o.push([x,y,e[0],e[1],d,a,id]);if(d>=8)return;const k=.755+R(id)*.1;const s=(.36+R(id+.3)*.16)*(d<1?.75:1);g(e[0],e[1],a-s+(R(id+.5)-.5)*.1,l*k,d+1,id*2.13+.11);g(e[0],e[1],a+s+(R(id+.7)-.5)*.1,l*(k-.04),d+1,id*2.13+.57);if(d==1)g(e[0],e[1],a+.05,l*.8,d+1,id*2.13+.83)};g(238,330,-1.57,66,0,1.7);return o}),out=1-clamp((t-3750)/230);let w='',f='';for(const[x,y,X,Y,d,a,id]of tr){const u=G?E.sine(clamp((t-d*270-R(id)*90)/330)):1;if(u<=0)continue;if(d<8)w+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${M(x,X,u).toFixed(1)} ${M(y,Y,u).toFixed(1)}" stroke-width="${(15*Math.pow(.68,d)+.6).toFixed(1)}"/>`;if(d>=6){const b=G?E.soft(clamp((t-2150-R(id+.2)*800)/500)):1;if(b>0&&R(id+.9)>.3)f+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(b*(3+R(id+.4)*5.5)).toFixed(1)}" fill="${['#ff6f91','#fff','#ff9bb3','#f2436d'][Math.floor(R(id+.6)*4)]}"/>`}}$('svg').innerHTML=`<path d="M0 340v-14q238-22 476 0v14z" fill="#8fce8a"/><g opacity="${G?out:clamp((t-500)/1500)*out}"><g stroke="#4b2330" stroke-linecap="round" fill="none">${w}</g>${f}</g>`</script>
+
+# Moiré | moire | 320 | 4000 11
+bad: One set of rings moves: you see only rings
+good: Two sets overlap, and new waves appear
+scene: The poster page of an electronic music night
+L: the big curved shapes on the right. Nobody drew them. They come from two simple patterns.
+I: Large, moving shapes that appear when two fine, regular patterns lie on top of each other.
+W: Use it for music, op art posters, and hover effects. Keep it away from text that people read.
+S: it appears when similar, slightly shifted patterns are laid over each other ([[D:https://mathworld.wolfram.com/MoirePattern.html|MathWorld, Moiré Pattern]]).
+R: lines of 3 to 6 px with equal gaps, moved by only 1 to 4 gaps against each other, and slowly. Strong line patterns can make people feel sick, so keep the area small and respect reduced motion.
+P: Lay two sets of 5 px rings over each other in black on cream. The second set follows the pointer by 5%, so large waves run through the picture. Stand still for reduced motion.
+N: *interference* (two patterns that add up), *op art* (art that tricks the eye), *aliasing* (the unwanted version on screens)
+<style>.pair-panel{background:#ff6a1a!important}canvas{position:absolute;inset:0}</style>
+<canvas width="476" height="320"></canvas>
+<script>const c=$('canvas').getContext('2d'),a=t/4000*6.283,ring=(x,y)=>{c.beginPath();for(let r=5;r<420;r+=10){c.moveTo(x+r,y);c.arc(x,y,r,0,6.284)}c.stroke()};c.fillStyle='#ff6a1a';c.fillRect(0,0,476,320);c.fillStyle='#ffe3b8';c.beginPath();c.arc(238,160,142,0,7);c.fill();c.save();c.clip();c.strokeStyle='#1a0a2e';c.lineWidth=5;const x=26*Math.sin(a),y=18*Math.cos(a);if(G){ring(238-x,160-y);ring(238+x,160+y)}else ring(238+x,160+y);c.restore()</script>
+
+# Pixel sorting | pixel-sorting | 320 | 3600 12
+bad: Random blocks: it looks like a broken file
+good: Pixels line up by brightness and run like paint
+scene: The cover of an ambient album
+L: the direction of the streaks. They start at the edges of real shapes, such as the mountain tops.
+I: A glitch effect that sorts the pixels in each row or column by brightness, so they flow into streaks.
+W: Use it for music, fashion, and digital art, as a hover effect or a transition between pictures.
+R: sort only pixels between two brightness limits, such as 25 and 80%, so dark shapes stay whole. Move the limits over 800 to 1500 ms, in one direction only.
+P: On hover, sort the photo's pixels downward by brightness, only between 25 and 80% brightness. The streaks grow over 1.2 s, and the dark mountains stay sharp.
+N: *threshold* (the limit that decides what's sorted), *glitch art* (beauty from errors), *smear* (a long pulled trace)
+<style>.pair-panel{background:#123!important}canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}</style>
+<img src="photos/lake.jpg"><canvas width="476" height="320"></canvas>
+<script>const q=TX('pxs',476,320,g=>{g.filter='saturate(1.5) contrast(1.1)';g.drawImage($('img'),0,-20,476,360)}),c=$('canvas').getContext('2d'),u=PP(t,3600,.1),d=c.createImageData(476,320),s=q.d;d.data.set(s);if(G){for(let x=0;x<476;x++){const lim=255-u*190+(R(x>>2)-.5)*30*u,lu=y=>{const i=(y*476+x)*4;return s[i]*.3+s[i+1]*.59+s[i+2]*.11};let y=0;while(y<320){while(y<320&&lu(y)<=lim)y++;const a=y,mx=40+u*230*(.5+R((x>>1)+a*.0));while(y<320&&lu(y)>lim*.8&&y-a<mx)y++;if(y-a>2){const r=[];for(let k=a;k<y;k++)r.push([lu(k),k]);r.sort((m,n)=>n[0]-m[0]);for(let k=0;k<r.length;k++){const i=((a+k)*476+x)*4,j=(r[k][1]*476+x)*4;for(let v=0;v<3;v++)d.data[i+v]=s[j+v]}}y++}}}else if(u>.02){const f=Math.floor(t/120);for(let i=0;i<26*u;i++){const X=Math.floor(R(i+f)*420),Y=Math.floor(R(i+f+40)*300),w=30+Math.floor(R(i+9)*120),h=6+Math.floor(R(i+19)*22),o=Math.floor((R(i+f+80)-.5)*160),k=i%3;for(let y=Y;y<Math.min(320,Y+h);y++)for(let x=X;x<Math.min(476,X+w);x++){const a=(y*476+x)*4,b=(y*476+Math.floor(clamp(x+o,0,475)))*4;for(let v=0;v<3;v++)d.data[a+v]=v==k?255:s[b+v]}}}c.putImageData(d,0,0)</script>
+
+# Datamoshing | datamoshing | 320 | 3800 12
+bad: A hard cut: one clip, then the next
+good: The new clip drags the old one's pixels along
+scene: A trailer on the page of a hip-hop label
+L: the seconds after the cut. On the right the old picture is pushed around by the new movement.
+I: A video glitch in which a new scene moves, but still carries the colors of the scene before it.
+W: Use it for music videos, streetwear, and wild transitions between two films.
+R: let the mixture live for 600 to 1200 ms, with blocks of 8 to 16 px, then clean up quickly. Once or twice on a page is enough.
+P: Change between the two clips by datamoshing: for 900 ms the second clip's movement drags 16 px blocks of the first picture along, then the real colors come through block by block.
+N: *keyframe* (the complete picture that's removed), *motion vector* (where a block moves), *compression artifact* (a visible flaw from saving space)
+V: [[Z:glitch-pulse|Redhood]] (a rebel look with pixel letters)
+<style>.pair-panel{background:#123!important}canvas{position:absolute;inset:0}img{position:absolute;opacity:0;width:4px;height:4px}</style>
+<img src="photos/village.jpg"><img src="photos/wheel.jpg"><canvas width="476" height="320"></canvas>
+<script>const I=$$('img'),q=[TX('dm0',476,360,I[0]),TX('dm1',476,360,I[1])],c=$('canvas').getContext('2d'),D=1900,n=Math.floor(t/D)%2,x=t%D,A_=q[n],B_=q[1-n],Bk=16,mo=(x-700)/1000,ro=clamp(mo,0,1.2);c.fillStyle='#123';c.fillRect(0,0,476,320);const dr=(k,s,a)=>{c.save();c.translate(238,160);c.rotate(a);c.scale(s,s);c.drawImage(k.c,-238,-180);c.restore()};if(x<700){dr(A_,1.02+.08*x/700,0)}else if(!G){dr(B_,1.02,0)}else{dr(B_,1.02,0);for(let j=0;j<20;j++)for(let i=0;i<30;i++){const cx=i*Bk+8,cy=j*Bk+8,dx=cx-238,dy=cy-160,d=Math.hypot(dx,dy),keep=ro<.35+R(i*3.1+j*7.7)*.62;if(!keep)continue;const g=Math.exp(-Math.pow(d/170,2)),an=ro*2.4*g+ro*.12,st=1-ro*.25*g,co=Math.cos(-an),si=Math.sin(-an),qx=Math.round(R(i+j*31)*3)*3*ro;const X=238+(dx*co-dy*si)*st+qx,Y=180+(dx*si+dy*co)*st-ro*10*(R(i*5+j)-.3);const sx=clamp(X-8,0,459),sy=clamp(Y-8,0,343);c.drawImage(A_.c,sx,sy,Bk,Bk,i*Bk,j*Bk,Bk+.5,Bk+.5)}}</script>
+
+# Feedback loop | feedback-loop | 330 | 4000 15
+bad: The shape moves and leaves nothing behind
+good: Each frame is drawn into the next: a tunnel
+scene: The visuals of a DJ's page
+L: the older copies. Each one is a little larger and has the next color.
+I: Drawing the last frame again under the new one, slightly changed, so motion turns into endless trails.
+W: Use it for music, dance, and drawing toys. It's the trick of filming a screen with a camera that shows itself.
+S: in WebGL the last picture is kept in a buffer that a later drawing can read, which three.js calls a WebGLRenderTarget ([[N:WebGLRenderTarget|WebGLRenderTarget]]).
+R: scale by 1.01 to 1.04 for each frame, turn by 0.5 to 2 degrees, and keep 92 to 98% of the brightness, or the screen fills up.
+P: Draw the dancer into a feedback buffer. Each frame, the old picture is scaled by 1.03, turned by 1 degree, and shifted in hue by 4 degrees at 96% brightness, so moves become a tunnel of color.
+N: *ping-pong buffer* (two pictures that take turns), *video feedback* (the analog original), *decay* (how quickly the trail fades)
+<style>.pair-panel{background:#0d0221!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg>
+<script>const W=6.283/4000,bd=(ms,f,s)=>{const a=ms*W,b=a*4,x=238+96*Math.sin(a),y=170+20*Math.cos(a*2),l=Math.sin(b),m=Math.cos(b);return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(10*Math.sin(a*2)).toFixed(1)})" stroke="${f}" fill="none" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"><path d="M0-34Q${8*l}-8 0 18"/><path d="M0 18L${-20-8*l} ${46+6*m} ${-26+10*l} 78M0 18L${20-8*l} ${46-6*m} ${26+10*l} 78"/><path d="M0-30L${-30-6*m} ${-30-26*l} ${-46+8*m} ${-50-34*l}M0-30L${30-6*m} ${-30+26*l} ${46+8*m} ${-50+34*l}"/><circle cy="-58" r="10" fill="${f}"/></g>`};let h='';if(G)for(let k=34;k>0;k--){const ms=((t-k*42)%4000+4000)%4000,s=Math.pow(1.052,k),hu=(t/4000*360+k*11)%360;h+=`<g opacity="${Math.pow(.955,k).toFixed(3)}" transform="translate(238 165) scale(${s.toFixed(3)}) rotate(${(k*1.3).toFixed(1)}) translate(-238 -165)">${bd(ms,`hsl(${hu|0} 95% 58%)`,13)}</g>`}$('svg').innerHTML=h+bd(t,'#fff',15)</script>
+
+# Smooth union | smooth-union | 320 | 4000 12
+bad: Balls push into each other with a hard crease
+good: They melt together like warm wax
+scene: The mascot of a candle maker
+L: the place where two balls touch.
+I: A math trick that lets two 3D shapes flow into one soft body when they come close.
+W: Use it for logos, mascots, lava lamps, and loading animations made with a shader.
+S: the smooth minimum blends two distance values instead of simply taking the smaller one ([[D:https://iquilezles.org/articles/smin/|Inigo Quilez, smooth minimum]]).
+R: set the blend width to 20 to 50% of a ball's radius. Use 3 to 7 shapes, because every shape is calculated for every pixel, and draw the scene at half size on phones.
+P: Draw five wax balls in a shader with signed distance fields and a smooth union of 0.35. They rise, merge, and split in a 12 s loop, with warm light from the top left and a soft rim.
+N: *signed distance field* (a formula that knows the distance to a shape), *ray marching* (walking along a ray until it hits), *metaballs* (the classic soft balls)
+V: [[Z:taskly-hero|Taskly]] (a wobbly blue 3D blob), [[Z:guardnet-demo|Orbshield]] (a glowing blob)
+<style>.pair-panel{background:#ffe9d2!important}canvas{position:absolute;inset:0;width:476px;height:320px}</style>
+<canvas width="238" height="160"></canvas>
+<script>const a=t/4000*6.283,B=[[-.72+.5*Math.sin(a),.1*Math.cos(a),0,.5],[.62-.45*Math.sin(a),-.12*Math.sin(a*2),.1,.55],[.1*Math.sin(a*2),.55*Math.cos(a+1),.05,.38],[1.15*Math.cos(a+.6),-.35+.3*Math.sin(a+2),-.1,.32],[-1.2*Math.cos(a-.4),.42*Math.cos(a*2),0,.3]],k=G?.42:.0001,f=(x,y,z)=>{let d=9;for(const b of B){const q=Math.hypot(x-b[0],y-b[1],z-b[2])-b[3],h=Math.max(k-Math.abs(d-q),0)/k;d=Math.min(d,q)-h*h*k*.25}return d};PX('canvas',(x,y)=>{const X=(x-119)/80*1.25,Y=-(y-80)/80*1.25,bg=1-.1*Math.hypot(X,Y)*.6;let z=1.3,d=9,i=0;for(;i<48&&z>-1.3;i++){d=f(X,Y,z);if(d<.0006)break;z-=d*.95}if(d>.02){const s=clamp(1-(f(X*.98,-.98,0)+.25)*1.6)*clamp(1-Math.abs(Y+1.08)*7)*.28;return[255*bg*(1-s*.6),233*bg*(1-s),210*bg*(1-s*1.2)]}const e=.012,nx=f(X+e,Y,z)-d,ny=f(X,Y+e,z)-d,nz=f(X,Y,z+e)-d,l=Math.hypot(nx,ny,nz)||1,u=nx/l,v=ny/l,w=nz/l,df=clamp(u*-.5+v*.62+w*.6),sp=Math.pow(clamp(u*-.34+v*.44+w*.83),42),ri=Math.pow(1-clamp(w),2.5),m=clamp(.5+X*.42);return[clamp((M(255,214,m)*(.5+.55*df)+255*sp*.9+80*ri)/255)*255,clamp((M(122,48,m)*(.42+.65*df)+255*sp*.9+50*ri)/255)*255,clamp((M(60,118,m)*(.5+.55*df)+240*sp*.9+50*ri)/255)*255]})</script>
+
+# Audio-reactive visuals | audio-reactive-visuals | 320 | 4000 20
+bad: It wobbles at random, off the beat
+good: Every drum hit pushes the shape outward
+scene: A new track on the page of a house music label
+L: the shape each time the white marker passes a drum hit (the red dots).
+I: Pictures that are driven live by the music: volume, bass, and treble move different parts.
+W: Use it for music, podcasts, and events. Give the page a clear sound button and a good silent state.
+S: the browser's AnalyserNode delivers live frequency data ([[M:Web/API/AnalyserNode|AnalyserNode]]), with a default window of 2048 samples ([[M:Web/API/AnalyserNode/fftSize|fftSize]]).
+R: split the sound into 3 bands. Let bass drive size, mids color, and treble fine details. Rise within 20 ms and fall back over 150 to 300 ms, or it flickers.
+P: Connect the blob to the track: bass scales it by up to 25% with a fast rise and a 220 ms fall, treble adds spikes along the edge, and volume sets the glow. In silence it breathes slowly.
+N: *envelope* (how fast a value rises and falls), *frequency band* (one part of the sound, such as bass), *beat detection* (finding the hits)
+V: [[Z:turntable|Turntable]] (scrolling lowers the needle and dives into the groove), [[Z:fuzzhollow-studio|Fuzzhollow]] (a fluffy ring you can stroke)
+<style>.pair-panel{background:#1b0b3b!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const K=[0,500,1000,1500,1750,2000,2500,3000,3500],H=[250,750,1250,1750,2250,2750,3250,3625,3875],en=(L,d)=>{let v=0;for(const k of L){const a=(t-k+4000)%4000;v=Math.max(v,Math.min(1,a/25)*Math.exp(-Math.max(0,a-25)/d))}return v},a=t/4000*6.283,b=G?en(K,190):.5+.5*Math.sin(a*3+1)*Math.sin(a*2),h=G?en(H,110):.5+.5*Math.sin(a*5),pt=(r,s,ph)=>{let d='';for(let i=0;i<=160;i++){const g=i/160*6.2832,q=r+s*(Math.sin(g*18+ph)*.5+Math.sin(g*31-ph*2)*.5)+6*Math.sin(g*3+a*2);d+=(i?'L':'M')+(238+Math.cos(g)*q).toFixed(1)+' '+(138+Math.sin(g)*q).toFixed(1)}return d+'z'},r=62+46*b;$('svg').innerHTML=`<path d="${pt(r+34*b+14,20*h,a*2)}" fill="#5a1fd0" opacity=".45"/><path d="${pt(r+14*b+4,13*h,a*3)}" fill="#c02bd6" opacity=".8"/><path d="${pt(r,7*h,a*4)}" fill="#ff4f8b"/><circle cx="238" cy="138" r="${26+20*b}" fill="#ffd166"/><g transform="translate(38 288)"><path d="M0 0H400" stroke="#ffffff38" stroke-width="3"/>${Array.from({length:80},(_,i)=>{const ms=i*50;let v=.12+R(i)*.15;for(const k of K)if(ms>=k)v=Math.max(v,Math.exp(-(ms-k)/130));return`<path d="M${i*5} ${-v*16}V${v*16}" stroke="#a88be8" stroke-width="2.5" stroke-linecap="round"/>`}).join('')}${K.map(k=>`<circle cx="${k/10}" cy="0" r="6" fill="#ff3b4e"/>`).join('')}<path d="M${t/10}-24V24" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`</script>
+
+# Cellular automaton | cellular-automaton | 320 | 4800 12
+bad: Cells blink at random: TV noise
+good: Simple rules make machines that shoot gliders
+scene: The error page of a computer museum
+L: the small shapes that travel down to the right. No one animated them.
+I: A grid of cells that switch on and off by a simple rule about their neighbors, step by step.
+W: Use it for error pages, loading screens, and technical brands. Let visitors draw their own cells.
+S: in Conway's Game of Life, a living cell with two or three neighbors survives, and an empty cell with exactly three comes to life ([[D:https://mathworld.wolfram.com/GameofLife.html|MathWorld, Game of Life]]).
+R: cells of 6 to 12 px and 8 to 15 steps per second. Start from a known pattern, because random starts soon calm down.
+P: Fill the 404 page with Conway's Game of Life on a 10 px grid at 10 steps per second. It starts with a glider gun, and clicks add living cells.
+N: *emergence* (complex results from simple rules), *glider* (a pattern that travels), *generation* (one step of the whole grid)
+<style>.pair-panel{background:#102a1e!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="320" viewBox="0 0 476 320"></svg>
+<script>const W=48,H=33,Q=ONCE('gun',()=>{const g='........................O|......................O.O|............OO......OO............OO|...........O...O....OO............OO|OO........O.....O...OO|OO........O...O.OO....O.O|..........O.....O.......O|...........O...O|............OO'.split('|');const X=90,Y=70;let c=new Uint8Array(X*Y);g.forEach((r,y)=>[...r].forEach((v,x)=>{if(v=='O')c[(y+3)*X+x+4]=1}));const o=[];for(let s=0;s<190;s++){if(s>=120)o.push(c);const n=new Uint8Array(X*Y);for(let y=1;y<Y-1;y++)for(let x=1;x<X-1;x++){const i=y*X+x,k=c[i-1]+c[i+1]+c[i-X]+c[i+X]+c[i-X-1]+c[i-X+1]+c[i+X-1]+c[i+X+1];n[i]=k==3||(k==2&&c[i])?1:0}c=n}return o}),s=Math.floor(t/80)%60,q=Q[s];let d='',e='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const on=G?q[y*90+x]:R(x*3.1+y*17.3+Math.floor(s/2)*5.7)>.86;if(on)d+=`M${x*10-1} ${y*10-3}h8v8h-8z`;else if(G&&s>0&&Q[s-1][y*90+x])e+=`M${x*10-1} ${y*10-3}h8v8h-8z`}$('svg').innerHTML=`<path d="${e}" fill="#1f5c3c"/><path d="${d}" fill="#b8ff5a"/>`</script>
+
+# Phyllotaxis | phyllotaxis | 330 | 4000 18
+bad: A rounder angle: the dots fall into arms
+good: 137.5°: the seeds fill the circle evenly
+scene: The sunflower of an oil press, drawn with numbers
+L: the gaps. On the left there are empty lanes, and on the right there are none.
+I: The way plants place their seeds: each one turns by the same special angle from the last.
+W: Use it for round layouts of dots, pictures, or people, for loaders, and for logos that grow.
+S: the angle is the golden angle, about 137.5 degrees ([[D:https://mathworld.wolfram.com/Phyllotaxis.html|MathWorld, Phyllotaxis]]).
+R: distance from the center = spacing × the square root of the number. 200 to 1,000 dots work well, and a change of 1 degree is enough to break the pattern.
+P: Arrange the 400 customer faces like sunflower seeds: dot n sits at n × 137.5° and at 11 px × √n from the center. They appear from the center outward over 2 s.
+N: *golden angle* (137.5 degrees), *Fibonacci spiral* (the curved rows you see), *Vogel spiral* (the math name of this layout)
+V: [[Z:photo-globe|Ostra]] (a globe made of dinner photos), [[Z:dot-portrait|Ellsworth]] (a portrait made of dots)
+<style>.pair-panel{background:#14532d!important}svg{position:absolute;inset:0}</style>
+<svg width="476" height="330" viewBox="0 0 476 330"></svg>
+<script>const an=(G?137.508:135.6)*Math.PI/180,N=420,u=E.sine(clamp(t/2300))*N,out=E.in(clamp((t-3450)/500)),sp=t/4000*.5;let h='';for(let i=0;i<21;i++){const q=E.soft(clamp((t-100-i*40)/700))*(1-out);h+=`<path transform="translate(238 165) rotate(${i*360/21+sp*20}) scale(${q})" d="M84-15Q150-20 158 0 150 20 84 15z" fill="${i%2?'#ffc61a':'#ffb000'}"/>`}h+=`<circle cx="238" cy="165" r="${104*E.soft(clamp(t/1100))*(1-out)}" fill="#4a2409"/>`;for(let i=0;i<Math.min(N,u);i++){const r=4.95*Math.sqrt(i+.5),g=i*an+sp*.35,k=E.out(clamp((u-i)/26))*(1-out),f=i/N;h+=`<circle cx="${(238+Math.cos(g)*r).toFixed(1)}" cy="${(165+Math.sin(g)*r).toFixed(1)}" r="${((2.1+1.5*f)*k).toFixed(2)}" fill="${f<.3?'#9bd35a':f<.65?'#ffd75a':'#ff9a2e'}"/>`}$('svg').innerHTML=h</script>
+
+# Chladni figure | chladni-figure | 330 | 4000 9
+bad: The sand just shakes: no form
+good: It jumps to the quiet lines and draws the tone
+scene: A page where every ringtone has its own picture
+L: the grains after the tone changes. They leave the shaking places and gather where the plate is still.
+I: The pattern that sand forms on a vibrating plate, different for every tone.
+W: Use it to make sound visible: music players, voice apps, and logos that react to a name.
+R: 10,000 to 30,000 grains. Change the pattern over 600 to 1000 ms, and choose tones with simple ratios, because high numbers look like noise.
+P: Draw each track as a Chladni figure: 20,000 sand grains gather on the still lines of a square plate. When the track changes, they scatter and settle into the new pattern within 800 ms.
+N: *nodal line* (a place that doesn't move), *standing wave* (a wave that stays in place), *cymatics* (making sound visible in general)
+<style>.pair-panel{background:#101a33!important}canvas{position:absolute;inset:0}</style>
+<canvas width="476" height="330"></canvas>
+<script>const c=$('canvas').getContext('2d'),N=4200,M_=[[1,4],[3,5],[2,6]],f=(x,y,m,n)=>Math.cos(n*Math.PI*x)*Math.cos(m*Math.PI*y)-Math.cos(m*Math.PI*x)*Math.cos(n*Math.PI*y),Q=ONCE('chl',()=>M_.map(([m,n],k)=>Array.from({length:N},(_,i)=>{let x=R(i*1.31),y=R(i*2.17+.4);for(let s=0;s<46;s++){const v=f(x,y,m,n),e=.002,gx=(f(x+e,y,m,n)-v)/e,gy=(f(x,y+e,m,n)-v)/e,l=gx*gx+gy*gy+30;x-=v*gx/l*.45;y-=v*gy/l*.45;x=clamp(x);y=clamp(y)}return[x+(R(i+k)-.5)*.014,y+(R(i+k+.5)-.5)*.014]}))),D=4000/3,k=Math.floor(t/D)%3,x=t%D,S0=300,X0=88,Y0=15;c.fillStyle='#101a33';c.fillRect(0,0,476,330);c.fillStyle='#1f2f57';c.beginPath();c.roundRect(X0-8,Y0-8+0,S0+16,S0+16,10);c.fill();c.fillStyle='#ffd9a0';const fr=Math.floor(t/83);for(let i=0;i<N;i++){const a=Q[k][i],b=Q[(k+1)%3][i],q=E.soft(clamp((x-560-R(i)*160)/600)),j=Math.sin(clamp((x-480)/620)*Math.PI)*.05;let u,v;if(G){u=M(a[0],b[0],q)+(R(i+fr)-.5)*j;v=M(a[1],b[1],q)+(R(i+fr+.5)-.5)*j}else{u=R(i*1.31)+(R(i+fr)-.5)*.02;v=R(i*2.17+.4)+(R(i+fr+.5)-.5)*.02}c.fillRect(X0+clamp(u)*S0,Y0+clamp(v)*S0,2.3,2.3)}</script>

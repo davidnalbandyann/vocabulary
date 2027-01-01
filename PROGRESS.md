@@ -41,7 +41,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
 - [x] Samples approved, then a game dev folder added from the requested list
 - [x] 2. GitHub repo created and pushed
-- [ ] 3. All folders have finished areas. Game dev reached 300 terms, 3D covers eleven areas, motion websites eight, and the others can still grow
+- [ ] 3. All folders have finished areas. Game dev reached 300 terms, 3D covers eleven areas, motion websites twelve, and the others can still grow
 - [x] 4. Check script written, problems fixed, final counts reported
 - [x] 5. Skill in `tools/skill/vocabulary/`, to be copied to `~/.claude/skills/`
 
@@ -71,7 +71,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Effects](motion-design/effects.md): 11 terms
 - [x] [Remotion terms](motion-design/remotion-terms.md): 7 terms
 
-## Motion websites (81 terms)
+## Motion websites (127 terms)
 
 - [x] [Scroll storytelling](motion-websites/scroll-storytelling.md): 14 terms
 - [x] [Scroll camera](motion-websites/scroll-camera.md): 9 terms
@@ -81,6 +81,10 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Heroes and type](motion-websites/heroes-and-type.md): 8 terms
 - [x] [WebGL and backgrounds](motion-websites/webgl-and-backgrounds.md): 8 terms
 - [x] [Transitions and delivery](motion-websites/transitions-and-delivery.md): 10 terms
+- [x] [Physics and play](motion-websites/physics-and-play.md): 12 terms
+- [x] [Lenses and portals](motion-websites/lenses-and-portals.md): 12 terms
+- [x] [Generative and glitch](motion-websites/generative-and-glitch.md): 12 terms
+- [x] [Experimental type](motion-websites/experimental-type.md): 10 terms
 
 ## Game dev (321 terms)
 
