@@ -88,7 +88,8 @@ expect(
 **Prompt phrase:**
 
 ```text
-Rewrite the tests to check visible results. They must still pass if I replace useState with a reducer.
+Rewrite the tests to check visible results. They must still pass if I replace useState with
+a reducer.
 ```
 
 **Neighboring words:** *implementation detail* (how it works inside), *refactoring* (changing the inside only), *black-box test* (knows only inputs and results)
@@ -188,7 +189,8 @@ server.use(
 **Prompt phrase:**
 
 ```text
-Mock at the network level with request handlers. Add cases for 500, an empty list, and a 3-second delay.
+Mock at the network level with request handlers. Add cases for 500, an empty list, and a
+3-second delay.
 ```
 
 **Neighboring words:** *mock* (a replacement that checks calls), *stub* (a replacement with fixed answers), *fixture* (prepared data)
@@ -212,7 +214,8 @@ Mock at the network level with request handlers. Add cases for 500, an empty lis
 **Prompt phrase:**
 
 ```text
-Add screenshot tests for every Button and Card state in both themes, with animations off and fixed data.
+Add screenshot tests for every Button and Card state in both themes, with animations off and
+fixed data.
 ```
 
 **Neighboring words:** *baseline* (the approved picture), *pixel diff* (the marked differences), *masking* (covering parts that always change)
@@ -261,7 +264,8 @@ expect(
 **Prompt phrase:**
 
 ```text
-Replace the large snapshots with assertions on the two or three things that would hurt people if they broke.
+Replace the large snapshots with assertions on the two or three things that would hurt
+people if they broke.
 ```
 
 **Neighboring words:** *inline snapshot* (stands in the test itself), *assertion* (one checked fact), *false positive* (an alarm without a fire)
@@ -306,7 +310,8 @@ flowchart TD
 **Prompt phrase:**
 
 ```text
-Write end-to-end tests only for sign-up, checkout, and cancel. Cover all other cases with component tests.
+Write end-to-end tests only for sign-up, checkout, and cancel. Cover all other cases with
+component tests.
 ```
 
 **Neighboring words:** *test pyramid* (many small, few large), *smoke test* (does it start at all?), *happy path* (everything goes well)
@@ -354,7 +359,8 @@ test("checkout", async ({ page }) => {
 **Prompt phrase:**
 
 ```text
-Add an axe scan to each page test, including open menus and error states, and fail on any violation.
+Add an axe scan to each page test, including open menus and error states, and fail on any
+violation.
 ```
 
 **Neighboring words:** *axe-core* (the usual engine), *violation* (a broken rule), *manual audit* (people testing by hand)
@@ -412,7 +418,8 @@ test("renames", async ({ api, page }) => {
 **Prompt phrase:**
 
 ```text
-Make each test create its own data through the API, and remove all order dependencies. Run them in random order.
+Make each test create its own data through the API, and remove all order dependencies. Run
+them in random order.
 ```
 
 **Neighboring words:** *fixture* (a prepared starting point), *parallel run* (many at once), *teardown* (cleaning up)
@@ -467,7 +474,8 @@ test("logs out when idle", async () => {
 **Prompt phrase:**
 
 ```text
-Use fake timers for the logout test, set the date to a fixed day, and restore the real clock after each test.
+Use fake timers for the logout test, set the date to a fixed day, and restore the real clock
+after each test.
 ```
 
 **Neighboring words:** *system time* (the computer's clock), *deterministic* (same result each time), *debounce* (waiting for a pause)

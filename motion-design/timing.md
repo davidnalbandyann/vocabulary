@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Scale the duration with the square root of the distance: 150 ms at 50 px, 300 ms at 200 px, capped at 500 ms.
+Scale the duration with the square root of the distance: 150 ms at 50 px, 300 ms at 200 px,
+capped at 500 ms.
 ```
 
 **Neighboring words:** *velocity* (distance per time), *duration token* (a named length of time), *constant velocity* (full proportion, usually too slow)
@@ -69,7 +70,8 @@ Open the warning in 300 ms with ease-out, and close it in 150 ms with ease-in.
 **Prompt phrase:**
 
 ```text
-Light up the key within one frame of the touch, even while the door is still checking the code.
+Light up the key within one frame of the touch, even while the door is still checking the
+code.
 ```
 
 **Neighboring words:** *latency* (the delay), *optimistic UI* (showing the result early), *perceived performance* (how fast it feels)
@@ -93,7 +95,8 @@ Light up the key within one frame of the touch, even while the door is still che
 **Prompt phrase:**
 
 ```text
-Keep each caption on screen for 1 s + 0.28 s per word, fully still, before the next one fades in.
+Keep each caption on screen for 1 s + 0.28 s per word, fully still, before the next one
+fades in.
 ```
 
 **Neighboring words:** *dwell time* (time on screen), *hold* (standing still), *title safe* (where text may stand)
@@ -117,7 +120,8 @@ Keep each caption on screen for 1 s + 0.28 s per word, fully still, before the n
 **Prompt phrase:**
 
 ```text
-Animate the witch on twos (12 drawings per second at 24 fps), but keep the camera pan on ones.
+Animate the witch on twos (12 drawings per second at 24 fps), but keep the camera pan on
+ones.
 ```
 
 **Neighboring words:** *on ones* (a new drawing every frame), *stepped keys* (how software does it), *frame rate* (frames per second)
@@ -214,7 +218,8 @@ Delay the spinner by 400 ms. Once shown, keep it for at least 500 ms, so it neve
 **Prompt phrase:**
 
 ```text
-Drive the animation by elapsed time, not by frame count, so it looks the same at 30, 60, and 120 Hz.
+Drive the animation by elapsed time, not by frame count, so it looks the same at 30, 60, and
+120 Hz.
 ```
 
 **Neighboring words:** *delta time* (the time since the last frame), *refresh rate* (pictures per second of a screen), *dropped frame* (one that came too late)
@@ -239,7 +244,8 @@ Drive the animation by elapsed time, not by frame count, so it looks the same at
 **Prompt phrase:**
 
 ```text
-Under prefers-reduced-motion: reduce, replace all slides, zooms, and parallax with a 200 ms cross-fade.
+Under prefers-reduced-motion: reduce, replace all slides, zooms, and parallax with a 200 ms
+cross-fade.
 ```
 
 **Neighboring words:** *vestibular disorder* (why it matters), *cross-fade* (the calm replacement), *essential motion* (motion that carries the meaning)
@@ -264,7 +270,8 @@ Under prefers-reduced-motion: reduce, replace all slides, zooms, and parallax wi
 **Prompt phrase:**
 
 ```text
-Replace the strobe with one soft pulse per second between two similar reds. Never more than 3 flashes per second.
+Replace the strobe with one soft pulse per second between two similar reds. Never more than
+3 flashes per second.
 ```
 
 **Neighboring words:** *photosensitivity* (reacting to flashes), *strobe* (fast flashing light), *pulse* (a soft change)

@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Record close: microphone 15 to 20 cm from the mouth, slightly to the side, in a room with a carpet and curtains.
+Record close: microphone 15 to 20 cm from the mouth, slightly to the side, in a room with a
+carpet and curtains.
 ```
 
 **Neighboring words:** *lavalier* (a small clip-on microphone), *boom* (a microphone on a pole), *proximity effect* (more bass up close)
@@ -44,7 +45,8 @@ Record close: microphone 15 to 20 cm from the mouth, slightly to the side, in a 
 **Prompt phrase:**
 
 ```text
-Set the recording level so that the loudest shout reaches −6 dBFS, and record a safety track 10 dB lower.
+Set the recording level so that the loudest shout reaches −6 dBFS, and record a safety track
+10 dB lower.
 ```
 
 **Neighboring words:** *headroom* (the space above the peaks), *limiter* (stops peaks before the limit), *distortion* (the crackling)
@@ -77,7 +79,8 @@ She is cooking. A tinny radio plays a tango. She turns it off. **Silence.** Then
 **Prompt phrase:**
 
 ```text
-Start the song diegetically from the car radio, thin and quiet, then open it up to full film music when they leave the tunnel.
+Start the song diegetically from the car radio, thin and quiet, then open it up to full film
+music when they leave the tunnel.
 ```
 
 **Neighboring words:** *non-diegetic* (only the audience hears it), *worldizing* (making sound fit a room), *source music* (music from the scene)
@@ -114,7 +117,8 @@ The cuts disappear.
 **Prompt phrase:**
 
 ```text
-After the interview, record 60 seconds of room tone with everyone still in place. Use it under every cut.
+After the interview, record 60 seconds of room tone with everyone still in place. Use it
+under every cut.
 ```
 
 **Neighboring words:** *ambience* (the audible surroundings), *wild track* (sound recorded without picture), *noise floor* (the quietest level)
@@ -147,7 +151,8 @@ She walks across the ice. Eight different steps of **cornstarch in a leather bag
 **Prompt phrase:**
 
 ```text
-Plan foley for this shot: bare feet on wet tiles, a heavy towel, a cup set down too hard. Match each one to the frame.
+Plan foley for this shot: bare feet on wet tiles, a heavy towel, a cup set down too hard.
+Match each one to the frame.
 ```
 
 **Neighboring words:** *sound effect* (any added sound), *sync* (fits the picture exactly), *sweetener* (a layer that makes it bigger)
@@ -184,7 +189,8 @@ Plan foley for this shot: bare feet on wet tiles, a heavy towel, a cup set down 
 **Prompt phrase:**
 
 ```text
-Drop the music completely one beat before she says the number. Keep 2 seconds of silence. Bring it back on the laugh.
+Drop the music completely one beat before she says the number. Keep 2 seconds of silence.
+Bring it back on the laugh.
 ```
 
 **Neighboring words:** *silence* (the strongest contrast), *stinger* (a short musical accent), *needle drop* (a famous song starts at the right moment)
@@ -221,7 +227,8 @@ Kitchen. The kettle whistles, louder and louder...
 **Prompt phrase:**
 
 ```text
-Bridge the scenes with sound: the whistle of the kettle turns into the whistle of the train, cut in the middle of the tone.
+Bridge the scenes with sound: the whistle of the kettle turns into the whistle of the train,
+cut in the middle of the tone.
 ```
 
 **Neighboring words:** *J-cut* (the next sound comes early), *match cut* (the same with pictures), *segue* (a smooth passage)
@@ -258,7 +265,8 @@ Microphone at the corner of the mouth, pointing at it from the side:
 **Prompt phrase:**
 
 ```text
-Place the mic 30 degrees off the mouth axis with a pop filter, and add a high-pass filter at 80 Hz.
+Place the mic 30 degrees off the mouth axis with a pop filter, and add a high-pass filter at
+80 Hz.
 ```
 
 **Neighboring words:** *sibilance* (sharp S sounds), *pop filter* (the cloth screen), *high-pass filter* (removes low sounds)
@@ -291,7 +299,8 @@ Place the mic 30 degrees off the mouth axis with a pop filter, and add a high-pa
 **Prompt phrase:**
 
 ```text
-Mix for a phone speaker: voice always on top, music 18 dB below it, and a gentle dip at 2 to 4 kHz in the music.
+Mix for a phone speaker: voice always on top, music 18 dB below it, and a gentle dip at 2 to
+4 kHz in the music.
 ```
 
 **Neighboring words:** *ducking* (music goes down when someone talks), *loudness* (how loud it feels), *masking* (one sound hides another)
@@ -324,7 +333,8 @@ Mix for a phone speaker: voice always on top, music 18 dB below it, and a gentle
 **Prompt phrase:**
 
 ```text
-Replace line 14 with ADR: match her breath and speed, use the same lavalier, and put the harbor room tone under it.
+Replace line 14 with ADR: match her breath and speed, use the same lavalier, and put the
+harbor room tone under it.
 ```
 
 **Neighboring words:** *dubbing* (another language), *lip sync* (fits the mouth), *production sound* (recorded on the day)

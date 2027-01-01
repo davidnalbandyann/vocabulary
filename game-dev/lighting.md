@@ -19,7 +19,9 @@
 **Prompt phrase:**
 
 ```text
-Light the tavern with one sunbeam through the left window and real global illumination, so the floor patch bounces warm light onto the barrels, ceiling beams, and back wall. No hidden fill lights.
+Light the tavern with one sunbeam through the left window and real global illumination, so
+the floor patch bounces warm light onto the barrels, ceiling beams, and back wall. No hidden
+fill lights.
 ```
 
 **Neighboring words:** *direct light* (straight from the source), *Lumen* (Unreal's hybrid GI), *surfel GI* (GI stored on small surface discs)
@@ -43,7 +45,8 @@ Light the tavern with one sunbeam through the left window and real global illumi
 **Prompt phrase:**
 
 ```text
-White marble urn next to a saturated red velvet curtain in hard sun. Show clear color bleeding: red bounce light on the shadow side of the marble and on the floor near the hem.
+White marble urn next to a saturated red velvet curtain in hard sun. Show clear color
+bleeding: red bounce light on the shadow side of the marble and on the floor near the hem.
 ```
 
 **Neighboring words:** *albedo* (a surface's own color), *indirect diffuse* (soft bounced light), *radiosity* (an early method for computing it)
@@ -68,7 +71,8 @@ White marble urn next to a saturated red velvet curtain in hard sun. Show clear 
 **Prompt phrase:**
 
 ```text
-Compute at least 4 light bounces so the ceiling and far corners get soft light from the single window. Don't fake it with a constant ambient color.
+Compute at least 4 light bounces so the ceiling and far corners get soft light from the
+single window. Don't fake it with a constant ambient color.
 ```
 
 **Neighboring words:** *infinite bounce* (reusing last frame's light to keep bouncing), *energy loss* (light absorbed at each hit), *ambient term* (a flat stand-in for bounces)
@@ -93,7 +97,8 @@ Compute at least 4 light bounces so the ceiling and far corners get soft light f
 **Prompt phrase:**
 
 ```text
-Bake lightmaps at 20 texels per meter for the hall floor and walls and 5 for the roof. Keep the density consistent between neighboring pieces so no seam shows.
+Bake lightmaps at 20 texels per meter for the hall floor and walls and 5 for the roof. Keep
+the density consistent between neighboring pieces so no seam shows.
 ```
 
 **Neighboring words:** *baked GI* (bounced light saved ahead of time), *lightmap UV* (the second unwrap that holds it), *shadowmask* (baked shadows for a live light)
@@ -118,7 +123,8 @@ Bake lightmaps at 20 texels per meter for the hall floor and walls and 5 for the
 **Prompt phrase:**
 
 ```text
-Light the character from probes near their feet and chest, blended as they walk, so they darken when they step out of the sun and into the shade of the wall.
+Light the character from probes near their feet and chest, blended as they walk, so they
+darken when they step out of the sun and into the shade of the wall.
 ```
 
 **Neighboring words:** *irradiance volume* (a 3D grid of probes), *DDGI* (probes updated live with ray tracing), *probe relocation* (moving probes out of walls)
@@ -143,7 +149,8 @@ Light the character from probes near their feet and chest, blended as they walk,
 **Prompt phrase:**
 
 ```text
-Fix the light leaking along the floor: add a solid blocker slab under the planks, overlap wall corners by 10 cm, and make the outer walls at least 20 cm thick.
+Fix the light leaking along the floor: add a solid blocker slab under the planks, overlap
+wall corners by 10 cm, and make the outer walls at least 20 cm thick.
 ```
 
 **Neighboring words:** *blocker mesh* (an unseen shape that stops light), *shadow leaking* (the opposite: dark stains), *visibility test* (checking that a probe can see the surface)
@@ -168,7 +175,8 @@ Fix the light leaking along the floor: add a solid blocker slab under the planks
 **Prompt phrase:**
 
 ```text
-Use screen-space GI for small contact bounce only, with probe or ray-traced fallback for anything off screen, so the red bounce doesn't pop when the curtain leaves the frame.
+Use screen-space GI for small contact bounce only, with probe or ray-traced fallback for
+anything off screen, so the red bounce doesn't pop when the curtain leaves the frame.
 ```
 
 **Neighboring words:** *ray miss* (a ray that finds nothing), *fallback* (the second-best source used then), *disocclusion* (area newly revealed by movement)
@@ -193,7 +201,8 @@ Use screen-space GI for small contact bounce only, with probe or ray-traced fall
 **Prompt phrase:**
 
 ```text
-Use real-time GI: when the shutter closes, the sun patch and the bounced light on the walls should fade together within about 0.3 seconds, leaving only the lantern.
+Use real-time GI: when the shutter closes, the sun patch and the bounced light on the walls
+should fade together within about 0.3 seconds, leaving only the lantern.
 ```
 
 **Neighboring words:** *radiance cache* (saved light reused by many rays), *voxel GI* (GI on a grid of cubes), *temporal lag* (light arriving late)
@@ -218,7 +227,8 @@ Use real-time GI: when the shutter closes, the sun patch and the bounced light o
 **Prompt phrase:**
 
 ```text
-Add sky light at about one fifth of the sun's strength, cool blue, so the shaded columns keep visible stone detail and the sun side stays warm.
+Add sky light at about one fifth of the sun's strength, cool blue, so the shaded columns
+keep visible stone detail and the sun side stays warm.
 ```
 
 **Neighboring words:** *ambient light* (light with no clear direction), *hemisphere light* (one color from above, one from below), *fill* (light that softens shadows)
@@ -243,7 +253,8 @@ Add sky light at about one fifth of the sun's strength, cool blue, so the shaded
 **Prompt phrase:**
 
 ```text
-Occlude the skylight under the colonnade: the open floor gets full blue sky light, falling to about 20% against the back wall, with no flat ambient color.
+Occlude the skylight under the colonnade: the open floor gets full blue sky light, falling
+to about 20% against the back wall, with no flat ambient color.
 ```
 
 **Neighboring words:** *bent normal* (the average open direction at a point), *distance field AO* (large-scale occlusion from a 3D distance map), *sky visibility* (how much sky a point sees)
@@ -268,7 +279,8 @@ Occlude the skylight under the colonnade: the open floor gets full blue sky ligh
 **Prompt phrase:**
 
 ```text
-Light the character's ambient with second-order spherical harmonics taken from the sunset sky: warm orange from the west, blue from above, dark brown from the ground.
+Light the character's ambient with second-order spherical harmonics taken from the sunset
+sky: warm orange from the west, blue from above, dark brown from the ground.
 ```
 
 **Neighboring words:** *irradiance* (all light arriving at a point), *L1 and L2* (4-number and 9-number versions), *ringing* (dark or negative spots around a strong light)
@@ -293,7 +305,8 @@ Light the character's ambient with second-order spherical harmonics taken from t
 **Prompt phrase:**
 
 ```text
-Light the gold cup with image-based lighting from an outdoor mountain-lake environment, so it shows a clear horizon line, bright sky above, and dark trees below.
+Light the gold cup with image-based lighting from an outdoor mountain-lake environment, so
+it shows a clear horizon line, bright sky above, and dark trees below.
 ```
 
 **Neighboring words:** *prefiltered map* (reflections blurred for each roughness), *skybox* (the visible background picture), *reflection capture* (a local version taken inside the level)
@@ -318,7 +331,8 @@ Light the gold cup with image-based lighting from an outdoor mountain-lake envir
 **Prompt phrase:**
 
 ```text
-Light the still life with an unclipped HDRI of a clear valley morning. The sun in the image must be strong enough to cast one crisp shadow to the right.
+Light the still life with an unclipped HDRI of a clear valley morning. The sun in the image
+must be strong enough to cast one crisp shadow to the right.
 ```
 
 **Neighboring words:** *clipping* (brightness cut off at white), *stops* (doublings of light), *equirectangular* (the flat, stretched layout of a 360° image)
@@ -343,7 +357,8 @@ Light the still life with an unclipped HDRI of a clear valley morning. The sun i
 **Prompt phrase:**
 
 ```text
-Use a physical atmosphere with the sun 7 degrees above the horizon. Let it set the sun color, sky gradient, and haze together, and don't tint any of them by hand.
+Use a physical atmosphere with the sun 7 degrees above the horizon. Let it set the sun
+color, sky gradient, and haze together, and don't tint any of them by hand.
 ```
 
 **Neighboring words:** *Rayleigh scattering* (why the sky is blue), *turbidity* (how dusty the air is), *solar disc* (the visible sun)
@@ -367,7 +382,8 @@ Use a physical atmosphere with the sun 7 degrees above the horizon. Let it set t
 **Prompt phrase:**
 
 ```text
-Set the sun 9 degrees above the horizon, raking across the valley from the left, so pines cast long shadows over the meadow and every ridge has a lit side and a dark side.
+Set the sun 9 degrees above the horizon, raking across the valley from the left, so pines
+cast long shadows over the meadow and every ridge has a lit side and a dark side.
 ```
 
 **Neighboring words:** *golden hour* (just after sunrise or before sunset), *blue hour* (sun just below the horizon), *day-night cycle* (the hour moves during play)
@@ -392,7 +408,8 @@ Set the sun 9 degrees above the horizon, raking across the valley from the left,
 **Prompt phrase:**
 
 ```text
-Light the cargo bay with three 3.4 m tube area lights. Their reflections should appear as long, slightly broken streaks on the worn concrete, matching the visible tubes.
+Light the cargo bay with three 3.4 m tube area lights. Their reflections should appear as
+long, slightly broken streaks on the worn concrete, matching the visible tubes.
 ```
 
 **Neighboring words:** *rect light* (a rectangular area light), *softbox* (a studio light behind cloth), *LTC* (fast math for area light highlights), *point light* (shines in all directions from one spot), *spot light* (shines in a cone)
@@ -417,7 +434,8 @@ Light the cargo bay with three 3.4 m tube area lights. Their reflections should 
 **Prompt phrase:**
 
 ```text
-Use IES profiles on the three wall lamps: a narrow hot center, one soft ring, and scalloped spill down the brick. 2,700 K, 30 cm from the wall.
+Use IES profiles on the three wall lamps: a narrow hot center, one soft ring, and scalloped
+spill down the brick. 2,700 K, 30 cm from the wall.
 ```
 
 **Neighboring words:** *scallop* (the curved pool on a wall), *candela* (brightness in one direction), *beam angle* (width of the main cone)
@@ -442,7 +460,8 @@ Use IES profiles on the three wall lamps: a narrow hot center, one soft ring, an
 **Prompt phrase:**
 
 ```text
-Add a light cookie to the sun: soft dappled leaf shadows covering about half of the courtyard floor, swaying slowly, as if a large tree stands just outside the frame.
+Add a light cookie to the sun: soft dappled leaf shadows covering about half of the
+courtyard floor, swaying slowly, as if a large tree stands just outside the frame.
 ```
 
 **Neighboring words:** *gobo* (the stage and film word), *dappled light* (sun through leaves), *light function* (a cookie that can animate)
@@ -467,7 +486,9 @@ Add a light cookie to the sun: soft dappled leaf shadows covering about half of 
 **Prompt phrase:**
 
 ```text
-Make the neon signs true light sources: pink from RAMEN on the left wall, cyan from HOTEL on the right, both mixing to purple in the puddles. Signs brighter than white, with a soft bloom.
+Make the neon signs true light sources: pink from RAMEN on the left wall, cyan from HOTEL on
+the right, both mixing to purple in the puddles. Signs brighter than white, with a soft
+bloom.
 ```
 
 **Neighboring words:** *bloom* (glow around bright things), *neon spill* (colored light on walls), *mesh light* (a shape that emits light)
@@ -492,7 +513,8 @@ Make the neon signs true light sources: pink from RAMEN on the left wall, cyan f
 **Prompt phrase:**
 
 ```text
-Light the tavern at night with practicals only: one hanging lantern at the left and one candle on the table. Everything beyond their reach falls into warm darkness.
+Light the tavern at night with practicals only: one hanging lantern at the left and one
+candle on the table. Everything beyond their reach falls into warm darkness.
 ```
 
 **Neighboring words:** *key light* (the main light), *hidden fill* (a soft light the viewer can't see), *hotspot* (an area that's too bright)
@@ -517,7 +539,8 @@ Light the tavern at night with practicals only: one hanging lantern at the left 
 **Prompt phrase:**
 
 ```text
-Motivate the key light from the lantern at frame right: warm 1,900 K, chest height, falling off fast, with the far side of the cloak dropping into shadow.
+Motivate the key light from the lantern at frame right: warm 1,900 K, chest height, falling
+off fast, with the far side of the cloak dropping into shadow.
 ```
 
 **Neighboring words:** *key side* (the lit side), *cheat* (moving a light for a better look), *falloff* (how fast light fades)
@@ -542,7 +565,8 @@ Motivate the key light from the lantern at frame right: warm 1,900 K, chest heig
 **Prompt phrase:**
 
 ```text
-Add a cool blue rim light from behind left and above, about 1.5 times the key, catching only the hood, shoulder, and pack, so the traveler separates from the dark timber.
+Add a cool blue rim light from behind left and above, about 1.5 times the key, catching only
+the hood, shoulder, and pack, so the traveler separates from the dark timber.
 ```
 
 **Neighboring words:** *kicker* (a rim from low and to the side), *hair light* (a rim from above), *separation* (subject standing out from the background)
@@ -567,7 +591,8 @@ Add a cool blue rim light from behind left and above, about 1.5 times the key, c
 **Prompt phrase:**
 
 ```text
-Key from hard right. On the left, add a large soft bounce at one quarter of the key, slightly warm, with no visible second shadow.
+Key from hard right. On the left, add a large soft bounce at one quarter of the key,
+slightly warm, with no visible second shadow.
 ```
 
 **Neighboring words:** *key-to-fill ratio* (how different the two sides are), *negative fill* (a black card that deepens shadow), *three-point lighting* (key, fill, and rim together)
@@ -592,7 +617,8 @@ Key from hard right. On the left, add a large soft bounce at one quarter of the 
 **Prompt phrase:**
 
 ```text
-Place a light portal over the window opening, exactly its size and facing inward, so the bake sends its rays there and the walls come out clean at the same sample count.
+Place a light portal over the window opening, exactly its size and facing inward, so the
+bake sends its rays there and the walls come out clean at the same sample count.
 ```
 
 **Neighboring words:** *samples per pixel* (rays spent on each pixel), *importance sampling* (aiming rays where light is), *fireflies* (stray bright pixels)
@@ -617,7 +643,8 @@ Place a light portal over the window opening, exactly its size and facing inward
 **Prompt phrase:**
 
 ```text
-Use clustered forward lighting for the 200 lanterns. Give each a 1.7 m radius so the average pixel evaluates fewer than 10 lights.
+Use clustered forward lighting for the 200 lanterns. Give each a 1.7 m radius so the average
+pixel evaluates fewer than 10 lights.
 ```
 
 **Neighboring words:** *tiled lighting* (the same idea with flat screen tiles), *froxel* (one 3D cell of the view), *deferred shading* (lighting done after geometry)
@@ -642,7 +669,8 @@ Use clustered forward lighting for the 200 lanterns. Give each a 1.7 m radius so
 **Prompt phrase:**
 
 ```text
-Use ReSTIR for direct light from the 300 lanterns: 32 candidates per pixel, 5 spatial neighbors, and temporal reuse, then a light denoise. One shadow ray per pixel.
+Use ReSTIR for direct light from the 300 lanterns: 32 candidates per pixel, 5 spatial
+neighbors, and temporal reuse, then a light denoise. One shadow ray per pixel.
 ```
 
 **Neighboring words:** *MegaLights* (Unreal's many-light system), *reservoir* (the small record of the best light so far), *stochastic* (based on random picks)
@@ -667,7 +695,8 @@ Use ReSTIR for direct light from the 300 lanterns: 32 candidates per pixel, 5 sp
 **Prompt phrase:**
 
 ```text
-Use physical light units: sun 100,000 lux, lantern 400 lumens, candle 12.6 lumens. Expose for the sunlit floor so the candle is only just visible.
+Use physical light units: sun 100,000 lux, lantern 400 lumens, candle 12.6 lumens. Expose
+for the sunlit floor so the candle is only just visible.
 ```
 
 **Neighboring words:** *lux* (light landing on a surface), *candela* (light in one direction), *nits* (how bright a screen or surface looks)
@@ -692,7 +721,8 @@ Use physical light units: sun 100,000 lux, lantern 400 lumens, candle 12.6 lumen
 **Prompt phrase:**
 
 ```text
-Set flames to 1,900 K and the evening window light to 7,000 K, with white balance fixed at 4,500 K so the room reads amber against blue.
+Set flames to 1,900 K and the evening window light to 7,000 K, with white balance fixed at
+4,500 K so the room reads amber against blue.
 ```
 
 **Neighboring words:** *white balance* (which white the camera treats as neutral), *mired* (a unit for even color steps), *gel* (a colored sheet over a lamp)
@@ -717,7 +747,8 @@ Set flames to 1,900 K and the evening window light to 7,000 K, with white balanc
 **Prompt phrase:**
 
 ```text
-Add a light function to the lantern: layered smooth noise between 1 and 6 Hz, brightness varying by about 20%, position drifting 1 cm, so shadows breathe like real fire.
+Add a light function to the lantern: layered smooth noise between 1 and 6 Hz, brightness
+varying by about 20%, position drifting 1 cm, so shadows breathe like real fire.
 ```
 
 **Neighboring words:** *flicker* (uneven brightness), *strobe* (hard on-off flashing), *animated cookie* (a moving light pattern)

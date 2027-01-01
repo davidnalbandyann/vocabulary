@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-Sway the grass in the vertex shader: bend grows with height squared, 15 m gusts moving at 4 m per second, and a random offset per plant.
+Sway the grass in the vertex shader: bend grows with height squared, 15 m gusts moving at 4
+m per second, and a random offset per plant.
 ```
 
 **Neighboring words:** *gust map* (moving noise that shows where the wind blows), *phase offset* (a delay per plant), *flutter* (tiny fast shaking)
@@ -42,7 +43,8 @@ Sway the grass in the vertex shader: bend grows with height squared, 15 m gusts 
 **Prompt phrase:**
 
 ```text
-Bake each branch's pivot and direction into a texture. Rotate trunk, branches, and leaves in the shader, each level adding to its parent.
+Bake each branch's pivot and direction into a texture. Rotate trunk, branches, and leaves in
+the shader, each level adding to its parent.
 ```
 
 **Neighboring words:** *pivot* (the point something turns around), *hierarchy* (parts that follow their parent), *bake* (calculate once and store)
@@ -66,7 +68,8 @@ Bake each branch's pivot and direction into a texture. Rotate trunk, branches, a
 **Prompt phrase:**
 
 ```text
-Group grass blades into 1 m clumps with Voronoi noise. Blades share 60% of their clump's height, lean, and color.
+Group grass blades into 1 m clumps with Voronoi noise. Blades share 60% of their clump's
+height, lean, and color.
 ```
 
 **Neighboring words:** *Voronoi* (cells around scattered points), *blade variation* (random height and width), *tuft* (a small bunch)
@@ -90,7 +93,8 @@ Group grass blades into 1 m clumps with Voronoi noise. Blades share 60% of their
 **Prompt phrase:**
 
 ```text
-Draw characters into a small top-down texture that follows the player. Grass bends away from it within 0.5 m and recovers over 2 seconds.
+Draw characters into a small top-down texture that follows the player. Grass bends away from
+it within 0.5 m and recovers over 2 seconds.
 ```
 
 **Neighboring words:** *interaction map* (a texture of who stands where), *trail* (the pressed path), *recovery time* (how long it takes to stand up)
@@ -114,7 +118,8 @@ Draw characters into a small top-down texture that follows the player. Grass ben
 **Prompt phrase:**
 
 ```text
-Replace trees past 80 m with octahedral impostors: 12 × 12 views with color, normals, and depth, blending the three nearest views.
+Replace trees past 80 m with octahedral impostors: 12 × 12 views with color, normals, and
+depth, blending the three nearest views.
 ```
 
 **Neighboring words:** *billboard* (a card that always faces you), *atlas* (many pictures in one texture), *parallax* (near parts shift more than far parts)
@@ -139,7 +144,8 @@ Replace trees past 80 m with octahedral impostors: 12 × 12 views with color, no
 **Prompt phrase:**
 
 ```text
-Give leaves two-sided shading with 40% transmitted light, tinted yellow-green, reduced by a thickness map along the veins.
+Give leaves two-sided shading with 40% transmitted light, tinted yellow-green, reduced by a
+thickness map along the veins.
 ```
 
 **Neighboring words:** *transmission* (light passing through), *thickness map* (where a leaf is thick), *backlighting* (light from behind the subject)
@@ -164,7 +170,8 @@ Give leaves two-sided shading with 40% transmitted light, tinted yellow-green, r
 **Prompt phrase:**
 
 ```text
-Use alpha to coverage with 4× MSAA for all foliage, and sharpen the alpha to a one-pixel edge.
+Use alpha to coverage with 4× MSAA for all foliage, and sharpen the alpha to a one-pixel
+edge.
 ```
 
 **Neighboring words:** *alpha test* (keep or drop each pixel), *MSAA* (several edge samples per pixel), *cutout* (a shape cut by a texture)
@@ -189,7 +196,8 @@ Use alpha to coverage with 4× MSAA for all foliage, and sharpen the alpha to a 
 **Prompt phrase:**
 
 ```text
-Cross-fade tree LODs with a blue-noise dither over 0.4 seconds, and let temporal anti-aliasing smooth the dots.
+Cross-fade tree LODs with a blue-noise dither over 0.4 seconds, and let temporal
+anti-aliasing smooth the dots.
 ```
 
 **Neighboring words:** *popping* (a visible jump between models), *hysteresis* (a gap that stops flickering back and forth), *dither* (a dot pattern that fakes a mix)
@@ -213,7 +221,8 @@ Cross-fade tree LODs with a blue-noise dither over 0.4 seconds, and let temporal
 **Prompt phrase:**
 
 ```text
-Scatter trees with Poisson disk sampling, at least 4 m apart, with the distance growing to 9 m near the edge of the forest.
+Scatter trees with Poisson disk sampling, at least 4 m apart, with the distance growing to 9
+m near the edge of the forest.
 ```
 
 **Neighboring words:** *white noise* (fully random points), *jittered grid* (a grid with small random moves), *density map* (a picture that says where more grows)
@@ -237,7 +246,8 @@ Scatter trees with Poisson disk sampling, at least 4 m apart, with the distance 
 **Prompt phrase:**
 
 ```text
-Place plants by rule: reeds within 3 m of water, broadleaf trees below 400 m, pines above, and only grass on slopes over 35 degrees.
+Place plants by rule: reeds within 3 m of water, broadleaf trees below 400 m, pines above,
+and only grass on slopes over 35 degrees.
 ```
 
 **Neighboring words:** *slope mask* (where the ground is steep), *ecotone* (the mixed zone between two biomes), *tree line* (the height where trees stop)
@@ -261,7 +271,8 @@ Place plants by rule: reeds within 3 m of water, broadleaf trees below 400 m, pi
 **Prompt phrase:**
 
 ```text
-Cover the forest floor in three layers: moss, fallen leaves, and ferns under the trees. Fade it out at 40 m and keep the path clear.
+Cover the forest floor in three layers: moss, fallen leaves, and ferns under the trees. Fade
+it out at 40 m and keep the path clear.
 ```
 
 **Neighboring words:** *understory* (plants between the ground and the trees), *leaf litter* (fallen leaves), *detail mesh* (a tiny model drawn many times)
@@ -285,7 +296,8 @@ Cover the forest floor in three layers: moss, fallen leaves, and ferns under the
 **Prompt phrase:**
 
 ```text
-Scatter debris around each boulder: 5 medium and 20 small stones, denser downhill, each sunk 10 to 30% into the ground.
+Scatter debris around each boulder: 5 medium and 20 small stones, denser downhill, each sunk
+10 to 30% into the ground.
 ```
 
 **Neighboring words:** *talus* (stones piled under a cliff), *size distribution* (how many of each size), *sinking* (pushing objects slightly into the ground)
@@ -309,7 +321,8 @@ Scatter debris around each boulder: 5 medium and 20 small stones, denser downhil
 **Prompt phrase:**
 
 ```text
-Blend the terrain's color and normals into the lowest 40 cm of each rock, with a noisy edge, using a runtime virtual texture.
+Blend the terrain's color and normals into the lowest 40 cm of each rock, with a noisy edge,
+using a runtime virtual texture.
 ```
 
 **Neighboring words:** *runtime virtual texture* (a texture of the ground made while playing), *contact line* (where two objects meet), *skirt* (extra geometry that hides a seam)
@@ -333,7 +346,8 @@ Blend the terrain's color and normals into the lowest 40 cm of each rock, with a
 **Prompt phrase:**
 
 ```text
-Build the terrain from 5 layers: grass, dirt, gravel, rock, and snow. Rock appears on slopes over 40 degrees, with height-based blending.
+Build the terrain from 5 layers: grass, dirt, gravel, rock, and snow. Rock appears on slopes
+over 40 degrees, with height-based blending.
 ```
 
 **Neighboring words:** *splat map* (a texture that says how much of each layer), *slope blend* (choose by steepness), *macro variation* (large color changes that hide tiling)
@@ -357,7 +371,8 @@ Build the terrain from 5 layers: grass, dirt, gravel, rock, and snow. Rock appea
 **Prompt phrase:**
 
 ```text
-Preserve alpha test coverage in the mipmaps for a cutoff of 0.5, so far trees stay as dense as near ones.
+Preserve alpha test coverage in the mipmaps for a cutoff of 0.5, so far trees stay as dense
+as near ones.
 ```
 
 **Neighboring words:** *mipmap* (smaller copies of a texture), *cutoff* (the alpha value where pixels disappear), *hashed alpha* (a noisy cutoff that keeps density)
@@ -381,7 +396,8 @@ Preserve alpha test coverage in the mipmaps for a cutoff of 0.5, so far trees st
 **Prompt phrase:**
 
 ```text
-Transfer normals from a smooth hull to the leaf cards, 75% hull and 25% leaf, so each crown has one clear light side and one shadow side.
+Transfer normals from a smooth hull to the leaf cards, 75% hull and 25% leaf, so each crown
+has one clear light side and one shadow side.
 ```
 
 **Neighboring words:** *normal transfer* (copying normals from another model), *hull* (a simple shape around the crown), *leaf card* (a flat piece with leaf pictures)

@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Get LCP under 2.5 s on mobile: put the hero image in the HTML, compress it to AVIF, add fetchpriority="high", and never lazy-load it.
+Get LCP under 2.5 s on mobile: put the hero image in the HTML, compress it to AVIF, add
+fetchpriority="high", and never lazy-load it.
 ```
 
 **Neighboring words:** *TTFB* (the server's first byte), *hero image* (the large one at the top), *field data* (measured with real people)
@@ -43,7 +44,8 @@ Get LCP under 2.5 s on mobile: put the hero image in the HTML, compress it to AV
 **Prompt phrase:**
 
 ```text
-Bring CLS under 0.1: set width and height on all media, and reserve space for the ad and the cookie notice.
+Bring CLS under 0.1: set width and height on all media, and reserve space for the ad and the
+cookie notice.
 ```
 
 **Neighboring words:** *aspect-ratio* (reserves the height), *font metrics override* (stops text from jumping), *layout stability* (the general goal)
@@ -67,7 +69,8 @@ Bring CLS under 0.1: set width and height on all media, and reserve space for th
 **Prompt phrase:**
 
 ```text
-Bring INP under 200 ms: show the pressed state first, then do the heavy filtering in a transition or a worker.
+Bring INP under 200 ms: show the pressed state first, then do the heavy filtering in a
+transition or a worker.
 ```
 
 **Neighboring words:** *main thread* (does everything in the browser), *long task* (blocks it for over 50 ms), *input delay* (waiting before the code starts)
@@ -123,7 +126,8 @@ function Trip({ tab }) {
 **Prompt phrase:**
 
 ```text
-Load the map with a dynamic import when people open the Map tab, and start the import already on hover.
+Load the map with a dynamic import when people open the Map tab, and start the import
+already on hover.
 ```
 
 **Neighboring words:** *chunk* (one piece of code), *dynamic import* (the code that loads it), *prefetch* (loading before it's needed)
@@ -170,7 +174,8 @@ Load the map with a dynamic import when people open the Map tab, and start the i
 **Prompt phrase:**
 
 ```text
-Add loading="lazy" and decoding="async" to all images below the fold. Give the hero fetchpriority="high" instead.
+Add loading="lazy" and decoding="async" to all images below the fold. Give the hero
+fetchpriority="high" instead.
 ```
 
 **Neighboring words:** *below the fold* (not visible at first), *eager* (at once), *intersection observer* (notices when something comes into view)
@@ -218,7 +223,8 @@ Add loading="lazy" and decoding="async" to all images below the fold. Give the h
 **Prompt phrase:**
 
 ```text
-Add defer to all scripts in the head, load the chat widget after the page is idle, and keep the blocking CSS under 50 KB.
+Add defer to all scripts in the head, load the chat widget after the page is idle, and keep
+the blocking CSS under 50 KB.
 ```
 
 **Neighboring words:** *critical CSS* (styles for the first screen), *defer* (runs later, in order), *async* (runs as soon as it's loaded)
@@ -243,7 +249,8 @@ Add defer to all scripts in the head, load the chat widget after the page is idl
 **Prompt phrase:**
 
 ```text
-Use font-display: swap, preload the one WOFF2 file of the headline, and match the fallback with size-adjust.
+Use font-display: swap, preload the one WOFF2 file of the headline, and match the fallback
+with size-adjust.
 ```
 
 **Neighboring words:** *FOIT* (invisible text while loading), *FOUT* (the visible change of fonts), *size-adjust* (makes the fallback equally wide)
@@ -298,7 +305,8 @@ async function importRows(rows) {
 **Prompt phrase:**
 
 ```text
-Split the import into batches, yield to the main thread with scheduler.yield() between them, and show progress.
+Split the import into batches, yield to the main thread with scheduler.yield() between them,
+and show progress.
 ```
 
 **Neighboring words:** *yielding* (giving way), *web worker* (a second thread), *main thread* (the one that draws and reacts)
@@ -322,7 +330,8 @@ Split the import into batches, yield to the main thread with scheduler.yield() b
 **Prompt phrase:**
 
 ```text
-Virtualize the table with fixed 44 px rows and an overscan of 8, and keep row count and position readable for screen readers.
+Virtualize the table with fixed 44 px rows and an overscan of 8, and keep row count and
+position readable for screen readers.
 ```
 
 **Neighboring words:** *windowing* (another name), *overscan* (the extra rows), *content-visibility* (a CSS alternative)
@@ -464,7 +473,8 @@ Serve hashed assets with max-age=31536000, immutable, and the HTML with no-cache
 **Prompt phrase:**
 
 ```text
-Add a budget check to CI: fail if the first-load JS grows above 170 KB compressed or LCP above 2.5 s.
+Add a budget check to CI: fail if the first-load JS grows above 170 KB compressed or LCP
+above 2.5 s.
 ```
 
 **Neighboring words:** *regression* (getting worse), *bundle analyzer* (shows what's inside), *lab data* (measured on a test machine)

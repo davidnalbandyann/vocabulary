@@ -40,7 +40,8 @@
 **Prompt phrase:**
 
 ```text
-Log one JSON event per request with trace_id, route, status, duration_ms, user_id, and the error type. List the fields that must never be logged.
+Log one JSON event per request with trace_id, route, status, duration_ms, user_id, and the
+error type. List the fields that must never be logged.
 ```
 
 **Neighboring words:** *log level* (how important it is), *cardinality* (how many different values), *redaction* (blacking out secrets)
@@ -84,7 +85,8 @@ POST /orders            |===================| 2140
 **Prompt phrase:**
 
 ```text
-Add OpenTelemetry tracing to all three services, pass traceparent on through the queue, and name spans after the operation and not after the ID.
+Add OpenTelemetry tracing to all three services, pass traceparent on through the queue, and
+name spans after the operation and not after the ID.
 ```
 
 **Neighboring words:** *span* (one step), *trace ID* (the number of the journey), *context propagation* (handing the ID on)
@@ -132,7 +134,8 @@ p99     6,300 ms
 **Prompt phrase:**
 
 ```text
-Report p50, p95, and p99 per route, calculated from histograms across all servers, and never the average of the servers' percentiles.
+Report p50, p95, and p99 per route, calculated from histograms across all servers, and never
+the average of the servers' percentiles.
 ```
 
 **Neighboring words:** *long tail* (the few very slow ones), *median* (p50), *histogram* (counts per time range)
@@ -175,7 +178,8 @@ first_step: https://runbook.example/payments
 **Prompt phrase:**
 
 ```text
-Rewrite these alerts: page only for symptoms users notice, each with an impact sentence, a runbook link, and a clear first step. Everything else becomes a ticket.
+Rewrite these alerts: page only for symptoms users notice, each with an impact sentence, a
+runbook link, and a clear first step. Everything else becomes a ticket.
 ```
 
 **Neighboring words:** *page* (an alert that wakes you), *alert fatigue* (too many, so nobody reacts), *actionable* (there's something to do)
@@ -218,7 +222,8 @@ means: 2% of the month is gone in one hour
 **Prompt phrase:**
 
 ```text
-Create multiwindow burn rate alerts for a 99.9% SLO: page at 14.4× over 1 h and 5 min, page at 6× over 6 h and 30 min, ticket at 1× over 3 days.
+Create multiwindow burn rate alerts for a 99.9% SLO: page at 14.4× over 1 h and 5 min, page
+at 6× over 6 h and 30 min, ticket at 1× over 3 days.
 ```
 
 **Neighboring words:** *error budget* (the allowed failures), *multiwindow* (a long and a short period), *reset time* (how long it rings afterward)
@@ -264,7 +269,8 @@ log.info("request", { user_id: req.user.id });
 **Prompt phrase:**
 
 ```text
-Limit labels to route template, method, and status class. Give me the number of time series that results. Put user_id into the log event.
+Limit labels to route template, method, and status class. Give me the number of time series
+that results. Put user_id into the log event.
 ```
 
 **Neighboring words:** *label* (a property of a metric), *time series* (one line in the chart), *route template* (/books/:id instead of /books/42)
@@ -307,7 +313,8 @@ Disk inodes · Threads · GC count · Load 1 · Load 5 · Load 15 · Swap · Ope
 **Prompt phrase:**
 
 ```text
-Build one dashboard per service with the four golden signals on top, the SLO as a line, and deployments as vertical marks.
+Build one dashboard per service with the four golden signals on top, the SLO as a line, and
+deployments as vertical marks.
 ```
 
 **Neighboring words:** *saturation* (how full it is), *RED* (rate, errors, duration), *USE* (utilization, saturation, errors, for machines)
@@ -351,7 +358,8 @@ Usually it's the cache. Jens knows more.
 **Prompt phrase:**
 
 ```text
-Write a runbook for this alert: impact, 3 checks with exact commands, the fastest safe way to stop the damage, and when to escalate.
+Write a runbook for this alert: impact, 3 checks with exact commands, the fastest safe way
+to stop the damage, and when to escalate.
 ```
 
 **Neighboring words:** *mitigation* (stopping the damage), *escalation* (getting more help), *on call* (whose turn it is)
@@ -392,7 +400,8 @@ Write a runbook for this alert: impact, 3 checks with exact commands, the fastes
 **Prompt phrase:**
 
 ```text
-Write a blameless postmortem: impact in numbers, timeline, contributing causes, what went well, and at most 5 actions, each with an owner and a date.
+Write a blameless postmortem: impact in numbers, timeline, contributing causes, what went
+well, and at most 5 actions, each with an owner and a date.
 ```
 
 **Neighboring words:** *contributing factor* (one of several causes), *action item* (what will change), *timeline* (what happened when)
@@ -437,7 +446,8 @@ res.status(500).send(
 **Prompt phrase:**
 
 ```text
-Create or accept a request ID at the edge, put it into every log line and outgoing call, and show it on the error page so support can search for it.
+Create or accept a request ID at the edge, put it into every log line and outgoing call, and
+show it on the error page so support can search for it.
 ```
 
 **Neighboring words:** *request ID* (the same for one service), *trace ID* (the standard version), *async local storage* (keeps it during the request)
@@ -485,7 +495,8 @@ test("buy a book", async ({ page }) => {
 **Prompt phrase:**
 
 ```text
-Run a synthetic checkout every minute from 3 regions with a test card, exclude it from statistics, and alert after 2 failures in a row.
+Run a synthetic checkout every minute from 3 regions with a test card, exclude it from
+statistics, and alert after 2 failures in a row.
 ```
 
 **Neighboring words:** *real user monitoring* (measures real visitors), *uptime check* (only asks if the page answers), *canary* (the bird that warns you)

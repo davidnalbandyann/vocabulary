@@ -44,7 +44,8 @@ Animate only transform and opacity. Replace left and width with translate and sc
 **Prompt phrase:**
 
 ```text
-Build the progress bar with animation-timeline: scroll(root) and scaleX from 0 to 1, without any scroll listener.
+Build the progress bar with animation-timeline: scroll(root) and scaleX from 0 to 1, without
+any scroll listener.
 ```
 
 **Neighboring words:** *scroll() timeline* (the whole page), *view() timeline* (one element passing by), *scrollytelling* (a story told while scrolling)
@@ -68,7 +69,8 @@ Build the progress bar with animation-timeline: scroll(root) and scaleX from 0 t
 **Prompt phrase:**
 
 ```text
-Animate the reordering with FLIP: measure before and after, apply the inverse transform, and play to zero in 350 ms.
+Animate the reordering with FLIP: measure before and after, apply the inverse transform, and
+play to zero in 350 ms.
 ```
 
 **Neighboring words:** *layout animation* (the general idea), *view transition* (the browser does the work), *getBoundingClientRect* (measures the place)
@@ -93,7 +95,8 @@ Animate the reordering with FLIP: measure before and after, apply the inverse tr
 **Prompt phrase:**
 
 ```text
-Animate the accordion from grid-template-rows: 0fr to 1fr in 250 ms, with overflow hidden on the inner box.
+Animate the accordion from grid-template-rows: 0fr to 1fr in 250 ms, with overflow hidden on
+the inner box.
 ```
 
 **Neighboring words:** *max-height hack* (the old way, with wrong timing), *calc-size()* (calculations with auto), *disclosure* (the pattern's name)
@@ -118,7 +121,8 @@ Animate the accordion from grid-template-rows: 0fr to 1fr in 250 ms, with overfl
 **Prompt phrase:**
 
 ```text
-Add @starting-style with opacity 0 and translateY(12px), and transition display with allow-discrete for the exit.
+Add @starting-style with opacity 0 and translateY(12px), and transition display with
+allow-discrete for the exit.
 ```
 
 **Neighboring words:** *transition-behavior: allow-discrete* (lets display take part), *entry animation* (coming in), *popover attribute* (a layer without JavaScript)
@@ -168,7 +172,8 @@ Set transform-origin to the corner next to the button and scale from 0.92 to 1 i
 **Prompt phrase:**
 
 ```text
-Register --angle with @property as <angle> and animate it from 0 to 360deg inside a conic-gradient border.
+Register --angle with @property as <angle> and animate it from 0 to 360deg inside a
+conic-gradient border.
 ```
 
 **Neighboring words:** *Houdini* (the family of these features), *conic gradient* (colors around a point), *discrete animation* (jumps halfway)
@@ -217,7 +222,8 @@ Register --angle with @property as <angle> and animate it from 0 to 360deg insid
 **Prompt phrase:**
 
 ```text
-Remove will-change from the base styles. Add it only on :hover of the parent for the card that will move.
+Remove will-change from the base styles. Add it only on :hover of the parent for the card
+that will move.
 ```
 
 **Neighboring words:** *compositor layer* (a separately drawn piece), *translateZ(0)* (the old trick), *GPU memory* (what layers use up)
@@ -271,7 +277,8 @@ function openAlbum(id, cover) {
 **Prompt phrase:**
 
 ```text
-Wrap the DOM update in document.startViewTransition and give the cover the same view-transition-name on both pages.
+Wrap the DOM update in document.startViewTransition and give the cover the same
+view-transition-name on both pages.
 ```
 
 **Neighboring words:** *shared element transition* (one thing on two pages), *container transform* (a card becomes a page), *snapshot* (the picture that's taken)

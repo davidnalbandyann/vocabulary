@@ -19,7 +19,9 @@
 **Prompt phrase:**
 
 ```text
-Animate the tail with successive breaking of joints: the base leads, and each joint repeats the same bend about 60ms after the one before, so a wave travels to the tip. The tip should drag, then whip through.
+Animate the tail with successive breaking of joints: the base leads, and each joint repeats
+the same bend about 60ms after the one before, so a wave travels to the tip. The tip should
+drag, then whip through.
 ```
 
 **Neighboring words:** *drag* (a part trailing behind), *follow-through* (movement that carries on after the stop), *overlapping action* (parts moving at different times)
@@ -44,7 +46,9 @@ Animate the tail with successive breaking of joints: the base leads, and each jo
 **Prompt phrase:**
 
 ```text
-Add line boil to the held illustration: cycle 4 slightly different tracings at 8 drawings per second, with outlines shifting 2 to 4 px. The pose stays still; only the linework breathes.
+Add line boil to the held illustration: cycle 4 slightly different tracings at 8 drawings
+per second, with outlines shifting 2 to 4 px. The pose stays still; only the linework
+breathes.
 ```
 
 **Neighboring words:** *on threes* (one drawing for every three film frames), *moving hold* (a pose that drifts slightly), *wiggle* (smooth random movement of the whole object)
@@ -69,7 +73,8 @@ Add line boil to the held illustration: cycle 4 slightly different tracings at 8
 **Prompt phrase:**
 
 ```text
-Squash the slime to 130% width and 70% height on landing, stretch it to 85% × 118% in flight, and keep the volume.
+Squash the slime to 130% width and 70% height on landing, stretch it to 85% × 118% in
+flight, and keep the volume.
 ```
 
 **Neighboring words:** *volume preservation* (same size overall), *smear* (the extreme version), *overshoot* (going past the goal)
@@ -93,7 +98,8 @@ Squash the slime to 130% width and 70% height on landing, stretch it to 85% × 1
 **Prompt phrase:**
 
 ```text
-Before the jump, let the cat crouch down for 220 ms and lean back 8 degrees, then launch in 3 frames.
+Before the jump, let the cat crouch down for 220 ms and lean back 8 degrees, then launch in
+3 frames.
 ```
 
 **Neighboring words:** *wind-up* (the game word), *telegraph* (a warning to the player), *back easing* (the curve for it)
@@ -117,7 +123,8 @@ Before the jump, let the cat crouch down for 220 ms and lean back 8 degrees, the
 **Prompt phrase:**
 
 ```text
-When the body stops, let the scarf swing forward 40 degrees and settle over 500 ms with two smaller swings.
+When the body stops, let the scarf swing forward 40 degrees and settle over 500 ms with two
+smaller swings.
 ```
 
 **Neighboring words:** *overlapping action* (parts start and stop at different times), *drag* (parts lag behind), *secondary motion* (the game word)
@@ -141,7 +148,8 @@ When the body stops, let the scarf swing forward 40 degrees and settle over 500 
 **Prompt phrase:**
 
 ```text
-Move the hand along an arc that rises 60 px in the middle, never in a straight line between the two poses.
+Move the hand along an arc that rises 60 px in the middle, never in a straight line between
+the two poses.
 ```
 
 **Neighboring words:** *motion path* (the route of a move), *spacing* (how far apart the steps are), *axis easing* (an easy way to bend a path)
@@ -165,7 +173,8 @@ Move the hand along an arc that rises 60 px in the middle, never in a straight l
 **Prompt phrase:**
 
 ```text
-While he walks, let him whistle and swing his keys around one finger. Keep the walk the clearest motion.
+While he walks, let him whistle and swing his keys around one finger. Keep the walk the
+clearest motion.
 ```
 
 **Neighboring words:** *follow-through* (parts moved by physics, not by will), *character acting* (showing thoughts through motion), *staging* (making the main thing clear)
@@ -189,7 +198,8 @@ While he walks, let him whistle and swing his keys around one finger. Keep the w
 **Prompt phrase:**
 
 ```text
-Let the safe drop in 8 frames, crack the floor, and shake the camera 6 px for 150 ms. Let the paper bag sway down over 1.4 s.
+Let the safe drop in 8 frames, crack the floor, and shake the camera 6 px for 150 ms. Let
+the paper bag sway down over 1.4 s.
 ```
 
 **Neighboring words:** *spacing* (distance between frames), *impact* (the hit), *hit stop* (freezing the picture for a moment)
@@ -213,7 +223,8 @@ Let the safe drop in 8 frames, crack the floor, and shake the camera 6 px for 15
 **Prompt phrase:**
 
 ```text
-While the rabbit appears, freeze the birds, curtains, and lights, and dim the stage by 30%, so only the hat moves.
+While the rabbit appears, freeze the birds, curtains, and lights, and dim the stage by 30%,
+so only the hat moves.
 ```
 
 **Neighboring words:** *focal point* (where the eye goes), *choreography* (the order of moves), *silhouette* (clear shape against the background)
@@ -237,7 +248,8 @@ While the rabbit appears, freeze the birds, curtains, and lights, and dim the st
 **Prompt phrase:**
 
 ```text
-Exaggerate the owl's surprise: eyes 180% for 4 frames, feathers up, body stretched 25%, then settle at 120%.
+Exaggerate the owl's surprise: eyes 180% for 4 frames, feathers up, body stretched 25%, then
+settle at 120%.
 ```
 
 **Neighboring words:** *key pose* (the most telling moment), *squash and stretch* (a tool for it), *caricature* (the drawn version)
@@ -261,7 +273,8 @@ Exaggerate the owl's surprise: eyes 180% for 4 frames, feathers up, body stretch
 **Prompt phrase:**
 
 ```text
-Let the shake start at the nose and travel back: head, then ears 60 ms later, body 90 ms later, tail 180 ms later.
+Let the shake start at the nose and travel back: head, then ears 60 ms later, body 90 ms
+later, tail 180 ms later.
 ```
 
 **Neighboring words:** *offset* (the shift in time), *stagger* (the same for lists), *successive breaking of joints* (the same for a limb)
@@ -285,7 +298,8 @@ Let the shake start at the nose and travel back: head, then ears 60 ms later, bo
 **Prompt phrase:**
 
 ```text
-Animate pose to pose with 4 strong key poses. Hold each for 400 ms and move between them in 160 ms.
+Animate pose to pose with 4 strong key poses. Hold each for 400 ms and move between them in
+160 ms.
 ```
 
 **Neighboring words:** *key pose* (the main moments), *in-betweens* (the frames between), *straight ahead* (drawing frame after frame)
@@ -309,7 +323,8 @@ Animate pose to pose with 4 strong key poses. Hold each for 400 ms and move betw
 **Prompt phrase:**
 
 ```text
-While waiting, let the dragon breathe (chest +3% over 3 s), blink once, and curl the tail tip slowly.
+While waiting, let the dragon breathe (chest +3% over 3 s), blink once, and curl the tail
+tip slowly.
 ```
 
 **Neighboring words:** *idle animation* (the game word), *hold* (without any motion), *breathing loop* (the simplest kind)
@@ -333,7 +348,8 @@ While waiting, let the dragon breathe (chest +3% over 3 s), blink once, and curl
 **Prompt phrase:**
 
 ```text
-Use one smear frame for the hit: stretch the paddle along its arc, about 80% of the way, then show it clean again.
+Use one smear frame for the hit: stretch the paddle along its arc, about 80% of the way,
+then show it clean again.
 ```
 
 **Neighboring words:** *motion blur* (the camera's version), *multiples* (several copies in one frame), *shutter angle* (how much blur)

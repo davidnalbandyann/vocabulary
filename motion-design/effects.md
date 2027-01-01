@@ -19,7 +19,9 @@
 **Prompt phrase:**
 
 ```text
-Render the car pass at 25fps with a 180-degree shutter: true per-frame motion blur along the direction of travel, and rotational blur on the wheels. The background stays sharp because the camera is locked off.
+Render the car pass at 25fps with a 180-degree shutter: true per-frame motion blur along the
+direction of travel, and rotational blur on the wheels. The background stays sharp because
+the camera is locked off.
 ```
 
 **Neighboring words:** *strobing* (visible jumps between sharp frames), *smear frame* (a hand-drawn stretch that fakes blur), *locked off* (a camera that doesn't move)
@@ -44,7 +46,9 @@ Render the car pass at 25fps with a 180-degree shutter: true per-frame motion bl
 **Prompt phrase:**
 
 ```text
-Drive 400 particles with 2D curl noise: large swirls about 240 px wide plus weaker 90 px detail, drifting slowly over time. Draw each with a tapering trail. It should read as incense smoke, with no clumps.
+Drive 400 particles with 2D curl noise: large swirls about 240 px wide plus weaker 90 px
+detail, drifting slowly over time. Draw each with a tapering trail. It should read as
+incense smoke, with no clumps.
 ```
 
 **Neighboring words:** *flow field* (a grid of directions to follow), *advection* (being carried by a flow), *domain warping* (bending noise with more noise)
@@ -69,7 +73,8 @@ Drive 400 particles with 2D curl noise: large swirls about 240 px wide plus weak
 **Prompt phrase:**
 
 ```text
-Burst 40 confetti pieces from the button with random speed, spin, and size, strong air drag, then gravity, gone in 1.2 s.
+Burst 40 confetti pieces from the button with random speed, spin, and size, strong air drag,
+then gravity, gone in 1.2 s.
 ```
 
 **Neighboring words:** *emitter* (where particles start), *drag* (slowing by air), *lifetime* (how long a piece lives)
@@ -94,7 +99,8 @@ Burst 40 confetti pieces from the button with random speed, spin, and size, stro
 **Prompt phrase:**
 
 ```text
-Draw the route from start to finish in 1.4 s by animating the stroke, with a dot running at its tip.
+Draw the route from start to finish in 1.4 s by animating the stroke, with a dot running at
+its tip.
 ```
 
 **Neighboring words:** *stroke animation* (another name), *line drawing* (the effect), *mask reveal* (for filled shapes)
@@ -118,7 +124,8 @@ Draw the route from start to finish in 1.4 s by animating the stroke, with a dot
 **Prompt phrase:**
 
 ```text
-Leave 7 fading echoes behind the fish, one every 2 frames, each 35% weaker and slightly bluer.
+Leave 7 fading echoes behind the fish, one every 2 frames, each 35% weaker and slightly
+bluer.
 ```
 
 **Neighboring words:** *afterimage* (what the eye does itself), *onion skin* (the drawing tool's version), *motion trail* (a drawn line)
@@ -167,7 +174,8 @@ Render the drops as metaballs, so they stretch a neck, merge, and split with smo
 **Prompt phrase:**
 
 ```text
-Glitch the title for 120 ms twice in 2 s: 5 horizontal slices shifted by up to 24 px, red and cyan apart by 6 px.
+Glitch the title for 120 ms twice in 2 s: 5 horizontal slices shifted by up to 24 px, red
+and cyan apart by 6 px.
 ```
 
 **Neighboring words:** *datamosh* (compression errors on purpose), *RGB split* (separated colors), *scan line* (one row of the screen)
@@ -191,7 +199,8 @@ Glitch the title for 120 ms twice in 2 s: 5 horizontal slices shifted by up to 2
 **Prompt phrase:**
 
 ```text
-Send one ring out from the center that displaces the photo by up to 14 px, fading out after 1.2 s.
+Send one ring out from the center that displaces the photo by up to 14 px, fading out after
+1.2 s.
 ```
 
 **Neighboring words:** *displacement map* (a picture that controls the shift), *refraction* (bending of light), *shock wave* (the fast version)
@@ -215,7 +224,8 @@ Send one ring out from the center that displaces the photo by up to 14 px, fadin
 **Prompt phrase:**
 
 ```text
-Run one light sweep across the medal in 600 ms, tilted 20 degrees, 40 px wide, only inside the gold area. Repeat every 4 s.
+Run one light sweep across the medal in 600 ms, tilted 20 degrees, 40 px wide, only inside
+the gold area. Repeat every 4 s.
 ```
 
 **Neighboring words:** *shimmer* (the calm version for loading), *specular highlight* (a fixed light spot), *shine* (another name)
@@ -239,7 +249,8 @@ Run one light sweep across the medal in 600 ms, tilted 20 degrees, 40 px wide, o
 **Prompt phrase:**
 
 ```text
-Wave the flag with 1.5 sine waves running to the right, amplitude growing from the pole, with soft shading on the slopes.
+Wave the flag with 1.5 sine waves running to the right, amplitude growing from the pole,
+with soft shading on the slopes.
 ```
 
 **Neighboring words:** *cloth simulation* (the physical way), *vertex animation* (in 3D), *sine wave* (the curve behind it)
@@ -263,7 +274,8 @@ Wave the flag with 1.5 sine waves running to the right, amplitude growing from t
 **Prompt phrase:**
 
 ```text
-Let 9 drips run down from the top edge with random start, length, and width. Each has a round, heavier head and slows down.
+Let 9 drips run down from the top edge with random start, length, and width. Each has a
+round, heavier head and slows down.
 ```
 
 **Neighboring words:** *viscosity* (how thick a liquid is), *goo effect* (drops that melt together), *mask reveal* (paint as a transition)

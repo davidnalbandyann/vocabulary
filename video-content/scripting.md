@@ -28,7 +28,8 @@ Marek irons his shirt. He irons it again. He puts on one shoe, looks at the cloc
 **Prompt phrase:**
 
 ```text
-Remove every sentence that names a feeling. Replace it with one action that a camera can film.
+Remove every sentence that names a feeling. Replace it with one action that a camera can
+film.
 ```
 
 **Neighboring words:** *subtext* (meaning under the words), *exposition* (explaining), *on the nose* (too direct)
@@ -61,7 +62,8 @@ Remove every sentence that names a feeling. Replace it with one action that a ca
 **Prompt phrase:**
 
 ```text
-Write 5 loglines under 30 words with a hero, a goal, an obstacle, and a price. No names, only roles.
+Write 5 loglines under 30 words with a hero, a goal, an obstacle, and a price. No names,
+only roles.
 ```
 
 **Neighboring words:** *premise* (the basic idea), *elevator pitch* (the spoken version), *tagline* (the sentence on the poster)
@@ -78,11 +80,11 @@ Write 5 loglines under 30 words with a hero, a goal, an obstacle, and a price. N
 
 </td><td valign="top">
 
-**0:00** The lock won't open, the locksmith laughs
-**0:20** Only one key was ever made
-**1:10** Plan A: picking. Broken in 40 s
-**2:30** An old drawing shows a fake keyhole
-**4:00** The real one is under the crest
+**0:00** The lock won't open, the locksmith laughs<br>
+**0:20** Only one key was ever made<br>
+**1:10** Plan A: picking. Broken in 40 s<br>
+**2:30** An old drawing shows a fake keyhole<br>
+**4:00** The real one is under the crest<br>
 **5:20** Open. Inside: another lock
 
 </td></tr>
@@ -99,7 +101,8 @@ Write 5 loglines under 30 words with a hero, a goal, an obstacle, and a price. N
 **Prompt phrase:**
 
 ```text
-Give me a beat sheet with times: 8 beats for 6 minutes, one line each, and name what changes in every beat.
+Give me a beat sheet with times: 8 beats for 6 minutes, one line each, and name what changes
+in every beat.
 ```
 
 **Neighboring words:** *outline* (the order of the content), *scene* (one place, one time), *act* (a large part)
@@ -112,13 +115,13 @@ Give me a beat sheet with times: 8 beats for 6 minutes, one line each, and name 
 <tr><th width="50%">✕ Bad: They say exactly what they feel</th><th width="50%">✓ Good: They talk about soup and mean goodbye</th></tr>
 <tr><td valign="top">
 
-**EVA:** I'm sad that you're moving out.
+**EVA:** I'm sad that you're moving out.<br>
 **LUIS:** Me too. I'll miss you.
 
 </td><td valign="top">
 
-**EVA:** There's soup left. For four days.
-**LUIS:** You always cook too much.
+**EVA:** There's soup left. For four days.<br>
+**LUIS:** You always cook too much.<br>
 **EVA:** Yes.
 
 *(He puts the key next to the salt.)*
@@ -137,7 +140,8 @@ Give me a beat sheet with times: 8 beats for 6 minutes, one line each, and name 
 **Prompt phrase:**
 
 ```text
-Rewrite the dialogue with subtext: they only talk about the soup. The goodbye shows in what he does with the key.
+Rewrite the dialogue with subtext: they only talk about the soup. The goodbye shows in what
+he does with the key.
 ```
 
 **Neighboring words:** *on the nose* (says everything directly), *dialogue* (what's spoken), *tension* (what isn't said)
@@ -170,7 +174,8 @@ Rewrite the dialogue with subtext: they only talk about the soup. The goodbye sh
 **Prompt phrase:**
 
 ```text
-Rewrite this for the ear: sentences under 15 words, active verbs, contractions, and the key word last. Then mark the pauses with a slash.
+Rewrite this for the ear: sentences under 15 words, active verbs, contractions, and the key
+word last. Then mark the pauses with a slash.
 ```
 
 **Neighboring words:** *read-through* (reading aloud as a test), *contraction* (it's, don't), *breath mark* (a sign for a pause)
@@ -244,7 +249,8 @@ Cut the voice-over to 140 words for 60 seconds, and leave 8 seconds without any 
 **Prompt phrase:**
 
 ```text
-Turn this text into a two-column script: shot number, picture, sound, and seconds. Never describe in the sound what the picture shows.
+Turn this text into a two-column script: shot number, picture, sound, and seconds. Never
+describe in the sound what the picture shows.
 ```
 
 **Neighboring words:** *AV script* (another name), *storyboard* (the drawn version), *shot list* (only what has to be filmed)
@@ -257,12 +263,12 @@ Turn this text into a two-column script: shot number, picture, sound, and second
 <tr><th width="50%">✕ Bad: The voice describes the picture</th><th width="50%">✓ Good: Voice and picture contradict each other</th></tr>
 <tr><td valign="top">
 
-**Picture:** a chaotic kitchen, smoke
+**Picture:** a chaotic kitchen, smoke<br>
 **VO:** "The kitchen was chaotic, and there was smoke."
 
 </td><td valign="top">
 
-**Picture:** a chaotic kitchen, smoke
+**Picture:** a chaotic kitchen, smoke<br>
 **VO:** "My grandmother never made mistakes. She made *discoveries*."
 
 </td></tr>
@@ -279,7 +285,8 @@ Turn this text into a two-column script: shot number, picture, sound, and second
 **Prompt phrase:**
 
 ```text
-Rewrite the voice-over so it never describes what we see. Let it claim the opposite in the first scene.
+Rewrite the voice-over so it never describes what we see. Let it claim the opposite in the
+first scene.
 ```
 
 **Neighboring words:** *irony* (saying the opposite), *unreliable narrator* (a voice you can't trust), *redundancy* (saying it twice)
@@ -312,7 +319,8 @@ Rewrite the voice-over so it never describes what we see. Let it claim the oppos
 **Prompt phrase:**
 
 ```text
-Write one call to action with one verb and a reason that helps the viewer, and place it directly after the repair works.
+Write one call to action with one verb and a reason that helps the viewer, and place it
+directly after the repair works.
 ```
 
 **Neighboring words:** *CTA* (the abbreviation), *friction* (everything that makes the step harder), *value exchange* (what people get for it)
@@ -325,14 +333,14 @@ Write one call to action with one verb and a reason that helps the viewer, and p
 <tr><th width="50%">✕ Bad: The scene runs on until it's empty</th><th width="50%">✓ Good: One last small surprise, then the cut</th></tr>
 <tr><td valign="top">
 
-"So the parrot flew away."
-"Oh no."
-"Yes. Well. Let's see what we do now."
+"So the parrot flew away."<br>
+"Oh no."<br>
+"Yes. Well. Let's see what we do now."<br>
 "Okay."
 
 </td><td valign="top">
 
-"So the parrot flew away."
+"So the parrot flew away."<br>
 "Oh no."
 
 *(from outside, far away)* **"OH NO."**
@@ -353,7 +361,8 @@ Write one call to action with one verb and a reason that helps the viewer, and p
 **Prompt phrase:**
 
 ```text
-End the scene with a button: one line under 6 words that turns the meaning, then cut at once.
+End the scene with a button: one line under 6 words that turns the meaning, then cut at
+once.
 ```
 
 **Neighboring words:** *tag* (a joke after the joke), *out on a high* (leaving at the best moment), *hold* (staying longer instead)

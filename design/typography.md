@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-Set every number in the table in tabular figures (font-variant-numeric: tabular-nums) and right-align the column so the decimals line up.
+Set every number in the table in tabular figures (font-variant-numeric: tabular-nums) and
+right-align the column so the decimals line up.
 ```
 
 **Neighboring words:** *old-style figures* (digits that dip below the line), *lining figures* (digits at capital height), *decimal alignment*
@@ -43,7 +44,8 @@ Set every number in the table in tabular figures (font-variant-numeric: tabular-
 **Prompt phrase:**
 
 ```text
-Hang the opening quotation mark outside the left margin so the first letters of every line share one optical edge. Use a negative text-indent of about 0.44em, tuned to the font.
+Hang the opening quotation mark outside the left margin so the first letters of every line
+share one optical edge. Use a negative text-indent of about 0.44em, tuned to the font.
 ```
 
 **Neighboring words:** *optical margin* (an edge aligned by eye, not by box), *rag* (the shape of the uneven right edge), *widow* (a lone last word)
@@ -69,7 +71,8 @@ Hang the opening quotation mark outside the left margin so the first letters of 
 **Prompt phrase:**
 
 ```text
-Set the headline in a grotesque with deep, visible ink traps where the strokes meet, at 160 px or larger, so the notches become the main detail of the type.
+Set the headline in a grotesque with deep, visible ink traps where the strokes meet, at 160
+px or larger, so the notches become the main detail of the type.
 ```
 
 **Neighboring words:** *ink spread* or *dot gain* (ink growing past its edge), *crotch* (the inner corner where strokes meet), *optical size* (a version of a font drawn for one size)
@@ -95,7 +98,8 @@ Set the headline in a grotesque with deep, visible ink traps where the strokes m
 **Prompt phrase:**
 
 ```text
-Kern the wordmark by hand at large size. Tighten TA, AV, and VO until the white areas between letters look equal.
+Kern the wordmark by hand at large size. Tighten TA, AV, and VO until the white areas
+between letters look equal.
 ```
 
 **Neighboring words:** *tracking* (spacing of a whole line), *kerning pair* (two letters with their own spacing), *sidebearing* (the built-in space beside a letter)
@@ -120,7 +124,8 @@ Kern the wordmark by hand at large size. Tighten TA, AV, and VO until the white 
 **Prompt phrase:**
 
 ```text
-Turn on optical sizing. Use the display cut for the 72 px name and the text cut for the 13 px small print.
+Turn on optical sizing. Use the display cut for the 72 px name and the text cut for the 13
+px small print.
 ```
 
 **Neighboring words:** *display cut* (drawn for titles), *text cut* (drawn for reading), *opsz axis* (the setting in a variable font)
@@ -129,7 +134,7 @@ Turn on optical sizing. Use the display cut for the 72 px name and the text cut 
 
 ## Leading
 
-![A long paragraph from an essay. Bad: 1.15: lines stick together. Good: 1.5: the eye finds the next line.](images/typography/leading.png)
+![A long paragraph from an essay. Bad: 1.13: lines stick together. Good: 1.5: the eye finds the next line.](images/typography/leading.png)
 
 **Look at:** the white stripe between two lines.
 
@@ -145,7 +150,8 @@ Turn on optical sizing. Use the display cut for the 72 px name and the text cut 
 **Prompt phrase:**
 
 ```text
-Set body text to 17 px with 1.5 line height, and shrink the line height as size grows: 1.25 at 28 px and 1.05 at 64 px.
+Set body text to 17 px with 1.5 line height, and shrink the line height as size grows: 1.25
+at 28 px and 1.05 at 64 px.
 ```
 
 **Neighboring words:** *line height* (the CSS word), *solid* (no extra space at all), *measure* (the length of a line)
@@ -170,7 +176,8 @@ Set body text to 17 px with 1.5 line height, and shrink the line height as size 
 **Prompt phrase:**
 
 ```text
-Limit body text to 65ch. On wide screens keep the column narrow and use the spare space for notes and pictures.
+Limit body text to 65ch. On wide screens keep the column narrow and use the spare space for
+notes and pictures.
 ```
 
 **Neighboring words:** *line length* (the plain word), *ch unit* (the width of a zero in CSS), *leading* (needs to grow with long lines)
@@ -195,7 +202,8 @@ Limit body text to 65ch. On wide screens keep the column narrow and use the spar
 **Prompt phrase:**
 
 ```text
-Set the quote flush left with a soft rag. Break lines by meaning, and never leave "a", "to", or "of" at the end of a line.
+Set the quote flush left with a soft rag. Break lines by meaning, and never leave "a", "to",
+or "of" at the end of a line.
 ```
 
 **Neighboring words:** *ragged right* (straight on the left, uneven on the right), *widow* (a lone word on the last line), *hyphenation* (splitting words)
@@ -219,7 +227,8 @@ Set the quote flush left with a soft rag. Break lines by meaning, and never leav
 **Prompt phrase:**
 
 ```text
-Justify the columns with automatic hyphenation, at most 2 hyphens in a row, and a 45 character measure. If gaps still appear, use flush left.
+Justify the columns with automatic hyphenation, at most 2 hyphens in a row, and a 45
+character measure. If gaps still appear, use flush left.
 ```
 
 **Neighboring words:** *justification* (stretching lines to full width), *word spacing* (what gets stretched), *hyphen ladder* (hyphens stacked at the line ends)
@@ -244,7 +253,8 @@ Justify the columns with automatic hyphenation, at most 2 hyphens in a row, and 
 **Prompt phrase:**
 
 ```text
-Use text-wrap: balance on all headings and text-wrap: pretty on paragraphs, so no title ends with a single word.
+Use text-wrap: balance on all headings and text-wrap: pretty on paragraphs, so no title ends
+with a single word.
 ```
 
 **Neighboring words:** *orphan* (a first line left alone at the bottom of a page), *runt* (another word for the lone last word), *non-breaking space* (glues two words together)
@@ -268,7 +278,8 @@ Use text-wrap: balance on all headings and text-wrap: pretty on paragraphs, so n
 **Prompt phrase:**
 
 ```text
-Track the small capital labels at +0.08em and the 80 px title at -0.03em. Leave body text at 0.
+Track the small capital labels at +0.08em and the 80 px title at -0.03em. Leave body text at
+0.
 ```
 
 **Neighboring words:** *letter-spacing* (the CSS word), *kerning* (between two letters only), *tight but not touching* (a style of very close titles)
@@ -292,7 +303,8 @@ Track the small capital labels at +0.08em and the 80 px title at -0.03em. Leave 
 **Prompt phrase:**
 
 ```text
-Use old-style proportional figures in the article text, lining figures in headings, and tabular lining figures in tables.
+Use old-style proportional figures in the article text, lining figures in headings, and
+tabular lining figures in tables.
 ```
 
 **Neighboring words:** *lining figures* (all as tall as capitals), *tabular figures* (all equally wide), *text figures* (another name)
@@ -316,7 +328,8 @@ Use old-style proportional figures in the article text, lining figures in headin
 **Prompt phrase:**
 
 ```text
-Set all recipe amounts as true diagonal fractions, with a thin space between whole number and fraction, such as 1 ½.
+Set all recipe amounts as true diagonal fractions, with a thin space between whole number
+and fraction, such as 1 ½.
 ```
 
 **Neighboring words:** *numerator* (the upper number), *denominator* (the lower number), *vulgar fraction* (Unicode's name for ½ and similar signs)
@@ -340,7 +353,8 @@ Set all recipe amounts as true diagonal fractions, with a thin space between who
 **Prompt phrase:**
 
 ```text
-Replace all straight quotes with typographer's quotes, and use ’ for apostrophes, including before shortened years.
+Replace all straight quotes with typographer's quotes, and use ’ for apostrophes, including
+before shortened years.
 ```
 
 **Neighboring words:** *smart quotes* (automatic replacement), *prime* (the sign for feet and minutes), *guillemets* (« and », used in French)
@@ -364,7 +378,8 @@ Replace all straight quotes with typographer's quotes, and use ’ for apostroph
 **Prompt phrase:**
 
 ```text
-Use en dashes for all time and number ranges, a true minus sign for temperatures, and hyphens only inside words.
+Use en dashes for all time and number ranges, a true minus sign for temperatures, and
+hyphens only inside words.
 ```
 
 **Neighboring words:** *hyphen* (joins words), *minus sign* (as wide as a plus), *figure dash* (as wide as a number)
@@ -389,7 +404,8 @@ Use en dashes for all time and number ranges, a true minus sign for temperatures
 **Prompt phrase:**
 
 ```text
-Add a 3-line drop cap to the first paragraph. Align its top with the cap height of line 1 and its foot with the baseline of line 3.
+Add a 3-line drop cap to the first paragraph. Align its top with the cap height of line 1
+and its foot with the baseline of line 3.
 ```
 
 **Neighboring words:** *raised initial* (stands up instead of dropping down), *versal* (another word for the big letter), *lead-in* (first words set in capitals)
@@ -413,7 +429,8 @@ Add a 3-line drop cap to the first paragraph. Align its top with the cap height 
 **Prompt phrase:**
 
 ```text
-Build the type scale from 16 px with a ratio of 1.25: 13, 16, 20, 25, 31, 39. Use no other sizes.
+Build the type scale from 16 px with a ratio of 1.25: 13, 16, 20, 25, 31, 39. Use no other
+sizes.
 ```
 
 **Neighboring words:** *ratio* (the number you multiply by), *major third* (the musical name for 1.25), *fluid type* (sizes that grow with the screen)
@@ -437,7 +454,8 @@ Build the type scale from 16 px with a ratio of 1.25: 13, 16, 20, 25, 31, 39. Us
 **Prompt phrase:**
 
 ```text
-Use only two weights: 400 for text and 700 for amounts and titles. Never place 500 beside 600.
+Use only two weights: 400 for text and 700 for amounts and titles. Never place 500 beside
+600.
 ```
 
 **Neighboring words:** *font weight* (thickness from 100 to 900), *emphasis* (making something stand out), *scale contrast* (the same idea with size)
@@ -462,7 +480,8 @@ Use only two weights: 400 for text and 700 for amounts and titles. Never place 5
 **Prompt phrase:**
 
 ```text
-Match x-heights: set inline code to 0.87em beside the serif text, so lowercase letters are equally tall.
+Match x-heights: set inline code to 0.87em beside the serif text, so lowercase letters are
+equally tall.
 ```
 
 **Neighboring words:** *x-height* (the height of a lowercase x), *cap height* (the height of capitals), *fallback font* (what shows until the real one loads)
@@ -486,7 +505,8 @@ Match x-heights: set inline code to 0.87em beside the serif text, so lowercase l
 **Prompt phrase:**
 
 ```text
-Load the true italic and bold font files, and set font-synthesis: none, so missing styles show up in testing.
+Load the true italic and bold font files, and set font-synthesis: none, so missing styles
+show up in testing.
 ```
 
 **Neighboring words:** *oblique* (a slanted upright style, sometimes intended), *faux bold* (letters thickened by the browser), *font family* (all styles of one typeface)
@@ -511,7 +531,8 @@ Load the true italic and bold font files, and set font-synthesis: none, so missi
 **Prompt phrase:**
 
 ```text
-Use a variable font with a GRAD axis. Mark the selected row with grade 150 instead of a heavier weight, so no line changes its length.
+Use a variable font with a GRAD axis. Mark the selected row with grade 150 instead of a
+heavier weight, so no line changes its length.
 ```
 
 **Neighboring words:** *weight* (changes width too), *irradiation* (light shapes looking larger on dark), *duplexed font* (all weights equally wide)
@@ -536,7 +557,8 @@ Use a variable font with a GRAD axis. Mark the selected row with grade 150 inste
 **Prompt phrase:**
 
 ```text
-Set the long name in the condensed width at 62%, weight 850. Never squeeze text with transforms.
+Set the long name in the condensed width at 62%, weight 850. Never squeeze text with
+transforms.
 ```
 
 **Neighboring words:** *condensed* (narrow style), *extended* (wide style), *distortion* (what scaling does to letters)
@@ -560,7 +582,8 @@ Set the long name in the condensed width at 62%, weight 850. Never squeeze text 
 **Prompt phrase:**
 
 ```text
-For white text on the photo use a sturdy sans at weight 550, 17 px, tracking +0.01em, and darken the photo behind it.
+For white text on the photo use a sturdy sans at weight 550, 17 px, tracking +0.01em, and
+darken the photo behind it.
 ```
 
 **Neighboring words:** *knockout* (letters left empty in the ink), *halation* (light spreading around bright letters), *dark mode* (a whole interface in reverse)
@@ -584,7 +607,8 @@ For white text on the photo use a sturdy sans at weight 550, 17 px, tracking +0.
 **Prompt phrase:**
 
 ```text
-Show the pairing code in a monospaced font with a slashed zero and a tailed l, in groups of four, and never generate I, O, 1, or 0.
+Show the pairing code in a monospaced font with a slashed zero and a tailed l, in groups of
+four, and never generate I, O, 1, or 0.
 ```
 
 **Neighboring words:** *slashed zero* (a zero with a line through it), *monospaced* (all characters equally wide), *legibility* (telling letters apart)
@@ -608,7 +632,8 @@ Show the pairing code in a monospaced font with a slashed zero and a tailed l, i
 **Prompt phrase:**
 
 ```text
-Mark paragraphs with a 1.25em first-line indent and no gap. Leave the first paragraph after each heading without an indent.
+Mark paragraphs with a 1.25em first-line indent and no gap. Leave the first paragraph after
+each heading without an indent.
 ```
 
 **Neighboring words:** *em* (a length equal to the font size), *outdent* (first line pulled out to the left), *pilcrow* (the ¶ sign)
@@ -633,7 +658,8 @@ Mark paragraphs with a 1.25em first-line indent and no gap. Leave the first para
 **Prompt phrase:**
 
 ```text
-Apply text-box: trim-both cap alphabetic to button labels and headings, so 20 px of padding is really 20 px on all sides.
+Apply text-box: trim-both cap alphabetic to button labels and headings, so 20 px of padding
+is really 20 px on all sides.
 ```
 
 **Neighboring words:** *leading trim* (the earlier name), *half-leading* (the space CSS adds above and below), *cap height* (the height of capitals)
@@ -657,7 +683,8 @@ Apply text-box: trim-both cap alphabetic to button labels and headings, so 20 px
 **Prompt phrase:**
 
 ```text
-Hang the list bullets in the left margin, so title, paragraphs, and list items all start on one vertical line.
+Hang the list bullets in the left margin, so title, paragraphs, and list items all start on
+one vertical line.
 ```
 
 **Neighboring words:** *hanging punctuation* (the same for quote marks), *hanging indent* (all lines but the first moved in), *optical margin* (edges that look straight)
@@ -681,7 +708,8 @@ Hang the list bullets in the left margin, so title, paragraphs, and list items a
 **Prompt phrase:**
 
 ```text
-Pair a high-contrast serif for titles with a neutral sans for text and labels. Never combine two similar sans fonts.
+Pair a high-contrast serif for titles with a neutral sans for text and labels. Never combine
+two similar sans fonts.
 ```
 
 **Neighboring words:** *superfamily* (a serif and a sans made as a set), *role* (the job of a style), *voice* (the character a font brings)
@@ -705,7 +733,8 @@ Pair a high-contrast serif for titles with a neutral sans for text and labels. N
 **Prompt phrase:**
 
 ```text
-Keep the text an even gray: no bold inside paragraphs, italics for titles, and capitals set slightly smaller and spaced.
+Keep the text an even gray: no bold inside paragraphs, italics for titles, and capitals set
+slightly smaller and spaced.
 ```
 
 **Neighboring words:** *texture* (the pattern a text makes), *stroke contrast* (thick against thin), *squint test* (half closing the eyes to judge)
@@ -729,7 +758,8 @@ Keep the text an even gray: no bold inside paragraphs, italics for titles, and c
 **Prompt phrase:**
 
 ```text
-Let the round letters pass the cap line and baseline by 2%, so they look as tall as the H and Z.
+Let the round letters pass the cap line and baseline by 2%, so they look as tall as the H
+and Z.
 ```
 
 **Neighboring words:** *optical correction* (fixing what the eye sees wrong), *cap line* (the top of capitals), *optical centering* (the same idea for position)
@@ -753,7 +783,8 @@ Let the round letters pass the cap line and baseline by 2%, so they look as tall
 **Prompt phrase:**
 
 ```text
-For Arabic text remove letter-spacing and uppercase, increase size by 15% and line height to 1.7, and mirror the layout.
+For Arabic text remove letter-spacing and uppercase, increase size by 15% and line height to
+1.7, and mirror the layout.
 ```
 
 **Neighboring words:** *cursive joining* (letters that connect), *right-to-left* (the reading direction of Arabic and Hebrew), *kashida* (the Arabic way to stretch a word)
@@ -778,7 +809,8 @@ For Arabic text remove letter-spacing and uppercase, increase size by 15% and li
 **Prompt phrase:**
 
 ```text
-Set text-autospace: normal for Japanese and Chinese text, and remove hand-typed spaces around Latin words.
+Set text-autospace: normal for Japanese and Chinese text, and remove hand-typed spaces
+around Latin words.
 ```
 
 **Neighboring words:** *CJK* (Chinese, Japanese, Korean), *full-width* (as wide as a square character), *kinsoku* (Japanese rules for line breaks)
@@ -802,7 +834,8 @@ Set text-autospace: normal for Japanese and Chinese text, and remove hand-typed 
 **Prompt phrase:**
 
 ```text
-Connect dishes and prices with leader dots in light gray, aligned in columns, with 8 px of space at each end.
+Connect dishes and prices with leader dots in light gray, aligned in columns, with 8 px of
+space at each end.
 ```
 
 **Neighboring words:** *tab leader* (the word in text programs), *zebra stripes* (another way to guide the eye), *flush right* (lined up on the right)
@@ -826,7 +859,8 @@ Connect dishes and prices with leader dots in light gray, aligned in columns, wi
 **Prompt phrase:**
 
 ```text
-Set the brewery name in blackletter with capitals only at the start of each word, no letter-spacing, and all other text in a plain serif.
+Set the brewery name in blackletter with capitals only at the start of each word, no
+letter-spacing, and all other text in a plain serif.
 ```
 
 **Neighboring words:** *blackletter* (the dense medieval style), *swash* (a decorative stroke), *versal* (a decorated capital)
@@ -850,7 +884,8 @@ Set the brewery name in blackletter with capitals only at the start of each word
 **Prompt phrase:**
 
 ```text
-Turn on common ligatures for serif text and titles, and turn them off wherever letter-spacing is not zero.
+Turn on common ligatures for serif text and titles, and turn them off wherever
+letter-spacing is not zero.
 ```
 
 **Neighboring words:** *glyph* (one drawn shape), *discretionary ligature* (a decorative one, such as ct), *ampersand* (an old ligature of e and t)
@@ -875,7 +910,8 @@ Turn on common ligatures for serif text and titles, and turn them off wherever l
 **Prompt phrase:**
 
 ```text
-Use the font's real superscripts for footnotes and units. As a fallback use 0.68em, weight 600, and line-height 0.
+Use the font's real superscripts for footnotes and units. As a fallback use 0.68em, weight
+600, and line-height 0.
 ```
 
 **Neighboring words:** *subscript* (lowered, as in H₂O), *baseline shift* (moving a character up or down), *numero* (the № sign)
@@ -900,7 +936,8 @@ Use the font's real superscripts for footnotes and units. As a fallback use 0.68
 **Prompt phrase:**
 
 ```text
-Set the first four words of each chapter in true small caps, tracked +0.05em. If the font has none, use normal text instead.
+Set the first four words of each chapter in true small caps, tracked +0.05em. If the font
+has none, use normal text instead.
 ```
 
 **Neighboring words:** *all-small-caps* (capitals turned into small caps too), *cap height* (the height of normal capitals), *lead-in* (a special style for the first words)

@@ -1,0 +1,171 @@
+# Strategy kernel | strategy-kernel | =md
+bad: A wish with a number
+good: What's going on, how we respond, what we do
+I: The three parts of a real strategy: a diagnosis, a guiding policy, and matching actions.
+W: Use it to check whether a strategy is one, or just a goal.
+S: the three parts come from Richard Rumelt's book *Good Strategy Bad Strategy* ([[X:https://jlzych.com/2018/06/27/notes-from-good-strategy-bad-strategy/|reading notes by Jeff Zych]]).
+R: if the opposite of your guiding policy would be silly, it says nothing.
+P: Rewrite our strategy as diagnosis, guiding policy, and 3 to 5 actions that support each other. Cut everything that any competitor could also write.
+N: *diagnosis* (what's really the matter), *guiding policy* (the direction), *coherent action* (steps that fit together)
+---
+**Our strategy for 2026**
+
+We want to become the leading platform and grow by 40%.
+=====
+**Diagnosis:** small workshops don't buy software, they buy it from their parts supplier.
+
+**Policy:** we sell only through suppliers.
+
+**Actions:** price list inside the supplier's shop, no sales team of our own, 15% commission.
+
+# Positioning | positioning | =md
+bad: For everyone and everything
+good: For whom, instead of what, and why better
+I: Deciding what people should compare your product with and what makes it the best choice for them.
+W: Define it before the website, the price, and the ads.
+R: name the real alternative, which is often a spreadsheet or doing nothing.
+P: Write a positioning statement: for whom, in which situation, instead of what, the one advantage, and the proof. Give me 3 versions with different comparisons.
+N: *category* (the drawer people put you in), *alternative* (what they'd do without you), *differentiator* (what only you have)
+---
+"The all-in-one solution for modern teams."
+=====
+For **small beekeepers** who note everything on the lid of the hive.
+
+Instead of a notebook: you talk, and the app writes it down. **With gloves on.**
+
+# Trade-off statement | even-over-statement | =md
+bad: "Quality and speed"
+good: "Calm, even over more clicks"
+I: A sentence that puts one good thing above another good thing.
+W: Use it for principles that should really decide something.
+R: form: "A, even over B". Both must be good. At most 3 to 5.
+P: Write 4 "even over" statements from our last arguments. Each has to have decided one of them differently.
+N: *principle* (a rule for decisions), *value* (what matters to you), *tie-breaker* (decides if both are good)
+---
+**Our values**
+
+Simplicity. Quality. Innovation.
+=====
+- **Calm** even over more visits
+- **Right** even over fast
+- **People we have** even over new ones
+
+*→ That's why there's no red dot on the icon.*
+
+# Moat | moat | =md
+bad: "We have the better team"
+good: What gets harder to copy over time
+I: A lasting advantage that competitors can't simply copy.
+W: Ask about it when something goes well, because then the copies come.
+R: the best-known kinds: network effects, switching costs, scale, brand, and rights. Features aren't one.
+P: Name our possible moats, the proof for each today, and what would have to happen so that it grows with every customer. Be strict.
+N: *network effect* (each user makes it better for the others), *switching cost* (the effort of leaving), *economies of scale* (bigger is cheaper)
+---
+"Our moat is our beautiful design and our great AI."
+=====
+Every repair shop adds its parts to the shared catalog.
+
+2024: 9,000 parts. 2026: **410,000**.
+
+A newcomer starts with an empty shelf.
+
+# Beachhead segment | beachhead-segment | =md
+bad: "Small businesses in Europe"
+good: Dog groomers in one region
+I: A small first market in which you want to become the clear first choice.
+W: Use it at the start, and when growth is slow everywhere.
+R: small enough that customers know each other, and large enough to live on for a year.
+P: Suggest 5 beachhead segments. Rate each: how strong is the pain, do they know each other, can we reach them, and what's the next market?
+N: *segment* (a group of similar customers), *early adopter* (buys first), *word of mouth* (people tell each other)
+---
+**Target group:** 24 million small businesses in Europe
+=====
+**Target group:** 380 dog groomers in Bavaria
+
+They all know each other from one fair in March.
+
+**Afterward:** cat hotels, then vets
+
+# North star metric | north-star-metric | =md
+bad: Registrations: it always goes up
+good: Meals that were really cooked
+I: The one number that best shows whether customers get the value they came for.
+W: Use it as a shared direction for several teams, with 3 to 5 input numbers that they can influence.
+R: test: if it rises and customers are still unhappy, it's the wrong one.
+P: Suggest 3 north star metrics. For each: why it means value, how it could be gamed, and 4 input metrics for the teams.
+N: *input metric* (something you can influence), *vanity metric* (looks good, says little), *lagging indicator* (shows it late)
+---
+**North star:** registered accounts
+
+1.2 million! *(900,000 of them never came back)*
+=====
+**North star:** recipes cooked per week, with a photo or "done"
+
+**Inputs:** planned meals · shopping lists used · recipes under 30 min · invited family members
+
+# Two-way door | two-way-door | =md
+bad: Three weeks of meetings for a button color
+good: Reversible? Then decide today
+I: A decision that you can easily take back, in contrast to one you can't.
+W: Ask about it at the start of every discussion.
+S: Amazon's shareholder letter says many decisions are reversible two-way doors, and that most should be made with about 70% of the information you wish you had ([[X:https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders|2016 Letter to Shareholders]]).
+R: two-way: one person, one day. One-way: written down, with a counter-opinion.
+P: Sort these 9 decisions into one-way and two-way doors. For one-way doors, suggest how to make them reversible.
+N: *one-way door* (hard to undo), *reversible* (can be undone), *analysis paralysis* (thinking instead of deciding)
+---
+**Agenda, third meeting**
+
+Should the button say "Send" or "Submit"?
+=====
+**Two-way, decide today:** button text, order of the menu, welcome email
+
+**One-way, think longer:** prices for old customers, deleting data, the product name
+
+# Flywheel | flywheel | =mermaid
+bad: A funnel: at the end everything stops
+good: Each turn pushes the next one
+I: A circle in which each step makes the next one easier.
+W: Use it to see what your growth really lives on, and where it gets stuck.
+R: 4 to 6 steps, each with a reason why it leads to the next one.
+P: Draw our flywheel with at most 5 steps. Write the reason on each arrow, a number for it, and mark the weakest one.
+N: *compounding* (growth on top of growth), *funnel* (a one-way path), *bottleneck* (the slowest step)
+---
+flowchart LR
+  A[Ad] --> B[Visit] --> C[Purchase] --> D[End]
+=====
+flowchart LR
+  A[More repair guides] -->|found in search| B[More visitors]
+  B -->|some repair things| C[More photos of results]
+  C -->|show what's missing| A
+
+# Wedge | product-wedge | =md
+bad: Starts with the whole platform
+good: One small thing that opens the door
+I: A small, very useful first product that leads to the larger one.
+W: Use it when the large product is hard to explain or buy.
+R: useful in the first 5 minutes, for one person, without permission from the boss.
+P: Suggest 5 wedges for our platform. Each must be useful alone, work without other people, and lead naturally to the next step.
+N: *land and expand* (start small, then grow), *entry point* (where people come in), *time to value* (how long until it's useful)
+---
+"The platform for the whole museum: tickets, collection, staff, shop."
+
+*(18 months until the contract)*
+=====
+**Start:** a QR sign that reads the label aloud in 9 languages. €12, no contract.
+
+**Then:** "Visitors stood here for 4 minutes. Want to see the other rooms?"
+
+# Product vision | product-vision | =md
+bad: "The world's best platform for..."
+good: A day in the life, in three years
+I: A concrete picture of how customers' lives will be different in a few years.
+W: Use it to win people over and to check whether today's work leads there.
+R: 2 to 5 years ahead, one real person, no product names, one page at most.
+P: Write our vision as a scene in 2029: one person, one morning, what no longer happens. No superlatives, no technology.
+N: *mission* (why you exist), *vision* (what it'll look like), *strategy* (how you get there)
+---
+"We revolutionize healthcare through innovative, AI-supported solutions."
+=====
+**Tuesday, 2029.** Dr. Okoye closes the door at 5:10 p.m. Her notes are finished. They were finished when the patient left.
+
+She'll see her daughter's game tonight. The whole of it.

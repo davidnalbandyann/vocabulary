@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-997 terms so far.
+1096 terms so far.
 
 ### [Design](design/README.md)
 
@@ -36,11 +36,19 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Backend](backend/README.md)
 
-111 terms: [API design](backend/api-design.md) · [Data modeling](backend/data-modeling.md) · [Databases](backend/databases.md) · [Caching](backend/caching.md) · [Concurrency](backend/concurrency.md) · [Distributed systems](backend/distributed-systems.md) · [Auth and security](backend/auth-and-security.md) · [Reliability and scaling](backend/reliability-and-scaling.md) · [Observability](backend/observability.md) · [Testing and deployment](backend/testing-and-deployment.md)
+110 terms: [API design](backend/api-design.md) · [Data modeling](backend/data-modeling.md) · [Databases](backend/databases.md) · [Caching](backend/caching.md) · [Concurrency](backend/concurrency.md) · [Distributed systems](backend/distributed-systems.md) · [Auth and security](backend/auth-and-security.md) · [Reliability and scaling](backend/reliability-and-scaling.md) · [Observability](backend/observability.md) · [Testing and deployment](backend/testing-and-deployment.md)
 
 ### [Product](product/README.md)
 
-0 terms: [Discovery](product/discovery.md) · [Problem framing](product/problem-framing.md) · [Strategy](product/strategy.md) · [Prioritization](product/prioritization.md) · [Specs](product/specs.md) · [Metrics and experiments](product/metrics-and-experiments.md) · [Growth](product/growth.md) · [Pricing](product/pricing.md) · [Roadmaps](product/roadmaps.md) · [Stakeholder communication](product/stakeholder-communication.md)
+100 terms: [Discovery](product/discovery.md) · [Problem framing](product/problem-framing.md) · [Strategy](product/strategy.md) · [Prioritization](product/prioritization.md) · [Specs](product/specs.md) · [Metrics and experiments](product/metrics-and-experiments.md) · [Growth](product/growth.md) · [Pricing](product/pricing.md) · [Roadmaps](product/roadmaps.md) · [Stakeholder communication](product/stakeholder-communication.md)
+
+## Use it with Claude
+
+This repo includes a small skill, so Claude opens the right file when you ask for this kind of work. Clone the repo to `~/vocabulary`, then install the skill:
+
+```bash
+mkdir -p ~/.claude/skills && cp -r ~/vocabulary/tools/skill/vocabulary ~/.claude/skills/
+```
 
 ## Rebuilding the images
 
@@ -51,6 +59,14 @@ Still pairs are HTML files and motion pairs are [Remotion](https://www.remotion.
 ```bash
 npm install
 ```
+
+Most examples live in `.pairs` files, one per area. This command renders the changed ones and rewrites the area's text:
+
+```bash
+node tools/pairs.cjs video-content/lighting
+```
+
+The first examples of design and motion design have a file each:
 
 ```bash
 npm run render:stills -- typography

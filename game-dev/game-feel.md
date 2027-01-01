@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-On a heavy hit, freeze attacker and target for 0.12 seconds, shake the target by 4 px, flash it white, then let it fly.
+On a heavy hit, freeze attacker and target for 0.12 seconds, shake the target by 4 px, flash
+it white, then let it fly.
 ```
 
 **Neighboring words:** *hit lag* (the fighting game name), *slow motion* (a longer, softer version), *impact frame* (one drawn frame of contact)
@@ -43,7 +44,8 @@ On a heavy hit, freeze attacker and target for 0.12 seconds, shake the target by
 **Prompt phrase:**
 
 ```text
-Shake with trauma squared: a cannon adds 0.6, it fades in 0.4 seconds, moves at most 12 px and 1 degree, using smooth noise.
+Shake with trauma squared: a cannon adds 0.6, it fades in 0.4 seconds, moves at most 12 px
+and 1 degree, using smooth noise.
 ```
 
 **Neighboring words:** *trauma* (the stored strength), *Perlin noise* (smooth random movement), *kick* (one push in one direction)
@@ -68,7 +70,8 @@ Shake with trauma squared: a cannon adds 0.6, it fades in 0.4 seconds, moves at 
 **Prompt phrase:**
 
 ```text
-Smooth the camera with x += (target - x) * (1 - exp(-7 * dt)), and let the player move 40 px before the camera starts.
+Smooth the camera with x += (target - x) * (1 - exp(-7 * dt)), and let the player move 40 px
+before the camera starts.
 ```
 
 **Neighboring words:** *dead zone* (an area where the camera doesn't move), *critically damped spring* (follows without overshooting), *lerp* (moving part of the way each step)
@@ -92,7 +95,8 @@ Smooth the camera with x += (target - x) * (1 - exp(-7 * dt)), and let the playe
 **Prompt phrase:**
 
 ```text
-Shift the camera 20% of the screen ahead of the hero while running, over 0.7 seconds, and wait 0.3 seconds before changing direction.
+Shift the camera 20% of the screen ahead of the hero while running, over 0.7 seconds, and
+wait 0.3 seconds before changing direction.
 ```
 
 **Neighboring words:** *lead* (another name), *framing* (where the hero sits in the picture), *aim offset camera* (shifting toward the aim point)
@@ -117,7 +121,8 @@ Shift the camera 20% of the screen ahead of the hero while running, over 0.7 sec
 **Prompt phrase:**
 
 ```text
-Allow a jump up to 0.1 seconds after leaving the ground, but not after a jump has already been made.
+Allow a jump up to 0.1 seconds after leaving the ground, but not after a jump has already
+been made.
 ```
 
 **Neighboring words:** *grace period* (any short extra chance), *ledge forgiveness* (another name), *jump buffering* (the same help before landing)
@@ -142,7 +147,8 @@ Allow a jump up to 0.1 seconds after leaving the ground, but not after a jump ha
 **Prompt phrase:**
 
 ```text
-Buffer the jump button for 0.12 seconds and attack inputs for 0.25 seconds. Use the newest one and clear it after use.
+Buffer the jump button for 0.12 seconds and attack inputs for 0.25 seconds. Use the newest
+one and clear it after use.
 ```
 
 **Neighboring words:** *input queue* (several remembered presses), *input window* (when a press counts), *combo* (a chain of attacks)
@@ -166,7 +172,8 @@ Buffer the jump button for 0.12 seconds and attack inputs for 0.25 seconds. Use 
 **Prompt phrase:**
 
 ```text
-When jump is released while rising, cut upward speed to 45%. A tap gives 1 block of height and a full press gives 3.5.
+When jump is released while rising, cut upward speed to 45%. A tap gives 1 block of height
+and a full press gives 3.5.
 ```
 
 **Neighboring words:** *jump cut* (ending the rise early), *minimum jump* (the lowest possible), *apex* (the highest point)
@@ -191,7 +198,8 @@ When jump is released while rising, cut upward speed to 45%. A tap gives 1 block
 **Prompt phrase:**
 
 ```text
-Reach 3.5 blocks in 0.42 seconds, fall with 1.8 times the gravity, use half gravity near the top, and cap fall speed at 18 blocks per second.
+Reach 3.5 blocks in 0.42 seconds, fall with 1.8 times the gravity, use half gravity near the
+top, and cap fall speed at 18 blocks per second.
 ```
 
 **Neighboring words:** *hang time* (the slow moment at the top), *terminal velocity* (the fastest fall), *floaty* (falls too slowly)
@@ -216,7 +224,8 @@ Reach 3.5 blocks in 0.42 seconds, fall with 1.8 times the gravity, use half grav
 **Prompt phrase:**
 
 ```text
-If the head hits a corner by 4 px or less while rising, move the player sideways past it and keep the upward speed.
+If the head hits a corner by 4 px or less while rising, move the player sideways past it and
+keep the upward speed.
 ```
 
 **Neighboring words:** *hitbox* (the area that counts as the character), *ledge pop* (lifting a dash onto a ledge), *forgiving collision* (rules that favor the player)
@@ -240,7 +249,8 @@ If the head hits a corner by 4 px or less while rising, move the player sideways
 **Prompt phrase:**
 
 ```text
-Let dodge and block cancel any attack after its hit frames. Moving can cancel only the last 30% of the recovery.
+Let dodge and block cancel any attack after its hit frames. Moving can cancel only the last
+30% of the recovery.
 ```
 
 **Neighboring words:** *wind-up* (before the hit), *active frames* (when the hit counts), *recovery* (after the hit)
@@ -265,7 +275,8 @@ Let dodge and block cancel any attack after its hit frames. Moving can cancel on
 **Prompt phrase:**
 
 ```text
-On coin pickup: scale pop, 8 sparkles, a rising +10, a counter bump of 35%, and a sound that rises in pitch with each coin in a row.
+On coin pickup: scale pop, 8 sparkles, a rising +10, a counter bump of 35%, and a sound that
+rises in pitch with each coin in a row.
 ```
 
 **Neighboring words:** *feedback* (any answer to an action), *polish* (a vague word for this, so name the reactions), *reward* (what the player gains)
@@ -289,7 +300,8 @@ On coin pickup: scale pop, 8 sparkles, a rising +10, a counter bump of 35%, and 
 **Prompt phrase:**
 
 ```text
-Design rumble per event: footstep 15 ms at 15%, parry two sharp taps, heavy hit 140 ms fading, low health a soft heartbeat.
+Design rumble per event: footstep 15 ms at 15%, parry two sharp taps, heavy hit 140 ms
+fading, low health a soft heartbeat.
 ```
 
 **Neighboring words:** *rumble* (the simple old kind), *low and high frequency motors* (strong and fine shaking), *adaptive trigger* (a trigger that pushes back)
@@ -314,7 +326,8 @@ Design rumble per event: footstep 15 ms at 15%, parry two sharp taps, heavy hit 
 **Prompt phrase:**
 
 ```text
-Get button-to-picture time under 60 ms: read input just before the game logic, keep one frame in the queue, and start animations on frame 1.
+Get button-to-picture time under 60 ms: read input just before the game logic, keep one
+frame in the queue, and start animations on frame 1.
 ```
 
 **Neighboring words:** *render queue* (frames waiting to be drawn), *V-sync* (waiting for the screen), *polling rate* (how often the controller is read)
@@ -338,7 +351,8 @@ Get button-to-picture time under 60 ms: read input just before the game logic, k
 **Prompt phrase:**
 
 ```text
-Hits 1 and 2 push 0.4 m, and hit 3 launches the target 1.5 m with a small arc. Speed fades out over 0.25 seconds.
+Hits 1 and 2 push 0.4 m, and hit 3 launches the target 1.5 m with a small arc. Speed fades
+out over 0.25 seconds.
 ```
 
 **Neighboring words:** *hit stun* (when the target can't act), *launcher* (a hit that throws upward), *super armor* (not being pushed)
@@ -362,7 +376,8 @@ Hits 1 and 2 push 0.4 m, and hit 3 launches the target 1.5 m with a small arc. S
 **Prompt phrase:**
 
 ```text
-On controllers, slow the stick by 40% over enemies and bend shots up to 3 degrees. Off for mouse, with a strength slider.
+On controllers, slow the stick by 40% over enemies and bend shots up to 3 degrees. Off for
+mouse, with a strength slider.
 ```
 
 **Neighboring words:** *aim friction* (slowing over a target), *magnetism* (pulling the aim), *bullet magnetism* (bending the shot)
@@ -386,7 +401,8 @@ On controllers, slow the stick by 40% over enemies and bend shots up to 3 degree
 **Prompt phrase:**
 
 ```text
-The club slam has a 0.8 second wind-up, a red mark on the ground, and a flash with a sound 0.25 seconds before the hit.
+The club slam has a 0.8 second wind-up, a red mark on the ground, and a flash with a sound
+0.25 seconds before the hit.
 ```
 
 **Neighboring words:** *wind-up* (the raising movement), *tell* (any hint), *danger zone* (the marked area)
@@ -410,7 +426,8 @@ The club slam has a 0.8 second wind-up, a red mark on the ground, and a flash wi
 **Prompt phrase:**
 
 ```text
-Reach full speed in 0.1 seconds and stop in 0.07. When turning around, brake at double strength. In the air use 60% control.
+Reach full speed in 0.1 seconds and stop in 0.07. When turning around, brake at double
+strength. In the air use 60% control.
 ```
 
 **Neighboring words:** *turn boost* (stronger braking when reversing), *air control* (steering while jumping), *slippery* (stops too slowly)
@@ -435,7 +452,8 @@ Reach full speed in 0.1 seconds and stop in 0.07. When turning around, brake at 
 **Prompt phrase:**
 
 ```text
-Use a circular dead zone of 0.15, rescale 0.15 to 0.95 into 0 to 1, and let players change it in the settings.
+Use a circular dead zone of 0.15, rescale 0.15 to 0.95 into 0 to 1, and let players change
+it in the settings.
 ```
 
 **Neighboring words:** *drift* (movement without touch), *response curve* (how the stick turns into speed), *outer dead zone* (the area near the rim)

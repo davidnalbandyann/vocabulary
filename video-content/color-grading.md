@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Correct first: neutral grays, skin on the line, blacks at 2 to 5%. Then add a cool, calm look at 60% strength.
+Correct first: neutral grays, skin on the line, blacks at 2 to 5%. Then add a cool, calm
+look at 60% strength.
 ```
 
 **Neighboring words:** *color correction* (repairing), *look* (the style), *node* (one step in the color tool)
@@ -67,7 +68,8 @@ Lift the blacks to about 5% and tint them slightly blue. Keep contrast in the mi
 **Prompt phrase:**
 
 ```text
-Keep all skin tones on the skin tone line of the vectorscope, even with the teal look on top.
+Keep all skin tones on the skin tone line of the vectorscope, even with the teal look on
+top.
 ```
 
 **Neighboring words:** *vectorscope* (shows hue and saturation), *hue* (the color's name), *qualifier* (selects only the skin)
@@ -91,7 +93,8 @@ Keep all skin tones on the skin tone line of the vectorscope, even with the teal
 **Prompt phrase:**
 
 ```text
-Match shots 2 and 3 to shot 1: same exposure on the grass, same white balance, same saturation.
+Match shots 2 and 3 to shot 1: same exposure on the grass, same white balance, same
+saturation.
 ```
 
 **Neighboring words:** *hero shot* (the reference), *still store* (saved frames for comparing), *continuity* (everything fits together)
@@ -115,7 +118,8 @@ Match shots 2 and 3 to shot 1: same exposure on the grass, same white balance, s
 **Prompt phrase:**
 
 ```text
-Push the shadows 15% toward teal and protect the skin. No orange filter over the whole picture.
+Push the shadows 15% toward teal and protect the skin. No orange filter over the whole
+picture.
 ```
 
 **Neighboring words:** *complementary colors* (opposite on the color wheel), *split toning* (two colors for dark and bright), *color contrast* (difference through color)
@@ -139,7 +143,8 @@ Push the shadows 15% toward teal and protect the skin. No orange filter over the
 **Prompt phrase:**
 
 ```text
-Give it a bleach bypass look: saturation minus 50%, strong contrast, bright silver highlights, visible grain.
+Give it a bleach bypass look: saturation minus 50%, strong contrast, bright silver
+highlights, visible grain.
 ```
 
 **Neighboring words:** *desaturation* (less color), *silver retention* (the chemical reason), *film emulation* (imitating real film)
@@ -163,7 +168,8 @@ Give it a bleach bypass look: saturation minus 50%, strong contrast, bright silv
 **Prompt phrase:**
 
 ```text
-Turn it into day for night: 2 stops darker, desaturated, blue, no visible sun, warm light in the window.
+Turn it into day for night: 2 stops darker, desaturated, blue, no visible sun, warm light in
+the window.
 ```
 
 **Neighboring words:** *American night* (the old name), *moonlight* (the light it imitates), *sky replacement* (a new sky)
@@ -187,7 +193,8 @@ Turn it into day for night: 2 stops darker, desaturated, blue, no visible sun, w
 **Prompt phrase:**
 
 ```text
-Add a soft oval window on the radio, half a stop brighter, and bring the surroundings down by half a stop.
+Add a soft oval window on the radio, half a stop brighter, and bring the surroundings down
+by half a stop.
 ```
 
 **Neighboring words:** *mask* (another word), *tracking* (the shape follows the movement), *dodge and burn* (the darkroom version)
@@ -235,7 +242,8 @@ Lower the overall saturation by 20% and keep only the orange houses strong. No n
 **Prompt phrase:**
 
 ```text
-Convert the log footage to Rec. 709 with the camera maker's transform first, then grade. Don't just raise the contrast.
+Convert the log footage to Rec. 709 with the camera maker's transform first, then grade.
+Don't just raise the contrast.
 ```
 
 **Neighboring words:** *Rec. 709* (the standard for normal screens), *dynamic range* (from darkest to brightest), *10 bit* (fine color steps)

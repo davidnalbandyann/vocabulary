@@ -1,14 +1,20 @@
 
 
-<!-- story-structure:start -->
 
-## Story structure
+
+<!-- platform-formats:start -->
+
+## Platform formats
 
 | Source | Used for | Checked |
 | --- | --- | --- |
-| [Parker and Stone, Writing advice](https://www.youtube.com/watch?v=vGUNqq3jVLg) | But, therefore | Excerpt |
+| [BBC, Subtitle Guidelines](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/) | Caption line break | Excerpt |
+| [W3C, WCAG 2.2, Captions (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html) | Burned-in captions | Read |
+| [YouTube Help, Add end screens](https://support.google.com/youtube/answer/6388789) | End screen | Excerpt |
+| [YouTube Help, Add video thumbnails](https://support.google.com/youtube/answer/72431) | Thumbnail readability | Excerpt |
+| [YouTube Help, Video chapters](https://support.google.com/youtube/answer/9884579) | Chapters | Excerpt |
 
-<!-- story-structure:end -->
+<!-- platform-formats:end -->
 
 <!-- sound:start -->
 
@@ -30,16 +36,12 @@
 
 <!-- retention:end -->
 
-<!-- platform-formats:start -->
+<!-- story-structure:start -->
 
-## Platform formats
+## Story structure
 
 | Source | Used for | Checked |
 | --- | --- | --- |
-| [BBC, Subtitle Guidelines](https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/) | Caption line break | Excerpt |
-| [W3C, WCAG 2.2, Captions (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html) | Burned-in captions | Read |
-| [YouTube Help, Add end screens](https://support.google.com/youtube/answer/6388789) | End screen | Excerpt |
-| [YouTube Help, Add video thumbnails](https://support.google.com/youtube/answer/72431) | Thumbnail readability | Excerpt |
-| [YouTube Help, Video chapters](https://support.google.com/youtube/answer/9884579) | Chapters | Excerpt |
+| [Parker and Stone, Writing advice](https://www.youtube.com/watch?v=vGUNqq3jVLg) | But, therefore | Excerpt |
 
-<!-- platform-formats:end -->
+<!-- story-structure:end -->

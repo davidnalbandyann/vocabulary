@@ -1,0 +1,190 @@
+# Acceptance criteria | acceptance-criteria | =md
+bad: "The upload should work well"
+good: Each line can be answered with yes or no
+I: Conditions that say when a piece of work is finished.
+W: Write them for every task, before the work begins.
+S: Given, When, and Then are the steps of the Gherkin language ([[X:https://cucumber.io/docs/gherkin/reference/|Gherkin Reference]]).
+R: 3 to 7 per task, with at least one for when something goes wrong.
+P: Write acceptance criteria as Given, When, Then: the normal case, an error, an empty state, a limit, and a missing permission. Use concrete values.
+N: *definition of done* (applies to all tasks), *edge case* (a rare situation), *testable* (can be checked)
+---
+- The upload should be fast
+- Errors are handled well
+- It looks good on the phone
+=====
+**Given** a photo of 12 MB, **when** I choose it, **then** I see a preview within 1 s and a progress bar.
+
+**Given** a file of 60 MB, **when** I choose it, **then** it says "Up to 50 MB. Yours has 60 MB", and my text stays.
+
+# Edge case list | edge-case-list | =md
+bad: Only the sunny path
+good: Zero, one, too many, twice, and at the same time
+I: A list of unusual situations together with what should happen in them.
+W: Write it before development starts. There, a question costs a minute.
+R: go through: nothing, one, very many, very long, twice, offline, no permission, at the same time, wrong time zone.
+P: List 12 edge cases for this feature with the expected behavior. Mark which are likely in the first week.
+N: *happy path* (everything goes well), *boundary value* (exactly at the limit), *race* (two at once)
+---
+You choose guests and send the invitation.
+=====
+| Situation | What happens |
+| --- | --- |
+| No guests | button is off, with a reason |
+| Same guest twice | counts once |
+| Guest is the host | "You're already there" |
+| Mail bounces | red dot and "Check address" |
+| 400 guests | sent in batches, with progress |
+
+# Requirement levels | requirement-levels | =md
+bad: "should", "could", "ideally"
+good: MUST, SHOULD, MAY: each has one meaning
+I: Fixed words that say how binding a requirement is.
+W: Use them in specs that several teams work from.
+S: MUST is an absolute requirement. SHOULD may be ignored for good reasons. MAY is truly optional ([[Q:rfc2119|RFC 2119]]).
+P: Rewrite the requirements with MUST, SHOULD, and MAY as in RFC 2119. Add to each SHOULD when it may be ignored.
+R: if more than about two thirds are MUST, look again.
+N: *normative* (binding), *ambiguity* (can be read in two ways), *exception* (the allowed case)
+---
+The app should ideally save automatically, and it would be great if that also worked offline.
+=====
+- Each change **MUST** be saved within 2 s.
+- Without a network, changes **MUST** stay on the device.
+- The app **SHOULD** show the last time it saved. *(Not on watches: too small.)*
+- People **MAY** save by hand.
+
+# Working backwards | press-release-first | =md
+bad: Starts with the list of functions
+good: Starts with the news that customers will read
+I: Writing the announcement first, and only then planning the product.
+W: Use it for new products and large features.
+S: at Amazon, the document is a press release with frequently asked questions, called PR/FAQ ([[X:https://www.aboutamazon.com/news/workplace/an-insider-look-at-amazons-culture-and-processes|About Amazon]]).
+R: one page. If it's boring, the product probably is too.
+P: Write a one-page press release from the launch day: headline, problem, solution, customer quote, first step. Then the 5 hardest questions with honest answers.
+N: *PR/FAQ* (press release plus questions), *customer quote* (invented at first, but it must be plausible), *launch tier* (how big the launch is)
+---
+**Feature: absence module**
+
+- Calendar
+- Approval process
+- Export as CSV
+=====
+**Ask for vacation in one sentence**
+
+*Lyon, 3 June.* Write "Friday off", and by lunch you have an answer. The app checks who else is away.
+
+"I used to fill in a form and then look for my boss." *(Zoé, nurse)*
+
+**Hard question:** what if two people want the same Friday?
+
+# User story | user-story | =md
+bad: A task in disguise
+good: Small, useful by itself, and testable
+I: A small piece of work, described from the view of the person who benefits from it.
+W: Use it to cut large features into pieces that bring something on their own.
+R: fits into 1 to 3 days. INVEST is a good check: independent, negotiable, valuable, estimable, small, and testable.
+P: Split this feature into user stories that are each useful and under 3 days. The first must already work from start to finish, even if it's ugly.
+N: *vertical slice* (thin, but complete), *epic* (a large story), *INVEST* (the checklist)
+---
+As a developer, I want a table "reminders", so that I can store reminders.
+=====
+As someone who **forgets medicine**, I want a text at **one fixed time a day**, so that I don't miss a dose.
+
+*(Several times and snooze come in the next story.)*
+
+# Vertical slice | vertical-slice | =mermaid
+bad: First all of the database, then all of the screens
+good: A thin strip through everything
+I: A small piece that goes through all layers and already works for a user.
+W: Use it for the first version and for each step after it.
+R: the first slice should be usable after about 1 week.
+P: Plan 4 vertical slices. After each, someone must be able to do something real with it. Name what's missing on purpose each time.
+N: *walking skeleton* (the thinnest version that runs), *horizontal layer* (only one part, useless alone), *integration risk* (parts that don't fit)
+---
+flowchart TD
+  W1[Weeks 1 to 4: database] --> W2[Weeks 5 to 8: server] --> W3[Weeks 9 to 12: screens] --> W4[Week 13: first try]
+=====
+flowchart TD
+  W1[Week 1: book one fixed time] --> W2[Week 2: choose a time]
+  W2 --> W3[Week 3: cancel]
+  W3 --> W4[Week 4: pay]
+
+# Decision record | decision-record | =md
+bad: "We decided that in some meeting"
+good: What, why, what else, and what follows
+I: A short note on an important decision and its reasons.
+W: Write it for every decision somebody will ask about in six months.
+S: a collection of templates and explanations is at [[X:https://adr.github.io/|adr.github.io]].
+R: under one page. Never change it later. Write a new one that replaces it.
+P: Write a decision record from this discussion: context, decision, two rejected options with the reason, consequences including the bad ones, and when we'd look at it again.
+N: *ADR* (architecture decision record), *context* (what was true then), *superseded* (replaced by a newer one)
+---
+"Why don't we have usernames?"
+
+"No idea. It was always like that."
+=====
+**012: login only with an email link** *(4 May)*
+
+**Because:** 41% of support was about passwords
+
+**Rejected:** usernames (forgotten), phone (costs per text)
+
+**The price:** without email access, nobody gets in
+
+**Look again if:** over 3% of links don't arrive
+
+# Open question log | open-questions | =md
+bad: The gap is filled with a guess
+good: Question, owner, date, and what's blocked
+I: A visible list of what nobody knows yet.
+W: Put it at the top of every spec.
+R: each question has one person, one date, and the assumption that applies until then.
+P: Find everything in this spec that's undefined or contradictory. Turn it into questions with an owner, a date, and a default assumption.
+N: *TBD* (to be decided, useless without a name), *default assumption* (what applies until then), *blocker* (stops the work)
+---
+"Invoices are sent (TBD), probably monthly?"
+=====
+| Question | Who | By | Until then |
+| --- | --- | --- | --- |
+| Invoice on the 1st or on the signup day? | Femi | 9 May | on the 1st |
+| Do schools pay VAT? | Ines, tax office | 16 May | **blocks the price page** |
+
+# Rabbit hole | rabbit-hole | =md
+bad: Disappears into the details in week 3
+good: Marked on the map before you start
+I: A detail that looks small and can swallow weeks.
+W: Look for it before you commit to a date.
+S: Shape Up recommends looking for rabbit holes and declaring things out of bounds before the work starts ([[X:https://basecamp.com/shapeup/1.4-chapter-05|Shape Up, Risks and Rabbit Holes]]).
+R: typical: time zones, permissions, undo, importing old data, real-time, and print.
+P: Name 5 rabbit holes in this plan. For each, give the simplest decision that avoids it, and what we lose by that.
+N: *no-go* (deliberately excluded), *scope hammering* (cutting until it fits), *unknown* (nobody knows yet)
+---
+"Recurring events? Sure, that's just a check mark."
+
+*(three weeks later: "every last Friday except holidays")*
+=====
+**Rabbit hole:** recurring events
+
+**Our decision:** only "every week", up to 12 times. Each copy is a normal event.
+
+**What we lose:** changing all of them at once
+
+# Good enough for release | release-criteria | =md
+bad: "When it's finished"
+good: A list that someone can tick off
+I: The conditions under which something may go out.
+W: Write them at the beginning, when nobody is tired yet.
+R: include: function, speed, accessibility, support, legal, and the way back.
+P: Write release criteria with a measurable value and a name each. Separate "blocks the launch" from "follows within 2 weeks".
+N: *go or no-go* (the decision), *quality bar* (the minimum), *known issue* (known and accepted)
+---
+"I think we can launch. Or what do you think?"
+=====
+**Blocks the launch**
+- [x] Booking works in 4 browsers *(Ari)*
+- [x] Usable by keyboard *(Noor)*
+- [ ] Support has answers to 10 questions *(Jo)*
+
+**Within 2 weeks**
+- [ ] Calendar export
+
+**Known:** long names are cut off on old phones

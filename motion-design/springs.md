@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Pop the confirmation card in on a spring with a damping ratio of 0.6, so it overshoots once, slightly, and then settles. No repeated wobble.
+Pop the confirmation card in on a spring with a damping ratio of 0.6, so it overshoots once,
+slightly, and then settles. No repeated wobble.
 ```
 
 **Neighboring words:** *stiffness* (how hard a spring pulls), *critically damped* (as fast as possible with no bounce), *overshoot*
@@ -44,7 +45,8 @@ Pop the confirmation card in on a spring with a damping ratio of 0.6, so it over
 **Prompt phrase:**
 
 ```text
-On release, hand the gesture's velocity to the spring as its initial velocity, damping ratio 0.86. No hitch when the finger lifts, and let me grab the sheet again mid-flight.
+On release, hand the gesture's velocity to the spring as its initial velocity, damping ratio
+0.86. No hitch when the finger lifts, and let me grab the sheet again mid-flight.
 ```
 
 **Neighboring words:** *interruptible* (can be grabbed mid-motion), *rubber-banding* (resistance past an edge), *projection* (guessing where a flick will land)
@@ -70,7 +72,8 @@ On release, hand the gesture's velocity to the spring as its initial velocity, d
 **Prompt phrase:**
 
 ```text
-Open the sheet with a critically damped spring: stiffness 300, damping 35, mass 1. No bounce.
+Open the sheet with a critically damped spring: stiffness 300, damping 35, mass 1. No
+bounce.
 ```
 
 **Neighboring words:** *damping ratio* (how much a spring swings), *overdamped* (slower than needed), *underdamped* (bouncy)
@@ -95,7 +98,8 @@ Open the sheet with a critically damped spring: stiffness 300, damping 35, mass 
 **Prompt phrase:**
 
 ```text
-Give the keys a spring with stiffness 600 and damping ratio 0.8, so they come back within about 150 ms.
+Give the keys a spring with stiffness 600 and damping ratio 0.8, so they come back within
+about 150 ms.
 ```
 
 **Neighboring words:** *tension* (another name), *response* (Apple's way to set the speed), *mass* (weight, which slows things down)
@@ -119,7 +123,8 @@ Give the keys a spring with stiffness 600 and damping ratio 0.8, so they come ba
 **Prompt phrase:**
 
 ```text
-Give the feather mass 0.4 and the anvil mass 6 with the same spring, stiffness 200, damping 12.
+Give the feather mass 0.4 and the anvil mass 6 with the same spring, stiffness 200, damping
+12.
 ```
 
 **Neighboring words:** *inertia* (what mass causes), *weight* (the animator's word), *stiffness* (the other way to change speed)
@@ -144,7 +149,8 @@ Give the feather mass 0.4 and the anvil mass 6 with the same spring, stiffness 2
 **Prompt phrase:**
 
 ```text
-Make the menu interruptible: a tap during the motion reverses it from its present position and speed, using a spring.
+Make the menu interruptible: a tap during the motion reverses it from its present position
+and speed, using a spring.
 ```
 
 **Neighboring words:** *redirectable* (another word), *velocity handoff* (keeping the speed), *input blocking* (the mistake)
@@ -168,7 +174,8 @@ Make the menu interruptible: a tap during the motion reverses it from its presen
 **Prompt phrase:**
 
 ```text
-At the list's edge, let it follow the finger with growing resistance up to 80 px, then spring back, critically damped.
+At the list's edge, let it follow the finger with growing resistance up to 80 px, then
+spring back, critically damped.
 ```
 
 **Neighboring words:** *overscroll* (scrolling past the end), *elastic edge* (another name), *hard stop* (the version without it)
@@ -193,7 +200,8 @@ At the list's edge, let it follow the finger with growing resistance up to 80 px
 **Prompt phrase:**
 
 ```text
-Snap the carousel to card centers. Pick the target from the projected end position, and land with a spring, damping ratio 0.9.
+Snap the carousel to card centers. Pick the target from the projected end position, and land
+with a spring, damping ratio 0.9.
 ```
 
 **Neighboring words:** *detent* (a snap point for sheets), *momentum projection* (guessing the end), *scroll snap* (the CSS feature)
@@ -217,7 +225,8 @@ Snap the carousel to card centers. Pick the target from the projected end positi
 **Prompt phrase:**
 
 ```text
-On release, project the end position from the velocity (px/s × 0.3 s). If it's past 50% of the width, throw the card out, otherwise spring back.
+On release, project the end position from the velocity (px/s × 0.3 s). If it's past 50% of
+the width, throw the card out, otherwise spring back.
 ```
 
 **Neighboring words:** *fling* (a quick throw), *threshold* (the deciding line), *velocity handoff* (keeping the speed)
@@ -241,7 +250,8 @@ On release, project the end position from the velocity (px/s × 0.3 s). If it's 
 **Prompt phrase:**
 
 ```text
-Attach 10 tail ribbons, each following the previous one with a spring (stiffness 180, damping 14).
+Attach 10 tail ribbons, each following the previous one with a spring (stiffness 180,
+damping 14).
 ```
 
 **Neighboring words:** *follow-through* (parts that keep moving), *lag* (the delay), *verlet rope* (the game version)
@@ -265,7 +275,8 @@ Attach 10 tail ribbons, each following the previous one with a spring (stiffness
 **Prompt phrase:**
 
 ```text
-Tune the needle's spring so it settles within 1% in 450 ms: stiffness 220, damping ratio 0.65. No long trembling.
+Tune the needle's spring so it settles within 1% in 450 ms: stiffness 220, damping ratio
+0.65. No long trembling.
 ```
 
 **Neighboring words:** *rest threshold* (when the engine stops), *ringing* (long trembling), *duration* (fixed length, for curves)
@@ -289,7 +300,8 @@ Tune the needle's spring so it settles within 1% in 450 ms: stiffness 220, dampi
 **Prompt phrase:**
 
 ```text
-On press, scale the button to 0.95 in 90 ms. On release, spring back with stiffness 500, damping 15.
+On press, scale the button to 0.95 in 90 ms. On release, spring back with stiffness 500,
+damping 15.
 ```
 
 **Neighboring words:** *tactile feedback* (feeling a push), *pressed state* (how it looks), *haptics* (real vibration)

@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Describe the card's anatomy first: media, eyebrow, title, meta, action. Say which are optional, then build it with these names.
+Describe the card's anatomy first: media, eyebrow, title, meta, action. Say which are
+optional, then build it with these names.
 ```
 
 **Neighboring words:** *slot* (a place where content goes), *API* (the props of a component), *variant* (a ready-made version)
@@ -43,7 +44,8 @@ Describe the card's anatomy first: media, eyebrow, title, meta, action. Say whic
 **Prompt phrase:**
 
 ```text
-Give Button variant="primary | secondary | danger" and size="sm | md". Name variants by purpose, never by color.
+Give Button variant="primary | secondary | danger" and size="sm | md". Name variants by
+purpose, never by color.
 ```
 
 **Neighboring words:** *modifier* (a small change to a base), *size prop* (separate from the look), *design token* (the values behind it)
@@ -97,7 +99,8 @@ Give Button variant="primary | secondary | danger" and size="sm | md". Name vari
 **Prompt phrase:**
 
 ```text
-Replace hard-coded values with tokens in two layers: primitives, and semantic tokens that point to them. Components may only use semantic ones.
+Replace hard-coded values with tokens in two layers: primitives, and semantic tokens that
+point to them. Components may only use semantic ones.
 ```
 
 **Neighboring words:** *primitive token* (the raw value), *semantic token* (the purpose), *theme* (another set of values for the same names)
@@ -152,7 +155,8 @@ Replace hard-coded values with tokens in two layers: primitives, and semantic to
 **Prompt phrase:**
 
 ```text
-Refactor Card from boolean props into composed parts: Card, Card.Media, Card.Body, and Card.Actions.
+Refactor Card from boolean props into composed parts: Card, Card.Media, Card.Body, and
+Card.Actions.
 ```
 
 **Neighboring words:** *children* (what stands between the tags), *slot* (a named place), *prop drilling* (passing props through many layers)
@@ -203,7 +207,8 @@ Refactor Card from boolean props into composed parts: Card, Card.Media, Card.Bod
 **Prompt phrase:**
 
 ```text
-Build Tabs as a compound component: Tabs, Tabs.List, Tabs.Tab, and Tabs.Panel, sharing the active value through context.
+Build Tabs as a compound component: Tabs, Tabs.List, Tabs.Tab, and Tabs.Panel, sharing the
+active value through context.
 ```
 
 **Neighboring words:** *context* (shared data for a subtree), *headless component* (behavior without a look), *render prop* (a function as content)
@@ -258,7 +263,8 @@ function Volume({ value, onValueChange }) {
 **Prompt phrase:**
 
 ```text
-Make the slider controlled with value and onValueChange, and support defaultValue for uncontrolled use.
+Make the slider controlled with value and onValueChange, and support defaultValue for
+uncontrolled use.
 ```
 
 **Neighboring words:** *uncontrolled component* (keeps its own value), *single source of truth* (one owner), *lifting state up* (moving it to the parent)
@@ -312,7 +318,8 @@ Make the slider controlled with value and onValueChange, and support defaultValu
 **Prompt phrase:**
 
 ```text
-Use headless primitives for the menu and style them with our tokens. Don't write our own focus handling.
+Use headless primitives for the menu and style them with our tokens. Don't write our own
+focus handling.
 ```
 
 **Neighboring words:** *primitive* (the smallest part of such a library), *unstyled* (another word), *design system* (your look on top)
@@ -365,7 +372,8 @@ type Upload =
 **Prompt phrase:**
 
 ```text
-Replace isLoading, isError, and data with one discriminated union on status, and handle every case in a switch.
+Replace isLoading, isError, and data with one discriminated union on status, and handle
+every case in a switch.
 ```
 
 **Neighboring words:** *discriminated union* (the TypeScript name), *state machine* (states and allowed steps), *exhaustive check* (the compiler finds missing cases)
@@ -389,7 +397,8 @@ Replace isLoading, isError, and data with one discriminated union on status, and
 **Prompt phrase:**
 
 ```text
-Add stories with empty, very long, and right-to-left content, an 11-letter word without a break, and the number 1,284,503.
+Add stories with empty, very long, and right-to-left content, an 11-letter word without a
+break, and the number 1,284,503.
 ```
 
 **Neighboring words:** *edge case* (rare but possible), *happy path* (everything goes well), *Storybook* (a tool that shows each state)
@@ -460,7 +469,8 @@ Let Button take an asChild or render prop, so it can be a real <a> with button s
 **Prompt phrase:**
 
 ```text
-Wrap each dashboard widget in an error boundary with a short message and a "Try again" button, and report the error.
+Wrap each dashboard widget in an error boundary with a short message and a "Try again"
+button, and report the error.
 ```
 
 **Neighboring words:** *fallback UI* (what people see instead), *graceful degradation* (losing a part, not everything), *retry* (trying again)

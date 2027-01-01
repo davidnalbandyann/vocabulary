@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Add screen-space reflections to the wet cobbles, strongest in the puddles, fading at the screen edges and falling back to a reflection probe.
+Add screen-space reflections to the wet cobbles, strongest in the puddles, fading at the
+screen edges and falling back to a reflection probe.
 ```
 
 **Neighboring words:** *Hi-Z tracing* (skipping empty space with smaller depth images), *ray hit* (where the reflection is found), *edge fade* (hiding the missing data)
@@ -44,7 +45,8 @@ Add screen-space reflections to the wet cobbles, strongest in the puddles, fadin
 **Prompt phrase:**
 
 ```text
-Use hybrid reflections in the alley: screen-space first, hardware ray tracing on a miss, so neon signs above the frame still show in the puddles.
+Use hybrid reflections in the alley: screen-space first, hardware ray tracing on a miss, so
+neon signs above the frame still show in the puddles.
 ```
 
 **Neighboring words:** *miss* (a ray that found nothing), *fallback chain* (the order of backup sources), *ray budget* (how many rays you can afford)
@@ -69,7 +71,8 @@ Use hybrid reflections in the alley: screen-space first, hardware ray tracing on
 **Prompt phrase:**
 
 ```text
-Place a reflection probe at the center of the tavern, 1.6 m high, sized to the walls, so mugs and chrome show warm timber and candle light, not sky.
+Place a reflection probe at the center of the tavern, 1.6 m high, sized to the walls, so
+mugs and chrome show warm timber and candle light, not sky.
 ```
 
 **Neighboring words:** *cubemap* (a 360° picture stored as six squares), *influence volume* (the area a probe affects), *reflection capture* (Unreal's name)
@@ -94,7 +97,8 @@ Place a reflection probe at the center of the tavern, 1.6 m high, sized to the w
 **Prompt phrase:**
 
 ```text
-Turn on box projection for the gallery probe and fit it to the walls, floor, and ceiling, so each painting's reflection sits directly under it.
+Turn on box projection for the gallery probe and fit it to the walls, floor, and ceiling, so
+each painting's reflection sits directly under it.
 ```
 
 **Neighboring words:** *box projection* (Unity's and Godot's name), *proxy volume* (the simple room shape), *infinite cubemap* (one treated as endlessly far away)
@@ -119,7 +123,8 @@ Turn on box projection for the gallery probe and fit it to the walls, floor, and
 **Prompt phrase:**
 
 ```text
-Give the gallery floor one planar reflection at half resolution, so the paintings show upside down, sharp, and correctly aligned.
+Give the gallery floor one planar reflection at half resolution, so the paintings show
+upside down, sharp, and correctly aligned.
 ```
 
 **Neighboring words:** *oblique clipping* (cutting away what's below the mirror), *render target* (the texture drawn into), *second pass* (drawing the scene again)
@@ -144,7 +149,8 @@ Give the gallery floor one planar reflection at half resolution, so the painting
 **Prompt phrase:**
 
 ```text
-Set the gallery floor roughness to 0.22 so reflections stretch vertically and soften with distance from the wall. It must read as waxed stone, not water.
+Set the gallery floor roughness to 0.22 so reflections stretch vertically and soften with
+distance from the wall. It must read as waxed stone, not water.
 ```
 
 **Neighboring words:** *contact hardening* (sharp where things touch), *roughness* (how scattered the reflection is), *stochastic SSR* (screen reflections with random rays)
@@ -169,7 +175,8 @@ Set the gallery floor roughness to 0.22 so reflections stretch vertically and so
 **Prompt phrase:**
 
 ```text
-Use physically correct Fresnel on the billiard ball: about 4% reflection where it faces the camera, rising smoothly to a near mirror at the outline.
+Use physically correct Fresnel on the billiard ball: about 4% reflection where it faces the
+camera, rising smoothly to a near mirror at the outline.
 ```
 
 **Neighboring words:** *F0* (reflection when seen head on), *grazing angle* (looking along the surface), *Schlick* (the common shortcut formula)
@@ -194,7 +201,8 @@ Use physically correct Fresnel on the billiard ball: about 4% reflection where i
 **Prompt phrase:**
 
 ```text
-Apply specular anti-aliasing to the hammered shield: raise roughness where bumps shrink below one pixel, so it shimmers softly and never sparkles.
+Apply specular anti-aliasing to the hammered shield: raise roughness where bumps shrink
+below one pixel, so it shimmers softly and never sparkles.
 ```
 
 **Neighboring words:** *Toksvig* (a method that turns bumps into roughness), *firefly* (a stray bright pixel), *LEAN mapping* (filtering bumps properly)

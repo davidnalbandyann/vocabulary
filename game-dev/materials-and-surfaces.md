@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Make the rusty steel with a black-and-white metallic mask: clean steel metallic 1.0 and roughness 0.22, rust metallic 0.0 and roughness 0.9, with a hard, ragged edge between them.
+Make the rusty steel with a black-and-white metallic mask: clean steel metallic 1.0 and
+roughness 0.22, rust metallic 0.0 and roughness 0.9, with a hard, ragged edge between them.
 ```
 
 **Neighboring words:** *PBR* (physically based rendering), *base color* (surface color without lighting), *ORM texture* (occlusion, roughness, and metallic packed together)
@@ -44,7 +45,8 @@ Make the rusty steel with a black-and-white metallic mask: clean steel metallic 
 **Prompt phrase:**
 
 ```text
-Add a strong normal map to the dragon scales so each scale has a raised, rounded edge that catches the key light. Keep the base mesh smooth.
+Add a strong normal map to the dragon scales so each scale has a raised, rounded edge that
+catches the key light. Keep the base mesh smooth.
 ```
 
 **Neighboring words:** *tangent space* (directions measured from the surface), *baking* (copying detail from a dense model), *bump map* (the older height-only version)
@@ -69,7 +71,8 @@ Add a strong normal map to the dragon scales so each scale has a raised, rounded
 **Prompt phrase:**
 
 ```text
-Add a detail normal of fine leather grain, tiled about 30 times over the large folds, masked out on worn, polished areas.
+Add a detail normal of fine leather grain, tiled about 30 times over the large folds, masked
+out on worn, polished areas.
 ```
 
 **Neighboring words:** *macro and micro* (large and small detail), *tiling* (how often a texture repeats), *mask* (a texture that says where)
@@ -94,7 +97,8 @@ Add a detail normal of fine leather grain, tiled about 30 times over the large f
 **Prompt phrase:**
 
 ```text
-Give the steel a varied roughness map: 0.1 where polished, up to 0.4 in smudges and handling marks. No change to the base color.
+Give the steel a varied roughness map: 0.1 where polished, up to 0.4 in smudges and handling
+marks. No change to the base color.
 ```
 
 **Neighboring words:** *gloss* (the opposite scale), *smudge map* (fingerprints and smears), *micro-surface* (the bumps too small to see)
@@ -119,7 +123,8 @@ Give the steel a varied roughness map: 0.1 where polished, up to 0.4 in smudges 
 **Prompt phrase:**
 
 ```text
-Red glossy plastic: metallic 0, roughness 0.2, a clean white highlight. The highlight must not pick up any red.
+Red glossy plastic: metallic 0, roughness 0.2, a clean white highlight. The highlight must
+not pick up any red.
 ```
 
 **Neighboring words:** *conductor* (a metal), *insulator* (a non-metal), *specular tint* (artistic coloring of highlights)
@@ -144,7 +149,8 @@ Red glossy plastic: metallic 0, roughness 0.2, a clean white highlight. The high
 **Prompt phrase:**
 
 ```text
-Replace the Blinn-Phong highlight with GGX, using roughness squared, so the billiard ball gets a tight core and a long soft falloff.
+Replace the Blinn-Phong highlight with GGX, using roughness squared, so the billiard ball
+gets a tight core and a long soft falloff.
 ```
 
 **Neighboring words:** *microfacet* (a tiny mirror on the surface), *NDF* (how those mirrors are angled), *BRDF* (the full reflection formula)
@@ -169,7 +175,8 @@ Replace the Blinn-Phong highlight with GGX, using roughness squared, so the bill
 **Prompt phrase:**
 
 ```text
-Enable multiple-scattering energy compensation so gold at roughness 1.0 stays as bright and saturated as gold at 0.3.
+Enable multiple-scattering energy compensation so gold at roughness 1.0 stays as bright and
+saturated as gold at 0.3.
 ```
 
 **Neighboring words:** *furnace test* (the even white light check), *multi-scatter* (light bouncing between tiny bumps), *energy conservation* (never reflecting more than arrives)
@@ -194,7 +201,8 @@ Enable multiple-scattering energy compensation so gold at roughness 1.0 stays as
 **Prompt phrase:**
 
 ```text
-Metallic blue car paint: base roughness 0.42 with fine flakes, under a clear coat at strength 1.0 and roughness 0.02, so there are two layers of highlights.
+Metallic blue car paint: base roughness 0.42 with fine flakes, under a clear coat at
+strength 1.0 and roughness 0.02, so there are two layers of highlights.
 ```
 
 **Neighboring words:** *base layer* (the paint under the coat), *orange peel* (slight waviness in paint), *flakes* (metal specks in paint)
@@ -219,7 +227,8 @@ Metallic blue car paint: base roughness 0.42 with fine flakes, under a clear coa
 **Prompt phrase:**
 
 ```text
-Lathe-turned steel with 0.9 anisotropy, grooves running around the ball, so the highlight becomes a tall vertical streak.
+Lathe-turned steel with 0.9 anisotropy, grooves running around the ball, so the highlight
+becomes a tall vertical streak.
 ```
 
 **Neighboring words:** *tangent direction* (the way the grooves run), *isotropic* (the same in all directions), *flow map* (a texture that sets that direction)
@@ -244,7 +253,8 @@ Lathe-turned steel with 0.9 anisotropy, grooves running around the ball, so the 
 **Prompt phrase:**
 
 ```text
-Dark plum velvet with pink sheen: almost black where it faces the camera, with a soft bright edge and no sharp highlight.
+Dark plum velvet with pink sheen: almost black where it faces the camera, with a soft bright
+edge and no sharp highlight.
 ```
 
 **Neighboring words:** *fuzz* (the same idea in Unreal), *nap* (the direction fibers lie), *retroreflection* (light sent back where it came from)
@@ -269,7 +279,8 @@ Dark plum velvet with pink sheen: almost black where it faces the camera, with a
 **Prompt phrase:**
 
 ```text
-Beetle shell: dark metallic base, roughness 0.16, thin-film layer about 430 nm thick, shifting from green at the center to violet at the edge.
+Beetle shell: dark metallic base, roughness 0.16, thin-film layer about 430 nm thick,
+shifting from green at the center to violet at the edge.
 ```
 
 **Neighboring words:** *interference* (waves adding up or canceling), *structural color* (color from shape, not pigment), *pearlescent* (a milky version)
@@ -294,7 +305,8 @@ Beetle shell: dark metallic base, roughness 0.16, thin-film layer about 430 nm t
 **Prompt phrase:**
 
 ```text
-Polished jade with subsurface scattering: a strong lamp behind the ball makes the thin rim glow soft green while the center stays deep and solid.
+Polished jade with subsurface scattering: a strong lamp behind the ball makes the thin rim
+glow soft green while the center stays deep and solid.
 ```
 
 **Neighboring words:** *translucency* (light passing through thin parts), *scatter radius* (how far light spreads), *diffusion profile* (the falloff per color)
@@ -319,7 +331,8 @@ Polished jade with subsurface scattering: a strong lamp behind the ball makes th
 **Prompt phrase:**
 
 ```text
-Solid green glass with depth absorption: nearly clear at 1 cm, bottle green at 10 cm, almost black-green at 30 cm. No tint on the surface itself.
+Solid green glass with depth absorption: nearly clear at 1 cm, bottle green at 10 cm, almost
+black-green at 30 cm. No tint on the surface itself.
 ```
 
 **Neighboring words:** *Beer-Lambert law* (the formula for this fading), *transmission* (light passing through), *extinction* (absorbed plus scattered light)
@@ -344,7 +357,8 @@ Solid green glass with depth absorption: nearly clear at 1 cm, bottle green at 1
 **Prompt phrase:**
 
 ```text
-Displace the stone ball by up to 14 cm along its cracks, with enough triangles that the outline is visibly broken. Add a normal map for the fine grain.
+Displace the stone ball by up to 14 cm along its cracks, with enough triangles that the
+outline is visibly broken. Add a normal map for the fine grain.
 ```
 
 **Neighboring words:** *tessellation* (splitting triangles at run time), *height map* (the texture that drives it), *micro-displacement* (triangles near one pixel in size)
@@ -369,7 +383,8 @@ Displace the stone ball by up to 14 cm along its cracks, with enough triangles t
 **Prompt phrase:**
 
 ```text
-Use parallax occlusion mapping on the cobbles, 4 cm deep, 32 steps at grazing angles, with self-shadowing. Fade to a plain normal map beyond 10 m.
+Use parallax occlusion mapping on the cobbles, 4 cm deep, 32 steps at grazing angles, with
+self-shadowing. Fade to a plain normal map beyond 10 m.
 ```
 
 **Neighboring words:** *ray-marched height* (the method inside it), *swimming* (a wobble when there are too few steps), *silhouette clipping* (cutting the edge to match)
@@ -394,7 +409,8 @@ Use parallax occlusion mapping on the cobbles, 4 cm deep, 32 steps at grazing an
 **Prompt phrase:**
 
 ```text
-Texture the sea rock with world-space triplanar mapping, blend sharpness 6, so the stone keeps the same scale on the top and the vertical faces.
+Texture the sea rock with world-space triplanar mapping, blend sharpness 6, so the stone
+keeps the same scale on the top and the vertical faces.
 ```
 
 **Neighboring words:** *UV unwrap* (flattening a surface for texturing), *world-space texture* (fixed to the world, not the object), *stretching* (the fault it removes)
@@ -419,7 +435,8 @@ Texture the sea rock with world-space triplanar mapping, blend sharpness 6, so t
 **Prompt phrase:**
 
 ```text
-Blend sand into the cobbles by height: sand fills the joints first, then covers low stones, with only the tallest stones showing at the right edge.
+Blend sand into the cobbles by height: sand fills the joints first, then covers low stones,
+with only the tallest stones showing at the right edge.
 ```
 
 **Neighboring words:** *vertex painting* (brushing the mask onto a mesh), *splat map* (a texture of blend weights), *linear blend* (the plain fade), *vertex color blending* (painting the mix onto the model's points), *layered material* (whole materials stacked with masks)
@@ -444,7 +461,8 @@ Blend sand into the cobbles by height: sand fills the joints first, then covers 
 **Prompt phrase:**
 
 ```text
-Make a seamless 2 m forest floor texture. All four edges must wrap, with even brightness from corner to corner and no single standout object.
+Make a seamless 2 m forest floor texture. All four edges must wrap, with even brightness
+from corner to corner and no single standout object.
 ```
 
 **Neighboring words:** *seam* (the visible join), *offset filter* (the shift trick), *unique detail* (an object that gives the repeat away)
@@ -469,7 +487,8 @@ Make a seamless 2 m forest floor texture. All four edges must wrap, with even br
 **Prompt phrase:**
 
 ```text
-Break up the repeating forest floor with hex-grid texture bombing: random rotation and offset per cell, with soft blends, so no mushroom pattern can be seen.
+Break up the repeating forest floor with hex-grid texture bombing: random rotation and
+offset per cell, with soft blends, so no mushroom pattern can be seen.
 ```
 
 **Neighboring words:** *texture bombing* (scattering random copies), *hex tiling* (the hexagon version), *macro variation* (large, faint color changes)
@@ -494,7 +513,8 @@ Break up the repeating forest floor with hex-grid texture bombing: random rotati
 **Prompt phrase:**
 
 ```text
-Repack the tile atlas with 8 px of edge extrusion around every tile, so no colored lines appear between tiles at any zoom.
+Repack the tile atlas with 8 px of edge extrusion around every tile, so no colored lines
+appear between tiles at any zoom.
 ```
 
 **Neighboring words:** *bleeding* (neighbor colors leaking in), *extrude* (repeating the edge pixels), *mipmap* (a smaller copy used far away)
@@ -519,7 +539,8 @@ Repack the tile atlas with 8 px of edge extrusion around every tile, so no color
 **Prompt phrase:**
 
 ```text
-Build the cabinet from one 2,048 px trim sheet: wide plank, narrow plank, molding, brass edge, and dark panel. No unique textures.
+Build the cabinet from one 2,048 px trim sheet: wide plank, narrow plank, molding, brass
+edge, and dark panel. No unique textures.
 ```
 
 **Neighboring words:** *modular kit* (reusable building parts), *UV strip* (the slice a face uses), *hotspotting* (matching faces to strips automatically)
@@ -544,7 +565,8 @@ Build the cabinet from one 2,048 px trim sheet: wide plank, narrow plank, moldin
 **Prompt phrase:**
 
 ```text
-Match texel density across the yard at 512 px per meter. Allow double on the sign the player reads, and half on the roof.
+Match texel density across the yard at 512 px per meter. Allow double on the sign the player
+reads, and half on the roof.
 ```
 
 **Neighboring words:** *checker map* (a test pattern for spotting mismatch), *UV scale* (how large the texture sits), *hero asset* (an object seen up close)
@@ -569,7 +591,8 @@ Match texel density across the yard at 512 px per meter. Allow double on the sig
 **Prompt phrase:**
 
 ```text
-Wear the green paint to bare steel on the outer corners and handle, 3 to 8 mm wide, broken by noise. Leave the flat panels almost clean.
+Wear the green paint to bare steel on the outer corners and handle, 3 to 8 mm wide, broken
+by noise. Leave the flat panels almost clean.
 ```
 
 **Neighboring words:** *curvature map* (a mask of edges and creases), *chipping* (small flakes of missing paint), *smart material* (a preset that adds wear by itself)
@@ -594,7 +617,8 @@ Wear the green paint to bare steel on the outer corners and handle, 3 to 8 mm wi
 **Prompt phrase:**
 
 ```text
-Add brown grime in the crate's inner corners and along the base, driven by an AO mask with noise, roughness 0.9, fading out within 15 cm.
+Add brown grime in the crate's inner corners and along the base, driven by an AO mask with
+noise, roughness 0.9, fading out within 15 cm.
 ```
 
 **Neighboring words:** *cavity* (a small crease), *streaking* (dirt pulled down by rain), *weathering* (all aging effects together), *procedural material* (a material built from rules and noise)
@@ -619,7 +643,8 @@ Add brown grime in the crate's inner corners and along the base, driven by an AO
 **Prompt phrase:**
 
 ```text
-Add decals to the alley wall: two torn posters at eye height, cyan graffiti lower right, dark water stains from the roofline, and one crack from the corner.
+Add decals to the alley wall: two torn posters at eye height, cyan graffiti lower right,
+dark water stains from the roofline, and one crack from the corner.
 ```
 
 **Neighboring words:** *deferred decal* (applied before lighting), *mesh decal* (a thin floating polygon), *decal atlas* (many decals in one texture)
@@ -644,7 +669,8 @@ Add decals to the alley wall: two torn posters at eye height, cyan graffiti lowe
 **Prompt phrase:**
 
 ```text
-Wet the cobbles: darken stones by half, roughness 0.2, puddles filling the lowest joints with flat mirror water. Tall stones stay above the water.
+Wet the cobbles: darken stones by half, roughness 0.2, puddles filling the lowest joints
+with flat mirror water. Tall stones stay above the water.
 ```
 
 **Neighboring words:** *porosity* (how much water a material soaks up), *puddle mask* (where water collects), *ripple normal* (moving bumps from raindrops)
@@ -669,7 +695,8 @@ Wet the cobbles: darken stones by half, roughness 0.2, puddles filling the lowes
 **Prompt phrase:**
 
 ```text
-Cover upward faces with snow using world-up masking: full on barrel tops and ground, none on walls or under the eaves, with a noisy edge.
+Cover upward faces with snow using world-up masking: full on barrel tops and ground, none on
+walls or under the eaves, with a noisy edge.
 ```
 
 **Neighboring words:** *slope mask* (selection by steepness), *sky visibility* (whether snow could fall there), *drift* (snow piled by wind)
@@ -694,7 +721,8 @@ Cover upward faces with snow using world-up masking: full on barrel tops and gro
 **Prompt phrase:**
 
 ```text
-Grow moss on the temple: thick within 50 cm of the ground, thin on ledges, almost none on sunlit vertical stone, with patchy, noisy edges.
+Grow moss on the temple: thick within 50 cm of the ground, thin on ledges, almost none on
+sunlit vertical stone, with patchy, noisy edges.
 ```
 
 **Neighboring words:** *biome mask* (rules for what grows where), *age layer* (one step of aging), *lichen* (flat, pale crusty growth)

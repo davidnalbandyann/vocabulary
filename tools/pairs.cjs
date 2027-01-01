@@ -55,9 +55,12 @@ async function render(list) {
     if (stills.length) await render(stills);
     if (clips.length) await require('./clips.cjs')(clips.map(t => { const { css, js, pick } = parts(t); return { slug: t.slug, css, js, bodies: [pick(0), pick(1)], bad: t.bad, good: t.good, height: t.height, ms: t.ms, fps: t.fps }; }), { area, outDir: path.join(root, folder, 'images', area), force: filter !== '' });
   }
-  const wrap = (t, c) => t.lang === 'md' ? c : `\`\`\`${t.lang}\n${c}\n\`\`\``;
+  const wrap = (t, c) => t.lang === 'md' ? hard(c) : `\`\`\`${t.lang}\n${c}\n\`\`\``;
+  // Long prompts would scroll sideways on GitHub, and single line breaks would collapse
+  const fold = x => x.split(' ').reduce((l, w) => (l.at(-1) + ' ' + w).length > 92 ? [...l, w] : [...l.slice(0, -1), (l.at(-1) + ' ' + w).trim()], ['']).filter(Boolean).join('\n');
+  const block = l => !l || /^([|>#]|- |\d+\. |---)/.test(l), hard = x => x.split('\n').map((l, i, a) => block(l) || block(a[i + 1]) ? l : l + '<br>').join('\n');
   const shown = t => t.lang ? `<table>\n<tr><th width="50%">✕ Bad: ${t.bad}</th><th width="50%">✓ Good: ${t.good}</th></tr>\n<tr><td valign="top">\n\n${wrap(t, t.code[0])}\n\n</td><td valign="top">\n\n${wrap(t, t.code[1])}\n\n</td></tr>\n</table>` : `![${t.scene}. Bad: ${t.bad.replace(/<[^>]+>/g, '')}. Good: ${t.good.replace(/<[^>]+>/g, '')}.](images/${area}/${t.slug}.${t.ms ? 'gif' : 'png'})`;
-  const text = terms.map(t => `## ${t.name}\n\n${shown(t)}\n\n${t.L ? `**Look at:** ${link(t.L, t.name)}\n\n` : ''}**What it is:** ${link(t.I, t.name)}\n\n**When to use it:** ${link(t.W, t.name)}\n\n**Typical value:**\n\n${t.v.map(([k, v]) => `- **${k === 'S' ? 'Sourced' : 'Rule of thumb'}:** ${link(v, t.name)}`).join('\n')}\n\n**Prompt phrase:**\n\n\`\`\`text\n${t.P}\n\`\`\`\n\n**Neighboring words:** ${link(t.N, t.name)}\n\n<sub>[Example source](examples/${area}.pairs)</sub>\n`).join('\n');
+  const text = terms.map(t => `## ${t.name}\n\n${shown(t)}\n\n${t.L ? `**Look at:** ${link(t.L, t.name)}\n\n` : ''}**What it is:** ${link(t.I, t.name)}\n\n**When to use it:** ${link(t.W, t.name)}\n\n**Typical value:**\n\n${t.v.map(([k, v]) => `- **${k === 'S' ? 'Sourced' : 'Rule of thumb'}:** ${link(v, t.name)}`).join('\n')}\n\n**Prompt phrase:**\n\n\`\`\`text\n${fold(t.P)}\n\`\`\`\n\n**Neighboring words:** ${link(t.N, t.name)}\n\n<sub>[Example source](examples/${area}.pairs)</sub>\n`).join('\n');
   const A = '<!-- pairs:start -->', Z = '<!-- pairs:end -->'; let s = fs.readFileSync(md, 'utf8').replace(/No terms written yet\.\n/, '').replace(/^<!-- status: \w+ -->/, '<!-- status: done -->');
   s = s.includes(A) ? s.slice(0, s.indexOf(A)) + s.slice(s.indexOf(Z) + Z.length).replace(/^\n/, '') : s; fs.writeFileSync(md, `${s.trimEnd()}\n\n${A}\n${text}${Z}\n`);
   // sources.md: rows from pairs files live in their own marked block per area, so hand-written rows stay untouched.

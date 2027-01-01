@@ -40,7 +40,8 @@ db.query(
 **Prompt phrase:**
 
 ```text
-Use parameterized queries everywhere. Sort columns come from an allowlist. Add a lint rule that forbids string building in SQL.
+Use parameterized queries everywhere. Sort columns come from an allowlist. Add a lint rule
+that forbids string building in SQL.
 ```
 
 **Neighboring words:** *SQL injection* (input that becomes a command), *prepared statement* (the fixed command), *allowlist* (only what's listed is allowed)
@@ -89,7 +90,8 @@ app.get("/letters/:id", login, async (req, res) => {
 **Prompt phrase:**
 
 ```text
-For each endpoint with an ID, check ownership in the query. Write a test in which user A asks for a record of user B and gets 404.
+For each endpoint with an ID, check ownership in the query. Write a test in which user A
+asks for a record of user B and gets 404.
 ```
 
 **Neighboring words:** *IDOR* (the older name), *authentication* (who you are), *authorization* (what you may do)
@@ -132,7 +134,8 @@ const hash = await argon2.hash(password, {
 **Prompt phrase:**
 
 ```text
-Hash passwords with Argon2id, 19 MiB, 2 iterations, parallelism 1. Rehash at login if the settings have changed.
+Hash passwords with Argon2id, 19 MiB, 2 iterations, parallelism 1. Rehash at login if the
+settings have changed.
 ```
 
 **Neighboring words:** *salt* (a random extra per password), *pepper* (a secret stored elsewhere), *work factor* (how slow it is)
@@ -170,7 +173,8 @@ Set-Cookie: __Host-session=8f3a; Path=/;
 **Prompt phrase:**
 
 ```text
-Set the session cookie with the __Host- prefix, HttpOnly, Secure, SameSite=Lax, and 12 hours. Create a new session ID after login.
+Set the session cookie with the __Host- prefix, HttpOnly, Secure, SameSite=Lax, and 12
+hours. Create a new session ID after login.
 ```
 
 **Neighboring words:** *XSS* (foreign scripts in your page), *session fixation* (an attacker sets the ID), *cookie prefix* (enforces rules by name)
@@ -217,7 +221,8 @@ app.use((req, res, next) => {
 **Prompt phrase:**
 
 ```text
-Block CSRF: reject unsafe methods if Sec-Fetch-Site is cross-site, fall back to checking Origin, set SameSite=Lax, and never change anything on GET.
+Block CSRF: reject unsafe methods if Sec-Fetch-Site is cross-site, fall back to checking
+Origin, set SameSite=Lax, and never change anything on GET.
 ```
 
 **Neighboring words:** *CSRF token* (a secret in the form), *Origin header* (where a request comes from), *Fetch Metadata* (the browser says how a request started)
@@ -269,7 +274,8 @@ app.post("/import", async (req, res) => {
 **Prompt phrase:**
 
 ```text
-Protect the image import against SSRF: HTTPS only, allowlisted hosts, no redirects, private IP ranges blocked at the network, 5 s limit, 10 MB limit.
+Protect the image import against SSRF: HTTPS only, allowlisted hosts, no redirects, private
+IP ranges blocked at the network, 5 s limit, 10 MB limit.
 ```
 
 **Neighboring words:** *metadata endpoint* (the cloud address with secrets), *egress proxy* (a guard for outgoing traffic), *DNS rebinding* (a name that changes its address)
@@ -311,7 +317,8 @@ ALTER ROLE report
 **Prompt phrase:**
 
 ```text
-Create one role per service with only the tables and commands it needs. List every right you've given, with the reason.
+Create one role per service with only the tables and commands it needs. List every right
+you've given, with the reason.
 ```
 
 **Neighboring words:** *role* (a named set of rights), *blast radius* (how much can break), *scope* (what a key may do)
@@ -357,7 +364,8 @@ const ok = keys.some(
 **Prompt phrase:**
 
 ```text
-Load secrets from the secret manager at start. Accept the current and the previous key, rotate every 90 days, and scan the repository for secrets in CI.
+Load secrets from the secret manager at start. Accept the current and the previous key,
+rotate every 90 days, and scan the repository for secrets in CI.
 ```
 
 **Neighboring words:** *overlap period* (old and new both work), *revocation* (making it invalid), *secret scanning* (finding keys in code)
@@ -406,7 +414,8 @@ Load secrets from the secret manager at start. Accept the current and the previo
 **Prompt phrase:**
 
 ```text
-Issue access tokens for 10 minutes with iss, aud, sub, and a narrow scope. Rotate refresh tokens, and revoke the whole family if one is used twice.
+Issue access tokens for 10 minutes with iss, aud, sub, and a narrow scope. Rotate refresh
+tokens, and revoke the whole family if one is used twice.
 ```
 
 **Neighboring words:** *refresh token* (fetches new ones), *audience* (who it's meant for), *token family* (all tokens from one login)
@@ -457,7 +466,8 @@ app.patch("/me", login, async (req, res) => {
 **Prompt phrase:**
 
 ```text
-Define a strict schema for each endpoint: unknown fields are rejected, text has a maximum length, and numbers have a range. Types come from the schema.
+Define a strict schema for each endpoint: unknown fields are rejected, text has a maximum
+length, and numbers have a range. Types come from the schema.
 ```
 
 **Neighboring words:** *mass assignment* (foreign fields slip into the database), *schema* (the description of the form), *parse, don't validate* (turn it into a safe type)
@@ -504,7 +514,8 @@ POST /forgot  {"email": "ben@example.com"}
 **Prompt phrase:**
 
 ```text
-Return the same text, status, and timing whether or not the account exists. Hash a dummy password for unknown users.
+Return the same text, status, and timing whether or not the account exists. Hash a dummy
+password for unknown users.
 ```
 
 **Neighboring words:** *timing attack* (learning from how long it takes), *credential stuffing* (trying stolen passwords), *generic message* (says nothing extra)
@@ -549,7 +560,8 @@ We use HTTPS and strong passwords.
 **Prompt phrase:**
 
 ```text
-Write a one-page threat model for file sharing: assets, entry points, five threats with STRIDE, the defense for each, and what we knowingly accept.
+Write a one-page threat model for file sharing: assets, entry points, five threats with
+STRIDE, the defense for each, and what we knowingly accept.
 ```
 
 **Neighboring words:** *STRIDE* (six kinds of threats), *trust boundary* (where foreign data comes in), *attack surface* (everything that can be reached)

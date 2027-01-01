@@ -19,7 +19,9 @@
 **Prompt phrase:**
 
 ```text
-When I tap a card, use a container transform: the card's bounds and photo expand into the detail page over 450ms with cubic-bezier(0.2, 0, 0, 1), and the detail text fades in partway through. Reverse it on back.
+When I tap a card, use a container transform: the card's bounds and photo expand into the
+detail page over 450ms with cubic-bezier(0.2, 0, 0, 1), and the detail text fades in partway
+through. Reverse it on back.
 ```
 
 **Neighboring words:** *shared element* (one item that exists on both screens), *fade through* (old fades out before new fades in), *spatial continuity*
@@ -44,7 +46,9 @@ When I tap a card, use a container transform: the card's bounds and photo expand
 **Prompt phrase:**
 
 ```text
-Hard cut from the moon to a top-down coffee cup as a graphic match: the cup's rim lands on the moon's exact center and radius. Continue the same slow push-in across the cut. No dissolve.
+Hard cut from the moon to a top-down coffee cup as a graphic match: the cup's rim lands on
+the moon's exact center and radius. Continue the same slow push-in across the cut. No
+dissolve.
 ```
 
 **Neighboring words:** *eye trace* (where the viewer is looking), *match on action* (cutting mid-movement), *smash cut* (a deliberately jarring cut)
@@ -69,7 +73,8 @@ Hard cut from the moon to a top-down coffee cup as a graphic match: the cup's ri
 **Prompt phrase:**
 
 ```text
-Cut from the turning key to the steering wheel halfway through the turn. Keep the center, direction, and speed the same.
+Cut from the turning key to the steering wheel halfway through the turn. Keep the center,
+direction, and speed the same.
 ```
 
 **Neighboring words:** *graphic match* (same shape, not same motion), *invisible cut* (hidden from the viewer), *continuity editing* (the whole craft)
@@ -93,7 +98,8 @@ Cut from the turning key to the steering wheel halfway through the turn. Keep th
 **Prompt phrase:**
 
 ```text
-Change the scene with a diagonal wipe from left to right over 600 ms, with a soft 20 px edge.
+Change the scene with a diagonal wipe from left to right over 600 ms, with a soft 20 px
+edge.
 ```
 
 **Neighboring words:** *iris wipe* (a circle opens), *push* (both pictures move), *clock wipe* (a line turns like a hand)
@@ -117,7 +123,8 @@ Change the scene with a diagonal wipe from left to right over 600 ms, with a sof
 **Prompt phrase:**
 
 ```text
-End with an iris out: the circle closes on the snail's face, holds for 400 ms at 60 px, then shuts.
+End with an iris out: the circle closes on the snail's face, holds for 400 ms at 60 px, then
+shuts.
 ```
 
 **Neighboring words:** *iris in* (opening), *iris out* (closing), *vignette* (only dark edges)
@@ -142,7 +149,8 @@ End with an iris out: the circle closes on the snail's face, holds for 400 ms at
 **Prompt phrase:**
 
 ```text
-Morph the play triangle into the pause bars in 250 ms: split it down the middle and straighten both halves.
+Morph the play triangle into the pause bars in 250 ms: split it down the middle and
+straighten both halves.
 ```
 
 **Neighboring words:** *shape tween* (another name), *point matching* (which corner goes where), *container transform* (the same for whole cards)
@@ -166,7 +174,8 @@ Morph the play triangle into the pause bars in 250 ms: split it down the middle 
 **Prompt phrase:**
 
 ```text
-Join the shots with a whip pan to the right: 3 frames of rising blur, cut, 3 frames of falling blur, then a tiny overshoot.
+Join the shots with a whip pan to the right: 3 frames of rising blur, cut, 3 frames of
+falling blur, then a tiny overshoot.
 ```
 
 **Neighboring words:** *swish pan* (another name), *motion blur* (the streaks), *hidden cut* (a cut nobody sees)
@@ -190,7 +199,8 @@ Join the shots with a whip pan to the right: 3 frames of rising blur, cut, 3 fra
 **Prompt phrase:**
 
 ```text
-Let a tram pass in front of the camera from left to right. Behind it, day becomes night at its rear edge.
+Let a tram pass in front of the camera from left to right. Behind it, day becomes night at
+its rear edge.
 ```
 
 **Neighboring words:** *natural wipe* (another name), *hidden cut* (the effect), *foreground* (what's closest to the camera)
@@ -214,7 +224,8 @@ Let a tram pass in front of the camera from left to right. Behind it, day become
 **Prompt phrase:**
 
 ```text
-Zoom into the keyhole with an exponential ease over 900 ms. The next room is already visible inside it.
+Zoom into the keyhole with an exponential ease over 900 ms. The next room is already visible
+inside it.
 ```
 
 **Neighboring words:** *exponential zoom* (the even speed), *Droste effect* (a picture inside itself), *dive transition* (another name)
@@ -238,7 +249,8 @@ Zoom into the keyhole with an exponential ease over 900 ms. The next room is alr
 **Prompt phrase:**
 
 ```text
-Dip to white between the tavern and the lake: 350 ms up, 100 ms hold, 600 ms into the new scene.
+Dip to white between the tavern and the lake: 350 ms up, 100 ms hold, 600 ms into the new
+scene.
 ```
 
 **Neighboring words:** *fade to black* (the most common one), *cross dissolve* (without a color between), *act break* (where it belongs)
@@ -263,7 +275,8 @@ Dip to white between the tavern and the lake: 350 ms up, 100 ms hold, 600 ms int
 **Prompt phrase:**
 
 ```text
-When the order changes, animate every plant from its old to its new position in 350 ms (FLIP technique).
+When the order changes, animate every plant from its old to its new position in 350 ms (FLIP
+technique).
 ```
 
 **Neighboring words:** *FLIP* (first, last, invert, play), *reordering* (changing the order), *object permanence* (knowing it's the same thing)
@@ -287,7 +300,8 @@ When the order changes, animate every plant from its old to its new position in 
 **Prompt phrase:**
 
 ```text
-Reserve exact sizes for the picture and text, then cross-fade the skeleton into the content in 200 ms. Nothing moves.
+Reserve exact sizes for the picture and text, then cross-fade the skeleton into the content
+in 200 ms. Nothing moves.
 ```
 
 **Neighboring words:** *layout shift* (things that jump), *skeleton screen* (the placeholders), *progressive loading* (blurry first, sharp later)

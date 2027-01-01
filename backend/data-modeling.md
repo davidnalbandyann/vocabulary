@@ -43,7 +43,8 @@ CREATE TABLE rental (
 **Prompt phrase:**
 
 ```text
-Add check constraints for every rule that can be tested in one row: positive amounts, end after start, allowed states.
+Add check constraints for every rule that can be tested in one row: positive amounts, end
+after start, allowed states.
 ```
 
 **Neighboring words:** *invariant* (something that's always true), *NOT NULL* (must be filled), *data integrity* (data without contradictions)
@@ -99,7 +100,8 @@ CREATE TABLE order_item (
 **Prompt phrase:**
 
 ```text
-Normalize this schema to third normal form, and list every place where the same fact is stored twice today.
+Normalize this schema to third normal form, and list every place where the same fact is
+stored twice today.
 ```
 
 **Neighboring words:** *update anomaly* (one copy changes, the others don't), *denormalization* (copying on purpose), *functional dependency* (one value determines another)
@@ -144,7 +146,8 @@ CREATE TABLE order_line (
 **Prompt phrase:**
 
 ```text
-Snapshot unit price, currency, and tax rate into the order line at the time of purchase. Keep the product reference only for links.
+Snapshot unit price, currency, and tax rate into the order line at the time of purchase.
+Keep the product reference only for links.
 ```
 
 **Neighboring words:** *historical fact* (what was true then), *reference data* (what's true now), *denormalization* (this one is on purpose)
@@ -190,7 +193,8 @@ CREATE TABLE member (
 **Prompt phrase:**
 
 ```text
-Use a surrogate primary key everywhere, and protect the natural key with a unique constraint.
+Use a surrogate primary key everywhere, and protect the natural key with a unique
+constraint.
 ```
 
 **Neighboring words:** *natural key* (a real value such as an ISBN), *primary key* (the official identifier), *unique constraint* (no doubles)
@@ -236,7 +240,8 @@ UUIDv7, three rows in a row:
 **Prompt phrase:**
 
 ```text
-Use UUIDv7 primary keys, stored as the uuid type and not as text. Use a separate random token for public links.
+Use UUIDv7 primary keys, stored as the uuid type and not as text. Use a separate random
+token for public links.
 ```
 
 **Neighboring words:** *UUIDv4* (fully random), *index locality* (neighbors lie next to each other), *B-tree* (the usual index)
@@ -282,7 +287,8 @@ WHERE id = 42;
 **Prompt phrase:**
 
 ```text
-Soft delete with deleted_at, a partial unique index on active rows, a view for active rows, and a job that purges after 30 days.
+Soft delete with deleted_at, a partial unique index on active rows, a view for active rows,
+and a job that purges after 30 days.
 ```
 
 **Neighboring words:** *tombstone* (the mark of a deleted thing), *purge* (deleting for real), *partial index* (covers only some rows)
@@ -324,7 +330,8 @@ Soft delete with deleted_at, a partial unique index on active rows, a view for a
 **Prompt phrase:**
 
 ```text
-Model stock as append-only events in the past tense, with who, when, and why. Build the current quantity as a projection that can be rebuilt.
+Model stock as append-only events in the past tense, with who, when, and why. Build the
+current quantity as a projection that can be rebuilt.
 ```
 
 **Neighboring words:** *projection* (a state calculated from events), *append-only* (only adding, never changing), *audit log* (only for reading later)
@@ -373,7 +380,8 @@ stateDiagram-v2
 **Prompt phrase:**
 
 ```text
-Replace the boolean flags with one status and a table of allowed transitions. Reject everything else and log each transition.
+Replace the boolean flags with one status and a table of allowed transitions. Reject
+everything else and log each transition.
 ```
 
 **Neighboring words:** *transition* (the change), *terminal state* (the end), *illegal state* (a mix that mustn't exist)
@@ -417,7 +425,8 @@ const price = { amount: 1990, currency: "EUR" };
 **Prompt phrase:**
 
 ```text
-Store money as integer minor units plus an ISO 4217 currency code. Never use floats. Define one rounding rule and one place for it.
+Store money as integer minor units plus an ISO 4217 currency code. Never use floats. Define
+one rounding rule and one place for it.
 ```
 
 **Neighboring words:** *minor unit* (cents, for example), *rounding rule* (what happens to half a cent), *ISO 4217* (the three-letter currency codes)
@@ -461,7 +470,8 @@ CREATE POLICY only_own_clinic ON patient
 **Prompt phrase:**
 
 ```text
-Add tenant_id to every table, as the first index column, and enforce it with row level security. Write a test in which tenant A asks for data of tenant B.
+Add tenant_id to every table, as the first index column, and enforce it with row level
+security. Write a test in which tenant A asks for data of tenant B.
 ```
 
 **Neighboring words:** *multi-tenancy* (many customers, one system), *row level security* (rules per row), *noisy neighbor* (one customer slows down the others)
@@ -510,7 +520,8 @@ CREATE TABLE booking (
 **Prompt phrase:**
 
 ```text
-Prevent double bookings in the database with an exclusion constraint on room and time range. Turn the error into a friendly message.
+Prevent double bookings in the database with an exclusion constraint on room and time range.
+Turn the error into a friendly message.
 ```
 
 **Neighboring words:** *range type* (a start and end in one value), *race condition* (two at the same moment), *half-open interval* (includes the start, not the end)
@@ -553,7 +564,8 @@ CREATE TABLE concert (
 **Prompt phrase:**
 
 ```text
-Store events as timestamptz. Store future appointments as local time plus IANA zone, because daylight saving rules can change.
+Store events as timestamptz. Store future appointments as local time plus IANA zone, because
+daylight saving rules can change.
 ```
 
 **Neighboring words:** *UTC* (the reference time), *IANA zone* (such as Europe/Lisbon), *DST* (daylight saving time)

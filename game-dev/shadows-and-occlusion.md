@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Give the sun a 2,048 shadow map covering only the first 40 m, so the traveler's outline has no visible stair steps at 1080p.
+Give the sun a 2,048 shadow map covering only the first 40 m, so the traveler's outline has
+no visible stair steps at 1080p.
 ```
 
 **Neighboring words:** *texel* (one pixel of a texture), *shadow atlas* (many shadow maps packed in one texture), *shadow distance* (where shadows stop)
@@ -44,7 +45,8 @@ Give the sun a 2,048 shadow map covering only the first 40 m, so the traveler's 
 **Prompt phrase:**
 
 ```text
-Fix the shadow acne on the cobbles: raise normal bias first, in small steps, and stop as soon as the stripes disappear.
+Fix the shadow acne on the cobbles: raise normal bias first, in small steps, and stop as
+soon as the stripes disappear.
 ```
 
 **Neighboring words:** *shadow acne* (striped self-shadowing), *slope-scaled bias* (more push on surfaces turned away), *normal bias* (push along the surface direction)
@@ -69,7 +71,8 @@ Fix the shadow acne on the cobbles: raise normal bias first, in small steps, and
 **Prompt phrase:**
 
 ```text
-Remove the peter-panning under the characters: lower the depth bias, use a small normal bias instead, and make sure shadows touch the soles of the feet.
+Remove the peter-panning under the characters: lower the depth bias, use a small normal bias
+instead, and make sure shadows touch the soles of the feet.
 ```
 
 **Neighboring words:** *grounding* (making objects look planted), *light leak* (light sneaking under a wall), *contact shadow* (a short extra shadow at the base)
@@ -94,7 +97,8 @@ Remove the peter-panning under the characters: lower the depth bias, use a small
 **Prompt phrase:**
 
 ```text
-Filter the sun shadow with a 5 × 5 PCF kernel so edges are soft and even, about 3 cm wide, with no visible blocks.
+Filter the sun shadow with a 5 × 5 PCF kernel so edges are soft and even, about 3 cm wide,
+with no visible blocks.
 ```
 
 **Neighboring words:** *kernel* (the set of nearby samples), *penumbra* (the soft edge of a shadow), *VSM* (a shadow map you can blur directly)
@@ -119,7 +123,8 @@ Filter the sun shadow with a 5 × 5 PCF kernel so edges are soft and even, about
 **Prompt phrase:**
 
 ```text
-Use contact-hardening sun shadows with a 0.5 degree light size: crisp at the feet and fence bases, clearly softer at the far end of each shadow.
+Use contact-hardening sun shadows with a 0.5 degree light size: crisp at the feet and fence
+bases, clearly softer at the far end of each shadow.
 ```
 
 **Neighboring words:** *contact hardening* (the same effect by name), *blocker search* (finding what casts the shadow), *penumbra* (the soft edge)
@@ -144,7 +149,8 @@ Use contact-hardening sun shadows with a 0.5 degree light size: crisp at the fee
 **Prompt phrase:**
 
 ```text
-Add contact shadows with a 15 cm length on the sun, so each barrel, crate, and boot has a tight dark line where it meets the cobbles.
+Add contact shadows with a 15 cm length on the sun, so each barrel, crate, and boot has a
+tight dark line where it meets the cobbles.
 ```
 
 **Neighboring words:** *ray marching* (walking along a ray in small steps), *screen-space shadow* (the general family), *occlusion gap* (the bright sliver you want to remove)
@@ -169,7 +175,8 @@ Add contact shadows with a 15 cm length on the sun, so each barrel, crate, and b
 **Prompt phrase:**
 
 ```text
-Use 4 shadow cascades out to 150 m with splits near 7, 20, and 55 m, so shadows within arm's reach stay crisp and distant ones stay stable.
+Use 4 shadow cascades out to 150 m with splits near 7, 20, and 55 m, so shadows within arm's
+reach stay crisp and distant ones stay stable.
 ```
 
 **Neighboring words:** *split* (the distance where one map hands over), *PSSM* (parallel-split shadow maps, the same idea), *shadow fade* (the smooth end of shadows)
@@ -194,7 +201,8 @@ Use 4 shadow cascades out to 150 m with splits near 7, 20, and 55 m, so shadows 
 **Prompt phrase:**
 
 ```text
-Blend shadow cascades over the last 15% of each split so no hard line crosses the floor as the camera walks forward.
+Blend shadow cascades over the last 15% of each split so no hard line crosses the floor as
+the camera walks forward.
 ```
 
 **Neighboring words:** *dithered transition* (mixing by a dot pattern, which is cheaper), *seam* (a visible join), *cascade debug view* (each cascade tinted a color)
@@ -219,7 +227,8 @@ Blend shadow cascades over the last 15% of each split so no hard line crosses th
 **Prompt phrase:**
 
 ```text
-Use virtual shadow maps for the sun with page caching on. Limit wind animation on distant trees so their pages stay cached.
+Use virtual shadow maps for the sun with page caching on. Limit wind animation on distant
+trees so their pages stay cached.
 ```
 
 **Neighboring words:** *page* (one small tile of the map), *clipmap* (nested squares of falling detail), *cache invalidation* (having to redraw a page)
@@ -244,7 +253,8 @@ Use virtual shadow maps for the sun with page caching on. Limit wind animation o
 **Prompt phrase:**
 
 ```text
-Ray trace the sun's shadow at 1 ray per pixel with a denoiser, so thin spokes and rope cast complete shadows. Keep shadow maps for small lamps.
+Ray trace the sun's shadow at 1 ray per pixel with a denoiser, so thin spokes and rope cast
+complete shadows. Keep shadow maps for small lamps.
 ```
 
 **Neighboring words:** *shadow ray* (a ray that only checks for blocking), *denoiser* (a filter that removes grain), *hybrid rendering* (mixing raster and rays)
@@ -269,7 +279,8 @@ Ray trace the sun's shadow at 1 ray per pixel with a denoiser, so thin spokes an
 **Prompt phrase:**
 
 ```text
-Light the cave with one lantern using 2D distance field shadows, sharp at each ledge and softening with distance. No hard black wedges.
+Light the cave with one lantern using 2D distance field shadows, sharp at each ledge and
+softening with distance. No hard black wedges.
 ```
 
 **Neighboring words:** *signed distance field* (distance to the nearest edge, negative inside), *sphere tracing* (stepping by that distance), *umbra* (the fully dark part)
@@ -294,7 +305,8 @@ Light the cave with one lantern using 2D distance field shadows, sharp at each l
 **Prompt phrase:**
 
 ```text
-Add indirect capsule shadows to all characters so they darken the floor within about 40 cm of their feet, even in full shade.
+Add indirect capsule shadows to all characters so they darken the floor within about 40 cm
+of their feet, even in full shade.
 ```
 
 **Neighboring words:** *blob shadow* (a simple dark circle), *indirect shadow* (blocked bounced light), *proxy shape* (a simple stand-in)
@@ -319,7 +331,8 @@ Add indirect capsule shadows to all characters so they darken the floor within a
 **Prompt phrase:**
 
 ```text
-Stabilize the sun shadow: use a fixed-size bounding sphere per cascade and snap its origin to whole shadow texels, so edges never shimmer while walking.
+Stabilize the sun shadow: use a fixed-size bounding sphere per cascade and snap its origin
+to whole shadow texels, so edges never shimmer while walking.
 ```
 
 **Neighboring words:** *shimmer* (edges that crackle in motion), *stable cascades* (the setting's usual name), *light space* (coordinates seen from the light)
@@ -344,7 +357,8 @@ Stabilize the sun shadow: use a fixed-size bounding sphere per cascade and snap 
 **Prompt phrase:**
 
 ```text
-Add slow cloud shadows across the valley: soft patches about 200 m wide, drifting left to right at 10 m per second, cutting the sun by 70% but not the sky light.
+Add slow cloud shadows across the valley: soft patches about 200 m wide, drifting left to
+right at 10 m per second, cutting the sun by 70% but not the sky light.
 ```
 
 **Neighboring words:** *scrolling noise* (the cheap way to make them), *dappling* (small broken patches), *key moment* (sun breaking through on the goal)
@@ -369,7 +383,8 @@ Add slow cloud shadows across the valley: soft patches about 200 m wide, driftin
 **Prompt phrase:**
 
 ```text
-Add ambient occlusion with a 0.8 m radius, visible only in contact areas and corners. No dark outlines around objects.
+Add ambient occlusion with a 0.8 m radius, visible only in contact areas and corners. No
+dark outlines around objects.
 ```
 
 **Neighboring words:** *occluder* (what blocks the light), *baked AO* (saved in a texture), *RTAO* (found with rays)
@@ -394,7 +409,8 @@ Add ambient occlusion with a 0.8 m radius, visible only in contact areas and cor
 **Prompt phrase:**
 
 ```text
-Replace the SSAO with GTAO, radius 0.6 m, with thickness checks so characters don't darken the wall far behind them.
+Replace the SSAO with GTAO, radius 0.6 m, with thickness checks so characters don't darken
+the wall far behind them.
 ```
 
 **Neighboring words:** *HBAO+* (NVIDIA's horizon-based version), *halo* (false dark outline), *horizon angle* (how high nearby surfaces rise)
@@ -419,7 +435,8 @@ Replace the SSAO with GTAO, radius 0.6 m, with thickness checks so characters do
 **Prompt phrase:**
 
 ```text
-Apply AO only to indirect light. Sunlit cobbles should keep full brightness, with darkening visible only in the shade.
+Apply AO only to indirect light. Sunlit cobbles should keep full brightness, with darkening
+visible only in the shade.
 ```
 
 **Neighboring words:** *double darkening* (shadow and AO stacked), *direct lighting strength* (the setting that breaks this rule), *baked AO map* (often misused in base color)
@@ -444,7 +461,8 @@ Apply AO only to indirect light. Sunlit cobbles should keep full brightness, wit
 **Prompt phrase:**
 
 ```text
-Enable specular occlusion so the gold cup inside the dark box reflects brown wood, not blue sky. No glowing rims in shadowed metal.
+Enable specular occlusion so the gold cup inside the dark box reflects brown wood, not blue
+sky. No glowing rims in shadowed metal.
 ```
 
 **Neighboring words:** *reflection leaking* (the bug it fixes), *bent normal* (the average open direction), *horizon fade* (removing reflections from below the surface)
@@ -469,7 +487,8 @@ Enable specular occlusion so the gold cup inside the dark box reflects brown woo
 **Prompt phrase:**
 
 ```text
-Turn on micro-shadows for the cobblestones at about 0.85 strength, so low sun from the left gives every stone a small shadow on its right.
+Turn on micro-shadows for the cobblestones at about 0.85 strength, so low sun from the left
+gives every stone a small shadow on its right.
 ```
 
 **Neighboring words:** *height map* (the texture that stores bumps), *cavity map* (a mask for tiny gaps), *self-shadowing* (a surface shading itself)

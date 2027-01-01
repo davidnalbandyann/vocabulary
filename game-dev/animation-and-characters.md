@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Give the character smooth skin weights, at most 4 bones per vertex, with 3 edge loops at the elbows and knees.
+Give the character smooth skin weights, at most 4 bones per vertex, with 3 edge loops at the
+elbows and knees.
 ```
 
 **Neighboring words:** *rigging* (adding bones to a model), *edge loop* (a ring of edges that helps bending), *corrective shape* (a fix for one pose)
@@ -67,7 +68,8 @@ Use dual quaternion skinning on the forearms and neck, and normal linear skinnin
 **Prompt phrase:**
 
 ```text
-Use two-bone IK to put the left hand on the lantern's handle, with the elbow pointing down and a 0.15 second blend.
+Use two-bone IK to put the left hand on the lantern's handle, with the elbow pointing down
+and a 0.15 second blend.
 ```
 
 **Neighboring words:** *forward kinematics* (turning each joint by hand), *pole vector* (where the elbow or knee points), *end effector* (the part that must reach)
@@ -91,7 +93,8 @@ Use two-bone IK to put the left hand on the lantern's handle, with the elbow poi
 **Prompt phrase:**
 
 ```text
-Trace down from each foot, place it on the surface with matching angle, and lower the hips to the lower foot, at most 40 cm.
+Trace down from each foot, place it on the surface with matching angle, and lower the hips
+to the lower foot, at most 40 cm.
 ```
 
 **Neighboring words:** *foot sliding* (feet that glide), *pelvis offset* (moving the hips), *foot lock* (keeping a foot in place while it stands)
@@ -115,7 +118,8 @@ Trace down from each foot, place it on the surface with matching angle, and lowe
 **Prompt phrase:**
 
 ```text
-Use full-body IK for picking up the crate: hips lower, spine bends up to 40 degrees, and both hands stay on the handles.
+Use full-body IK for picking up the crate: hips lower, spine bends up to 40 degrees, and
+both hands stay on the handles.
 ```
 
 **Neighboring words:** *solver* (the part that finds the pose), *joint limit* (how far a joint can turn), *balance* (keeping the weight above the feet)
@@ -139,7 +143,8 @@ Use full-body IK for picking up the crate: hips lower, spine bends up to 40 degr
 **Prompt phrase:**
 
 ```text
-Characters look at the player within 6 m: eyes lead, the head follows 0.1 seconds later, up to 70 degrees, and they look away now and then.
+Characters look at the player within 6 m: eyes lead, the head follows 0.1 seconds later, up
+to 70 degrees, and they look away now and then.
 ```
 
 **Neighboring words:** *aim offset* (poses for looking in many directions), *saccade* (a quick jump of the eyes), *point of interest* (what is worth looking at)
@@ -164,7 +169,8 @@ Characters look at the player within 6 m: eyes lead, the head follows 0.1 second
 **Prompt phrase:**
 
 ```text
-Drive walking and running with motion matching: compare foot positions, hip speed, and the path 1 second ahead. Blend over 0.2 seconds.
+Drive walking and running with motion matching: compare foot positions, hip speed, and the
+path 1 second ahead. Blend over 0.2 seconds.
 ```
 
 **Neighboring words:** *trajectory* (where the character plans to go), *pose database* (all recorded poses), *motion capture* (recorded real movement)
@@ -189,7 +195,8 @@ Drive walking and running with motion matching: compare foot positions, hip spee
 **Prompt phrase:**
 
 ```text
-Cross-fade from run to idle over 0.2 seconds, with feet in step, and from idle to attack over 0.08 seconds.
+Cross-fade from run to idle over 0.2 seconds, with feet in step, and from idle to attack
+over 0.08 seconds.
 ```
 
 **Neighboring words:** *blend time* (how long the mix lasts), *foot sync* (matching steps of both animations), *inertialization* (a cheaper mix that fades out the old motion)
@@ -214,7 +221,8 @@ Cross-fade from run to idle over 0.2 seconds, with feet in step, and from idle t
 **Prompt phrase:**
 
 ```text
-Build a 2D blend space from speed (0 to 6 m per second) and direction (-180 to 180 degrees), with synced feet.
+Build a 2D blend space from speed (0 to 6 m per second) and direction (-180 to 180 degrees),
+with synced feet.
 ```
 
 **Neighboring words:** *stride length* (how long a step is), *strafe* (moving sideways), *play rate* (how fast an animation runs)
@@ -239,7 +247,8 @@ Build a 2D blend space from speed (0 to 6 m per second) and direction (-180 to 1
 **Prompt phrase:**
 
 ```text
-Make a state machine with three groups: ground, air, and water. Each has its own small set of states and one way in and out.
+Make a state machine with three groups: ground, air, and water. Each has its own small set
+of states and one way in and out.
 ```
 
 **Neighboring words:** *transition* (the change between states), *condition* (what allows it), *sub-state machine* (a chart inside a state)
@@ -264,7 +273,8 @@ Make a state machine with three groups: ground, air, and water. Each has its own
 **Prompt phrase:**
 
 ```text
-Use root motion for the heavy attack, so the 1.2 m step forward matches the feet. Keep running driven by code.
+Use root motion for the heavy attack, so the 1.2 m step forward matches the feet. Keep
+running driven by code.
 ```
 
 **Neighboring words:** *in-place animation* (moves without going anywhere), *foot sliding* (feet that don't match the speed), *root bone* (the top bone of the skeleton)
@@ -288,7 +298,8 @@ Use root motion for the heavy attack, so the 1.2 m step forward matches the feet
 **Prompt phrase:**
 
 ```text
-Warp the climb animation so the hands meet the real ledge height, for ledges from 1.8 to 2.4 m. Warp only during the jump.
+Warp the climb animation so the hands meet the real ledge height, for ledges from 1.8 to 2.4
+m. Warp only during the jump.
 ```
 
 **Neighboring words:** *warp window* (the part of the animation that may change), *alignment point* (where it must end), *vault* (jumping over something with your hands)
@@ -312,7 +323,8 @@ Warp the climb animation so the hands meet the real ledge height, for ledges fro
 **Prompt phrase:**
 
 ```text
-Animate the spider by rule: a leg steps when its foot is 40 cm from its rest point, in 0.12 seconds, with two alternating groups of legs.
+Animate the spider by rule: a leg steps when its foot is 40 cm from its rest point, in 0.12
+seconds, with two alternating groups of legs.
 ```
 
 **Neighboring words:** *gait* (the order of the steps), *spring* (soft follow movement), *rest point* (where a foot would like to be)
@@ -336,7 +348,8 @@ Animate the spider by rule: a leg steps when its foot is 40 cm from its rest poi
 **Prompt phrase:**
 
 ```text
-Add a breathing layer to all standing poses at 30%, rising to 80% after a sprint, and an additive recoil of 0.1 seconds per shot.
+Add a breathing layer to all standing poses at 30%, rising to 80% after a sprint, and an
+additive recoil of 0.1 seconds per shot.
 ```
 
 **Neighboring words:** *reference pose* (the pose the difference is measured from), *layer* (one level of animation), *lean* (tilting into a turn)
@@ -361,7 +374,8 @@ Add a breathing layer to all standing poses at 30%, rising to 80% after a sprint
 **Prompt phrase:**
 
 ```text
-Play the throw on the upper body from the second spine bone, blended over 3 bones, while the legs keep running.
+Play the throw on the upper body from the second spine bone, blended over 3 bones, while the
+legs keep running.
 ```
 
 **Neighboring words:** *bone mask* (which bones are used), *upper-body layer* (arms and chest only), *per-bone blend* (a different strength for each bone)
@@ -386,7 +400,8 @@ Play the throw on the upper body from the second spine bone, blended over 3 bone
 **Prompt phrase:**
 
 ```text
-On defeat, switch to a 13-part ragdoll with joint limits. It starts with the body's current speed, plus the push of the last hit.
+On defeat, switch to a 13-part ragdoll with joint limits. It starts with the body's current
+speed, plus the push of the last hit.
 ```
 
 **Neighboring words:** *joint limit* (how far a joint may turn), *physical bone* (a body part with weight), *impulse* (a sudden push)
@@ -410,7 +425,8 @@ On defeat, switch to a 13-part ragdoll with joint limits. It starts with the bod
 **Prompt phrase:**
 
 ```text
-On hit, blend the struck arm and chest to 40% physics for 0.1 seconds, then return to the animation over 0.4 seconds.
+On hit, blend the struck arm and chest to 40% physics for 0.1 seconds, then return to the
+animation over 0.4 seconds.
 ```
 
 **Neighboring words:** *motor* (a joint that pushes toward a pose), *active ragdoll* (a body that moves only by physics), *stiffness* (how hard it follows)
@@ -435,7 +451,8 @@ On hit, blend the struck arm and chest to 40% physics for 0.1 seconds, then retu
 **Prompt phrase:**
 
 ```text
-Simulate the cape with 400 points pinned at the shoulders, colliding with body capsules, with light wind and enough damping to settle in 1 second.
+Simulate the cape with 400 points pinned at the shoulders, colliding with body capsules,
+with light wind and enough damping to settle in 1 second.
 ```
 
 **Neighboring words:** *pinning* (holding points in place), *stiffness* (how little it stretches), *self-collision* (cloth that doesn't pass through itself)
@@ -460,7 +477,8 @@ Simulate the cape with 400 points pinned at the shoulders, colliding with body c
 **Prompt phrase:**
 
 ```text
-Use 60,000 hair strands for the hero, simulate 1,500 guide hairs, and switch to hair cards beyond 5 m.
+Use 60,000 hair strands for the hero, simulate 1,500 guide hairs, and switch to hair cards
+beyond 5 m.
 ```
 
 **Neighboring words:** *guide hair* (a simulated hair that others follow), *hair card* (a flat strip with a hair picture), *groom* (the finished hairstyle)
@@ -484,7 +502,8 @@ Use 60,000 hair strands for the hero, simulate 1,500 guide hairs, and switch to 
 **Prompt phrase:**
 
 ```text
-Build the face from about 50 blend shapes. A smile raises the cheeks and narrows the eyes, and brows move 0.1 seconds before the mouth.
+Build the face from about 50 blend shapes. A smile raises the cheeks and narrows the eyes,
+and brows move 0.1 seconds before the mouth.
 ```
 
 **Neighboring words:** *morph target* (another name), *FACS* (a list of face muscle movements), *viseme* (the mouth shape of a sound), *facial animation* (all movement of a face)
@@ -509,7 +528,8 @@ Build the face from about 50 blend shapes. A smile raises the cheeks and narrows
 **Prompt phrase:**
 
 ```text
-Shade eyes with a refracting cornea, an iris 2 to 3 mm deeper, a soft limbal ring, lid shadow, and one sharp highlight.
+Shade eyes with a refracting cornea, an iris 2 to 3 mm deeper, a soft limbal ring, lid
+shadow, and one sharp highlight.
 ```
 
 **Neighboring words:** *cornea* (the clear front), *limbal ring* (the dark ring around the iris), *sclera* (the white part)
@@ -533,7 +553,8 @@ Shade eyes with a refracting cornea, an iris 2 to 3 mm deeper, a soft limbal rin
 **Prompt phrase:**
 
 ```text
-Put spring bones on the ponytail and scarf: they settle in 0.5 seconds, collide with a head and chest sphere, and react to wind.
+Put spring bones on the ponytail and scarf: they settle in 0.5 seconds, collide with a head
+and chest sphere, and react to wind.
 ```
 
 **Neighboring words:** *secondary motion* (movement caused by the main one), *damping* (how fast it calms down), *jiggle bone* (another name)
@@ -557,7 +578,8 @@ Put spring bones on the ponytail and scarf: they settle in 0.5 seconds, collide 
 **Prompt phrase:**
 
 ```text
-Retarget the human run to the dwarf: scale hip movement by leg length and pin the feet and hands with IK, so nothing slides.
+Retarget the human run to the dwarf: scale hip movement by leg length and pin the feet and
+hands with IK, so nothing slides.
 ```
 
 **Neighboring words:** *skeleton mapping* (matching bones by name), *proportions* (relative body sizes), *IK goal* (where a hand or foot must be)
@@ -581,7 +603,8 @@ Retarget the human run to the dwarf: scale hip movement by leg length and pin th
 **Prompt phrase:**
 
 ```text
-Build a control rig with IK hands and feet, a hip control, 3 spine controls, and foot roll. Left is blue and right is red.
+Build a control rig with IK hands and feet, a hip control, 3 spine controls, and foot roll.
+Left is blue and right is red.
 ```
 
 **Neighboring words:** *controller* (one handle), *foot roll* (rolling from heel to toe), *space switching* (choosing what a hand follows)

@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Group this form by proximity: 6px from label to input, 16px between fields, and 44px between sections. Don't add dividers.
+Group this form by proximity: 6px from label to input, 16px between fields, and 44px between
+sections. Don't add dividers.
 ```
 
 **Neighboring words:** *common region* (grouping with a shared background), *vertical rhythm* (repeating spacing steps), *density* (how much fits on screen)
@@ -68,7 +69,8 @@ Make the temperature 150 px and everything else 15 to 17 px. Use no sizes in bet
 **Prompt phrase:**
 
 ```text
-Make the figure the only focal point: brightest and largest. Reduce badges and side buttons to plain text.
+Make the figure the only focal point: brightest and largest. Reduce badges and side buttons
+to plain text.
 ```
 
 **Neighboring words:** *entry point* (another name), *competing elements* (several things equally loud), *squint test* (a way to find the focal point)
@@ -92,7 +94,8 @@ Make the figure the only focal point: brightest and largest. Reduce badges and s
 **Prompt phrase:**
 
 ```text
-Give Save the only filled button, Cancel an outline, and Reset plain text. No other color accents in this row.
+Give Save the only filled button, Cancel an outline, and Reset plain text. No other color
+accents in this row.
 ```
 
 **Neighboring words:** *emphasis* (making something heavier), *balance* (weights spread evenly), *primary action* (the main thing to do)
@@ -141,7 +144,8 @@ Don't make the values bigger. Set their labels in 13 px regular gray (#5b6170) i
 **Prompt phrase:**
 
 ```text
-Use only these gaps: 4, 8, 16, 24, 32, 48. Use 8 inside a group, 24 between groups, and 48 between sections.
+Use only these gaps: 4, 8, 16, 24, 32, 48. Use 8 inside a group, 24 between groups, and 48
+between sections.
 ```
 
 **Neighboring words:** *design token* (a named value), *8-point grid* (sizes in steps of 8), *rhythm* (gaps that repeat)
@@ -189,7 +193,8 @@ Put 6 px between each question and its answer, and 28 px between one pair and th
 **Prompt phrase:**
 
 ```text
-Optically align the 122 px title with the text below by shifting each line 3 to 6 px to the left. Check with a vertical guide.
+Optically align the 122 px title with the text below by shifting each line 3 to 6 px to the
+left. Check with a vertical guide.
 ```
 
 **Neighboring words:** *side bearing* (the empty space built into a letter), *overshoot* (round shapes made larger), *optical centering* (the same for the middle)
@@ -261,7 +266,8 @@ Padding: panel 24, card 16, chip 8. An inner box never has more padding than its
 **Prompt phrase:**
 
 ```text
-Separate rows with 1 px lines at 10% black, indented to the text edge, with no line after the last row.
+Separate rows with 1 px lines at 10% black, indented to the text edge, with no line after
+the last row.
 ```
 
 **Neighboring words:** *rule* (the print word for a line), *inset divider* (a line that starts at the text), *zebra stripes* (tinted rows instead)
@@ -285,7 +291,8 @@ Separate rows with 1 px lines at 10% black, indented to the text edge, with no l
 **Prompt phrase:**
 
 ```text
-Check the page with a 6 px blur. Only the total and the Pay button may stand out. If anything else does, make it quieter.
+Check the page with a 6 px blur. Only the total and the Pay button may stand out. If
+anything else does, make it quieter.
 ```
 
 **Neighboring words:** *focal point* (what should survive), *typographic color* (how gray text looks), *five-second test* (asking people what they remember)
@@ -309,7 +316,8 @@ Check the page with a 6 px blur. Only the total and the Pay button may stand out
 **Prompt phrase:**
 
 ```text
-Order the notice like an inverted pyramid: what to do, when, why, and background last, in the smallest text.
+Order the notice like an inverted pyramid: what to do, when, why, and background last, in
+the smallest text.
 ```
 
 **Neighboring words:** *front-loading* (the same idea within a line), *BLUF* (bottom line up front, from the army), *lede* (the first sentence of a news story)
@@ -358,7 +366,8 @@ Style all facts as gray tags and only the two warnings as orange tags. Use no ot
 **Prompt phrase:**
 
 ```text
-Lay out the banner along the reading path: title at the top left, one line of text, and the button at the bottom right.
+Lay out the banner along the reading path: title at the top left, one line of text, and the
+button at the bottom right.
 ```
 
 **Neighboring words:** *F-pattern* (how people skim text-heavy pages), *terminal area* (the bottom right corner), *Z-pattern* (the path for simple pages)
@@ -383,7 +392,8 @@ Lay out the banner along the reading path: title at the top left, one line of te
 **Prompt phrase:**
 
 ```text
-Make only the 500 g plan different: dark fill and 8% larger. The other three stay identical outlines.
+Make only the 500 g plan different: dark fill and 8% larger. The other three stay identical
+outlines.
 ```
 
 **Neighboring words:** *focal point* (the first thing seen), *anchor price* (a high price that makes others look small), *highlight* (a mark on one item)
@@ -407,7 +417,8 @@ Make only the 500 g plan different: dark fill and 8% larger. The other three sta
 **Prompt phrase:**
 
 ```text
-Show the folders as Miller columns, 200 px each, with the chosen item highlighted in every column and a preview in the last.
+Show the folders as Miller columns, 200 px each, with the chosen item highlighted in every
+column and a preview in the last.
 ```
 
 **Neighboring words:** *breadcrumb* (the path as text), *tree view* (levels shown by indents), *drill-down* (one level at a time)
@@ -431,7 +442,8 @@ Show the folders as Miller columns, 200 px each, with the chosen item highlighte
 **Prompt phrase:**
 
 ```text
-Show only printer, pages, and copies. Put the other 9 options behind "More options", which opens in place.
+Show only printer, pages, and copies. Put the other 9 options behind "More options", which
+opens in place.
 ```
 
 **Neighboring words:** *accordion* (sections that open and close), *default* (the value set for you), *Hick's law* (more choices take longer)
@@ -456,7 +468,8 @@ Show only printer, pages, and copies. Put the other 9 options behind "More optio
 **Prompt phrase:**
 
 ```text
-Reduce the first step to 3 groups: "During my trip", "Tickets and money", and "Something else". Show details after the choice.
+Reduce the first step to 3 groups: "During my trip", "Tickets and money", and "Something
+else". Show details after the choice.
 ```
 
 **Neighboring words:** *choice overload* (too many options stop people), *chunking* (grouping into small units), *Fitts's law* (large, near targets are faster)
@@ -480,7 +493,8 @@ Reduce the first step to 3 groups: "During my trip", "Tickets and money", and "S
 **Prompt phrase:**
 
 ```text
-Show the account number in groups of 4 with 0.3em gaps made by CSS, not by real spaces, so copying stays clean.
+Show the account number in groups of 4 with 0.3em gaps made by CSS, not by real spaces, so
+copying stays clean.
 ```
 
 **Neighboring words:** *working memory* (what we can hold for a few seconds), *section* (chunking for pages), *mask* (fixed format of an input field)
@@ -529,7 +543,8 @@ Make Stop a 92 px round button at the bottom center of the screen. Move settings
 **Prompt phrase:**
 
 ```text
-Move the main tabs and the Add button to the bottom third. Leave only the title and settings at the top.
+Move the main tabs and the Add button to the bottom third. Leave only the title and settings
+at the top.
 ```
 
 **Neighboring words:** *one-handed use* (what this is for), *bottom sheet* (a panel from below), *Fitts's law* (near targets are faster)
@@ -553,7 +568,8 @@ Move the main tabs and the Add button to the bottom third. Leave only the title 
 **Prompt phrase:**
 
 ```text
-Draw the fox head with only ears, eyes, and muzzle as solid shapes. Leave out the face outline, so the eye completes it.
+Draw the fox head with only ears, eyes, and muzzle as solid shapes. Leave out the face
+outline, so the eye completes it.
 ```
 
 **Neighboring words:** *figure-ground* (shape against background), *negative space* (empty area that forms a shape), *Kanizsa triangle* (the famous example)
@@ -577,7 +593,8 @@ Draw the fox head with only ears, eyes, and muzzle as solid shapes. Leave out th
 **Prompt phrase:**
 
 ```text
-Design a two-color mark in which the empty space between two pine trees forms the outline of a bottle.
+Design a two-color mark in which the empty space between two pine trees forms the outline of
+a bottle.
 ```
 
 **Neighboring words:** *negative space* (the background as a shape), *closure* (completing shapes), *Rubin's vase* (the famous vase or faces)
@@ -626,7 +643,8 @@ Lay out the photos in a beat of one large, two small, and flip the pattern in th
 **Prompt phrase:**
 
 ```text
-Use three text colors: #14161b for names, #4a5060 for messages, and #6b7280 for times. Nothing lighter.
+Use three text colors: #14161b for names, #4a5060 for messages, and #6b7280 for times.
+Nothing lighter.
 ```
 
 **Neighboring words:** *text tokens* (named text colors), *de-emphasis* (making things quieter), *opacity* (how transparent a color is)

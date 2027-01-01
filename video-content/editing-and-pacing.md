@@ -43,7 +43,8 @@ Start the harbor sounds 1.5 s before the cut, while we still see the kitchen.
 **Prompt phrase:**
 
 ```text
-Keep his expression neutral and cut to the steaming soup, so that the audience reads the hunger into his face.
+Keep his expression neutral and cut to the steaming soup, so that the audience reads the
+hunger into his face.
 ```
 
 **Neighboring words:** *eyeline match* (look, then object), *reaction shot* (the face afterward), *juxtaposition* (meaning from two things side by side)
@@ -67,7 +68,8 @@ Keep his expression neutral and cut to the steaming soup, so that the audience r
 **Prompt phrase:**
 
 ```text
-Cross-cut between her run and the train doors, each shot shorter than the last: 3 s, 2 s, 1.5 s, 1 s, 0.5 s.
+Cross-cut between her run and the train doors, each shot shorter than the last: 3 s, 2 s,
+1.5 s, 1 s, 0.5 s.
 ```
 
 **Neighboring words:** *parallel editing* (related stories, not always at the same time), *ticking clock* (the time limit), *convergence* (the lines meet)
@@ -80,18 +82,18 @@ Cross-cut between her run and the train doors, each shot shorter than the last: 
 <tr><th width="50%">✕ Bad: We only look at the person who talks</th><th width="50%">✓ Good: We hear her and see what it does to him</th></tr>
 <tr><td valign="top">
 
-**Picture:** ANNA talks, 4 s
+**Picture:** ANNA talks, 4 s<br>
 **Sound:** "I sold the boat, Dad."
 
-**Picture:** DAD, silent, 2 s
+**Picture:** DAD, silent, 2 s<br>
 **Sound:** silence
 
 </td><td valign="top">
 
-**Picture:** ANNA, 1.5 s
+**Picture:** ANNA, 1.5 s<br>
 **Sound:** "I sold..."
 
-**Picture:** DAD puts down his cup
+**Picture:** DAD puts down his cup<br>
 **Sound:** "...the boat, Dad."
 
 </td></tr>
@@ -108,7 +110,8 @@ Cross-cut between her run and the train doors, each shot shorter than the last: 
 **Prompt phrase:**
 
 ```text
-Keep her voice running over his reaction. Cut to his face on the word "sold", not after the sentence.
+Keep her voice running over his reaction. Cut to his face on the word "sold", not after the
+sentence.
 ```
 
 **Neighboring words:** *J-cut* (sound comes first), *reaction shot* (the listener's face), *B-roll* (pictures that go with the words)
@@ -145,7 +148,8 @@ Keep her voice running over his reaction. Cut to his face on the word "sold", no
 **Prompt phrase:**
 
 ```text
-Remove filler words and pauses over 0.3 s with jump cuts, and punch in 15% on every second cut. Keep the pause before the price.
+Remove filler words and pauses over 0.3 s with jump cuts, and punch in 15% on every second
+cut. Keep the pause before the price.
 ```
 
 **Neighboring words:** *punch-in* (a closer crop), *30-degree rule* (move the camera at least that much between shots), *dead air* (time without content)
@@ -184,7 +188,8 @@ Evening. She sits in a tent.
 **Prompt phrase:**
 
 ```text
-Smash cut from "I'd never do karaoke" to her screaming into the microphone, in the middle of her last word.
+Smash cut from "I'd never do karaoke" to her screaming into the microphone, in the middle of
+her last word.
 ```
 
 **Neighboring words:** *cut on the punchline* (the same for jokes), *contrast* (the reason why it works), *dissolve* (the soft opposite)
@@ -225,7 +230,8 @@ Smash cut from "I'd never do karaoke" to her screaming into the microphone, in t
 **Prompt phrase:**
 
 ```text
-Cover each jump in the interview with a 3-second cutaway that shows what he's talking about at that moment.
+Cover each jump in the interview with a 3-second cutaway that shows what he's talking about
+at that moment.
 ```
 
 **Neighboring words:** *B-roll* (all the additional footage), *insert shot* (a detail from the scene itself), *coverage* (enough shots to choose from)
@@ -258,7 +264,8 @@ Cover each jump in the interview with a 3-second cutaway that shows what he's ta
 **Prompt phrase:**
 
 ```text
-Aim for an average shot length of 2 s in the first 15 s, 4 s in the explanation, and one shot of 9 s at the end.
+Aim for an average shot length of 2 s in the first 15 s, 4 s in the explanation, and one
+shot of 9 s at the end.
 ```
 
 **Neighboring words:** *pace* (how fast it feels), *rhythm* (the pattern of long and short), *long take* (one shot without a cut)
@@ -295,7 +302,8 @@ Training. Sunrise. Shoes. Sweat. Music. City. Smile.
 **Prompt phrase:**
 
 ```text
-Write a 20-second montage in which the wall grows with every shot, one shot where it falls down, and the same camera position at the start and end.
+Write a 20-second montage in which the wall grows with every shot, one shot where it falls
+down, and the same camera position at the start and end.
 ```
 
 **Neighboring words:** *time compression* (long time made short), *running gag* (a joke that returns), *match cut* (joining two shots by shape)

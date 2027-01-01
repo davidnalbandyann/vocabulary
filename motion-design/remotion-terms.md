@@ -20,7 +20,8 @@
 **Prompt phrase:**
 
 ```text
-Drive every animation from useCurrentFrame() and fps. No CSS transitions, no setTimeout, no Math.random().
+Drive every animation from useCurrentFrame() and fps. No CSS transitions, no setTimeout, no
+Math.random().
 ```
 
 **Neighboring words:** *deterministic* (same input, same picture), *random()* (Remotion's repeatable random numbers), *fps* (frames per second)
@@ -45,7 +46,8 @@ Drive every animation from useCurrentFrame() and fps. No CSS transitions, no set
 **Prompt phrase:**
 
 ```text
-Use interpolate(frame, [0, 30], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }).
+Use interpolate(frame, [0, 30], [0, 100], { extrapolateLeft: "clamp", extrapolateRight:
+"clamp" }).
 ```
 
 **Neighboring words:** *extrapolation* (values outside the range), *easing* (the option for the curve), *input range* (from which frame to which)
@@ -70,7 +72,8 @@ Use interpolate(frame, [0, 30], [0, 100], { extrapolateLeft: "clamp", extrapolat
 **Prompt phrase:**
 
 ```text
-Put each title in a <Sequence from={i * 1 * fps} durationInFrames={1 * fps}>, with its animation starting at local frame 0.
+Put each title in a <Sequence from={i * 1 * fps} durationInFrames={1 * fps}>, with its
+animation starting at local frame 0.
 ```
 
 **Neighboring words:** *Series* (one scene after the other), *offset* (shift in time), *premounting* (loading a scene before it's shown)
@@ -95,7 +98,8 @@ Put each title in a <Sequence from={i * 1 * fps} durationInFrames={1 * fps}>, wi
 **Prompt phrase:**
 
 ```text
-Use <TransitionSeries> with two 60-frame scenes and a 15-frame fade, so the total is 105 frames, not 120.
+Use <TransitionSeries> with two 60-frame scenes and a 15-frame fade, so the total is 105
+frames, not 120.
 ```
 
 **Neighboring words:** *cross-fade* (the simplest transition), *handles* (extra footage for the overlap), *total duration* (sum minus overlaps)
@@ -120,7 +124,8 @@ Use <TransitionSeries> with two 60-frame scenes and a 15-frame fade, so the tota
 **Prompt phrase:**
 
 ```text
-Place the stars with random(`x-${i}`) and random(`y-${i}`), so they stay the same in every frame.
+Place the stars with random(`x-${i}`) and random(`y-${i}`), so they stay the same in every
+frame.
 ```
 
 **Neighboring words:** *deterministic rendering* (same input, same picture), *noise* (smooth randomness), *seed* (the starting key)
@@ -144,7 +149,8 @@ Place the stars with random(`x-${i}`) and random(`y-${i}`), so they stay the sam
 **Prompt phrase:**
 
 ```text
-Make the loop seamless: rotate by exactly 90 degrees for the 4-fold wheel, linear, and don't render the duplicate last frame.
+Make the loop seamless: rotate by exactly 90 degrees for the 4-fold wheel, linear, and don't
+render the duplicate last frame.
 ```
 
 **Neighboring words:** *cycle* (one round), *ping-pong loop* (forward and back), *periodic function* (a curve that repeats, such as sine)
@@ -169,7 +175,8 @@ Make the loop seamless: rotate by exactly 90 degrees for the 4-fold wheel, linea
 **Prompt phrase:**
 
 ```text
-Wrap the data loading in delayRender("weather data") and continueRender, and use <Img> instead of <img>.
+Wrap the data loading in delayRender("weather data") and continueRender, and use <Img>
+instead of <img>.
 ```
 
 **Neighboring words:** *flickering* (what happens without it), *asset* (a file the video needs), *timeout* (how long it waits)

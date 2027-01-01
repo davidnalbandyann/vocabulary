@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Give the text column flex: 1 and min-width: 0, then cut the name with text-overflow: ellipsis. The button must never move.
+Give the text column flex: 1 and min-width: 0, then cut the name with text-overflow:
+ellipsis. The button must never move.
 ```
 
 **Neighboring words:** *flex blowout* (the bug's nickname), *min-content* (the narrowest possible width), *ellipsis* (the three dots)
@@ -44,7 +45,8 @@ Give the text column flex: 1 and min-width: 0, then cut the name with text-overf
 **Prompt phrase:**
 
 ```text
-Use grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)) with a 16 px gap and no media queries.
+Use grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)) with a 16 px gap
+and no media queries.
 ```
 
 **Neighboring words:** *auto-fill* (keeps empty columns), *minmax()* (smallest and largest size), *RAM* (repeat, auto, minmax: the pattern's nickname)
@@ -69,7 +71,8 @@ Use grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)) with 
 **Prompt phrase:**
 
 ```text
-Find the ancestor that creates the stacking context and raise that one. Show me the property that caused it.
+Find the ancestor that creates the stacking context and raise that one. Show me the property
+that caused it.
 ```
 
 **Neighboring words:** *isolation: isolate* (makes a group on purpose), *top layer* (above everything, for dialogs and popovers), *z-index* (order inside a group)
@@ -94,7 +97,8 @@ Find the ancestor that creates the stacking context and raise that one. Show me 
 **Prompt phrase:**
 
 ```text
-Replace margins on first and last children with padding on the box, or make the box a flow-root.
+Replace margins on first and last children with padding on the box, or make the box a
+flow-root.
 ```
 
 **Neighboring words:** *block formatting context* (a box that keeps its margins and floats), *flow-root* (makes one), *gap* (spacing that never collapses)
@@ -119,7 +123,8 @@ Replace margins on first and last children with padding on the box, or make the 
 **Prompt phrase:**
 
 ```text
-Space the tags with display: flex; flex-wrap: wrap; gap: 10px, and remove all margins from the tags.
+Space the tags with display: flex; flex-wrap: wrap; gap: 10px, and remove all margins from
+the tags.
 ```
 
 **Neighboring words:** *gutter* (the space itself), *row-gap* (only between rows), *lobotomized owl* (the old margin trick, * + *)
@@ -143,7 +148,8 @@ Space the tags with display: flex; flex-wrap: wrap; gap: 10px, and remove all ma
 **Prompt phrase:**
 
 ```text
-Set width: 100%, aspect-ratio: 4 / 3, and object-fit: cover on card images, with object-position: 50% 30%.
+Set width: 100%, aspect-ratio: 4 / 3, and object-fit: cover on card images, with
+object-position: 50% 30%.
 ```
 
 **Neighboring words:** *object-position* (which part stays visible), *letterboxing* (empty bars from contain), *focal crop* (crop around the subject)
@@ -168,7 +174,8 @@ Set width: 100%, aspect-ratio: 4 / 3, and object-fit: cover on card images, with
 **Prompt phrase:**
 
 ```text
-Use margin-inline, padding-inline-start, border-inline-start, inset-inline-end, and text-align: start. Test with dir="rtl".
+Use margin-inline, padding-inline-start, border-inline-start, inset-inline-end, and
+text-align: start. Test with dir="rtl".
 ```
 
 **Neighboring words:** *RTL* (right-to-left writing), *writing mode* (the direction of lines), *mirroring* (flipping layout and arrows)
@@ -217,7 +224,8 @@ Keep one flex row and give the first item of the right group margin-inline-start
 **Prompt phrase:**
 
 ```text
-Clamp descriptions to 2 lines and titles to 1, and let people reach the full text with one click.
+Clamp descriptions to 2 lines and titles to 1, and let people reach the full text with one
+click.
 ```
 
 **Neighboring words:** *ellipsis* (the three dots), *truncation* (cutting text), *subgrid* (lines up rows across cards without cutting)
@@ -241,7 +249,8 @@ Clamp descriptions to 2 lines and titles to 1, and let people reach the full tex
 **Prompt phrase:**
 
 ```text
-Put photo and text in grid-area: 1 / 1 of one grid, align the text with align-self: end, and let the height follow the content.
+Put photo and text in grid-area: 1 / 1 of one grid, align the text with align-self: end, and
+let the height follow the content.
 ```
 
 **Neighboring words:** *grid-area* (the place in the grid), *z-index* (who's on top), *absolute positioning* (takes an element out of the layout)
@@ -265,7 +274,8 @@ Put photo and text in grid-area: 1 / 1 of one grid, align the text with align-se
 **Prompt phrase:**
 
 ```text
-Set scrollbar-gutter: stable on the scrolling panel, so content doesn't jump by 15 px between short and long lists.
+Set scrollbar-gutter: stable on the scrolling panel, so content doesn't jump by 15 px
+between short and long lists.
 ```
 
 **Neighboring words:** *layout shift* (content that jumps), *overlay scrollbar* (lies on top and takes no space), *classic scrollbar* (takes space)
@@ -290,7 +300,8 @@ Set scrollbar-gutter: stable on the scrolling panel, so content doesn't jump by 
 **Prompt phrase:**
 
 ```text
-Anchor the menu to its button with position-area: bottom span-right, 8 px away, and position-try-fallbacks: flip-block.
+Anchor the menu to its button with position-area: bottom span-right, 8 px away, and
+position-try-fallbacks: flip-block.
 ```
 
 **Neighboring words:** *popover* (the matching HTML attribute), *collision detection* (the library word for it), *flip* (changing the side)
@@ -314,7 +325,8 @@ Anchor the menu to its button with position-area: bottom span-right, 8 px away, 
 **Prompt phrase:**
 
 ```text
-Give chat bubbles width: fit-content and max-width: 75%, so short ones stay small and long ones wrap.
+Give chat bubbles width: fit-content and max-width: 75%, so short ones stay small and long
+ones wrap.
 ```
 
 **Neighboring words:** *max-content* (width without any line break), *min-content* (width of the longest word), *intrinsic size* (a size that comes from the content)
@@ -371,7 +383,8 @@ Give chat bubbles width: fit-content and max-width: 75%, so short ones stay smal
 **Prompt phrase:**
 
 ```text
-The sticky table header doesn't stick. Find the ancestor with overflow and replace hidden with clip.
+The sticky table header doesn't stick. Find the ancestor with overflow and replace hidden
+with clip.
 ```
 
 **Neighboring words:** *scroll container* (the box that scrolls), *overflow: clip* (cuts without making one), *containing block* (the box it's measured against)
@@ -427,7 +440,8 @@ body #app .card .btn.primary {
 **Prompt phrase:**
 
 ```text
-Put the vendor CSS into @layer vendor and our components into a later layer, then remove every !important.
+Put the vendor CSS into @layer vendor and our components into a later layer, then remove
+every !important.
 ```
 
 **Neighboring words:** *specificity* (how strong a selector is), *!important* (the emergency exit), *:where()* (a selector with no strength)

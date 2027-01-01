@@ -29,7 +29,8 @@ We buy an old boat, **but** it leaks. **Therefore** we need Uncle Piet, **but** 
 **Prompt phrase:**
 
 ```text
-Rewrite the outline so that every two scenes are joined by "but" or "therefore". Cut scenes that only fit with "and then".
+Rewrite the outline so that every two scenes are joined by "but" or "therefore". Cut scenes
+that only fit with "and then".
 ```
 
 **Neighboring words:** *causality* (one thing leads to the next), *complication* (the "but"), *episodic* (loosely strung together)
@@ -101,7 +102,8 @@ At kilometer 38 an old man sits at the roadside. Tomek looks at his watch. Then 
 **Prompt phrase:**
 
 ```text
-Give her a concrete want and a hidden need that contradicts it. Let her choose between them in the last scene.
+Give her a concrete want and a hidden need that contradicts it. Let her choose between them
+in the last scene.
 ```
 
 **Neighboring words:** *character arc* (how someone changes), *motivation* (why someone acts), *dilemma* (two things you can't both have)
@@ -138,7 +140,8 @@ Give her a concrete want and a hidden need that contradicts it. Let her choose b
 **Prompt phrase:**
 
 ```text
-The ending needs a setup. Plant the whistle in scene 1 as a joke, touch it once in the middle, and pay it off in the storm.
+The ending needs a setup. Plant the whistle in scene 1 as a joke, touch it once in the
+middle, and pay it off in the storm.
 ```
 
 **Neighboring words:** *Chekhov's gun* (what's shown must be used), *plant* (the setup itself), *deus ex machina* (a rescue from nowhere)
@@ -207,7 +210,8 @@ A potter. A rival says her cups are bad. They fight. She wins the fair.
 **Prompt phrase:**
 
 ```text
-Structure this as kishōtenketsu: introduce, develop, then an unrelated surprise, then the picture that joins both. No villain.
+Structure this as kishōtenketsu: introduce, develop, then an unrelated surprise, then the
+picture that joins both. No villain.
 ```
 
 **Neighboring words:** *ten* (the turn, the third part), *conflict* (what it doesn't need), *yonkoma* (comics with four panels)
@@ -240,7 +244,8 @@ Structure this as kishōtenketsu: introduce, develop, then an unrelated surprise
 **Prompt phrase:**
 
 ```text
-Add a midpoint reversal: at 50%, a fact that makes the first half look different and raises a new question.
+Add a midpoint reversal: at 50%, a fact that makes the first half look different and raises
+a new question.
 ```
 
 **Neighboring words:** *plot twist* (a surprise), *sagging middle* (the problem it solves), *reveal* (showing what was hidden)
@@ -351,7 +356,8 @@ After the climax, add a short denouement: one place, one small action, no explan
 **Prompt phrase:**
 
 ```text
-Write a nut graf of two sentences to follow the opening scene: what's going on, and why it concerns the viewer today.
+Write a nut graf of two sentences to follow the opening scene: what's going on, and why it
+concerns the viewer today.
 ```
 
 **Neighboring words:** *lede* (the first lines), *thesis* (the main claim), *bury the lede* (hiding the important part)

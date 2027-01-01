@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Frame her on the left vertical third, eyes on the upper third, horizon on the lower third, looking into the free space.
+Frame her on the left vertical third, eyes on the upper third, horizon on the lower third,
+looking into the free space.
 ```
 
 **Neighboring words:** *golden ratio* (a similar division), *center framing* (the deliberate opposite), *headroom* (space above the head)
@@ -43,7 +44,8 @@ Frame her on the left vertical third, eyes on the upper third, horizon on the lo
 **Prompt phrase:**
 
 ```text
-Leave lead room: place him on the right third, looking left, with two thirds of the frame open in front of him.
+Leave lead room: place him on the right third, looking left, with two thirds of the frame
+open in front of him.
 ```
 
 **Neighboring words:** *nose room* (another name), *eyeline* (the direction of the look), *short-siding* (the uncomfortable opposite)
@@ -67,7 +69,8 @@ Leave lead room: place him on the right third, looking left, with two thirds of 
 **Prompt phrase:**
 
 ```text
-Medium close-up with tight headroom: eyes on the upper third line, a small gap above the hair.
+Medium close-up with tight headroom: eyes on the upper third line, a small gap above the
+hair.
 ```
 
 **Neighboring words:** *chin room* (the same below), *cropping at joints* (cut between joints, not at them), *medium close-up* (from the chest up)
@@ -91,7 +94,8 @@ Medium close-up with tight headroom: eyes on the upper third line, a small gap a
 **Prompt phrase:**
 
 ```text
-Start with a wide shot of the kitchen, cut to a medium when he opens the letter, and to a close-up on the last line.
+Start with a wide shot of the kitchen, cut to a medium when he opens the letter, and to a
+close-up on the last line.
 ```
 
 **Neighboring words:** *close-up* (the face), *medium shot* (from the waist up), *extreme close-up* (one detail)
@@ -115,7 +119,8 @@ Start with a wide shot of the kitchen, cut to a medium when he opens the letter,
 **Prompt phrase:**
 
 ```text
-Keep all angles of this conversation on one side of the axis: she always looks right, he always looks left.
+Keep all angles of this conversation on one side of the axis: she always looks right, he
+always looks left.
 ```
 
 **Neighboring words:** *axis* (the imaginary line), *screen direction* (left or right in the picture), *crossing the line* (the mistake)
@@ -139,7 +144,8 @@ Keep all angles of this conversation on one side of the axis: she always looks r
 **Prompt phrase:**
 
 ```text
-Shoot her over his right shoulder, his shoulder soft in the foreground, filling the left quarter of the frame.
+Shoot her over his right shoulder, his shoulder soft in the foreground, filling the left
+quarter of the frame.
 ```
 
 **Neighboring words:** *dirty single* (only a bit of the other person), *clean single* (one person alone), *reverse shot* (the view back)
@@ -163,7 +169,8 @@ Shoot her over his right shoulder, his shoulder soft in the foreground, filling 
 **Prompt phrase:**
 
 ```text
-Cut from her looking to her POV through the keyhole, slightly handheld, then back to her reaction.
+Cut from her looking to her POV through the keyhole, slightly handheld, then back to her
+reaction.
 ```
 
 **Neighboring words:** *subjective camera* (another name), *eyeline match* (look first, then what's seen), *reaction shot* (the face afterward)
@@ -187,7 +194,8 @@ Cut from her looking to her POV through the keyhole, slightly handheld, then bac
 **Prompt phrase:**
 
 ```text
-Shoot her from a low angle at hip height, looking up about 20 degrees, with the lamp behind her head.
+Shoot her from a low angle at hip height, looking up about 20 degrees, with the lamp behind
+her head.
 ```
 
 **Neighboring words:** *high angle* (from above), *worm's-eye view* (from the floor), *eye level* (neutral)
@@ -211,7 +219,8 @@ Shoot her from a low angle at hip height, looking up about 20 degrees, with the 
 **Prompt phrase:**
 
 ```text
-Tilt the camera 15 degrees at the moment she hears the voice, then return to level when she's safe.
+Tilt the camera 15 degrees at the moment she hears the voice, then return to level when
+she's safe.
 ```
 
 **Neighboring words:** *canted angle* (another name), *horizon line* (must be level otherwise), *unease* (the feeling it gives)
@@ -259,7 +268,8 @@ Add an insert of the key sliding under the pot: macro, 1.5 s, same light as the 
 **Prompt phrase:**
 
 ```text
-Open with a wide establishing shot of the village at dusk, 3 s, then cut to the kitchen window.
+Open with a wide establishing shot of the village at dusk, 3 s, then cut to the kitchen
+window.
 ```
 
 **Neighboring words:** *master shot* (the whole scene in one wide shot), *aerial* (from the air), *geography* (who stands where)
@@ -283,7 +293,8 @@ Open with a wide establishing shot of the village at dusk, 3 s, then cut to the 
 **Prompt phrase:**
 
 ```text
-Shoot her through the dark doorway, so it frames her on both sides, with the bright room behind her.
+Shoot her through the dark doorway, so it frames her on both sides, with the bright room
+behind her.
 ```
 
 **Neighboring words:** *foreground* (things close to the camera), *vignette* (darker edges), *depth layers* (near, middle, far)

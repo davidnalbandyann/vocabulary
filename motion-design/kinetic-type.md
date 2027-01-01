@@ -19,7 +19,9 @@
 **Prompt phrase:**
 
 ```text
-Reveal the headline line by line with a mask: each line starts fully below its own clipped line box and slides up over 800ms with a strong ease-out, 110ms apart. Don't fade it, and don't clip the descenders.
+Reveal the headline line by line with a mask: each line starts fully below its own clipped
+line box and slides up over 800ms with a strong ease-out, 110ms apart. Don't fade it, and
+don't clip the descenders.
 ```
 
 **Neighboring words:** *descender* (the tail of g or y), *clipping mask* (a shape that hides what's outside it), *tracking* (spacing across a word)
@@ -44,7 +46,8 @@ Reveal the headline line by line with a mask: each line starts fully below its o
 **Prompt phrase:**
 
 ```text
-Apply a vertical slit-scan to the spinning headline: cut it into 4px rows and delay each row 10 ms more than the row above, so the type twists like a ribbon. Seamless 3 s loop.
+Apply a vertical slit-scan to the spinning headline: cut it into 4px rows and delay each row
+10 ms more than the row above, so the type twists like a ribbon. Seamless 3 s loop.
 ```
 
 **Neighboring words:** *time displacement* (the same idea, driven by a grayscale map), *rolling shutter* (the accidental version in phone cameras), *datamosh* (smearing from broken video frames)
@@ -69,7 +72,8 @@ Apply a vertical slit-scan to the spinning headline: cut it into 4px rows and de
 **Prompt phrase:**
 
 ```text
-Drop the letters in one by one, 35 ms apart, each with a small overshoot and a random tilt of up to 12 degrees.
+Drop the letters in one by one, 35 ms apart, each with a small overshoot and a random tilt
+of up to 12 degrees.
 ```
 
 **Neighboring words:** *per-word animation* (for longer lines), *stagger* (the delay), *split text* (cutting text into parts)
@@ -93,7 +97,8 @@ Drop the letters in one by one, 35 ms apart, each with a small overshoot and a r
 **Prompt phrase:**
 
 ```text
-Let the title's letter spacing grow from 0.18 em to 0.3 em over 4 s, linear, centered, with a 600 ms fade-in.
+Let the title's letter spacing grow from 0.18 em to 0.3 em over 4 s, linear, centered, with
+a 600 ms fade-in.
 ```
 
 **Neighboring words:** *letter-spacing* (the value), *moving hold* (almost still but alive), *slow push-in* (the camera version)
@@ -117,7 +122,8 @@ Let the title's letter spacing grow from 0.18 em to 0.3 em over 4 s, linear, cen
 **Prompt phrase:**
 
 ```text
-Type the line at about 60 ms per letter with random variation, pause 250 ms at commas, and blink the cursor while waiting.
+Type the line at about 60 ms per letter with random variation, pause 250 ms at commas, and
+blink the cursor while waiting.
 ```
 
 **Neighboring words:** *stepped reveal* (the simple version), *caret* (the blinking line), *text speed* (the game setting)
@@ -141,7 +147,8 @@ Type the line at about 60 ms per letter with random variation, pause 250 ms at c
 **Prompt phrase:**
 
 ```text
-Reveal each line from below behind a mask at its baseline, 800 ms, cubic-bezier(0.16, 1, 0.3, 1), 100 ms apart.
+Reveal each line from below behind a mask at its baseline, 800 ms, cubic-bezier(0.16, 1,
+0.3, 1), 100 ms apart.
 ```
 
 **Neighboring words:** *mask reveal* (the general technique), *line by line* (the unit), *clipping* (what hides the letters)
@@ -165,7 +172,8 @@ Reveal each line from below behind a mask at its baseline, 800 ms, cubic-bezier(
 **Prompt phrase:**
 
 ```text
-Punch the word NOISE in at 160%, settling to 100% in 5 frames, on the beat, with a 4 px shake.
+Punch the word NOISE in at 160%, settling to 100% in 5 frames, on the beat, with a 4 px
+shake.
 ```
 
 **Neighboring words:** *impact* (the hit), *emphasis* (what it's for), *slam* (the louder version)
@@ -190,7 +198,8 @@ Punch the word NOISE in at 160%, settling to 100% in 5 frames, on the beat, with
 **Prompt phrase:**
 
 ```text
-Run the text around the circle at one turn per 10 s, letters standing on the outside, with a small star between the repeats.
+Run the text around the circle at one turn per 10 s, letters standing on the outside, with a
+small star between the repeats.
 ```
 
 **Neighboring words:** *circular type* (text in a ring), *marquee* (text running in a line), *motion path* (the same for objects)
@@ -214,7 +223,8 @@ Run the text around the circle at one turn per 10 s, letters standing on the out
 **Prompt phrase:**
 
 ```text
-Roll only the changed digits upward in 300 ms, with tabular figures, so nothing shifts sideways.
+Roll only the changed digits upward in 300 ms, with tabular figures, so nothing shifts
+sideways.
 ```
 
 **Neighboring words:** *odometer* (the rolling numbers in a car), *tabular figures* (digits of equal width), *count-up* (from zero to the value)
@@ -239,7 +249,8 @@ Roll only the changed digits upward in 300 ms, with tabular figures, so nothing 
 **Prompt phrase:**
 
 ```text
-Let a wave of weight, from 200 to 900, run through the letters every 2.4 s while each letter's place stays fixed.
+Let a wave of weight, from 200 to 900, run through the letters every 2.4 s while each
+letter's place stays fixed.
 ```
 
 **Neighboring words:** *variable font* (one file, many styles), *axis* (one adjustable property), *grade* (weight without a change in width)
@@ -263,7 +274,8 @@ Let a wave of weight, from 200 to 900, run through the letters every 2.4 s while
 **Prompt phrase:**
 
 ```text
-Decode the name from left to right: random letters at 25 per second, one fixed every 70 ms, in a monospaced font.
+Decode the name from left to right: random letters at 25 per second, one fixed every 70 ms,
+in a monospaced font.
 ```
 
 **Neighboring words:** *decode effect* (another name), *glitch* (broken signal), *monospace* (keeps the width stable)
@@ -287,7 +299,8 @@ Decode the name from left to right: random letters at 25 per second, one fixed e
 **Prompt phrase:**
 
 ```text
-Highlight the captions word by word from the timestamps, 60 ms early, in yellow, with a jump of 6% in size.
+Highlight the captions word by word from the timestamps, 60 ms early, in yellow, with a jump
+of 6% in size.
 ```
 
 **Neighboring words:** *word-level timestamps* (the data for it), *burned-in captions* (part of the picture), *subtitle* (without the marking)
@@ -312,7 +325,8 @@ Highlight the captions word by word from the timestamps, 60 ms early, in yellow,
 **Prompt phrase:**
 
 ```text
-Loop the line by placing two copies side by side and moving them by one copy's width in 18 s, linear. Pause on hover and focus.
+Loop the line by placing two copies side by side and moving them by one copy's width in 18
+s, linear. Pause on hover and focus.
 ```
 
 **Neighboring words:** *ticker* (for news), *seamless loop* (no visible seam), *infinite scroll* (something else: loading more)

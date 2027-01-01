@@ -20,7 +20,8 @@
 **Prompt phrase:**
 
 ```text
-Put a visible label above every field and connect it with for and id. Don't use placeholders as labels.
+Put a visible label above every field and connect it with for and id. Don't use placeholders
+as labels.
 ```
 
 **Neighboring words:** *placeholder* (gray text that disappears), *floating label* (moves up while typing), *hint* (extra help under the label)
@@ -44,7 +45,8 @@ Put a visible label above every field and connect it with for and id. Don't use 
 **Prompt phrase:**
 
 ```text
-Validate on blur, not while typing. After the first error, revalidate on each keystroke so the message disappears when fixed.
+Validate on blur, not while typing. After the first error, revalidate on each keystroke so
+the message disappears when fixed.
 ```
 
 **Neighboring words:** *blur* (leaving a field), *inline validation* (messages next to the field), *debounce* (waiting until typing stops)
@@ -68,7 +70,8 @@ Validate on blur, not while typing. After the first error, revalidate on each ke
 **Prompt phrase:**
 
 ```text
-After a failed submit, show an error summary at the top, move focus to it, and link each message to its field.
+After a failed submit, show an error summary at the top, move focus to it, and link each
+message to its field.
 ```
 
 **Neighboring words:** *inline error* (next to the field), *focus management* (moving the focus by code), *anchor link* (jumps within the page)
@@ -92,7 +95,8 @@ After a failed submit, show an error summary at the top, move focus to it, and l
 **Prompt phrase:**
 
 ```text
-If sending fails, keep every value, show the reason above the button, and save the draft to localStorage.
+If sending fails, keep every value, show the reason above the button, and save the draft to
+localStorage.
 ```
 
 **Neighboring words:** *draft* (an unfinished text), *autosave* (saving without a button), *idempotency key* (stops double sending on a retry)
@@ -141,7 +145,8 @@ If sending fails, keep every value, show the reason above the button, and save t
 **Prompt phrase:**
 
 ```text
-Add the right autocomplete token to every personal field, including one-time-code and new-password.
+Add the right autocomplete token to every personal field, including one-time-code and
+new-password.
 ```
 
 **Neighboring words:** *password manager* (fills in logins), *one-time code* (the number from a text message), *WCAG 1.3.5* (the rule behind it)
@@ -190,7 +195,8 @@ Use type="text" inputmode="numeric" autocomplete="one-time-code" for the code fi
 **Prompt phrase:**
 
 ```text
-Accept spaces, dashes, dots, and brackets, normalize on the server, and never reject input because of its format.
+Accept spaces, dashes, dots, and brackets, normalize on the server, and never reject input
+because of its format.
 ```
 
 **Neighboring words:** *normalization* (bringing data into one form), *Postel's law* (be generous in what you accept), *input mask* (forces a format while typing)
@@ -214,7 +220,8 @@ Accept spaces, dashes, dots, and brackets, normalize on the server, and never re
 **Prompt phrase:**
 
 ```text
-Remove fields we don't need. Mark the remaining optional ones with "(optional)" in the label and drop the red stars.
+Remove fields we don't need. Mark the remaining optional ones with "(optional)" in the label
+and drop the red stars.
 ```
 
 **Neighboring words:** *required attribute* (the HTML switch), *progressive profiling* (asking later), *asterisk* (the star)
@@ -238,7 +245,8 @@ Remove fields we don't need. Mark the remaining optional ones with "(optional)" 
 **Prompt phrase:**
 
 ```text
-Size each input for its content: post code 8 characters, house number 5, year 4. Street and city stay wide.
+Size each input for its content: post code 8 characters, house number 5, year 4. Street and
+city stay wide.
 ```
 
 **Neighboring words:** *affordance* (a shape that shows how to use it), *fixed-width input* (the GOV.UK name), *field grouping* (related fields together)
@@ -323,7 +331,8 @@ async function submit(e) {
 **Prompt phrase:**
 
 ```text
-Disable resubmission while pending, show "Sending…", and send an idempotency key created when the form opened.
+Disable resubmission while pending, show "Sending…", and send an idempotency key created
+when the form opened.
 ```
 
 **Neighboring words:** *pending state* (between click and answer), *idempotency key* (the server's protection), *race condition* (two things at the same time)

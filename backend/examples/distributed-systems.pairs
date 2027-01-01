@@ -100,7 +100,7 @@ stateDiagram-v2
   HalfOpen --> Closed: test calls work
   HalfOpen --> Open: test call fails
 
-# Exponential backoff with jitter | exponential-backoff | =ts
+# Exponential backoff with jitter | exponential-backoff | =js
 bad: 1,000 clients come back in the same second
 good: They wait longer and at different times
 I: Waiting longer after each failed attempt, plus a random part.
@@ -110,17 +110,21 @@ R: 3 to 5 attempts, starting at 100 to 200 ms, never longer than about 20 s, and
 P: Retry only 429, 502, 503, 504, and network errors, at most 4 times, with full jitter and a base of 200 ms. Respect Retry-After.
 N: *full jitter* (random from 0 to the limit), *retry storm* (retries make the failure worse), *retry budget* (at most 10% extra requests)
 ---
-for (let i = 0; i < 10; i++) {
-  try { return await call(); }
-  catch { await sleep(1000); }
+async function retry(call) {
+  for (let i = 0; i < 10; i++) {
+    try { return await call(); }
+    catch { await sleep(1000); }
+  }
 }
 =====
-for (let i = 0; ; i++) {
-  try { return await call(); }
-  catch (e) {
-    if (i >= 3 || !isTemporary(e)) throw e;
-    const max = Math.min(20_000, 200 * 2 ** i);
-    await sleep(Math.random() * max);
+async function retry(call) {
+  for (let i = 0; ; i++) {
+    try { return await call(); }
+    catch (e) {
+      if (i >= 3 || !isTemporary(e)) throw e;
+      const max = Math.min(20_000, 200 * 2 ** i);
+      await sleep(Math.random() * max);
+    }
   }
 }
 

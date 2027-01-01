@@ -43,7 +43,8 @@ async function getTide(port: string) {
 **Prompt phrase:**
 
 ```text
-Add cache-aside for the product page with a 60 s lifetime. If the cache is down, read from the database and don't fail.
+Add cache-aside for the product page with a 60 s lifetime. If the cache is down, read from
+the database and don't fail.
 ```
 
 **Neighboring words:** *cache hit* (found), *cache miss* (not found), *hit rate* (the share of hits)
@@ -93,7 +94,8 @@ async function getMenu() {
 **Prompt phrase:**
 
 ```text
-Prevent cache stampedes: coalesce parallel misses per key, and refresh hot keys in the background at 80% of their lifetime.
+Prevent cache stampedes: coalesce parallel misses per key, and refresh hot keys in the
+background at 80% of their lifetime.
 ```
 
 **Neighboring words:** *thundering herd* (everyone runs at once), *request coalescing* (many questions, one answer), *single flight* (the same idea in Go)
@@ -131,7 +133,8 @@ await cache.set(key, value, "EX", ttl);
 **Prompt phrase:**
 
 ```text
-Add 20% random jitter to all cache lifetimes, so keys warmed up together don't expire together.
+Add 20% random jitter to all cache lifetimes, so keys warmed up together don't expire
+together.
 ```
 
 **Neighboring words:** *TTL* (time to live, the lifetime), *expiry* (the end of it), *load spike* (the sudden rush)
@@ -170,7 +173,8 @@ await cache.get(`price:v3:${sku}:${currency}`);
 **Prompt phrase:**
 
 ```text
-List everything this response depends on, put it all into the cache key, and add a schema version, so a deployment never reads old shapes.
+List everything this response depends on, put it all into the cache key, and add a schema
+version, so a deployment never reads old shapes.
 ```
 
 **Neighboring words:** *cache poisoning* (wrong content in a shared cache), *variant* (one version of the answer), *namespace* (a prefix against collisions)
@@ -216,7 +220,8 @@ Cache-Control: private, no-store
 **Prompt phrase:**
 
 ```text
-Set Cache-Control per type: hashed files one year and immutable, HTML no-cache, account pages private and no-store.
+Set Cache-Control per type: hashed files one year and immutable, HTML no-cache, account
+pages private and no-store.
 ```
 
 **Neighboring words:** *fresh* (may be used without asking), *stale* (too old), *shared cache* (a CDN or proxy for many people)
@@ -255,7 +260,8 @@ await cache.del(`price:v3:${sku}:EUR`);
 **Prompt phrase:**
 
 ```text
-Invalidate by event after the commit, delete rather than overwrite, and keep a 10-minute lifetime as a safety net.
+Invalidate by event after the commit, delete rather than overwrite, and keep a 10-minute
+lifetime as a safety net.
 ```
 
 **Neighboring words:** *purge* (removing at the CDN), *tag* (removes many entries together), *stale read* (reading an old value)
@@ -354,7 +360,8 @@ sequenceDiagram
 **Prompt phrase:**
 
 ```text
-Use write-behind only for view counts, flushed every 5 s. Everything with money is written through.
+Use write-behind only for view counts, flushed every 5 s. Everything with money is written
+through.
 ```
 
 **Neighboring words:** *durability* (survives a crash), *flush* (writing out what's collected), *write coalescing* (many changes become one)
@@ -439,7 +446,8 @@ Limit the cache to 2 GB with allkeys-lfu. Alert when evictions rise and the hit 
 **Prompt phrase:**
 
 ```text
-Put a content hash into every static file name, cache them for a year as immutable, and keep the files of the last 3 versions.
+Put a content hash into every static file name, cache them for a year as immutable, and keep
+the files of the last 3 versions.
 ```
 
 **Neighboring words:** *cache busting* (forcing a new version), *immutable* (never changes), *fingerprint* (another word for the hash)

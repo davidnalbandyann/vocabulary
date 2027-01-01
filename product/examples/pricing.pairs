@@ -1,0 +1,199 @@
+# Value metric | value-metric | =md
+bad: Price per user: teams share one login
+good: Price per thing that brings the benefit
+I: The unit you charge for, such as per user, per order, or per gigabyte.
+W: Decide it before the amount.
+R: it grows when the customer benefits more, is easy to understand, and can be predicted.
+P: Suggest 5 value metrics. Rate each: does it grow with the benefit, is it predictable, can it be cheated, and what does a small and a large customer pay?
+N: *seat-based* (per user), *usage-based* (by use), *predictability* (no surprises on the bill)
+---
+**€15 per user and month**
+
+*(a restaurant with 30 waiters: €450. They share one password.)*
+=====
+**€49 per restaurant and month**, up to 1,000 reservations
+
+Then €0.05 each
+
+*(the whole team may use it)*
+
+# Willingness to pay | willingness-to-pay | =md
+bad: "Would you pay €20?"
+good: Four questions about limits
+I: The highest price somebody would really pay.
+W: Ask about it before you build, not after.
+R: the four questions of the Van Westendorp method: too expensive, expensive but okay, a good deal, and so cheap that you doubt it.
+P: Write a willingness-to-pay survey with the four price questions, for two segments, plus one question on what they pay for the problem today.
+N: *Van Westendorp* (the four questions), *price anchor* (the number you compare with), *stated preference* (what people say, not what they do)
+---
+"Would you pay €20 a month for it?"
+
+"Sure!"
+=====
+"At what price would it be..."
+
+- ...**too expensive** to think about? *€45*
+- ...**expensive**, but worth a thought? *€30*
+- ...**a good deal**? *€18*
+- ...**so cheap** that you'd doubt it? *€7*
+
+"What does the problem cost you today?" *"One Sunday a month."*
+
+# Anchoring | price-anchoring | =md
+bad: €900 stands there all alone
+good: First what it costs without it
+I: The first number people see becomes the measure for all the others.
+W: Use it in offers and on price pages, and only with true numbers.
+R: a good anchor is the cost of the problem or of the alternative, not an invented old price.
+P: Put our price next to an honest anchor: what the problem costs per year, calculated from the customer's own numbers. No crossed-out fantasy price.
+N: *reference price* (what you compare with), *framing* (how it's presented), *strike-through price* (only if it was real)
+---
+**Roof inspection by drone: €900**
+=====
+Scaffolding for an inspection: **€6,200** and 4 days
+
+By drone: **€900** and one morning
+
+# Good, better, best | tiered-pricing | =md
+bad: 24 check marks, and nobody sees the difference
+good: Three sizes for three kinds of people
+I: Two to four packages made for different customers.
+W: Use it when your customers differ a lot in size or needs.
+R: 3 packages, each with one sentence for whom it is. The step to the next one is a natural moment.
+P: Design 3 packages, each for one real customer. Name the one limit that makes people move up, and what we leave out of the smallest one.
+N: *feature gating* (only in the larger package), *decoy* (a package that makes another look good), *upgrade trigger* (the reason to move up)
+---
+| Basic | Plus | Pro |
+| --- | --- | --- |
+| 5 GB | 10 GB | 15 GB |
+| Email | Email+ | Email++ |
+| 3 colors | 6 colors | 9 colors |
+=====
+| **Alone** | **Studio** | **School** |
+| --- | --- | --- |
+| I teach myself | we're several teachers | we have an office |
+| €12 | €39 | €149 |
+| 1 calendar | shared rooms | invoices to parents |
+
+# Price fence | price-fence | =md
+bad: A discount for whoever asks loudest
+good: A lower price with a condition everyone can see
+I: A rule that decides who gets a lower price.
+W: Use it for students, yearly payment, and off-peak hours.
+R: understandable, checkable, and fair: you could write it on the wall.
+P: Define 3 price fences with the reason, how we check them, and how someone might cheat. No secret discounts.
+N: *price discrimination* (different prices for different groups), *yearly discount* (often about 2 months free), *leakage* (people who get it wrongly)
+---
+"For you, €70 instead of €100. But don't tell anyone."
+=====
+**€100**
+
+**€70** if you come Monday to Thursday before 4 p.m.
+
+**€60** with a student card
+
+# Unit economics | unit-economics | =md
+bad: Loses money on each box, makes up for it in volume
+good: Each customer pays back after 5 months
+I: What one customer brings in and costs.
+W: Calculate it before you spend money on growth.
+R: common marks: a customer brings in at least 3 times what winning them costs, and pays it back within 12 months.
+P: Calculate the unit economics: price, all variable costs, margin, CAC, payback in months, and lifetime value with our real churn. Show which assumption matters most.
+N: *contribution margin* (what's left per sale), *LTV* (what a customer brings over time), *payback* (until it's earned back)
+---
+Box: €25
+Vegetables, packing, delivery: €28
+
+"We need more customers."
+=====
+Box: **€29**, costs €21 → **€8** left
+
+4 boxes per month → **€32**
+
+Winning a customer costs **€160** → paid back after **5 months**
+
+*Half of them stay longer than 14 months.*
+
+# Freemium limit | freemium-limit | =md
+bad: Free is either useless or enough forever
+good: Free forever for one, paid when it's serious
+I: The line between the free and the paid part of a product.
+W: Use it if free users cost little and bring others along.
+R: often only 2 to 5% pay. The limit should arrive when the benefit is clear.
+P: Suggest 4 free limits. For each: who never pays, when people reach it, how that feels, and what a free user costs us per month.
+N: *free trial* (everything, but for a limited time), *reverse trial* (first everything, then the free version), *conversion* (from free to paid)
+---
+**Free:** 3 notes
+
+*(nobody can find out whether it's good)*
+=====
+**Free:** as many notes as you like, for yourself
+
+**€4:** as soon as you write with others
+
+*The moment: "Invite Grandma to the recipe book."*
+
+# Price increase | price-increase-notice | =md
+bad: Hidden in "updated terms"
+good: How much, from when, why, and what you can do
+I: Raising a price for existing customers, openly and with time to react.
+W: Write it at least 30 to 60 days ahead. Check contracts and local law first.
+R: the new price stands in the first sentence. Keep old customers cheaper for some time if you can.
+P: Write the price increase email: old and new price in the first sentence, date, honest reason, 3 options, and a link to cancel. Under 120 words.
+N: *grandfathering* (old customers keep the old price), *notice period* (the time before), *churn risk* (who might leave)
+---
+**We're updating our terms**
+
+To offer you an even better experience, we're adapting our price structure. More in paragraph 14.
+=====
+**From 1 September: €14 instead of €11**
+
+The last change was in 2021. Since then, text messages cost us twice as much.
+
+- Pay yearly by 31 August: still €11
+- Without texts: €9
+- [Cancel], and take your data with you
+
+# Discount discipline | discount-discipline | =md
+bad: "20% and you sign today?"
+good: Less money, less scope
+I: Giving a lower price only in exchange for something.
+W: Use it in every negotiation.
+R: something in return: a longer contract, paying in advance, a smaller scope, or a public reference.
+P: Write 4 answers to "That's too expensive". None lowers the price without something in return, and one asks what it's being compared with.
+N: *concession* (giving in), *give-get* (giving only for something), *list price* (the official price)
+---
+"Too expensive."
+
+"Okay, 20% less."
+
+"And 30%?"
+=====
+"Too expensive."
+
+"Compared with what?"
+
+"We only have €8,000."
+
+"Then we'll start with two locations instead of three. Or you pay the year in advance."
+
+# Bill shock | bill-shock | =md
+bad: €2,340. A complete surprise
+good: A warning at 50, 80, and 100%
+I: An unexpectedly high bill after a usage-based price.
+W: Prevent it in every product that charges by use.
+R: warnings at 50, 80, and 100%, plus a limit that customers can set themselves.
+P: Design the usage notices: email at 50, 80, and 100%, a forecast for the end of the month, a hard limit on request, and what happens when it's reached.
+N: *spending cap* (a hard limit), *forecast* (what it'll probably be), *overage* (use beyond the package)
+---
+**Your bill: €2,340**
+
+*(last month: €90)*
+=====
+**You've used 80% of your €100 limit**
+
+At this speed, you'll reach it on **19 May**.
+
+**Reason:** the job "thumbnails" has been running every minute since Tuesday.
+
+[Stop job] [Raise limit]

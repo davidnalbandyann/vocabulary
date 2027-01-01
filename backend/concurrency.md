@@ -43,7 +43,8 @@ if (sold.rowCount === 0) throw new SoldOut();
 **Prompt phrase:**
 
 ```text
-Find check-then-act races in this code. Make each one atomic in a single statement, and write a test with 50 parallel buyers.
+Find check-then-act races in this code. Make each one atomic in a single statement, and
+write a test with 50 parallel buyers.
 ```
 
 **Neighboring words:** *atomic* (can't be split), *check-then-act* (the risky pattern), *interleaving* (the order in which steps mix)
@@ -85,7 +86,8 @@ WHERE id = 5 AND version = 12;
 **Prompt phrase:**
 
 ```text
-Add a version column, update only if it matches, and answer 409 with the current data if no row was changed.
+Add a version column, update only if it matches, and answer 409 with the current data if no
+row was changed.
 ```
 
 **Neighboring words:** *pessimistic locking* (locking before you start), *version column* (a counter of changes), *conflict* (two changed the same thing)
@@ -131,7 +133,8 @@ COMMIT;
 **Prompt phrase:**
 
 ```text
-Lock the account row with SELECT FOR UPDATE, check the balance, withdraw, and commit. Lock timeout 2 s.
+Lock the account row with SELECT FOR UPDATE, check the balance, withdraw, and commit. Lock
+timeout 2 s.
 ```
 
 **Neighboring words:** *row lock* (only this row), *lock contention* (many wait for it), *critical section* (the protected part)
@@ -178,7 +181,8 @@ sequenceDiagram
 **Prompt phrase:**
 
 ```text
-Sort the account IDs before locking, so that all transfers lock in the same order. Retry on SQLSTATE 40P01.
+Sort the account IDs before locking, so that all transfers lock in the same order. Retry on
+SQLSTATE 40P01.
 ```
 
 **Neighboring words:** *lock ordering* (always the same order), *circular wait* (the ring of waiting tasks), *victim* (the transaction that's canceled)
@@ -224,7 +228,8 @@ FOR UPDATE SKIP LOCKED;
 **Prompt phrase:**
 
 ```text
-Build a job queue in PostgreSQL with FOR UPDATE SKIP LOCKED, attempts, run_at, and a last_error column. Move a job to failed after 5 attempts.
+Build a job queue in PostgreSQL with FOR UPDATE SKIP LOCKED, attempts, run_at, and a
+last_error column. Move a job to failed after 5 attempts.
 ```
 
 **Neighboring words:** *worker* (a program that does jobs), *visibility timeout* (when a job becomes free again), *poison message* (a job that always fails)
@@ -268,7 +273,8 @@ await Promise.all(Array.from({ length: 8 },
 **Prompt phrase:**
 
 ```text
-Process the list with at most 8 in parallel, keep the order of results, and collect the errors instead of stopping at the first.
+Process the list with at most 8 in parallel, keep the order of results, and collect the
+errors instead of stopping at the first.
 ```
 
 **Neighboring words:** *semaphore* (a counter of free places), *worker pool* (a fixed number of workers), *fan-out* (one task becomes many)
@@ -311,7 +317,8 @@ await pipeline(
 **Prompt phrase:**
 
 ```text
-Stream the export with backpressure. Memory must stay under 100 MB for a 20 GB file. Show me how you measured it.
+Stream the export with backpressure. Memory must stay under 100 MB for a 20 GB file. Show me
+how you measured it.
 ```
 
 **Neighboring words:** *bounded queue* (a queue with a limit), *load shedding* (refusing work), *buffer* (the space in between)
@@ -355,7 +362,8 @@ app.post("/login", async (req, res) => {
 **Prompt phrase:**
 
 ```text
-Move the PDF creation into a worker thread, and alert if event loop delay goes above 100 ms at the 99th percentile.
+Move the PDF creation into a worker thread, and alert if event loop delay goes above 100 ms
+at the 99th percentile.
 ```
 
 **Neighboring words:** *event loop* (takes one task after the other), *worker thread* (a second thread), *CPU-bound* (limited by calculating, not waiting)
@@ -403,7 +411,8 @@ app.get("/route", async (req, res) => {
 **Prompt phrase:**
 
 ```text
-Create one abort signal per request from the client's disconnect and a 10 s limit, and pass it to every query and fetch.
+Create one abort signal per request from the client's disconnect and a 10 s limit, and pass
+it to every query and fetch.
 ```
 
 **Neighboring words:** *abort signal* (the object that says stop), *deadline* (a time limit for everything), *orphaned work* (nobody waits for it)
@@ -447,7 +456,8 @@ Storage:  refused, 34 was already here
 **Prompt phrase:**
 
 ```text
-Replace the lock with a 15 s lease, renew it every 5 s, and check a fencing token at every write.
+Replace the lock with a 15 s lease, renew it every 5 s, and check a fencing token at every
+write.
 ```
 
 **Neighboring words:** *fencing token* (a rising number against late writers), *leader election* (choosing who's in charge), *heartbeat* ("I'm still alive")

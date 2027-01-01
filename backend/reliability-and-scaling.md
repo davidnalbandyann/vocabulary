@@ -40,7 +40,8 @@ slo:
 **Prompt phrase:**
 
 ```text
-Write an SLO for checkout: which requests count, what counts as good, the target, the window, and what we do when it's missed.
+Write an SLO for checkout: which requests count, what counts as good, the target, the
+window, and what we do when it's missed.
 ```
 
 **Neighboring words:** *SLI* (what's measured), *SLA* (a contract with a penalty), *nines* (99.9% is "three nines")
@@ -84,7 +85,8 @@ Our rule from 75% on: only launches with an off switch.
 **Prompt phrase:**
 
 ```text
-Write an error budget policy: what we stop at 50%, 75%, and 100% used, who decides, and how we get out again.
+Write an error budget policy: what we stop at 50%, 75%, and 100% used, who decides, and how
+we get out again.
 ```
 
 **Neighboring words:** *burn rate* (how fast it's being used), *budget policy* (what happens then), *toil* (manual work that returns)
@@ -134,7 +136,8 @@ app.use((req, res, next) => {
 **Prompt phrase:**
 
 ```text
-Shed load at 200 requests in flight: 503 with Retry-After for suggestions first, and never for payments. Measure how many were refused.
+Shed load at 200 requests in flight: 503 with Retry-After for suggestions first, and never
+for payments. Measure how many were refused.
 ```
 
 **Neighboring words:** *graceful degradation* (doing less instead of nothing), *priority* (what matters most), *goodput* (useful answers per second)
@@ -180,7 +183,8 @@ res.json({ product, stars });
 **Prompt phrase:**
 
 ```text
-Mark each dependency as required or optional. Give optional ones 300 ms and a fallback, and show a quiet note instead of an error.
+Mark each dependency as required or optional. Give optional ones 300 ms and a fallback, and
+show a quiet note instead of an error.
 ```
 
 **Neighboring words:** *fallback* (the substitute), *critical dependency* (nothing works without it), *bulkhead* (separate resources so one failure stays small)
@@ -226,7 +230,8 @@ app.post("/cart", async (req, res) => {
 **Prompt phrase:**
 
 ```text
-Make the service stateless: move sessions and uploads into shared storage, then run 3 copies and kill one during the load test.
+Make the service stateless: move sessions and uploads into shared storage, then run 3 copies
+and kill one during the load test.
 ```
 
 **Neighboring words:** *horizontal scaling* (more servers), *vertical scaling* (a larger server), *sticky session* (always the same server, a crutch)
@@ -271,7 +276,8 @@ process.on("SIGTERM", async () => {
 **Prompt phrase:**
 
 ```text
-On SIGTERM: fail the readiness check, wait 5 s, stop accepting connections, finish open requests for up to 20 s, close the pool, and exit 0.
+On SIGTERM: fail the readiness check, wait 5 s, stop accepting connections, finish open
+requests for up to 20 s, close the pool, and exit 0.
 ```
 
 **Neighboring words:** *draining* (letting requests run out), *SIGTERM* (the polite signal), *SIGKILL* (the one that can't be refused)
@@ -318,7 +324,8 @@ app.get("/readyz", (req, res) => {
 **Prompt phrase:**
 
 ```text
-Add /livez that only proves that the process answers, and /readyz that checks startup and shutdown. Explain why the database isn't in liveness.
+Add /livez that only proves that the process answers, and /readyz that checks startup and
+shutdown. Explain why the database isn't in liveness.
 ```
 
 **Neighboring words:** *health check* (the general word), *startup probe* (for slow starts), *restart loop* (starts and dies again and again)
@@ -335,10 +342,10 @@ Add /livez that only proves that the process answers, and /readyz that checks st
 
 </td><td valign="top">
 
-Expected peak: **1,800 requests/s**
+Expected peak: **1,800 requests/s**<br>
 One server, measured: **220 requests/s**
 
-With 30% reserve: 1,800 × 1.3 = 2,340 → 11 servers
+With 30% reserve: 1,800 × 1.3 = 2,340 → 11 servers<br>
 In 3 zones, one may fail: 6 per zone = **18 servers**
 
 Breaks first: the database, at 2,600/s
@@ -357,7 +364,8 @@ Breaks first: the database, at 2,600/s
 **Prompt phrase:**
 
 ```text
-Plan capacity for Black Friday: expected peak, measured limit per server, one zone down, 30% reserve. Show the calculation and the first thing that breaks.
+Plan capacity for Black Friday: expected peak, measured limit per server, one zone down, 30%
+reserve. Show the calculation and the first thing that breaks.
 ```
 
 **Neighboring words:** *headroom* (the reserve), *N+1* (one more than needed), *bottleneck* (what reaches its limit first)
@@ -412,7 +420,8 @@ export const options = {
 **Prompt phrase:**
 
 ```text
-Write a k6 test with our real traffic mix, ramp up to 2× peak in 10 minutes, hold for 20, and fail if p95 is over 400 ms or errors are over 0.1%.
+Write a k6 test with our real traffic mix, ramp up to 2× peak in 10 minutes, hold for 20,
+and fail if p95 is over 400 ms or errors are over 0.1%.
 ```
 
 **Neighboring words:** *soak test* (many hours), *spike test* (sudden rush), *open model* (new users come no matter how slow it is)
@@ -459,7 +468,8 @@ workers:
 **Prompt phrase:**
 
 ```text
-Scale the workers by the age of the oldest job: target 30 s, minimum 2, maximum 40, up within 1 minute, and down after 10 quiet minutes.
+Scale the workers by the age of the oldest job: target 30 s, minimum 2, maximum 40, up
+within 1 minute, and down after 10 quiet minutes.
 ```
 
 **Neighboring words:** *scale-out* (adding), *cooldown* (waiting before the next step), *flapping* (up and down all the time)
@@ -502,7 +512,8 @@ flowchart LR
 **Prompt phrase:**
 
 ```text
-List every single point of failure in this diagram, including people and outside services. Name the cheapest fix for each and what we accept.
+List every single point of failure in this diagram, including people and outside services.
+Name the cheapest fix for each and what we accept.
 ```
 
 **Neighboring words:** *redundancy* (having it twice), *failover* (switching to the second one), *availability zone* (a separate data center)

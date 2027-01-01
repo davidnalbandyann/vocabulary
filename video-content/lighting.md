@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Light it with three points: soft key 45 degrees camera left, fill at a quarter of the key, back light on hair and shoulders.
+Light it with three points: soft key 45 degrees camera left, fill at a quarter of the key,
+back light on hair and shoulders.
 ```
 
 **Neighboring words:** *key light* (the main one), *fill light* (lifts shadows), *back light* (separates from the background)
@@ -67,7 +68,8 @@ Light him with a 4:1 key-to-fill ratio, key from camera left, shadow side still 
 **Prompt phrase:**
 
 ```text
-Use Rembrandt lighting: key 45 degrees left and high, a small triangle of light under the right eye, dark background.
+Use Rembrandt lighting: key 45 degrees left and high, a small triangle of light under the
+right eye, dark background.
 ```
 
 **Neighboring words:** *loop lighting* (a small nose shadow), *split lighting* (half the face dark), *chiaroscuro* (strong light and dark in painting)
@@ -91,7 +93,8 @@ Use Rembrandt lighting: key 45 degrees left and high, a small triangle of light 
 **Prompt phrase:**
 
 ```text
-Use one large softbox close to the camera's left, no visible shadow edge on the face or wall.
+Use one large softbox close to the camera's left, no visible shadow edge on the face or
+wall.
 ```
 
 **Neighboring words:** *diffusion* (cloth that makes light soft), *softbox* (a lamp with cloth in front), *penumbra* (the soft edge of a shadow)
@@ -115,7 +118,8 @@ Use one large softbox close to the camera's left, no visible shadow edge on the 
 **Prompt phrase:**
 
 ```text
-Use butterfly lighting: beauty dish above the lens, white reflector under the chin, soft shadow below the nose.
+Use butterfly lighting: beauty dish above the lens, white reflector under the chin, soft
+shadow below the nose.
 ```
 
 **Neighboring words:** *clamshell lighting* (with a reflector below), *beauty dish* (a round reflector lamp), *underlighting* (from below, for horror)
@@ -211,7 +215,8 @@ Keep one soft catchlight at 10 o'clock in both eyes, no ring.
 **Prompt phrase:**
 
 ```text
-Light the scene low key: one warm candle as the key, no fill, 75% of the frame in deep shadow.
+Light the scene low key: one warm candle as the key, no fill, 75% of the frame in deep
+shadow.
 ```
 
 **Neighboring words:** *tonal range* (from darkest to brightest), *noir* (the famous low-key style), *practical light* (a lamp in the picture)
@@ -235,7 +240,8 @@ Light the scene low key: one warm candle as the key, no fill, 75% of the frame i
 **Prompt phrase:**
 
 ```text
-Shoot at golden hour, sun low behind and left, long shadows toward the camera, warm edge light, slight haze.
+Shoot at golden hour, sun low behind and left, long shadows toward the camera, warm edge
+light, slight haze.
 ```
 
 **Neighboring words:** *blue hour* (just after sunset), *magic hour* (another name), *day for night* (daylight that plays night)

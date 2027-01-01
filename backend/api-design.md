@@ -37,7 +37,8 @@ PATCH  /books/42
 **Prompt phrase:**
 
 ```text
-Design resource-oriented URLs: plural nouns, no verbs, two levels at most, and the HTTP method carries the action.
+Design resource-oriented URLs: plural nouns, no verbs, two levels at most, and the HTTP
+method carries the action.
 ```
 
 **Neighboring words:** *endpoint* (an address plus a method), *RPC style* (addresses named after functions), *sub-resource* (something that belongs to another)
@@ -92,7 +93,8 @@ Idempotency-Key: 7f3c-91ab
 **Prompt phrase:**
 
 ```text
-Accept an Idempotency-Key on POST /payments. Store key, request hash, and response for 24 hours. Same key with a different body returns 422.
+Accept an Idempotency-Key on POST /payments. Store key, request hash, and response for 24
+hours. Same key with a different body returns 422.
 ```
 
 **Neighboring words:** *safe retry* (trying again without harm), *exactly-once effect* (what the user sees), *deduplication* (removing doubles)
@@ -137,7 +139,8 @@ LIMIT 50;
 **Prompt phrase:**
 
 ```text
-Use cursor pagination sorted by (created_at, id) descending, 50 per page, with an opaque base64 cursor and a next_cursor in the response.
+Use cursor pagination sorted by (created_at, id) descending, 50 per page, with an opaque
+base64 cursor and a next_cursor in the response.
 ```
 
 **Neighboring words:** *keyset pagination* (the database name for it), *opaque cursor* (clients must not read it), *tiebreaker* (the second sort column)
@@ -186,7 +189,8 @@ Content-Type: application/problem+json
 **Prompt phrase:**
 
 ```text
-Return all errors as RFC 9457 problem details, with a stable type, a helpful detail, and an errors list for invalid fields.
+Return all errors as RFC 9457 problem details, with a stable type, a helpful detail, and an
+errors list for invalid fields.
 ```
 
 **Neighboring words:** *error envelope* (the shape of an error), *machine-readable* (code can decide), *status code* (the number of the answer)
@@ -230,7 +234,8 @@ Return all errors as RFC 9457 problem details, with a stable type, a helpful det
 **Prompt phrase:**
 
 ```text
-Make this change backward compatible: add the new field, keep filling the old one, mark it as deprecated, and log who still reads it.
+Make this change backward compatible: add the new field, keep filling the old one, mark it
+as deprecated, and log who still reads it.
 ```
 
 **Neighboring words:** *breaking change* (old clients stop working), *additive change* (only adds), *tolerant reader* (a client that ignores unknown fields)
@@ -271,7 +276,8 @@ Link: </docs/v2-migration>; rel="sunset"
 **Prompt phrase:**
 
 ```text
-Deprecate v1 with Deprecation and Sunset headers, a link to the migration guide, and two announced one-hour shutdowns in the last month.
+Deprecate v1 with Deprecation and Sunset headers, a link to the migration guide, and two
+announced one-hour shutdowns in the last month.
 ```
 
 **Neighboring words:** *deprecation* (still works, but don't use it), *brownout* (a short test shutdown), *migration guide* (how to switch)
@@ -316,7 +322,8 @@ ETag: "v13"
 **Prompt phrase:**
 
 ```text
-Return an ETag on GET and require If-Match on PUT. Answer 412 on a mismatch and 428 if the header is missing.
+Return an ETag on GET and require If-Match on PUT. Answer 412 on a mismatch and 428 if the
+header is missing.
 ```
 
 **Neighboring words:** *ETag* (the version mark of a resource), *lost update* (someone's change disappears), *304 Not Modified* (nothing new, no body)
@@ -365,7 +372,8 @@ GET /operations/51
 **Prompt phrase:**
 
 ```text
-Make the export asynchronous: 202 with a Location for the operation, states queued, running, done, and failed, progress in percent, and Retry-After.
+Make the export asynchronous: 202 with a Location for the operation, states queued, running,
+done, and failed, progress in percent, and Retry-After.
 ```
 
 **Neighboring words:** *polling* (asking again and again), *webhook* (the server calls you), *job* (the work in the background)
@@ -420,7 +428,8 @@ app.post("/hooks/pay", (req, res) => {
 **Prompt phrase:**
 
 ```text
-Verify webhooks with HMAC-SHA256 over timestamp and raw body, compare in constant time, reject after 5 minutes, and deduplicate by event ID.
+Verify webhooks with HMAC-SHA256 over timestamp and raw body, compare in constant time,
+reject after 5 minutes, and deduplicate by event ID.
 ```
 
 **Neighboring words:** *HMAC* (a signature with a shared secret), *replay attack* (an old real message sent again), *constant time* (gives nothing away by its speed)
@@ -462,7 +471,8 @@ Content-Type: application/problem+json
 **Prompt phrase:**
 
 ```text
-Return 429 with Retry-After in seconds and a problem details body that names the limit and the plan.
+Return 429 with Retry-After in seconds and a problem details body that names the limit and
+the plan.
 ```
 
 **Neighboring words:** *quota* (an amount per month), *token bucket* (a way of counting), *backoff* (waiting longer each time)
@@ -510,7 +520,8 @@ Return 429 with Retry-After in seconds and a problem details body that names the
 **Prompt phrase:**
 
 ```text
-Return one result per item with its index, status, and error, plus totals. Say in the docs whether the batch is atomic.
+Return one result per item with its index, status, and error, plus totals. Say in the docs
+whether the batch is atomic.
 ```
 
 **Neighboring words:** *batch endpoint* (many items at once), *atomic* (all or nothing), *207 Multi-Status* (a status for mixed results)
@@ -560,7 +571,8 @@ paths:
 **Prompt phrase:**
 
 ```text
-Write the OpenAPI contract first, with examples and every error. Generate types for the client and check the server against it in CI.
+Write the OpenAPI contract first, with examples and every error. Generate types for the
+client and check the server against it in CI.
 ```
 
 **Neighboring words:** *OpenAPI* (the format), *contract test* (checks both sides), *code generation* (code made from the description)

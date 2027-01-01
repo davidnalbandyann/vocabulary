@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Give the urn four LODs at about 100%, 20%, 5%, and 1% of its triangles. Switch when the change is smaller than one pixel at 1080p.
+Give the urn four LODs at about 100%, 20%, 5%, and 1% of its triangles. Switch when the
+change is smaller than one pixel at 1080p.
 ```
 
 **Neighboring words:** *popping* (a visible jump between versions), *LOD bias* (a setting that switches earlier or later), *imposter* (a flat picture as the last step)
@@ -44,7 +45,8 @@ Give the urn four LODs at about 100%, 20%, 5%, and 1% of its triangles. Switch w
 **Prompt phrase:**
 
 ```text
-Merge each village block into one HLOD mesh with one baked material, shown beyond 300 m. Load the separate houses only inside that range.
+Merge each village block into one HLOD mesh with one baked material, shown beyond 300 m.
+Load the separate houses only inside that range.
 ```
 
 **Neighboring words:** *draw call* (one order to the graphics card), *mesh merging* (joining many meshes), *cluster* (one group of objects)
@@ -69,7 +71,8 @@ Merge each village block into one HLOD mesh with one baked material, shown beyon
 **Prompt phrase:**
 
 ```text
-Enable virtual geometry on all cliff and temple meshes, with no hand-made LODs. Keep glass, cloth, and leaves on the normal path.
+Enable virtual geometry on all cliff and temple meshes, with no hand-made LODs. Keep glass,
+cloth, and leaves on the normal path.
 ```
 
 **Neighboring words:** *meshlet* (a cluster of about 64 to 128 triangles), *cluster culling* (skipping hidden clusters), *software rasterizer* (drawing tiny triangles in a compute shader)
@@ -94,7 +97,8 @@ Enable virtual geometry on all cliff and temple meshes, with no hand-made LODs. 
 **Prompt phrase:**
 
 ```text
-Decimate the boulder to about 1% with quadric error, preserving hard ridges and the outline. Bake the lost detail into a normal map.
+Decimate the boulder to about 1% with quadric error, preserving hard ridges and the outline.
+Bake the lost detail into a normal map.
 ```
 
 **Neighboring words:** *quadric error* (a measure of how far a surface moved), *decimation* (another name for this), *retopology* (rebuilding a clean mesh by hand)
@@ -119,7 +123,8 @@ Decimate the boulder to about 1% with quadric error, preserving hard ridges and 
 **Prompt phrase:**
 
 ```text
-Bevel all hard edges of the radio by 4 mm with 2 segments and weighted normals, so every corner shows a thin highlight from the key light.
+Bevel all hard edges of the radio by 4 mm with 2 segments and weighted normals, so every
+corner shows a thin highlight from the key light.
 ```
 
 **Neighboring words:** *chamfer* (a flat cut corner), *support loop* (extra edges that hold a shape), *edge highlight* (the bright line you get)
@@ -144,7 +149,8 @@ Bevel all hard edges of the radio by 4 mm with 2 segments and weighted normals, 
 **Prompt phrase:**
 
 ```text
-Apply face-area weighted normals after beveling the crate, so large panels shade perfectly flat and only the bevels curve.
+Apply face-area weighted normals after beveling the crate, so large panels shade perfectly
+flat and only the bevels curve.
 ```
 
 **Neighboring words:** *vertex normal* (the direction stored at a point), *face area* (what does the weighting), *shading artifact* (an unwanted smear)
@@ -169,7 +175,8 @@ Apply face-area weighted normals after beveling the crate, so large panels shade
 **Prompt phrase:**
 
 ```text
-Set hard edges on the gear where the angle is over 32 degrees: flat front face, crisp tooth corners, smooth inner bore.
+Set hard edges on the gear where the angle is over 32 degrees: flat front face, crisp tooth
+corners, smooth inner bore.
 ```
 
 **Neighboring words:** *hard edge* (a sharp shading break), *auto smooth* (splitting by angle), *split normal* (two directions at one point)
@@ -194,7 +201,8 @@ Set hard edges on the gear where the angle is over 32 degrees: flat front face, 
 **Prompt phrase:**
 
 ```text
-Spend the wheel's triangles on a round 28-sided rim. Move rivets and wood grain into the normal map.
+Spend the wheel's triangles on a round 28-sided rim. Move rivets and wood grain into the
+normal map.
 ```
 
 **Neighboring words:** *outline* (the shape against the background), *triangle budget* (how many you may use), *faceting* (visible straight sides)
@@ -219,7 +227,8 @@ Spend the wheel's triangles on a round 28-sided rim. Move rivets and wood grain 
 **Prompt phrase:**
 
 ```text
-Kitbash the scout ship from engine, pipe, vent, and dish parts. Cluster detail around the engines and keep the front hull plain. Unify it with one worn paint material.
+Kitbash the scout ship from engine, pipe, vent, and dish parts. Cluster detail around the
+engines and keep the front hull plain. Unify it with one worn paint material.
 ```
 
 **Neighboring words:** *greeble* (small surface detail that adds scale), *parts library* (the pieces you draw from), *resting area* (a plain zone)
@@ -244,7 +253,8 @@ Kitbash the scout ship from engine, pipe, vent, and dish parts. Cluster detail a
 **Prompt phrase:**
 
 ```text
-Build a castle kit on a 2 m grid: wall, corner, gate, and tower. All pivots at the bottom left corner, all edges tile, no gaps when snapped.
+Build a castle kit on a 2 m grid: wall, corner, gate, and tower. All pivots at the bottom
+left corner, all edges tile, no gaps when snapped.
 ```
 
 **Neighboring words:** *grid snapping* (placing in fixed steps), *footprint* (the ground area of a piece), *tileset* (the 2D version)
@@ -269,7 +279,8 @@ Build a castle kit on a 2 m grid: wall, corner, gate, and tower. All pivots at t
 **Prompt phrase:**
 
 ```text
-Move the door's pivot to the hinge edge at floor level, so a 70 degree rotation opens it without leaving the frame.
+Move the door's pivot to the hinge edge at floor level, so a 70 degree rotation opens it
+without leaving the frame.
 ```
 
 **Neighboring words:** *origin* (the same thing in Blender), *anchor point* (the 2D word), *local space* (directions measured from the object)
@@ -294,7 +305,8 @@ Move the door's pivot to the hinge edge at floor level, so a 70 degree rotation 
 **Prompt phrase:**
 
 ```text
-Build the gate's collision from three boxes, leaving a clear 1.4 m doorway. Don't use the render mesh for collision.
+Build the gate's collision from three boxes, leaving a clear 1.4 m doorway. Don't use the
+render mesh for collision.
 ```
 
 **Neighboring words:** *convex hull* (a tight wrap with no dents), *trigger volume* (a shape that only detects), *trimesh* (exact but slow collision)
@@ -319,7 +331,8 @@ Build the gate's collision from three boxes, leaving a clear 1.4 m doorway. Don'
 **Prompt phrase:**
 
 ```text
-Split the 400 m castle wall into 25 m pieces so frustum culling can skip the parts behind the camera.
+Split the 400 m castle wall into 25 m pieces so frustum culling can skip the parts behind
+the camera.
 ```
 
 **Neighboring words:** *view frustum* (the cut-off pyramid the camera sees), *bounding box* (the simple box that gets tested), *culling* (skipping work)
@@ -344,7 +357,8 @@ Split the 400 m castle wall into 25 m pieces so frustum culling can skip the par
 **Prompt phrase:**
 
 ```text
-Add occluder boxes inside the castle walls and keep, so houses behind them are not drawn when the player stands at the gate.
+Add occluder boxes inside the castle walls and keep, so houses behind them are not drawn
+when the player stands at the gate.
 ```
 
 **Neighboring words:** *Hi-Z* (testing against a shrunken depth picture), *occluder* (the thing that hides), *portal* (a doorway that links two rooms)
@@ -369,7 +383,8 @@ Add occluder boxes inside the castle walls and keep, so houses behind them are n
 **Prompt phrase:**
 
 ```text
-Cull by size: cups and pebbles at 20 m, crates at 60 m, carts at 120 m, with a dithered fade so nothing pops.
+Cull by size: cups and pebbles at 20 m, crates at 60 m, carts at 120 m, with a dithered fade
+so nothing pops.
 ```
 
 **Neighboring words:** *screen size* (how large it looks), *cull distance volume* (Unreal's area setting), *draw distance* (how far anything is shown)
@@ -394,7 +409,8 @@ Cull by size: cups and pebbles at 20 m, crates at 60 m, carts at 120 m, with a d
 **Prompt phrase:**
 
 ```text
-Draw the 5,000 pines with GPU instancing: one mesh, one material, per-instance transform and tint, in 64 m chunks.
+Draw the 5,000 pines with GPU instancing: one mesh, one material, per-instance transform and
+tint, in 64 m chunks.
 ```
 
 **Neighboring words:** *batching* (joining draws), *instance buffer* (the list of placements), *per-instance data* (color or size for each copy), *hierarchical instanced mesh* (copies grouped so far or hidden groups can be skipped)
@@ -419,7 +435,8 @@ Draw the 5,000 pines with GPU instancing: one mesh, one material, per-instance t
 **Prompt phrase:**
 
 ```text
-Move rock culling to a compute shader that writes a visible list and instance count, then draw with drawIndexedIndirect. No CPU readback.
+Move rock culling to a compute shader that writes a visible list and instance count, then
+draw with drawIndexedIndirect. No CPU readback.
 ```
 
 **Neighboring words:** *GPU-driven rendering* (the full approach), *readback* (copying results to the CPU), *compute shader* (general work on the graphics card)
@@ -444,7 +461,8 @@ Move rock culling to a compute shader that writes a visible list and instance co
 **Prompt phrase:**
 
 ```text
-Generate mipmaps for the plaza tiles with trilinear filtering, so far tiles settle to a calm average color with no shimmer.
+Generate mipmaps for the plaza tiles with trilinear filtering, so far tiles settle to a calm
+average color with no shimmer.
 ```
 
 **Neighboring words:** *moiré* (false patterns from fine detail), *trilinear filtering* (blending two copies), *mip bias* (pushing toward sharper or blurrier)
@@ -469,7 +487,8 @@ Generate mipmaps for the plaza tiles with trilinear filtering, so far tiles sett
 **Prompt phrase:**
 
 ```text
-Set anisotropic filtering to 16× on ground and road textures so lane lines stay sharp to the horizon.
+Set anisotropic filtering to 16× on ground and road textures so lane lines stay sharp to the
+horizon.
 ```
 
 **Neighboring words:** *grazing angle* (a very flat view), *bilinear filtering* (blending 4 pixels), *texture blur* (what this fixes)
@@ -494,7 +513,8 @@ Set anisotropic filtering to 16× on ground and road textures so lane lines stay
 **Prompt phrase:**
 
 ```text
-Stream textures with a 1.5 GB pool. Load by on-screen size, preload the next room, and never show a painting the player faces below 1,024 px.
+Stream textures with a 1.5 GB pool. Load by on-screen size, preload the next room, and never
+show a painting the player faces below 1,024 px.
 ```
 
 **Neighboring words:** *texture pool* (the memory set aside), *pop-in* (sharp detail arriving late), *virtual texturing* (streaming small tiles, not whole textures)
@@ -519,7 +539,8 @@ Stream textures with a 1.5 GB pool. Load by on-screen size, preload the next roo
 **Prompt phrase:**
 
 ```text
-Reduce quad overdraw: remove sliver triangles, cap discs with compact triangles rather than fans, and use LODs so none falls below 10 pixels.
+Reduce quad overdraw: remove sliver triangles, cap discs with compact triangles rather than
+fans, and use LODs so none falls below 10 pixels.
 ```
 
 **Neighboring words:** *quad* (a 2 × 2 pixel block), *sliver triangle* (a long thin one), *helper pixel* (one shaded but thrown away)

@@ -1,6 +1,9 @@
 <!-- status: done -->
 # Testing and deployment
 
+
+**Defined in another folder:** [Flaky test](../frontend/testing.md#flaky-test), a test that sometimes fails for no reason.
+
 <!-- pairs:start -->
 ## Canary release
 
@@ -41,7 +44,8 @@ deploy:
 **Prompt phrase:**
 
 ```text
-Roll out at 1, 10, 50, and 100% with 15 minutes each. Compare errors and p95 with the old version, and roll back automatically if they're worse.
+Roll out at 1, 10, 50, and 100% with 15 minutes each. Compare errors and p95 with the old
+version, and roll back automatically if they're worse.
 ```
 
 **Neighboring words:** *blue-green* (two complete environments), *progressive delivery* (the general idea), *bake time* (the waiting time)
@@ -85,7 +89,8 @@ Then deploy the new code.
 **Prompt phrase:**
 
 ```text
-Plan this rename as expand and contract: every step as its own deployment, with the SQL, the code change, and the way back.
+Plan this rename as expand and contract: every step as its own deployment, with the SQL, the
+code change, and the way back.
 ```
 
 **Neighboring words:** *parallel change* (another name), *backfill* (filling old rows), *dual write* (writing both for a while)
@@ -129,7 +134,8 @@ export async function search(q: string, u: User) {
 **Prompt phrase:**
 
 ```text
-Put the new search behind a flag, off by default, with stable assignment per user, an owner, an expiry date, and a test for both states.
+Put the new search behind a flag, off by default, with stable assignment per user, an owner,
+an expiry date, and a test for both states.
 ```
 
 **Neighboring words:** *kill switch* (turns it off in an emergency), *dark launch* (runs without being visible), *flag debt* (old flags nobody removes)
@@ -181,7 +187,8 @@ test("an order lowers the stock", async () => {
 **Prompt phrase:**
 
 ```text
-Replace only the email sender and the clock. Use the real database in a container. Assert the result, not the calls.
+Replace only the email sender and the clock. Use the real database in a container. Assert
+the result, not the calls.
 ```
 
 **Neighboring words:** *stub* (gives fixed answers), *mock* (checks the calls), *fake* (a simple working version)
@@ -230,7 +237,8 @@ test("web needs amount as a number", async () => {
 **Prompt phrase:**
 
 ```text
-Add consumer-driven contract tests between web and stock. The provider's CI must fail if it removes a field that a consumer uses.
+Add consumer-driven contract tests between web and stock. The provider's CI must fail if it
+removes a field that a consumer uses.
 ```
 
 **Neighboring words:** *consumer* (the one who asks), *provider* (the one who answers), *integration test* (really runs both)
@@ -280,7 +288,8 @@ test("no cent gets lost", () => {
 **Prompt phrase:**
 
 ```text
-Write property-based tests for splitting a bill: the parts always add up to the total, no two parts differ by more than 1 cent, and none is negative.
+Write property-based tests for splitting a bill: the parts always add up to the total, no
+two parts differ by more than 1 cent, and none is negative.
 ```
 
 **Neighboring words:** *shrinking* (finding the smallest failing example), *invariant* (the rule), *fuzzing* (throwing random data at it)
@@ -326,7 +335,8 @@ discount.ts
 **Prompt phrase:**
 
 ```text
-Run mutation tests on the pricing module, list the surviving mutants, and write one test for each that matters.
+Run mutation tests on the pricing module, list the surviving mutants, and write one test for
+each that matters.
 ```
 
 **Neighboring words:** *mutant* (code with a planted error), *survived* (not noticed), *code coverage* (only says which lines ran)
@@ -376,7 +386,8 @@ production:
 **Prompt phrase:**
 
 ```text
-Build the image once per commit, promote it by digest from staging to production, and inject the config at runtime. No rebuild per environment.
+Build the image once per commit, promote it by digest from staging to production, and inject
+the config at runtime. No rebuild per environment.
 ```
 
 **Neighboring words:** *artifact* (the finished package), *digest* (the hash of an image), *promotion* (moving it to the next stage)
@@ -419,7 +430,8 @@ If there are problems, we'll write in the chat.
 **Prompt phrase:**
 
 ```text
-Write the rollback plan: the numbers that trigger it, the exact command, what happens with data written in the meantime, and who decides.
+Write the rollback plan: the numbers that trigger it, the exact command, what happens with
+data written in the meantime, and who decides.
 ```
 
 **Neighboring words:** *roll forward* (repairing with a new version), *trigger* (the number that decides), *point of no return* (after that there's no way back)
@@ -483,14 +495,11 @@ gitGraph
 **Prompt phrase:**
 
 ```text
-Split this feature into changes under 200 lines. Each can go to main on its own, hidden behind a flag until the last one.
+Split this feature into changes under 200 lines. Each can go to main on its own, hidden
+behind a flag until the last one.
 ```
 
 **Neighboring words:** *long-lived branch* (weeks apart from the main one), *merge conflict* (two changes in the same place), *small batch* (less risk per step)
 
 <sub>[Example source](examples/testing-and-deployment.pairs)</sub>
 <!-- pairs:end -->
-
-## Defined in another folder
-
-- **Flaky test**, a test that sometimes fails for no reason: see [Flaky test](../frontend/testing.md#flaky-test).

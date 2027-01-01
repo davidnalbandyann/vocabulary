@@ -6,6 +6,7 @@ R: rule of thumb, P: prompt, N: neighbors. Sources: [[G:path|name]] Godot, [[U:p
 [[X:url|name]] any page known only from a search excerpt, [[D:url|name]] any page read in full.
 """
 import re, sys, os, glob, ast
+import textwrap; fold = lambda p: textwrap.fill(p or '', 92, break_long_words=False, break_on_hyphens=False)
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 def captions(area):
     out = {}; f = f"{R}/game-dev/examples/{area.replace('-', '_')}.py"
@@ -32,7 +33,7 @@ for b in terms:
     missing = [k for k in 'LIWPN' if k not in f]
     if missing or not vals: print('MISSING FIELDS', cur, missing)
     ext, scene, bad, good = cap[slug]; seen.add(slug); assert os.path.exists(f'{R}/game-dev/images/{area}/{slug}.{ext}') or print('NO IMAGE YET', slug) is None
-    j = '\n'.join(vals); o += f"\n## {cur}\n\n![{scene}. Bad: {bad}. Good: {good}.](images/{area}/{slug}.{ext})\n\n**Look at:** {f.get('L')}\n\n**What it is:** {f.get('I')}\n\n**When to use it:** {f.get('W')}\n\n**Typical value:**\n\n{j}\n\n**Prompt phrase:**\n\n```text\n{f.get('P')}\n```\n\n**Neighboring words:** {f.get('N')}\n\n<sub>[Example source](examples/{area.replace('-', '_')}.py)</sub>\n"
+    j = '\n'.join(vals); o += f"\n## {cur}\n\n![{scene}. Bad: {bad}. Good: {good}.](images/{area}/{slug}.{ext})\n\n**Look at:** {f.get('L')}\n\n**What it is:** {f.get('I')}\n\n**When to use it:** {f.get('W')}\n\n**Typical value:**\n\n{j}\n\n**Prompt phrase:**\n\n```text\n{fold(f.get('P'))}\n```\n\n**Neighboring words:** {f.get('N')}\n\n<sub>[Example source](examples/{area.replace('-', '_')}.py)</sub>\n"
 for s in cap.keys()-seen: print('NO TEXT', s)
 open(f'{R}/game-dev/{area}.md', 'w').write(o)
 p = f'{R}/game-dev/sources.md'; rows = {}

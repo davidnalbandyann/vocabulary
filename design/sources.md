@@ -25,6 +25,81 @@
 | [TUGboat, page layout canons](https://TUG.org/TUGboat/tb24-1/gonzalez.pdf) | Van de Graaf canon | Excerpt |
 
 
+
+
+<!-- component-states:start -->
+
+## Component states
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [GOV.UK Design System, Confirmation pages](https://design-system.service.gov.uk/patterns/confirmation-pages/) | Success with a next step | Read |
+| [W3C, ARIA patterns, Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | Indeterminate checkbox | Read |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Disabled with a reason | Read |
+| [W3C, WCAG 2.2, Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Drop target | Read |
+| [W3C, WCAG 2.2, Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) | Helpful error | Read |
+| [W3C, WCAG 2.2, Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) | Focus ring | Read |
+
+<!-- component-states:end -->
+
+<!-- color:start -->
+
+## Color
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/) | Color-blind safe pairs | Excerpt |
+| [IBM Carbon, Color](https://carbondesignsystem.com/elements/color/overview/) | Tonal palette | Read |
+| [MDN, oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch) | Perceptual uniformity | Read |
+| [OLLI color theory handout](https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf) | Contrast of extension | Excerpt |
+| [W3C CSS, CSS Color 4](https://drafts.csswg.org/css-color-4) | Gamut clipping | Read |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Scrim | Read |
+| [W3C, WCAG 2.2, Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Semantic color | Read |
+
+<!-- color:end -->
+
+<!-- hierarchy-and-spacing:start -->
+
+## Hierarchy and spacing
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [IBM Carbon, Spacing](https://carbondesignsystem.com/elements/spacing/overview/) | Spacing scale | Read |
+| [Ilustromania, Gutenberg diagram](https://www.ilustromania.com/ro/art-principles/gutenberg-diagram) | Reading gravity | Excerpt |
+| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Tonal hierarchy | Read |
+| [Wikipedia, Fitts's law](https://en.wikipedia.org/wiki/Fitts%27s_law) | Fitts’s law | Excerpt |
+| [Wikipedia, Hick's law](https://en.wikipedia.org/wiki/Hick%27s_law) | Hick’s law | Excerpt |
+| [Wikipedia, Von Restorff effect](https://en.wikipedia.org/wiki/Von_Restorff_effect) | Isolation effect | Excerpt |
+
+<!-- hierarchy-and-spacing:end -->
+
+<!-- layout-and-grids:start -->
+
+## Layout and grids
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [IBM Carbon, Data table](https://carbondesignsystem.com/components/data-table/usage/) | Density | Read |
+| [MDN, Grid lanes layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes) | Masonry layout | Read |
+| [MDN, Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid) | Subgrid | Read |
+| [MDN, env()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env) | Safe area | Read |
+| [NN/g, F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/) | F-pattern scanning | Excerpt |
+
+<!-- layout-and-grids:end -->
+
+<!-- critique:start -->
+
+## Critique
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Deceptive Patterns, Confirmshaming](https://www.deceptive.design/types/confirmshaming) | Confirmshaming | Excerpt |
+| [Don Norman, Signifiers, not affordances](https://jnd.org/signifiers-not-affordances/) | Signifier | Excerpt |
+| [NN/g, Banner Blindness: Old and New Findings](https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/) | Banner blindness | Excerpt |
+| [W3C, WCAG 2.2, Reading Level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html) | Reading level | Read |
+
+<!-- critique:end -->
+
 <!-- typography:start -->
 
 ## Typography
@@ -49,63 +124,6 @@
 
 <!-- typography:end -->
 
-<!-- layout-and-grids:start -->
-
-## Layout and grids
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [IBM Carbon, Data table](https://carbondesignsystem.com/components/data-table/usage/) | Density | Read |
-| [MDN, Grid lanes layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes) | Masonry layout | Read |
-| [MDN, Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid) | Subgrid | Read |
-| [MDN, env()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env) | Safe area | Read |
-| [NN/g, F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/) | F-pattern scanning | Excerpt |
-
-<!-- layout-and-grids:end -->
-
-
-<!-- hierarchy-and-spacing:start -->
-
-## Hierarchy and spacing
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [IBM Carbon, Spacing](https://carbondesignsystem.com/elements/spacing/overview/) | Spacing scale | Read |
-| [Ilustromania, Gutenberg diagram](https://www.ilustromania.com/ro/art-principles/gutenberg-diagram) | Reading gravity | Excerpt |
-| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Tonal hierarchy | Read |
-| [Wikipedia, Fitts's law](https://en.wikipedia.org/wiki/Fitts%27s_law) | Fitts’s law | Excerpt |
-| [Wikipedia, Hick's law](https://en.wikipedia.org/wiki/Hick%27s_law) | Hick’s law | Excerpt |
-| [Wikipedia, Von Restorff effect](https://en.wikipedia.org/wiki/Von_Restorff_effect) | Isolation effect | Excerpt |
-
-<!-- hierarchy-and-spacing:end -->
-
-<!-- color:start -->
-
-## Color
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/) | Color-blind safe pairs | Excerpt |
-| [IBM Carbon, Color](https://carbondesignsystem.com/elements/color/overview/) | Tonal palette | Read |
-| [MDN, oklch()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch) | Perceptual uniformity | Read |
-| [OLLI color theory handout](https://www.olli-dc.org/uploads/PDFs/2024_Spring/599_Miklitsch/599colortheoryweek3handout.pdf) | Contrast of extension | Excerpt |
-| [W3C CSS, CSS Color 4](https://drafts.csswg.org/css-color-4) | Gamut clipping | Read |
-| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Scrim | Read |
-| [W3C, WCAG 2.2, Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Semantic color | Read |
-
-<!-- color:end -->
-
-
-<!-- visual-styles:start -->
-
-## Visual styles
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [W3C, WCAG 2.2, Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Neumorphism | Read |
-
-<!-- visual-styles:end -->
-
 <!-- light-depth-texture:start -->
 
 ## Light, depth, and texture
@@ -117,22 +135,16 @@
 
 <!-- light-depth-texture:end -->
 
+<!-- imagery-and-icons:start -->
 
-<!-- component-states:start -->
-
-## Component states
+## Imagery and icons
 
 | Source | Used for | Checked |
 | --- | --- | --- |
-| [GOV.UK Design System, Confirmation pages](https://design-system.service.gov.uk/patterns/confirmation-pages/) | Success with a next step | Read |
-| [W3C, ARIA patterns, Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/) | Indeterminate checkbox | Read |
-| [W3C, WCAG 2.2, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Disabled with a reason | Read |
-| [W3C, WCAG 2.2, Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) | Drop target | Read |
-| [W3C, WCAG 2.2, Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) | Helpful error | Read |
-| [W3C, WCAG 2.2, Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) | Focus ring | Read |
+| [EU Data Visualisation Guide, Chart junk and data ink](https://data.europa.eu/apps/data-visualisation-guide/chart-junk-and-data-ink-origins) | Data-ink ratio | Excerpt |
+| [MDN, object-position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position) | Focal crop | Read |
 
-<!-- component-states:end -->
-
+<!-- imagery-and-icons:end -->
 
 <!-- ui-patterns:start -->
 
@@ -149,27 +161,12 @@
 
 <!-- ui-patterns:end -->
 
+<!-- visual-styles:start -->
 
-<!-- critique:start -->
-
-## Critique
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [Deceptive Patterns, Confirmshaming](https://www.deceptive.design/types/confirmshaming) | Confirmshaming | Excerpt |
-| [Don Norman, Signifiers, not affordances](https://jnd.org/signifiers-not-affordances/) | Signifier | Excerpt |
-| [NN/g, Banner Blindness: Old and New Findings](https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/) | Banner blindness | Excerpt |
-| [W3C, WCAG 2.2, Reading Level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html) | Reading level | Read |
-
-<!-- critique:end -->
-
-<!-- imagery-and-icons:start -->
-
-## Imagery and icons
+## Visual styles
 
 | Source | Used for | Checked |
 | --- | --- | --- |
-| [EU Data Visualisation Guide, Chart junk and data ink](https://data.europa.eu/apps/data-visualisation-guide/chart-junk-and-data-ink-origins) | Data-ink ratio | Excerpt |
-| [MDN, object-position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position) | Focal crop | Read |
+| [W3C, WCAG 2.2, Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Neumorphism | Read |
 
-<!-- imagery-and-icons:end -->
+<!-- visual-styles:end -->

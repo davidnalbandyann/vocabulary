@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Give every button resting, hover (8% darker), pressed (14% darker, scale 0.98), focus, disabled, and loading states.
+Give every button resting, hover (8% darker), pressed (14% darker, scale 0.98), focus,
+disabled, and loading states.
 ```
 
 **Neighboring words:** *active* (the CSS word for pressed), *feedback* (showing that something was noticed), *state layer* (a see-through color on top)
@@ -44,7 +45,8 @@ Give every button resting, hover (8% darker), pressed (14% darker, scale 0.98), 
 **Prompt phrase:**
 
 ```text
-Add a focus ring with :focus-visible: 3 px solid #1d4ed8, offset 2 px, on all controls. On dark areas use white.
+Add a focus ring with :focus-visible: 3 px solid #1d4ed8, offset 2 px, on all controls. On
+dark areas use white.
 ```
 
 **Neighboring words:** *focus-visible* (shows the ring only when it's useful), *tab order* (the order of the Tab key), *focus trap* (keeping focus inside a dialog)
@@ -69,7 +71,8 @@ Add a focus ring with :focus-visible: 3 px solid #1d4ed8, offset 2 px, on all co
 **Prompt phrase:**
 
 ```text
-Add an indeterminate state to the parent checkbox when some but not all children are checked. Clicking it selects all.
+Add an indeterminate state to the parent checkbox when some but not all children are
+checked. Clicking it selects all.
 ```
 
 **Neighboring words:** *tri-state* (another name), *select all* (the usual parent box), *mixed* (the accessibility word)
@@ -93,7 +96,8 @@ Add an indeterminate state to the parent checkbox when some but not all children
 **Prompt phrase:**
 
 ```text
-Show a skeleton with the exact sizes of the final cards: round avatar, two text bars at 60% and 90% width, and one image block, with a slow shimmer.
+Show a skeleton with the exact sizes of the final cards: round avatar, two text bars at 60%
+and 90% width, and one image block, with a slow shimmer.
 ```
 
 **Neighboring words:** *spinner* (a turning circle), *layout shift* (content that jumps), *perceived performance* (how fast it feels)
@@ -117,7 +121,8 @@ Show a skeleton with the exact sizes of the final cards: round avatar, two text 
 **Prompt phrase:**
 
 ```text
-Show a determinate progress bar with percent, "312 of 480 MB", "about 2 minutes left", and a Cancel button.
+Show a determinate progress bar with percent, "312 of 480 MB", "about 2 minutes left", and a
+Cancel button.
 ```
 
 **Neighboring words:** *indeterminate* (progress of unknown length), *optimistic UI* (showing the result before it's done), *stepper* (progress in named steps)
@@ -141,7 +146,8 @@ Show a determinate progress bar with percent, "312 of 480 MB", "about 2 minutes 
 **Prompt phrase:**
 
 ```text
-On press, lock the button's width, disable it, show a 16 px spinner and "Sending €25…", then a check mark for 1 s.
+On press, lock the button's width, disable it, show a 16 px spinner and "Sending €25…", then
+a check mark for 1 s.
 ```
 
 **Neighboring words:** *double submit* (sending the same thing twice), *optimistic UI* (acting as if it worked), *idempotency* (the backend side of this problem)
@@ -166,7 +172,8 @@ On press, lock the button's width, disable it, show a 16 px spinner and "Sending
 **Prompt phrase:**
 
 ```text
-Beside the disabled button write what's missing: "Add your birth date to continue". Enable the button as soon as it's filled in.
+Beside the disabled button write what's missing: "Add your birth date to continue". Enable
+the button as soon as it's filled in.
 ```
 
 **Neighboring words:** *read-only* (can be seen and copied, not changed), *hidden* (not shown at all), *inline validation* (checking while people fill in)
@@ -191,7 +198,8 @@ Beside the disabled button write what's missing: "Add your birth date to continu
 **Prompt phrase:**
 
 ```text
-Write errors as problem plus repair, such as "The address is missing its ending, for example .com". Place it under the field with an icon.
+Write errors as problem plus repair, such as "The address is missing its ending, for example
+.com". Place it under the field with an icon.
 ```
 
 **Neighboring words:** *inline error* (shown at the field), *error summary* (a list at the top), *blame-free wording* (never "you failed")
@@ -215,7 +223,8 @@ Write errors as problem plus repair, such as "The address is missing its ending,
 **Prompt phrase:**
 
 ```text
-Use a blue fill and a check mark for selected rows and a 3 px ring for the focused row. Both must work together.
+Use a blue fill and a check mark for selected rows and a 3 px ring for the focused row. Both
+must work together.
 ```
 
 **Neighboring words:** *current* (the page or item you're on), *multi-select* (choosing several), *roving tabindex* (moving focus with arrow keys)
@@ -239,7 +248,8 @@ Use a blue fill and a check mark for selected rows and a 3 px ring for the focus
 **Prompt phrase:**
 
 ```text
-Design switches with four signs of the on state: knob at the right, filled track, check mark on the knob, and the word On.
+Design switches with four signs of the on state: knob at the right, filled track, check mark
+on the knob, and the word On.
 ```
 
 **Neighboring words:** *switch* (another name), *checkbox* (for choices saved later), *use of color* (why color alone isn't enough)
@@ -264,7 +274,8 @@ Design switches with four signs of the on state: knob at the right, filled track
 **Prompt phrase:**
 
 ```text
-While dragging, tilt the row by 2 degrees with a large shadow, open a dashed gap at the landing place, and add Move up and Move down buttons.
+While dragging, tilt the row by 2 degrees with a large shadow, open a dashed gap at the
+landing place, and add Move up and Move down buttons.
 ```
 
 **Neighboring words:** *drag handle* (the dots you grab), *ghost* (the see-through copy), *dropzone* (an area that accepts files)
@@ -288,7 +299,8 @@ While dragging, tilt the row by 2 degrees with a large shadow, open a dashed gap
 **Prompt phrase:**
 
 ```text
-Delete at once and show "3 photos deleted. Undo" for 8 s. Keep them in the trash for 30 days. No confirmation dialog.
+Delete at once and show "3 photos deleted. Undo" for 8 s. Keep them in the trash for 30
+days. No confirmation dialog.
 ```
 
 **Neighboring words:** *toast* (the small message), *soft delete* (hidden, not removed), *destructive action* (one that removes things)
@@ -312,7 +324,8 @@ Delete at once and show "3 photos deleted. Undo" for 8 s. Keep them in the trash
 **Prompt phrase:**
 
 ```text
-Style the delete button in red with the label "Delete log", place it apart from Keep, and focus Keep first. Say what is lost.
+Style the delete button in red with the label "Delete log", place it apart from Keep, and
+focus Keep first. Say what is lost.
 ```
 
 **Neighboring words:** *confirmation dialog* (asking first), *typed confirmation* (typing the name to go on), *undo* (often better than asking)
@@ -336,7 +349,8 @@ Style the delete button in red with the label "Delete log", place it apart from 
 **Prompt phrase:**
 
 ```text
-Mark the current menu item with a 4 px bar on the left, bold text, and a pale fill, and set aria-current="page".
+Mark the current menu item with a 4 px bar on the left, bold text, and a pale fill, and set
+aria-current="page".
 ```
 
 **Neighboring words:** *selected* (chosen by the user), *breadcrumb* (the path to the page), *wayfinding* (helping people know where they are)
@@ -360,7 +374,8 @@ Mark the current menu item with a 4 px bar on the left, bold text, and a pale fi
 **Prompt phrase:**
 
 ```text
-Mark unread messages with a 9 px blue dot and weight 700. Read ones use weight 400 and gray text.
+Mark unread messages with a 9 px blue dot and weight 700. Read ones use weight 400 and gray
+text.
 ```
 
 **Neighboring words:** *badge* (a small number on an icon), *mark as read* (clearing by hand), *notification fatigue* (when everything is marked)
@@ -384,7 +399,8 @@ Mark unread messages with a 9 px blue dot and weight 700. Read ones use weight 4
 **Prompt phrase:**
 
 ```text
-When offline, show the stored tides with a gray bar "Offline, from 07:30", keep notes editable, and sync them when the network returns.
+When offline, show the stored tides with a gray bar "Offline, from 07:30", keep notes
+editable, and sync them when the network returns.
 ```
 
 **Neighboring words:** *cache* (the stored copy), *stale data* (data that may be old), *sync* (matching both sides later)
@@ -408,7 +424,8 @@ When offline, show the stored tides with a gray bar "Offline, from 07:30", keep 
 **Prompt phrase:**
 
 ```text
-Test with a 48-character name. Let titles wrap to 2 lines and then cut with an ellipsis. Show the full text on focus and hover.
+Test with a 48-character name. Let titles wrap to 2 lines and then cut with an ellipsis.
+Show the full text on focus and hover.
 ```
 
 **Neighboring words:** *truncation* (cutting with …), *line clamp* (a limit of lines), *text expansion* (translations getting longer)
@@ -432,7 +449,8 @@ Test with a 48-character name. Let titles wrap to 2 lines and then cut with an e
 **Prompt phrase:**
 
 ```text
-After the upload show "2 of 3 files uploaded", and mark the failed one with its reason and its own Try again button.
+After the upload show "2 of 3 files uploaded", and mark the failed one with its reason and
+its own Try again button.
 ```
 
 **Neighboring words:** *bulk action* (one action for many items), *retry* (trying again), *rollback* (undoing everything instead)
@@ -457,7 +475,8 @@ After the upload show "2 of 3 files uploaded", and mark the failed one with its 
 **Prompt phrase:**
 
 ```text
-Confirmation screen: "Your seats to Hvar are booked", reference HV-7731, a calendar button, and when to be at the pier.
+Confirmation screen: "Your seats to Hvar are booked", reference HV-7731, a calendar button,
+and when to be at the pier.
 ```
 
 **Neighboring words:** *confirmation* (proof that it worked), *receipt* (the document), *peak-end rule* (people remember the ending)

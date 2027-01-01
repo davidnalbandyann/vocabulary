@@ -28,7 +28,8 @@
 **Prompt phrase:**
 
 ```text
-Write 5 first lines with a curiosity gap: name one concrete fact and leave out the reason. No "you won't believe".
+Write 5 first lines with a curiosity gap: name one concrete fact and leave out the reason.
+No "you won't believe".
 ```
 
 **Neighboring words:** *open loop* (an unanswered question), *clickbait* (a gap that's never closed), *payoff* (the answer)
@@ -47,8 +48,8 @@ Write 5 first lines with a curiosity gap: name one concrete fact and leave out t
 
 *(Storm. Jon holds a tent pole. The tent is gone.)*
 
-"The tent is over there."
-"Where?"
+"The tent is over there."<br>
+"Where?"<br>
 "In Italy."
 
 **Nine hours earlier.**
@@ -91,7 +92,8 @@ Start at the moment when the tent flies away. After 6 seconds, jump back to that
 **Prompt phrase:**
 
 ```text
-Begin with the vase breaking in close-up. No logo, no greeting. Title card only after 8 seconds.
+Begin with the vase breaking in close-up. No logo, no greeting. Title card only after 8
+seconds.
 ```
 
 **Neighboring words:** *teaser* (a short look at what's coming), *title card* (the picture with the name), *bumper* (a tiny logo clip)
@@ -115,7 +117,8 @@ Begin with the vase breaking in close-up. No logo, no greeting. Title card only 
 **Prompt phrase:**
 
 ```text
-Give me 5 pattern interrupts for the first frame about saving money. Each has to be filmable at home and mean something for the topic.
+Give me 5 pattern interrupts for the first frame about saving money. Each has to be filmable
+at home and mean something for the topic.
 ```
 
 **Neighboring words:** *scroll stopper* (another name), *visual hook* (the picture does the work), *gimmick* (a break without meaning)
@@ -148,7 +151,8 @@ Give me 5 pattern interrupts for the first frame about saving money. Each has to
 **Prompt phrase:**
 
 ```text
-Rewrite the opening so the stakes are clear in the first sentence: who, what's at risk, and until when.
+Rewrite the opening so the stakes are clear in the first sentence: who, what's at risk, and
+until when.
 ```
 
 **Neighboring words:** *ticking clock* (the time limit), *tension* (not knowing how it ends), *so what?* (the question it answers)
@@ -181,7 +185,8 @@ Rewrite the opening so the stakes are clear in the first sentence: who, what's a
 **Prompt phrase:**
 
 ```text
-Write a hook that names one common mistake and its result, in under 12 words, true and without panic.
+Write a hook that names one common mistake and its result, in under 12 words, true and
+without panic.
 ```
 
 **Neighboring words:** *loss aversion* (losses feel stronger than wins), *pain point* (what bothers people), *fearmongering* (the dishonest version)
@@ -214,7 +219,8 @@ Write a hook that names one common mistake and its result, in under 12 words, tr
 **Prompt phrase:**
 
 ```text
-Replace every general word in this hook with an exact number, place, or object from the facts I gave you.
+Replace every general word in this hook with an exact number, place, or object from the
+facts I gave you.
 ```
 
 **Neighboring words:** *concreteness* (things you can picture), *social proof* (others have done it), *superlative* (best, biggest: weak words)
@@ -251,7 +257,8 @@ Replace every general word in this hook with an exact number, place, or object f
 **Prompt phrase:**
 
 ```text
-List every promise made in the title and the first 15 seconds, and the time when each one is kept. Mark broken ones.
+List every promise made in the title and the first 15 seconds, and the time when each one is
+kept. Mark broken ones.
 ```
 
 **Neighboring words:** *clickbait* (promise without payoff), *expectation* (what people came for), *viewer trust* (what you lose)
@@ -308,7 +315,8 @@ Start with a callout that names a situation only our audience knows, in under 10
 **Prompt phrase:**
 
 ```text
-Design frame 1 as a poster: one subject in motion, 3 to 5 words on screen, no black, no logo.
+Design frame 1 as a poster: one subject in motion, 3 to 5 words on screen, no black, no
+logo.
 ```
 
 **Neighboring words:** *cover frame* (the chosen still picture), *autoplay* (starts by itself), *fade-in* (rising from black)

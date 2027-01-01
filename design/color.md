@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-Darken the secondary text until it has at least a 4.5:1 contrast ratio against its background. Keep the hue, and don't change the headings.
+Darken the secondary text until it has at least a 4.5:1 contrast ratio against its
+background. Keep the hue, and don't change the headings.
 ```
 
 **Neighboring words:** *relative luminance* (the brightness WCAG measures), *tint* (mixed with white), *muted text*
@@ -43,7 +44,9 @@ Darken the secondary text until it has at least a 4.5:1 contrast ratio against i
 **Prompt phrase:**
 
 ```text
-Interpolate the gradient in OkLCh with increasing hue, from #1D2BFF to #FFD400, so it travels through violet, magenta, and orange. There should be no gray dead zone in the middle.
+Interpolate the gradient in OkLCh with increasing hue, from #1D2BFF to #FFD400, so it
+travels through violet, magenta, and orange. There should be no gray dead zone in the
+middle.
 ```
 
 **Neighboring words:** *chroma* (how vivid a color is), *gray dead zone* (the dull middle of a bad gradient), *banding* (visible steps in a gradient)
@@ -68,7 +71,8 @@ Interpolate the gradient in OkLCh with increasing hue, from #1D2BFF to #FFD400, 
 **Prompt phrase:**
 
 ```text
-Use the Bezold effect: keep all five fills exactly as they are and change only the linework from black to warm cream #FFF3DF, so the whole pattern reads lighter.
+Use the Bezold effect: keep all five fills exactly as they are and change only the linework
+from black to warm cream #FFF3DF, so the whole pattern reads lighter.
 ```
 
 **Neighboring words:** *simultaneous contrast* (large neighboring colors push each other apart), *assimilation* (small neighboring colors blend toward each other), *optical mixing* (tiny dots that blend in the eye)
@@ -93,7 +97,8 @@ Use the Bezold effect: keep all five fills exactly as they are and change only t
 **Prompt phrase:**
 
 ```text
-Use sand for 60% of the area, deep blue for 30%, and orange for at most 10%, only on the lamp and one cushion.
+Use sand for 60% of the area, deep blue for 30%, and orange for at most 10%, only on the
+lamp and one cushion.
 ```
 
 **Neighboring words:** *accent color* (the small strong one), *dominant color* (the largest one), *palette* (all colors used)
@@ -117,7 +122,8 @@ Use sand for 60% of the area, deep blue for 30%, and orange for at most 10%, onl
 **Prompt phrase:**
 
 ```text
-Use pink #d6246e only for the main button and the current lesson. Everything else stays gray, black, and white.
+Use pink #d6246e only for the main button and the current lesson. Everything else stays
+gray, black, and white.
 ```
 
 **Neighboring words:** *brand color* (may or may not be the accent), *semantic color* (a color with fixed meaning), *isolation effect* (why it works)
@@ -142,7 +148,8 @@ Use pink #d6246e only for the main button and the current lesson. Everything els
 **Prompt phrase:**
 
 ```text
-Define semantic colors: danger, warning, success, and info, each with a background, border, and text shade, always with an icon.
+Define semantic colors: danger, warning, success, and info, each with a background, border,
+and text shade, always with an icon.
 ```
 
 **Neighboring words:** *status* (the state of something), *color blindness* (why icons are needed), *token* (a named value such as color-danger)
@@ -166,7 +173,8 @@ Define semantic colors: danger, warning, success, and info, each with a backgrou
 **Prompt phrase:**
 
 ```text
-Adjust the gray icon separately for each background, so it looks equally neutral on orange and on blue.
+Adjust the gray icon separately for each background, so it looks equally neutral on orange
+and on blue.
 ```
 
 **Neighboring words:** *Bezold effect* (one color changes the look of a pattern), *successive contrast* (afterimages), *color constancy* (seeing the same color in different light)
@@ -190,7 +198,8 @@ Adjust the gray icon separately for each background, so it looks equally neutral
 **Prompt phrase:**
 
 ```text
-Don't put red text on blue. Use the pale pink #ffd9de on the blue instead, or separate the colors with white.
+Don't put red text on blue. Use the pale pink #ffd9de on the blue instead, or separate the
+colors with white.
 ```
 
 **Neighboring words:** *color vibration* (edges that shimmer), *saturation* (how pure a color is), *equiluminance* (colors equally bright)
@@ -214,7 +223,8 @@ Don't put red text on blue. Use the pale pink #ffd9de on the blue instead, or se
 **Prompt phrase:**
 
 ```text
-Build the gray scale from the brand hue 55 with chroma 0.012 in OKLCH, in 10 steps from 98% to 18% lightness.
+Build the gray scale from the brand hue 55 with chroma 0.012 in OKLCH, in 10 steps from 98%
+to 18% lightness.
 ```
 
 **Neighboring words:** *warm gray* (gray leaning to orange), *cool gray* (gray leaning to blue), *chroma* (the strength of a color)
@@ -263,7 +273,8 @@ Replace #000 with the ink color #1a1030 for backgrounds, and use #2a2140 for rai
 **Prompt phrase:**
 
 ```text
-Generate 8 tag colors in OKLCH with lightness 0.72, chroma 0.13, and hues spaced evenly by 45 degrees.
+Generate 8 tag colors in OKLCH with lightness 0.72, chroma 0.13, and hues spaced evenly by
+45 degrees.
 ```
 
 **Neighboring words:** *OKLCH* (the model CSS offers), *HSL* (older and uneven), *gamut* (the colors a screen can show)
@@ -288,7 +299,8 @@ Generate 8 tag colors in OKLCH with lightness 0.72, chroma 0.13, and hues spaced
 **Prompt phrase:**
 
 ```text
-Create a 10-step tonal palette for blue 260 in OKLCH, from 97% to 20% lightness, with the highest chroma in the middle.
+Create a 10-step tonal palette for blue 260 in OKLCH, from 97% to 20% lightness, with the
+highest chroma in the middle.
 ```
 
 **Neighboring words:** *ramp* (another word for the row), *shade* (a darker step), *tint* (a lighter step)
@@ -312,7 +324,8 @@ Create a 10-step tonal palette for blue 260 in OKLCH, from 97% to 20% lightness,
 **Prompt phrase:**
 
 ```text
-Keep the whole scene in cool blue, and make the cabin window the only warm light, orange #ffa640.
+Keep the whole scene in cool blue, and make the cabin window the only warm light, orange
+#ffa640.
 ```
 
 **Neighboring words:** *complementary colors* (opposites on the wheel), *accent* (the small strong part), *white balance* (the overall warmth of a photo)
@@ -336,7 +349,8 @@ Keep the whole scene in cool blue, and make the cabin window the only warm light
 **Prompt phrase:**
 
 ```text
-Draw the island with only four colors: ink #1b2a49, coral #ef6f53, sand #f6dfb5, and teal #3f8f8b. Shade by using another palette color.
+Draw the island with only four colors: ink #1b2a49, coral #ef6f53, sand #f6dfb5, and teal
+#3f8f8b. Shade by using another palette color.
 ```
 
 **Neighboring words:** *spot color* (one special printing ink), *monochrome* (one color in many shades), *duotone* (two colors)
@@ -360,7 +374,8 @@ Draw the island with only four colors: ink #1b2a49, coral #ef6f53, sand #f6dfb5,
 **Prompt phrase:**
 
 ```text
-Map all photos to a duotone: shadows #2b0b5e, highlights #ffcf5c. Increase contrast by 20% before.
+Map all photos to a duotone: shadows #2b0b5e, highlights #ffcf5c. Increase contrast by 20%
+before.
 ```
 
 **Neighboring words:** *gradient map* (the tool that does it), *monochrome* (one color), *halftone* (tones made of dots)
@@ -385,7 +400,8 @@ Map all photos to a duotone: shadows #2b0b5e, highlights #ffcf5c. Increase contr
 **Prompt phrase:**
 
 ```text
-Add a scrim under the text: a gradient from transparent at 40% height to 70% black at the bottom, using 5 eased stops.
+Add a scrim under the text: a gradient from transparent at 40% height to 70% black at the
+bottom, using 5 eased stops.
 ```
 
 **Neighboring words:** *overlay* (a flat layer over everything), *vignette* (dark corners), *protection gradient* (another name)
@@ -410,7 +426,8 @@ Add a scrim under the text: a gradient from transparent at 40% height to 70% bla
 **Prompt phrase:**
 
 ```text
-Convert the picture with perceptual gamut mapping and lower the red's chroma by 15%, so the folds in the petals stay visible.
+Convert the picture with perceptual gamut mapping and lower the red's chroma by 15%, so the
+folds in the petals stay visible.
 ```
 
 **Neighboring words:** *Display P3* (a wider set of colors on newer screens), *soft proof* (a preview of the print), *saturation* (color strength)
@@ -434,7 +451,8 @@ Convert the picture with perceptual gamut mapping and lower the red's chroma by 
 **Prompt phrase:**
 
 ```text
-Blend yellow to blue through a bright green-teal stop at 50%, so the middle never turns gray.
+Blend yellow to blue through a bright green-teal stop at 50%, so the middle never turns
+gray.
 ```
 
 **Neighboring words:** *hue interpolation* (the way a gradient travels), *color stop* (a fixed color in a gradient), *banding* (visible steps)
@@ -482,7 +500,8 @@ Add a 2% monochrome noise layer over the dark gradient to hide banding.
 **Prompt phrase:**
 
 ```text
-For dark mode, map accents to their lighter tones: lightness 0.8 and chroma 0.1 in OKLCH, with dark text on top.
+For dark mode, map accents to their lighter tones: lightness 0.8 and chroma 0.1 in OKLCH,
+with dark text on top.
 ```
 
 **Neighboring words:** *tonal palette* (where the lighter version comes from), *halation* (glowing edges), *elevation in dark mode* (lighter means closer)
@@ -507,7 +526,8 @@ For dark mode, map accents to their lighter tones: lightness 0.8 and chroma 0.1 
 **Prompt phrase:**
 
 ```text
-Use blue #0072b2 and orange #e69f00 for the two lines, make one dashed, and label both directly at the line.
+Use blue #0072b2 and orange #e69f00 for the two lines, make one dashed, and label both
+directly at the line.
 ```
 
 **Neighboring words:** *deuteranopia* (the most common strong form), *redundant encoding* (showing the same thing in two ways), *use of color* (the WCAG rule)
@@ -531,7 +551,8 @@ Use blue #0072b2 and orange #e69f00 for the two lines, make one dashed, and labe
 **Prompt phrase:**
 
 ```text
-Paint the lighthouse scene in arbitrary color: green sky, hot pink sea, and yellow tower. Keep the original light and dark values.
+Paint the lighthouse scene in arbitrary color: green sky, hot pink sea, and yellow tower.
+Keep the original light and dark values.
 ```
 
 **Neighboring words:** *Fauvism* (the painters who made this famous), *local color* (a thing's normal color), *value structure* (the pattern of light and dark)
@@ -579,7 +600,8 @@ On colored cards don't use gray text. Use the same hue at 30% lightness for seco
 **Prompt phrase:**
 
 ```text
-Use an analogous scheme from hue 350 to 50: raspberry, coral, apricot, and cream. No blue or green.
+Use an analogous scheme from hue 350 to 50: raspberry, coral, apricot, and cream. No blue or
+green.
 ```
 
 **Neighboring words:** *complementary* (opposites), *triadic* (three evenly spaced), *hue* (the position on the wheel)
@@ -627,7 +649,8 @@ Balance the two colors by area: about a quarter yellow and three quarters violet
 **Prompt phrase:**
 
 ```text
-Check the banner in grayscale. The button must be at least 30 lightness points away from the background.
+Check the banner in grayscale. The button must be at least 30 lightness points away from the
+background.
 ```
 
 **Neighboring words:** *value* (how light or dark something is), *equiluminance* (different colors, same lightness), *contrast ratio* (the measurable version)

@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Frame it natively in 9:16: one person, hands in the lower half, face in the upper third. No letterbox.
+Frame it natively in 9:16: one person, hands in the lower half, face in the upper third. No
+letterbox.
 ```
 
 **Neighboring words:** *9:16* (width to height), *letterbox* (black bars), *pillarbox* (bars at the sides)
@@ -43,7 +44,8 @@ Frame it natively in 9:16: one person, hands in the lower half, face in the uppe
 **Prompt phrase:**
 
 ```text
-Keep all text inside the safe zone: 250 px from the top, 400 px from the bottom, 150 px from the right edge.
+Keep all text inside the safe zone: 250 px from the top, 400 px from the bottom, 150 px from
+the right edge.
 ```
 
 **Neighboring words:** *overlay* (the buttons on top), *title safe* (the TV version), *thumb zone* (where fingers cover the screen)
@@ -68,7 +70,8 @@ Keep all text inside the safe zone: 250 px from the top, 400 px from the bottom,
 **Prompt phrase:**
 
 ```text
-Add burned-in captions, 2 lines at most, bold, white with a dark outline, in the lower middle of the safe zone. Upload an SRT file as well.
+Add burned-in captions, 2 lines at most, bold, white with a dark outline, in the lower
+middle of the safe zone. Upload an SRT file as well.
 ```
 
 **Neighboring words:** *closed captions* (can be switched on), *SRT* (a caption file), *subtitles* (only speech, without sounds)
@@ -93,7 +96,8 @@ Add burned-in captions, 2 lines at most, bold, white with a dark outline, in the
 **Prompt phrase:**
 
 ```text
-Design a thumbnail with one large face, one object, and up to 3 words. Show it to me at 168 px width.
+Design a thumbnail with one large face, one object, and up to 3 words. Show it to me at 168
+px width.
 ```
 
 **Neighboring words:** *click-through rate* (how many people click), *focal point* (where the eye lands), *title and thumbnail pair* (they shouldn't repeat each other)
@@ -117,7 +121,8 @@ Design a thumbnail with one large face, one object, and up to 3 words. Show it t
 **Prompt phrase:**
 
 ```text
-Reframe the interview to 9:16: crop to the active speaker, cut on speaker changes, eyes in the upper third.
+Reframe the interview to 9:16: crop to the active speaker, cut on speaker changes, eyes in
+the upper third.
 ```
 
 **Neighboring words:** *active speaker detection* (software finds who talks), *pan and scan* (the TV version), *open gate* (filming with the whole sensor for later crops)
@@ -142,7 +147,8 @@ Reframe the interview to 9:16: crop to the active speaker, cut on speaker change
 **Prompt phrase:**
 
 ```text
-Break captions at clauses, 2 lines at most, 37 characters per line. Never split a name or "the" from its noun.
+Break captions at clauses, 2 lines at most, 37 characters per line. Never split a name or
+"the" from its noun.
 ```
 
 **Neighboring words:** *reading speed* (words per minute), *orphan word* (one word alone), *speaker change* (starts a new caption)
@@ -163,11 +169,11 @@ Enjoy! Don't forget to subscribe.
 
 **Repairing a cuckoo clock**
 
-0:00 Why it stopped at midnight
-2:10 Tools you need
-6:45 Taking out the movement
-15:20 Cleaning the bellows
-27:05 The bird won't come out
+0:00 Why it stopped at midnight<br>
+2:10 Tools you need<br>
+6:45 Taking out the movement<br>
+15:20 Cleaning the bellows<br>
+27:05 The bird won't come out<br>
 38:30 Setting the strike
 
 </td></tr>
@@ -185,7 +191,8 @@ Enjoy! Don't forget to subscribe.
 **Prompt phrase:**
 
 ```text
-Write chapters from this transcript: start at 0:00, 5 to 8 chapters, each name under 40 characters and useful on its own.
+Write chapters from this transcript: start at 0:00, 5 to 8 chapters, each name under 40
+characters and useful on its own.
 ```
 
 **Neighboring words:** *timestamp* (the time in the text), *key moments* (chapters in search results), *table of contents* (the same for texts)
@@ -221,7 +228,8 @@ Write chapters from this transcript: start at 0:00, 5 to 8 chapters, each name u
 **Prompt phrase:**
 
 ```text
-Write a 12-second ending that finishes the thought, then points to exactly one next video with a reason to watch.
+Write a 12-second ending that finishes the thought, then points to exactly one next video
+with a reason to watch.
 ```
 
 **Neighboring words:** *session time* (how long people stay on the platform), *call to action* (what you ask them to do), *outro* (the ending)
@@ -262,7 +270,8 @@ Write a 12-second ending that finishes the thought, then points to exactly one n
 **Prompt phrase:**
 
 ```text
-Adapt this 8-minute video: a 35-second vertical version that starts with the break, a 90-second version with captions for LinkedIn, and one still with 2 sentences.
+Adapt this 8-minute video: a 35-second vertical version that starts with the break, a
+90-second version with captions for LinkedIn, and one still with 2 sentences.
 ```
 
 **Neighboring words:** *cross-posting* (the same file everywhere), *watermark* (another app's logo, which looks recycled), *cutdown* (a shorter version)

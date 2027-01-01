@@ -1,0 +1,172 @@
+# Problem statement | problem-statement | =md
+bad: The solution dressed up as a problem
+good: Who, when, what goes wrong, what it costs
+I: A few sentences that describe a problem without mentioning a solution.
+W: Write it before the spec. If nobody can name the cost, it's perhaps no problem.
+R: 3 sentences, one number, one real example, no feature names.
+P: Write a problem statement: who has it, in which situation, how often, what it costs them, and how we know. No solution.
+N: *symptom* (what you see), *root cause* (what's behind it), *solution bias* (being in love with an idea)
+---
+"The problem is that we don't have a dashboard."
+=====
+Team leads in care homes find out **at 6 a.m.** that someone is sick. They then call **9 people on average**. In April, 14 of 60 shifts were understaffed.
+
+*(shift logs of 3 homes, April)*
+
+# User need | user-need | =md
+bad: "As a user, I want a filter"
+good: What they need to do, and why
+I: What a person has to be able to do, in their own words and without naming the solution.
+W: Use it as the starting point for every feature.
+S: the UK government writes needs as "I need to... so that..." ([[X:https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs|GOV.UK, Learning about users and their needs]]).
+R: test: could it also be fulfilled in a completely different way, such as by phone?
+P: Rewrite these feature wishes as user needs: "I need to..., so that...". Remove every word that names an interface element.
+N: *requirement* (what the system must do), *solution-neutral* (names no solution), *so that* (the most important part)
+---
+As a user, I want a filter with a dropdown, so that I can filter.
+=====
+**I need to** see within seconds which apartments allow dogs, **so that** I don't fall in love with the wrong one again.
+
+# Root cause | five-whys | =md
+bad: Treats the symptom
+good: Asks why until something can be changed
+I: The deepest cause that you can actually do something about.
+W: Use it for recurring complaints and failures.
+R: ask "why?" about 3 to 5 times, and back up each answer with a fact. There's often more than one cause.
+P: Ask five whys for this complaint. Mark which answers are proven and which are guesses, and show where the chain could branch.
+N: *five whys* (the method), *symptom* (what hurts), *contributing factor* (one of several causes)
+---
+**Complaint:** "My parcel is late."
+
+**Measure:** 5-euro voucher.
+=====
+**Why late?** It was sent to the wrong hall.
+**Why?** The label said "Hall 2".
+**Why?** The system fills in the last hall used.
+**Why?** An empty field blocked the printer in 2019.
+
+**→** Repair the printer, clear the field.
+
+# Reframing question | problem-reframing | =md
+bad: "How do we make the elevator faster?"
+good: "How do we make waiting less annoying?"
+I: Asking a different question about the same situation, so other solutions become possible.
+W: Use it when all ideas look alike or are too expensive.
+R: write at least 5 versions: smaller, larger, for someone else, the opposite, and without technology.
+P: Give me 8 reframings of this problem. For each one, name an idea that only becomes possible through it.
+N: *frame* (how you look at the problem), *constraint* (a limit), *first principles* (what's really certain)
+---
+**Question:** How do we get a faster elevator?
+
+**Idea:** new motor, €90,000
+=====
+**Question:** How do we make 40 seconds feel short?
+
+**Ideas:** a mirror, a view, today's menu of the canteen, a bench
+
+# How might we | how-might-we | =md
+bad: So wide that everything fits
+good: Narrow enough to have ideas, open enough for several
+I: A question that turns a problem into an invitation for ideas.
+W: Use it at the start of a workshop.
+R: it names a person and a tension, and it contains no solution.
+P: Write 6 how-might-we questions for this problem. Mark which are too wide and which already contain a solution, and repair them.
+N: *ideation* (collecting ideas), *divergent thinking* (going wide), *convergent thinking* (choosing)
+---
+"How might we improve school?"
+
+"How might we build an app with reminders?"
+=====
+"How might we help parents who get home at 7 p.m. know **what matters tomorrow**, without another app?"
+
+# Non-goal | non-goal | =md
+bad: "Everything else comes later"
+good: Three things we deliberately leave out
+I: Something reasonable that you knowingly don't do.
+W: Put it into every plan, because most arguments arise here.
+S: Google's design docs list goals and non-goals. A non-goal is something that could reasonably be a goal ([[X:https://www.industrialempathy.com/posts/design-docs-at-google/|Design Docs at Google]]).
+R: 3 to 5, each with a reason.
+P: Write 4 non-goals: things that somebody in the team expects, which we leave out, each with a reason and when we'd look at it again.
+N: *out of scope* (not part of it), *scope creep* (it grows and grows), *anti-goal* (something that mustn't happen)
+---
+**Non-goals**
+
+- The app shouldn't crash
+- We don't want it to be slow
+=====
+**Non-goals for the first version**
+
+- **Several currencies:** 97% pay in euros
+- **Editing on the phone:** people only read there
+- **Import from Excel:** we do that by hand for the first 20
+
+# Success criterion | success-criterion | =md
+bad: "Customers are happier"
+good: A number, a date, and a place to read it
+I: A sentence, written beforehand, that says how you'll know it worked.
+W: Write it before you build. Afterward everybody finds something that worked.
+R: from what to what, until when, measured where, and what you'll do if it fails.
+P: Write one success criterion: today's value, target, date, source, and what we do if we miss it by half.
+N: *baseline* (today's value), *target* (where you want to go), *kill criterion* (when you stop)
+---
+"The new search should be better and be used more."
+=====
+Searches without a click: from **38%** to **under 25%**, 6 weeks after launch, in the search report.
+
+**If it's over 32%:** we turn it off and watch 5 people search.
+
+# Assumption and fact | assumption-vs-fact | =md
+bad: Guesses written like facts
+good: Each sentence says how we know it
+I: Separating what you know from what you believe.
+W: Use it in every document that justifies a decision.
+R: three labels: **know** (measured), **believe** (signs), and **don't know**.
+P: Mark every claim in this document as known, believed, or unknown. Add the source to known ones, and the cheapest test to the others.
+N: *evidence* (proof), *confidence level* (how sure you are), *hypothesis* (a guess you can test)
+---
+Customers want to pay monthly, and our competitors are losing customers because of their yearly plans.
+=====
+**Know:** 31 of 50 canceled trials mention the yearly price.
+**Believe:** monthly payment would solve it. (3 interviews)
+**Don't know:** how many would leave after one month.
+
+# Cost of delay | cost-of-delay | =md
+bad: "As soon as possible"
+good: What each week of waiting costs
+I: How much value is lost for each week something comes later.
+W: Use it to decide between projects and to check deadlines.
+R: a rough estimate is enough. Distinguish: steady loss, a fixed date, and "doesn't matter for now".
+P: Estimate the cost of delay per week for these 5 projects, with the calculation, and say which have a real fixed date.
+N: *opportunity cost* (what you don't do instead), *fixed date* (a date with a cliff), *urgency* (how fast it gets expensive)
+---
+| Project | Priority |
+| --- | --- |
+| New invoice | high |
+| Login | high |
+| Tax rule | high |
+=====
+| Project | Each week costs |
+| --- | --- |
+| New invoice | €2,100 in support |
+| Login | about €300 |
+| Tax rule | €0 until 1 Jan, then fines |
+
+# Appetite | appetite | =md
+bad: "How long will it take?"
+good: "How much is it worth to us?"
+I: The time you're willing to spend, set before the solution is designed.
+W: Use it for features that could grow without an end.
+S: in Shape Up, the time is fixed and the scope varies ([[X:https://basecamp.com/shapeup/1.2-chapter-03|Shape Up, Set Boundaries]]).
+R: two sizes are enough: 1 to 2 weeks or 6 weeks.
+P: We have an appetite of 2 weeks. Show me the best version of this idea that fits, and what you left out.
+N: *estimate* (how long something takes), *fixed time, variable scope* (the principle), *timebox* (a fixed amount of time)
+---
+"We want a calendar."
+
+"That'll be 5 months."
+
+"Okay..."
+=====
+"A calendar is worth **six weeks** to us, not more."
+
+"Then no dragging and no colors. Two months at a glance with dots on the busy days."

@@ -20,7 +20,8 @@
 **Prompt phrase:**
 
 ```text
-Raise the dropdown above the list with a layered shadow: a 1px hairline ring, a tight 2px contact shadow, and a soft 20px drop at 16% opacity. Keep the list itself flat.
+Raise the dropdown above the list with a layered shadow: a 1px hairline ring, a tight 2px
+contact shadow, and a soft 20px drop at 16% opacity. Keep the list itself flat.
 ```
 
 **Neighboring words:** *contact shadow* (the tight dark line where things touch), *ambient occlusion* (soft darkening in tight gaps), *scrim* (a dark layer behind a dialog)
@@ -45,7 +46,9 @@ Raise the dropdown above the list with a layered shadow: a 1px hairline ring, a 
 **Prompt phrase:**
 
 ```text
-Light the debossed linen cover with a single hard raking light from the upper left, about 14 degrees above the surface, so the weave and the pressed lettering cast fine shadows. No frontal fill.
+Light the debossed linen cover with a single hard raking light from the upper left, about 14
+degrees above the surface, so the weave and the pressed lettering cast fine shadows. No
+frontal fill.
 ```
 
 **Neighboring words:** *deboss* (pressed in) and *emboss* (raised), *specular* (a mirror-like highlight), *terminator* (the line where light turns to shadow)
@@ -70,7 +73,8 @@ Light the debossed linen cover with a single hard raking light from the upper le
 **Prompt phrase:**
 
 ```text
-Sunlight through shallow rippled water, casting sharp refractive caustics on the tiled pool floor: a thin, bright, irregular net with darker cells between the lines. Hard sun, no haze.
+Sunlight through shallow rippled water, casting sharp refractive caustics on the tiled pool
+floor: a thin, bright, irregular net with darker cells between the lines. Hard sun, no haze.
 ```
 
 **Neighboring words:** *refraction* (light bending as it enters a material), *dispersion* (white light splitting into colors), *subsurface scattering* (light glowing inside wax, skin, or milk)
@@ -95,7 +99,8 @@ Sunlight through shallow rippled water, casting sharp refractive caustics on the
 **Prompt phrase:**
 
 ```text
-Use a layered shadow: 1/2, 4/8, 12/24, and 32/64 px (offset/blur), each at 7% opacity, tinted dark blue.
+Use a layered shadow: 1/2, 4/8, 12/24, and 32/64 px (offset/blur), each at 7% opacity,
+tinted dark blue.
 ```
 
 **Neighboring words:** *ambient shadow* (soft, from all around), *key shadow* (from one lamp), *elevation* (how high something seems to float)
@@ -119,7 +124,8 @@ Use a layered shadow: 1/2, 4/8, 12/24, and 32/64 px (offset/blur), each at 7% op
 **Prompt phrase:**
 
 ```text
-Color the shadow with a dark shade of the background, #a35200 at 40%, and never use black on color.
+Color the shadow with a dark shade of the background, #a35200 at 40%, and never use black on
+color.
 ```
 
 **Neighboring words:** *multiply* (the blend mode that does this), *color bleed* (light picking up color from a surface), *tinted neutrals* (the same idea for grays)
@@ -143,7 +149,8 @@ Color the shadow with a dark shade of the background, #a35200 at 40%, and never 
 **Prompt phrase:**
 
 ```text
-Light everything from the top left at 45°: highlights at the top left edge, shadows to the bottom right, no exceptions.
+Light everything from the top left at 45°: highlights at the top left edge, shadows to the
+bottom right, no exceptions.
 ```
 
 **Neighboring words:** *key light* (the main lamp), *drop shadow* (shadow on the surface behind), *highlight* (the bright spot)
@@ -167,7 +174,8 @@ Light everything from the top left at 45°: highlights at the top left edge, sha
 **Prompt phrase:**
 
 ```text
-Ground the vase with two shadows: a 4 px dark contact shadow under the foot and a wide soft one falling to the right.
+Ground the vase with two shadows: a 4 px dark contact shadow under the foot and a wide soft
+one falling to the right.
 ```
 
 **Neighboring words:** *ambient occlusion* (darkening in corners), *cast shadow* (the long shadow away from the light), *grounding* (making a thing stand)
@@ -191,7 +199,8 @@ Ground the vase with two shadows: a 4 px dark contact shadow under the foot and 
 **Prompt phrase:**
 
 ```text
-Add one small sharp window-shaped highlight at the upper left of each cherry, plus a soft reflected light at the lower right.
+Add one small sharp window-shaped highlight at the upper left of each cherry, plus a soft
+reflected light at the lower right.
 ```
 
 **Neighboring words:** *gloss* (how sharp reflections are), *diffuse* (soft light with no reflection), *catchlight* (the highlight in an eye)
@@ -215,7 +224,8 @@ Add one small sharp window-shaped highlight at the upper left of each cherry, pl
 **Prompt phrase:**
 
 ```text
-Give raised dark buttons an inset 1 px top highlight of white at 16%, and a 1 px black line below.
+Give raised dark buttons an inset 1 px top highlight of white at 16%, and a 1 px black line
+below.
 ```
 
 **Neighboring words:** *inner shadow* (shadow inside the edge), *bevel* (a slanted edge), *elevation* (raised surfaces)
@@ -239,7 +249,8 @@ Give raised dark buttons an inset 1 px top highlight of white at 16%, and a 1 px
 **Prompt phrase:**
 
 ```text
-Make inputs look recessed with an inner shadow, 0 2px 4px at 15% black. Buttons get an outer shadow instead.
+Make inputs look recessed with an inner shadow, 0 2px 4px at 15% black. Buttons get an outer
+shadow instead.
 ```
 
 **Neighboring words:** *recessed* (pushed in), *raised* (standing out), *affordance* (a look that tells what you can do)
@@ -263,7 +274,8 @@ Make inputs look recessed with an inner shadow, 0 2px 4px at 15% black. Buttons 
 **Prompt phrase:**
 
 ```text
-Draw 5 hill layers. The nearest is #12263f, and each one behind is mixed 18% more with the sky color.
+Draw 5 hill layers. The nearest is #12263f, and each one behind is mixed 18% more with the
+sky color.
 ```
 
 **Neighboring words:** *aerial perspective* (the same effect in nature), *parallax* (layers moving at different speeds), *overlap* (another sign of depth)
@@ -288,7 +300,8 @@ Draw 5 hill layers. The nearest is #12263f, and each one behind is mixed 18% mor
 **Prompt phrase:**
 
 ```text
-Use a frosted panel: backdrop blur 20 px, white at 55%, and a 1 px border of white at 60%, with dark text.
+Use a frosted panel: backdrop blur 20 px, white at 55%, and a 1 px border of white at 60%,
+with dark text.
 ```
 
 **Neighboring words:** *acrylic* (Microsoft's name), *vibrancy* (Apple's name), *scrim* (a dark layer without blur)
@@ -312,7 +325,8 @@ Use a frosted panel: backdrop blur 20 px, white at 55%, and a 1 px border of whi
 **Prompt phrase:**
 
 ```text
-Add paper grain over the background: monochrome noise at 6%, plus a few faint fibers, blended with multiply.
+Add paper grain over the background: monochrome noise at 6%, plus a few faint fibers,
+blended with multiply.
 ```
 
 **Neighboring words:** *film grain* (the version for photos), *noise* (random dots), *letterpress* (print pressed into paper)
@@ -336,7 +350,8 @@ Add paper grain over the background: monochrome noise at 6%, plus a few faint fi
 **Prompt phrase:**
 
 ```text
-Render the name as letterpress: pressed 1 mm deep into thick cotton paper, light from the top left, no gloss.
+Render the name as letterpress: pressed 1 mm deep into thick cotton paper, light from the
+top left, no gloss.
 ```
 
 **Neighboring words:** *deboss* (pressed in), *emboss* (pushed out), *blind deboss* (pressed without ink)
@@ -360,7 +375,8 @@ Render the name as letterpress: pressed 1 mm deep into thick cotton paper, light
 **Prompt phrase:**
 
 ```text
-Turn the photo into a halftone: black dots on yellow paper, grid 6 px, angle 45°, with contrast raised by 30%.
+Turn the photo into a halftone: black dots on yellow paper, grid 6 px, angle 45°, with
+contrast raised by 30%.
 ```
 
 **Neighboring words:** *screen angle* (how the dot grid is turned), *moiré* (unwanted patterns), *stipple* (hand-placed dots)
@@ -385,7 +401,8 @@ Turn the photo into a halftone: black dots on yellow paper, grid 6 px, angle 45�
 **Prompt phrase:**
 
 ```text
-Draw the fish in pink and teal, both set to multiply, so their overlap becomes a dark blue third color.
+Draw the fish in pink and teal, both set to multiply, so their overlap becomes a dark blue
+third color.
 ```
 
 **Neighboring words:** *multiply* (the blend mode), *spot color* (a premixed ink), *misregistration* (inks slightly out of place)
@@ -433,7 +450,8 @@ Reduce the picture to 4 greens with 4 × 4 Bayer dithering at 3× pixel size.
 **Prompt phrase:**
 
 ```text
-Give the card an iridescent film: soft patches of pale pink, mint, and lilac that follow a curved light, with a thin white shine.
+Give the card an iridescent film: soft patches of pale pink, mint, and lilac that follow a
+curved light, with a thin white shine.
 ```
 
 **Neighboring words:** *holographic* (strong rainbow foil), *pearlescent* (a soft shimmer), *thin-film interference* (the physics behind it)
@@ -457,7 +475,8 @@ Give the card an iridescent film: soft patches of pale pink, mint, and lilac tha
 **Prompt phrase:**
 
 ```text
-Light the leaf from behind. Thin areas glow yellow-green, and the veins and stem stay darker.
+Light the leaf from behind. Thin areas glow yellow-green, and the veins and stem stay
+darker.
 ```
 
 **Neighboring words:** *subsurface scattering* (light spreading inside), *transparency* (seeing clearly through), *backlight* (the lamp position)
@@ -481,7 +500,8 @@ Light the leaf from behind. Thin areas glow yellow-green, and the veins and stem
 **Prompt phrase:**
 
 ```text
-Draw neon text with a near-white pink core, a 6 px bright pink glow, and a 40 px faint glow that lights the brick wall behind.
+Draw neon text with a near-white pink core, a 6 px bright pink glow, and a 40 px faint glow
+that lights the brick wall behind.
 ```
 
 **Neighboring words:** *bloom* (the camera version), *halation* (glow on film), *emissive* (a surface that gives light)
@@ -505,7 +525,8 @@ Draw neon text with a near-white pink core, a 6 px bright pink glow, and a 40 px
 **Prompt phrase:**
 
 ```text
-Photograph the polished pearl in front of a rough brick wall, lit from the side, so its smoothness stands out.
+Photograph the polished pearl in front of a rough brick wall, lit from the side, so its
+smoothness stands out.
 ```
 
 **Neighboring words:** *materiality* (how much you feel the material), *raking light* (light that shows roughness), *finish* (matte, satin, or gloss)
@@ -529,7 +550,8 @@ Photograph the polished pearl in front of a rough brick wall, lit from the side,
 **Prompt phrase:**
 
 ```text
-Put the word ORRIN behind the mountain peaks and in front of the sky, with the peaks covering its lowest 20%.
+Put the word ORRIN behind the mountain peaks and in front of the sky, with the peaks
+covering its lowest 20%.
 ```
 
 **Neighboring words:** *overlap* (one thing in front of another), *mask* (what cuts the text), *foreground* (the nearest layer)
@@ -553,7 +575,8 @@ Put the word ORRIN behind the mountain peaks and in front of the sky, with the p
 **Prompt phrase:**
 
 ```text
-Draw all buildings in true isometric projection: 30° axes, no vanishing point, light from the left, three shades per color.
+Draw all buildings in true isometric projection: 30° axes, no vanishing point, light from
+the left, three shades per color.
 ```
 
 **Neighboring words:** *axonometric* (the family of such drawings), *2:1 pixel isometry* (the pixel art version), *vanishing point* (what this doesn't have)
@@ -577,7 +600,8 @@ Draw all buildings in true isometric projection: 30° axes, no vanishing point, 
 **Prompt phrase:**
 
 ```text
-Shade each fold: a gradient 22% darker in the valley to 8% lighter on the ridge, with light from the left.
+Shade each fold: a gradient 22% darker in the valley to 8% lighter on the ridge, with light
+from the left.
 ```
 
 **Neighboring words:** *contact shadow* (the darkest thin line), *ambient light* (light from everywhere), *gradient* (the smooth change)

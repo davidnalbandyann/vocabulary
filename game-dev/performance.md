@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-Target 60 fps on Steam Deck with 14.5 ms of GPU time: shadows 3.2, objects 4.4, lighting 3.2, effects 2.4, post 1.3. Warn in the build when a part goes over.
+Target 60 fps on Steam Deck with 14.5 ms of GPU time: shadows 3.2, objects 4.4, lighting
+3.2, effects 2.4, post 1.3. Warn in the build when a part goes over.
 ```
 
 **Neighboring words:** *headroom* (time left over), *target hardware* (the weakest machine you support), *over budget* (too slow)
@@ -43,7 +44,8 @@ Target 60 fps on Steam Deck with 14.5 ms of GPU time: shadows 3.2, objects 4.4, 
 **Prompt phrase:**
 
 ```text
-Measure CPU and GPU time separately in the market scene and tell me which one is the limit before you suggest any fix.
+Measure CPU and GPU time separately in the market scene and tell me which one is the limit
+before you suggest any fix.
 ```
 
 **Neighboring words:** *bottleneck* (the slowest part), *frame time* (milliseconds per frame), *main thread* (the core that runs the game's logic)
@@ -68,7 +70,8 @@ Measure CPU and GPU time separately in the market scene and tell me which one is
 **Prompt phrase:**
 
 ```text
-Capture the frame in RenderDoc or PIX, list every pass over 0.5 ms with its cost, and suggest one fix for the largest.
+Capture the frame in RenderDoc or PIX, list every pass over 0.5 ms with its cost, and
+suggest one fix for the largest.
 ```
 
 **Neighboring words:** *pass* (one drawing step), *capture* (a saved frame to study), *marker* (a name that shows up in the tool)
@@ -93,7 +96,8 @@ Capture the frame in RenderDoc or PIX, list every pass over 0.5 ms with its cost
 **Prompt phrase:**
 
 ```text
-Reduce the market from 4,000 to under 800 draw calls: share materials between props, and use instancing for crates, barrels, and grass.
+Reduce the market from 4,000 to under 800 draw calls: share materials between props, and use
+instancing for crates, barrels, and grass.
 ```
 
 **Neighboring words:** *draw call* (one order to draw), *instancing* (many copies in one order), *state change* (switching material or texture)
@@ -118,7 +122,8 @@ Reduce the market from 4,000 to under 800 draw calls: share materials between pr
 **Prompt phrase:**
 
 ```text
-Cut smoke overdraw to 4 times at most: fewer and tighter cards, half resolution, and no empty corners in the texture.
+Cut smoke overdraw to 4 times at most: fewer and tighter cards, half resolution, and no
+empty corners in the texture.
 ```
 
 **Neighboring words:** *fill rate* (how many pixels can be painted), *see-through sorting* (drawing far things first), *tight mesh* (a card cut close to its shape)
@@ -143,7 +148,8 @@ Cut smoke overdraw to 4 times at most: fewer and tighter cards, half resolution,
 **Prompt phrase:**
 
 ```text
-Add a depth prepass for large solid objects, then shade with an equal-depth test, so every pixel is colored once.
+Add a depth prepass for large solid objects, then shade with an equal-depth test, so every
+pixel is colored once.
 ```
 
 **Neighboring words:** *early-Z* (the card skipping hidden pixels), *Z-buffer* (a picture of distances), *occlusion* (one thing hiding another)
@@ -167,7 +173,8 @@ Add a depth prepass for large solid objects, then shade with an equal-depth test
 **Prompt phrase:**
 
 ```text
-Move ambient occlusion and fog to the async compute queue during shadow drawing, and show me the time of both queues before and after.
+Move ambient occlusion and fog to the async compute queue during shadow drawing, and show me
+the time of both queues before and after.
 ```
 
 **Neighboring words:** *queue* (a line of work for the GPU), *barrier* (a point where one waits for another), *utilization* (how busy the units are)
@@ -192,7 +199,8 @@ Move ambient occlusion and fog to the async compute queue during shadow drawing,
 **Prompt phrase:**
 
 ```text
-Compile all pipelines during loading with a progress bar, save the cache, and use a general shader if one is still missing, so nothing stops the game.
+Compile all pipelines during loading with a progress bar, save the cache, and use a general
+shader if one is still missing, so nothing stops the game.
 ```
 
 **Neighboring words:** *PSO* (a complete drawing setup), *ubershader* (one large shader that covers all cases), *hitch* (a short freeze)
@@ -217,7 +225,8 @@ Compile all pipelines during loading with a progress bar, save the cache, and us
 **Prompt phrase:**
 
 ```text
-Lock to 30 fps with even 33.3 ms frames on 60 Hz screens. Show a graph of time between frames, not the average.
+Lock to 30 fps with even 33.3 ms frames on 60 Hz screens. Show a graph of time between
+frames, not the average.
 ```
 
 **Neighboring words:** *stutter* (a visible stop), *V-sync* (waiting for the screen), *variable refresh rate* (a screen that waits for the game)
@@ -241,7 +250,8 @@ Lock to 30 fps with even 33.3 ms frames on 60 Hz screens. Show a graph of time b
 **Prompt phrase:**
 
 ```text
-Report the average, 1% low, and longest frame for a 60 second run through the market, and list what happened in each freeze.
+Report the average, 1% low, and longest frame for a 60 second run through the market, and
+list what happened in each freeze.
 ```
 
 **Neighboring words:** *percentile* (a value that a share of results stay under), *spike* (one slow frame), *frame time graph* (every frame as a bar)
@@ -266,7 +276,8 @@ Report the average, 1% low, and longest frame for a 60 second run through the ma
 **Prompt phrase:**
 
 ```text
-Use full-rate shading in the central 50%, 2 × 2 around it, and 4 × 4 at the borders while driving fast. Keep the car and text at full rate.
+Use full-rate shading in the central 50%, 2 × 2 around it, and 4 × 4 at the borders while
+driving fast. Keep the car and text at full rate.
 ```
 
 **Neighboring words:** *foveated rendering* (detail where the eye looks), *shading rate* (pixels per color sample), *density map* (a picture of the rates)
@@ -291,7 +302,8 @@ Use full-rate shading in the central 50%, 2 × 2 around it, and 4 × 4 at the bo
 **Prompt phrase:**
 
 ```text
-Pool 200 bullets and 60 impact effects, reset them on return, and create no new memory during fights.
+Pool 200 bullets and 60 impact effects, reset them on return, and create no new memory
+during fights.
 ```
 
 **Neighboring words:** *garbage collection* (automatic cleanup of memory), *allocation* (asking for new memory), *warm-up* (filling the pool while loading)
@@ -316,7 +328,8 @@ Pool 200 bullets and 60 impact effects, reset them on return, and create no new 
 **Prompt phrase:**
 
 ```text
-Store positions, speeds, and health of 10,000 enemies in separate arrays, and update them in one straight loop without pointers.
+Store positions, speeds, and health of 10,000 enemies in separate arrays, and update them in
+one straight loop without pointers.
 ```
 
 **Neighboring words:** *cache line* (the block a CPU loads at once), *struct of arrays* (one list per value), *ECS* (a way to build games on this idea)
@@ -341,7 +354,8 @@ Store positions, speeds, and health of 10,000 enemies in separate arrays, and up
 **Prompt phrase:**
 
 ```text
-Split animation and culling into jobs of 64 characters each, with no shared writing, and let the main thread help while it waits.
+Split animation and culling into jobs of 64 characters each, with no shared writing, and let
+the main thread help while it waits.
 ```
 
 **Neighboring words:** *thread* (one line of work), *race condition* (two tasks changing the same data), *worker* (a thread that takes tasks)
@@ -365,7 +379,8 @@ Split animation and culling into jobs of 64 characters each, with no shared writ
 **Prompt phrase:**
 
 ```text
-Limit path searches to 1 ms per frame in a queue. Enemies within 15 m come first, and the others keep their old path until it is their turn.
+Limit path searches to 1 ms per frame in a queue. Enemies within 15 m come first, and the
+others keep their old path until it is their turn.
 ```
 
 **Neighboring words:** *amortize* (spread a cost over time), *staggered update* (each group has its own frame), *priority queue* (the most important first)
@@ -390,7 +405,8 @@ Limit path searches to 1 ms per frame in a queue. Enemies within 15 m come first
 **Prompt phrase:**
 
 ```text
-Build a render graph: each pass declares its inputs and outputs, short-lived textures share memory, and unused passes are removed.
+Build a render graph: each pass declares its inputs and outputs, short-lived textures share
+memory, and unused passes are removed.
 ```
 
 **Neighboring words:** *transient resource* (a texture needed only briefly), *aliasing* (two textures using the same memory), *pass culling* (leaving out unused steps)
@@ -414,7 +430,8 @@ Build a render graph: each pass declares its inputs and outputs, short-lived tex
 **Prompt phrase:**
 
 ```text
-Put all material textures in one bindless table, store a material number per object, and draw the scene with a few indirect calls.
+Put all material textures in one bindless table, store a material number per object, and
+draw the scene with a few indirect calls.
 ```
 
 **Neighboring words:** *descriptor* (a small note that tells where a texture is), *material ID* (the number of a material), *indirect draw* (drawing orders made by the GPU)
@@ -439,7 +456,8 @@ Put all material textures in one bindless table, store a material number per obj
 **Prompt phrase:**
 
 ```text
-Limit the texture pool to 3 GB on 8 GB cards. Drop the ones unused longest, always keep a 64 px version, and warn at 90%.
+Limit the texture pool to 3 GB on 8 GB cards. Drop the ones unused longest, always keep a 64
+px version, and warn at 90%.
 ```
 
 **Neighboring words:** *VRAM* (memory of the graphics card), *eviction* (removing old data), *residency* (what is loaded right now)

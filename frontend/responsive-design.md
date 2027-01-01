@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Add <meta name="viewport" content="width=device-width, initial-scale=1"> and nothing that limits zoom.
+Add <meta name="viewport" content="width=device-width, initial-scale=1"> and nothing that
+limits zoom.
 ```
 
 **Neighboring words:** *layout viewport* (the width the CSS sees), *initial scale* (the first zoom level), *pinch zoom* (enlarging with two fingers)
@@ -44,7 +45,8 @@ Add <meta name="viewport" content="width=device-width, initial-scale=1"> and not
 **Prompt phrase:**
 
 ```text
-Make the card's wrapper a container and switch to a horizontal layout at @container (width > 260px), not at a screen width.
+Make the card's wrapper a container and switch to a horizontal layout at @container (width >
+260px), not at a screen width.
 ```
 
 **Neighboring words:** *media query* (asks the screen), *container units* (cqi: 1% of the box's width), *intrinsic layout* (layout without any query)
@@ -93,7 +95,8 @@ Set the headline to font-size: clamp(2.25rem, 1.2rem + 5vw, 4.5rem) with line-he
 **Prompt phrase:**
 
 ```text
-Choose breakpoints from the content: go to two columns when a column gets narrower than 25 characters. Don't use device names.
+Choose breakpoints from the content: go to two columns when a column gets narrower than 25
+characters. Don't use device names.
 ```
 
 **Neighboring words:** *device breakpoint* (based on phone sizes), *measure* (characters per line), *mobile first* (starting from the small layout)
@@ -117,7 +120,8 @@ Choose breakpoints from the content: go to two columns when a column gets narrow
 **Prompt phrase:**
 
 ```text
-Use a priority-plus menu: keep links in order of importance, move the ones that don't fit into a "More" menu, and never wrap.
+Use a priority-plus menu: keep links in order of importance, move the ones that don't fit
+into a "More" menu, and never wrap.
 ```
 
 **Neighboring words:** *hamburger menu* (hides everything), *overflow menu* (the "More" part), *tab bar* (fixed links at the bottom of an app)
@@ -142,7 +146,8 @@ Use a priority-plus menu: keep links in order of importance, move the ones that 
 **Prompt phrase:**
 
 ```text
-Use <picture> with a 21:9 landscape crop above 700 px and a 4:5 crop around the person below that.
+Use <picture> with a 21:9 landscape crop above 700 px and a 4:5 crop around the person below
+that.
 ```
 
 **Neighboring words:** *srcset* (the same picture in several sizes), *focal point* (what must stay visible), *resolution switching* (only sharpness changes)
@@ -190,7 +195,8 @@ Replace 100vh with min-height: 100dvh, with 100vh above it as a fallback for old
 **Prompt phrase:**
 
 ```text
-Add padding-bottom: max(12px, env(safe-area-inset-bottom)) to the tab bar, with viewport-fit=cover in the meta tag.
+Add padding-bottom: max(12px, env(safe-area-inset-bottom)) to the tab bar, with
+viewport-fit=cover in the meta tag.
 ```
 
 **Neighboring words:** *notch* (the cut-out at the top), *home indicator* (the bar at the bottom), *edge-to-edge* (content to every edge)
@@ -214,7 +220,8 @@ Add padding-bottom: max(12px, env(safe-area-inset-bottom)) to the tab bar, with 
 **Prompt phrase:**
 
 ```text
-Make the page work at 320 px width without horizontal scrolling. Replace fixed widths with max-width and let rows wrap.
+Make the page work at 320 px width without horizontal scrolling. Replace fixed widths with
+max-width and let rows wrap.
 ```
 
 **Neighboring words:** *zoom* (enlarging the whole page), *horizontal scroll* (moving sideways), *CSS pixel* (the unit that zoom changes)
@@ -269,7 +276,8 @@ Make the page work at 320 px width without horizontal scrolling. Replace fixed w
 **Prompt phrase:**
 
 ```text
-Show the card actions always. Add the lift effect only inside @media (hover: hover) and (pointer: fine).
+Show the card actions always. Add the lift effect only inside @media (hover: hover) and
+(pointer: fine).
 ```
 
 **Neighboring words:** *pointer: coarse* (fingers), *sticky hover* (the effect stays after a tap), *focus-visible* (the keyboard's version)
@@ -319,7 +327,8 @@ Show the card actions always. Add the lift effect only inside @media (hover: hov
 **Prompt phrase:**
 
 ```text
-Add srcset with 400w, 800w, 1600w, and 2400w, the right sizes value, and width and height so that nothing jumps.
+Add srcset with 400w, 800w, 1600w, and 2400w, the right sizes value, and width and height so
+that nothing jumps.
 ```
 
 **Neighboring words:** *density descriptor* (1x, 2x for small icons), *art direction* (a different crop), *AVIF* (a format with small files)

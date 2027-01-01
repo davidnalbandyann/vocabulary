@@ -44,7 +44,8 @@ Render trailers at 4× supersampling (2× width and height) and scale down with 
 **Prompt phrase:**
 
 ```text
-Offer FXAA as the low setting. Run it after tone mapping and draw text afterwards, so it stays sharp.
+Offer FXAA as the low setting. Run it after tone mapping and draw text afterwards, so it
+stays sharp.
 ```
 
 **Neighboring words:** *edge detection* (finding strong changes), *post-process AA* (methods that only see the finished picture), *jaggies* (stair steps on edges)
@@ -69,7 +70,8 @@ Offer FXAA as the low setting. Run it after tone mapping and draw text afterward
 **Prompt phrase:**
 
 ```text
-Use SMAA at high quality for the clean, non-temporal option, with specular anti-aliasing in the materials for shiny surfaces.
+Use SMAA at high quality for the clean, non-temporal option, with specular anti-aliasing in
+the materials for shiny surfaces.
 ```
 
 **Neighboring words:** *morphological* (based on shapes), *blend weights* (how much each neighbor counts), *shimmer* (flicker while moving)
@@ -94,7 +96,8 @@ Use SMAA at high quality for the clean, non-temporal option, with specular anti-
 **Prompt phrase:**
 
 ```text
-Use 4× MSAA in the forward renderer, with alpha to coverage for leaves and specular anti-aliasing for metal.
+Use 4× MSAA in the forward renderer, with alpha to coverage for leaves and specular
+anti-aliasing for metal.
 ```
 
 **Neighboring words:** *resolve* (joining the samples into one pixel), *coverage* (how much of a pixel a shape fills), *deferred* (a renderer where MSAA is costly)
@@ -119,7 +122,8 @@ Use 4× MSAA in the forward renderer, with alpha to coverage for leaves and spec
 **Prompt phrase:**
 
 ```text
-Use TAA with 8 jitter positions, a 10% new-frame weight, neighborhood clamping, and light sharpening afterwards.
+Use TAA with 8 jitter positions, a 10% new-frame weight, neighborhood clamping, and light
+sharpening afterwards.
 ```
 
 **Neighboring words:** *history buffer* (the stored result so far), *ghosting* (trails), *reprojection* (finding where a pixel was last frame)
@@ -144,7 +148,8 @@ Use TAA with 8 jitter positions, a 10% new-frame weight, neighborhood clamping, 
 **Prompt phrase:**
 
 ```text
-Jitter the projection by a Halton (2,3) sequence, 8 points at native size and 32 at 2× upscaling, and leave it out of motion vectors.
+Jitter the projection by a Halton (2,3) sequence, 8 points at native size and 32 at 2×
+upscaling, and leave it out of motion vectors.
 ```
 
 **Neighboring words:** *Halton sequence* (points that spread evenly), *projection matrix* (where the shift is added), *phase count* (how many positions)
@@ -169,7 +174,8 @@ Jitter the projection by a Halton (2,3) sequence, 8 points at native size and 32
 **Prompt phrase:**
 
 ```text
-Write per-pixel motion vectors for everything that moves, including skinned characters and wind-bent grass, using last frame's bones and wind time.
+Write per-pixel motion vectors for everything that moves, including skinned characters and
+wind-bent grass, using last frame's bones and wind time.
 ```
 
 **Neighboring words:** *optical flow* (guessing motion from pictures), *velocity buffer* (another name), *previous-frame matrix* (where the object was)
@@ -193,7 +199,8 @@ Write per-pixel motion vectors for everything that moves, including skinned char
 **Prompt phrase:**
 
 ```text
-Clip the TAA history to the 3 × 3 neighborhood's mean plus or minus 1.25 standard deviations in YCoCg.
+Clip the TAA history to the 3 × 3 neighborhood's mean plus or minus 1.25 standard deviations
+in YCoCg.
 ```
 
 **Neighboring words:** *disocclusion* (an area that was hidden last frame), *variance clipping* (the version with standard deviations), *YCoCg* (brightness and color kept apart)
@@ -218,7 +225,8 @@ Clip the TAA history to the 3 × 3 neighborhood's mean plus or minus 1.25 standa
 **Prompt phrase:**
 
 ```text
-Render at 1440p and upscale to 4K in the 1.5× quality mode, with jitter, motion vectors, a reactive mask, and mip bias set.
+Render at 1440p and upscale to 4K in the 1.5× quality mode, with jitter, motion vectors, a
+reactive mask, and mip bias set.
 ```
 
 **Neighboring words:** *internal resolution* (the size you draw at), *DLSS* (NVIDIA's version), *TSR* (the version in Unreal Engine)
@@ -243,7 +251,8 @@ Render at 1440p and upscale to 4K in the 1.5× quality mode, with jitter, motion
 **Prompt phrase:**
 
 ```text
-Keep 60 fps with dynamic resolution between 70% and 100%, aiming for 15 ms of GPU time, dropping fast and rising slowly.
+Keep 60 fps with dynamic resolution between 70% and 100%, aiming for 15 ms of GPU time,
+dropping fast and rising slowly.
 ```
 
 **Neighboring words:** *screen percentage* (the current size), *GPU time* (how long drawing takes), *headroom* (spare time in a frame)
@@ -268,7 +277,8 @@ Keep 60 fps with dynamic resolution between 70% and 100%, aiming for 15 ms of GP
 **Prompt phrase:**
 
 ```text
-Offer frame generation as an option above 60 real fps, draw the interface at full rate on top, and turn on the low-latency mode with it.
+Offer frame generation as an option above 60 real fps, draw the interface at full rate on
+top, and turn on the low-latency mode with it.
 ```
 
 **Neighboring words:** *interpolation* (making pictures in between), *latency* (delay after input), *optical flow* (motion guessed from pictures)
@@ -293,7 +303,8 @@ Offer frame generation as an option above 60 real fps, draw the interface at ful
 **Prompt phrase:**
 
 ```text
-Set the texture mip bias to log2(render width / output width) - 1 when upscaling, and leave it out for noise and lookup textures.
+Set the texture mip bias to log2(render width / output width) - 1 when upscaling, and leave
+it out for noise and lookup textures.
 ```
 
 **Neighboring words:** *mipmap* (smaller copies of a texture), *anisotropic filtering* (sharper textures at an angle), *shimmer* (flicker from too much detail)
@@ -318,7 +329,8 @@ Set the texture mip bias to log2(render width / output width) - 1 when upscaling
 **Prompt phrase:**
 
 ```text
-Upscale the 3D scene first, then draw all text, icons, and markers at native 4K, without jitter, grain, or motion blur.
+Upscale the 3D scene first, then draw all text, icons, and markers at native 4K, without
+jitter, grain, or motion blur.
 ```
 
 **Neighboring words:** *compositing* (laying pictures on top of each other), *overlay* (a layer above the scene), *paper white* (the brightness of white in HDR)
@@ -343,7 +355,8 @@ Upscale the 3D scene first, then draw all text, icons, and markers at native 4K,
 **Prompt phrase:**
 
 ```text
-Write particles, sparks, and glass into the reactive mask using their alpha, at most 0.9, so they don't smear in the upscaler.
+Write particles, sparks, and glass into the reactive mask using their alpha, at most 0.9, so
+they don't smear in the upscaler.
 ```
 
 **Neighboring words:** *alpha* (how solid a pixel is), *composition mask* (a second mask for reflections), *transparent pass* (where see-through things are drawn)

@@ -1,0 +1,187 @@
+# RICE score | rice-score | =md
+bad: The loudest one wins
+good: Four numbers that you can argue about
+I: A score from reach, impact, and confidence, divided by effort.
+W: Use it to compare many ideas roughly. It doesn't replace thinking.
+S: (Reach × Impact × Confidence) ÷ Effort. Impact is 3, 2, 1, 0.5, or 0.25 ([[X:https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/|Intercom, RICE]]).
+R: if two scores are less than about 30% apart, they're equal.
+P: Score these 12 ideas with RICE per quarter. Show the source for each reach number, and mark where a small change turns the order around.
+N: *reach* (how many people per period), *confidence* (how sure you are), *person-month* (the unit of effort)
+---
+"The biggest customer wants dark mode, so dark mode."
+=====
+| Idea | Reach | Impact | Conf. | Effort | RICE |
+| --- | --- | --- | --- | --- | --- |
+| Save draft | 4,000 | 2 | 80% | 1 | **6,400** |
+| Dark mode | 6,000 | 0.5 | 80% | 2 | **1,200** |
+| Chat | 900 | 3 | 30% | 5 | **162** |
+
+# MoSCoW | moscow | =md
+bad: 31 points, all of them "must"
+good: Without these four there's no launch
+I: Sorting into must, should, could, and won't this time.
+W: Use it for a fixed date with too much on the list.
+R: "must" only if the launch would be pointless, illegal, or dangerous without it. At most about 60% of the time for "must".
+P: Sort this list with MoSCoW. For every "must", write what would happen on launch day without it. If nothing bad happens, move it down.
+N: *won't have* (not this time), *minimum* (the smallest useful version), *buffer* (time in reserve)
+---
+**Must:** login, search, export, dark mode, chat, badges, sounds, statistics, ...
+=====
+**Must:** book, pay, cancel, receipt
+**Should:** reminder by text
+**Could:** calendar export
+**Won't this time:** vouchers, waiting list
+
+*Test for "must": would we postpone the launch for it?*
+
+# Opportunity cost | opportunity-cost | =md
+bad: "It only takes two weeks"
+good: "...and for that, this won't happen"
+I: What you can't do because you're doing something else.
+W: Name it with every yes.
+R: every new item must name the item it replaces.
+P: For each request, name what we'd move for it, who'd notice, and how long. No item may be added without one going away.
+N: *trade-off* (one thing for another), *capacity* (how much fits), *displacement* (what gets pushed out)
+---
+**Sales:** "It only takes two weeks."
+
+**We:** "Okay, we'll squeeze it in."
+=====
+**Sales:** "It only takes two weeks."
+
+**We:** "Yes. Then the repair of the invoices moves to June. That's 300 complaints more. Shall we swap?"
+
+# Kano model | kano-model | =md
+bad: More and more extras, but the lock sticks
+good: First the expected, then the delightful
+I: A way to sort features into expected, the more the better, and delightful.
+W: Use it to find out whether something would be missed or would please.
+R: ask twice: "How is it if it's there?" and "How is it if it's missing?" What delights today is expected in a few years.
+P: Sort our features by Kano: must-be, performance, delighter, and indifferent. Give a quote for each, and name the must-bes that don't work yet.
+N: *must-be* (expected, nobody praises it), *delighter* (nobody expected it), *indifferent* (nobody cares)
+---
+**New in the hotel app:** choose your pillow scent!
+
+*(the door doesn't open with the phone)*
+=====
+| | |
+| --- | --- |
+| **Expected** | the door opens, every time |
+| **The more the better** | fast check-in |
+| **Delight** | "Your room has sun from 4 p.m." |
+| **Nobody cares** | pillow scent |
+
+# Sunk cost | sunk-cost | =md
+bad: "We've already put 8 months into it"
+good: "Would we start it again today?"
+I: Effort that's gone, no matter what you decide now.
+W: Say it aloud when a project is being defended with the past.
+R: the question: "If somebody gave it to us for free today, would we finish it?"
+P: Compare stopping and continuing only by future costs and future benefits. Leave out everything that has already been spent.
+N: *kill criterion* (when you stop), *escalation of commitment* (going on because you started), *pivot* (changing direction)
+---
+"We've put 8 months and €200,000 into it. We can't stop now."
+=====
+"The 8 months are gone either way.
+
+**Finish it:** 3 more months, about 200 users.
+**Stop:** these 3 months for the invoices, 9,000 users.
+
+Would we start it today? No."
+
+# Kill criterion | kill-criterion | =md
+bad: "We'll give it a little more time"
+good: Written on the first day
+I: A condition, set beforehand, under which you stop.
+W: Use it for every experiment and every new product.
+R: a number, a date, and a person who says it. Two or three are enough.
+P: Write 3 kill criteria for this project, before we start: number, date, where it's measured, and who ends it.
+N: *tripwire* (a mark that forces a decision), *sunk cost* (what's already gone), *exit plan* (how you stop properly)
+---
+**June:** "It's just starting."
+**September:** "After the summer break."
+**December:** "Next year for sure."
+=====
+**Written on 2 March:**
+
+We stop if on 1 June fewer than **40 clinics** use it weekly.
+
+Miriam decides. Data and contracts are wound up by 30 June.
+
+*1 June: 11 clinics. Done.*
+
+# Impact and effort | impact-effort-matrix | =md
+bad: Everything is "high impact, low effort"
+good: Placed by comparing, not by wishing
+I: A square with benefit on one side and work on the other.
+W: Use it for a first sorting in the group, with sticky notes.
+R: compare in pairs: "more or less than this one?" Exactly the same number must land in each half.
+P: Place these 14 ideas by comparing them in pairs. Each half holds 7. Say which 2 you'd start with and which ones you're least sure about.
+N: *quick win* (much benefit, little work), *relative estimation* (comparing instead of guessing), *forced ranking* (no equal places)
+---
+**High impact, low effort**
+
+Chat · Export · New design · Search · AI · App · Shop
+=====
+| | little work | much work |
+| --- | --- | --- |
+| **much benefit** | Save draft | New search |
+| **little benefit** | Icon | Chat |
+
+*Everything was compared with "Save draft".*
+
+# Stack rank | stack-rank | =md
+bad: Nine projects with priority 1
+good: One first place, one second place
+I: A list in which every position exists only once.
+W: Use it as soon as two things are "most important".
+R: draw a line where the capacity ends. Nothing below it will be promised.
+P: Put these projects in one single order without equal places, draw the capacity line, and write one sentence on why number 3 beats number 4.
+N: *priority inflation* (everything becomes 1), *cut line* (below it, nothing happens), *work in progress limit* (only so many at once)
+---
+**P1:** Search, login, invoices, app, export, mail, shop, prices, chat
+=====
+1. Invoices
+2. Login
+3. Search
+--- *this is as far as we get until June* ---
+4. Export
+5. App
+
+# Weighted pain | pain-frequency | =md
+bad: Counts how many people asked for it
+good: How often, how bad, and for whom
+I: Judging a problem by how often it happens, how much it hurts, and whether there's a way around it.
+W: Use it for support requests and wish lists.
+R: wishes come from the loud ones. Check how many of the quiet ones have the same problem.
+P: Rate these complaints by frequency, severity, and workaround. Compare the people who complain with all users.
+N: *severity* (how bad), *frequency* (how often), *workaround* (a detour that works)
+---
+**Wish list**
+
+Dark mode: 212 votes
+Lost entries: 9 votes
+=====
+| Problem | How often | How bad |
+| --- | --- | --- |
+| Entries get lost | 1 in 40 saves | an hour of work |
+| Too bright | daily | annoying |
+
+*Most of those who lost something never wrote to us again. They left.*
+
+# Reserve for upkeep | maintenance-allocation | =md
+bad: "We'll clean up when there's time"
+good: A fifth of every week, always
+I: A fixed share of the time for repairs, updates, and cleaning up.
+W: Use it in every team with a product that's older than a year.
+R: 15 to 25%. Raise it when new things take longer and longer.
+P: Plan 20% for upkeep every cycle. List the 5 items that slow us down the most, with the hours they cost per month.
+N: *technical debt* (shortcuts that cost later), *interest* (the extra time they take), *keeping the lights on* (the work that has to be done)
+---
+**Plan:** 100% new features
+
+**Reality:** half of the week is spent repairing
+=====
+**Plan:** 70% new · 20% upkeep · 10% surprises
+
+This month in upkeep: the import. It costs 11 hours per week today.

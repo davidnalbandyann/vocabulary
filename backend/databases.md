@@ -41,7 +41,8 @@ ORDER BY sent_at DESC LIMIT 30;
 **Prompt phrase:**
 
 ```text
-Create a composite index for this query: equality columns first, then the sort column in the same direction. Show EXPLAIN before and after.
+Create a composite index for this query: equality columns first, then the sort column in the
+same direction. Show EXPLAIN before and after.
 ```
 
 **Neighboring words:** *leftmost prefix* (the first columns of the index), *selectivity* (how few rows match), *covering index* (holds everything that's needed)
@@ -94,7 +95,8 @@ for (const b of books)
 **Prompt phrase:**
 
 ```text
-Find the N+1 query, load the authors in one batch, and add a test that fails if the request needs more than 3 queries.
+Find the N+1 query, load the authors in one batch, and add a test that fails if the request
+needs more than 3 queries.
 ```
 
 **Neighboring words:** *eager loading* (loading related data at once), *batching* (collecting questions), *DataLoader* (a tool that batches)
@@ -140,7 +142,8 @@ Execution Time: 1874.512 ms
 **Prompt phrase:**
 
 ```text
-Run EXPLAIN (ANALYZE, BUFFERS) for this query. Name the most expensive step, why it's expensive, and one change.
+Run EXPLAIN (ANALYZE, BUFFERS) for this query. Name the most expensive step, why it's
+expensive, and one change.
 ```
 
 **Neighboring words:** *sequential scan* (reads the whole table), *estimate* (how many rows are expected), *statistics* (what the planner knows)
@@ -183,7 +186,8 @@ COMMIT;
 **Prompt phrase:**
 
 ```text
-Put both updates into one transaction, move the email out of it, and roll back if the balance would fall below zero.
+Put both updates into one transaction, move the email out of it, and roll back if the
+balance would fall below zero.
 ```
 
 **Neighboring words:** *atomicity* (all or nothing), *commit* (makes it final), *rollback* (takes it back)
@@ -277,7 +281,8 @@ ALTER TABLE message
 **Prompt phrase:**
 
 ```text
-Write the migration without blocking writes: lock_timeout of 2 s, CREATE INDEX CONCURRENTLY, and the constraint as NOT VALID, validated later.
+Write the migration without blocking writes: lock_timeout of 2 s, CREATE INDEX CONCURRENTLY,
+and the constraint as NOT VALID, validated later.
 ```
 
 **Neighboring words:** *lock queue* (others wait behind the waiting one), *backfill* (filling old rows), *expand and contract* (adding first, removing later)
@@ -328,7 +333,8 @@ app.get("/tides", async (req, res) => {
 **Prompt phrase:**
 
 ```text
-Use one pool per process with max 10, a 2 s wait limit for a connection, and count the waiting requests as a metric.
+Use one pool per process with max 10, a 2 s wait limit for a connection, and count the
+waiting requests as a metric.
 ```
 
 **Neighboring words:** *pool exhaustion* (all are taken), *pooler* (a separate program, such as PgBouncer), *idle timeout* (closing unused ones)
@@ -371,7 +377,8 @@ DO UPDATE SET hits = visit.hits + 1;
 **Prompt phrase:**
 
 ```text
-Replace the check-then-insert with INSERT ... ON CONFLICT DO UPDATE, based on a unique constraint.
+Replace the check-then-insert with INSERT ... ON CONFLICT DO UPDATE, based on a unique
+constraint.
 ```
 
 **Neighboring words:** *atomic* (can't be split), *check-then-act* (the risky pattern), *merge* (a more general command)
@@ -414,7 +421,8 @@ flowchart LR
 **Prompt phrase:**
 
 ```text
-Send reports to the replica. After a write, read from the primary for 5 s for this user. Alert at a lag over 10 s.
+Send reports to the replica. After a write, read from the primary for 5 s for this user.
+Alert at a lag over 10 s.
 ```
 
 **Neighboring words:** *replication lag* (how far the copy is behind), *primary* (the server that writes), *read-your-writes* (seeing your own change at once)
@@ -463,7 +471,8 @@ DROP TABLE reading_2025_01;   -- a moment
 **Prompt phrase:**
 
 ```text
-Partition the readings by month, create partitions 3 months ahead, and drop those older than 13 months.
+Partition the readings by month, create partitions 3 months ahead, and drop those older than
+13 months.
 ```
 
 **Neighboring words:** *partition pruning* (skipping parts that don't matter), *retention* (how long data is kept), *sharding* (spreading over several servers)
@@ -509,7 +518,8 @@ lost: 1 second of orders
 **Prompt phrase:**
 
 ```text
-Set up base backups every day and continuous WAL archiving for 14 days. Write a restore runbook and a monthly automatic restore test.
+Set up base backups every day and continuous WAL archiving for 14 days. Write a restore
+runbook and a monthly automatic restore test.
 ```
 
 **Neighboring words:** *RPO* (how much data you may lose), *RTO* (how long it may take), *write-ahead log* (the diary of all changes)

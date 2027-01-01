@@ -7,14 +7,19 @@ This file is generated. Run `npm run index` after editing any area file.
 Work through the folders in the order below, one area at a time. For each area:
 
 1. Read primary sources and record them in the folder's `sources.md`.
-2. Write the terms in the area file, using the format in [design/typography.md](design/typography.md). For motion, copy [motion-design/easing.md](motion-design/easing.md).
-3. Add an example per term in `examples/<area>/<term>.html` (stills) or `.tsx` (motion), then render it.
+2. Write the terms in `<folder>/examples/<area>.pairs`. Each term starts with one of these headers:
+   - `# Term | slug | height` for a still picture, with HTML in which `{{bad|good}}` marks the difference
+   - `# Term | slug | height | milliseconds` for a GIF, with a script that draws the moment `t`
+   - `# Term | slug | =sql` for two code samples split by `=====`. Use `=md` for writing and `=mermaid` for diagrams
+
+   Then come the lines `bad:`, `good:`, `scene:`, `L:` (look at), `I:` (what it is), `W:` (when to use it), `S:` (sourced value), `R:` (rule of thumb), `P:` (prompt phrase), and `N:` (neighboring words). Copy [video-content/examples/lighting.pairs](video-content/examples/lighting.pairs) or [backend/examples/databases.pairs](backend/examples/databases.pairs).
+3. Run `node tools/pairs.cjs <folder>/<area>`. It renders what changed and writes the area file. Don't edit the text between the `pairs` marks by hand.
 4. Look at every image. For a GIF, use `tools/contact-sheet.sh` to see its frames. Fix any pair where the difference isn't obvious.
 5. Set the area's first line to `<!-- status: done -->`, run `npm run index`, commit, and push.
 
 For game dev, the text lives in `tools/game/terms/<area>.txt` and the example code in `game-dev/examples/<area>.py`. Render with `.venv/bin/python tools/render-game.py <term>`, then run `.venv/bin/python tools/game/terms.py tools/game/terms/<area>.txt`. Don't edit the game dev area files by hand, because that command rewrites them.
 
-Run `npm run check` before every commit. It finds duplicates, broken links, missing pictures, and missing parts of a term.
+Run `npm run check` before every commit. It finds duplicates, broken links, missing pictures, and missing parts of a term, and it parses every code sample and diagram.
 
 ## The bar
 
@@ -32,9 +37,9 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] 1. Structure and sample terms (10 foundations, then 10 specialist terms)
 - [x] Samples approved, then a game dev folder added from the requested list
 - [x] 2. GitHub repo created and pushed
-- [ ] 3. All folders complete
-- [ ] 4. Check script written, problems fixed, final counts reported
-- [ ] 5. Skill at `~/.claude/skills/vocabulary/`
+- [ ] 3. All folders have finished areas. Game dev reached 300 terms, and the others can still grow
+- [x] 4. Check script written, problems fixed, final counts reported
+- [x] 5. Skill in `tools/skill/vocabulary/`, to be copied to `~/.claude/skills/`
 
 ## Design (230 terms)
 
@@ -108,7 +113,7 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Platform formats](video-content/platform-formats.md): 9 terms
 - [x] [Retention](video-content/retention.md): 10 terms
 
-## Backend (111 terms)
+## Backend (110 terms)
 
 - [x] [API design](backend/api-design.md): 12 terms
 - [x] [Data modeling](backend/data-modeling.md): 12 terms
@@ -119,17 +124,17 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Auth and security](backend/auth-and-security.md): 12 terms
 - [x] [Reliability and scaling](backend/reliability-and-scaling.md): 11 terms
 - [x] [Observability](backend/observability.md): 11 terms
-- [x] [Testing and deployment](backend/testing-and-deployment.md): 11 terms
+- [x] [Testing and deployment](backend/testing-and-deployment.md): 10 terms
 
-## Product (0 terms)
+## Product (100 terms)
 
-- [ ] [Discovery](product/discovery.md): 0 terms
-- [ ] [Problem framing](product/problem-framing.md): 0 terms
-- [ ] [Strategy](product/strategy.md): 0 terms
-- [ ] [Prioritization](product/prioritization.md): 0 terms
-- [ ] [Specs](product/specs.md): 0 terms
-- [ ] [Metrics and experiments](product/metrics-and-experiments.md): 0 terms
-- [ ] [Growth](product/growth.md): 0 terms
-- [ ] [Pricing](product/pricing.md): 0 terms
-- [ ] [Roadmaps](product/roadmaps.md): 0 terms
-- [ ] [Stakeholder communication](product/stakeholder-communication.md): 0 terms
+- [x] [Discovery](product/discovery.md): 10 terms
+- [x] [Problem framing](product/problem-framing.md): 10 terms
+- [x] [Strategy](product/strategy.md): 10 terms
+- [x] [Prioritization](product/prioritization.md): 10 terms
+- [x] [Specs](product/specs.md): 10 terms
+- [x] [Metrics and experiments](product/metrics-and-experiments.md): 10 terms
+- [x] [Growth](product/growth.md): 10 terms
+- [x] [Pricing](product/pricing.md): 10 terms
+- [x] [Roadmaps](product/roadmaps.md): 10 terms
+- [x] [Stakeholder communication](product/stakeholder-communication.md): 10 terms

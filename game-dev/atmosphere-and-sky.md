@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Compute the sky with Rayleigh scattering for a sun 2 degrees above the horizon: orange at the horizon, green-gray above it, deep blue overhead.
+Compute the sky with Rayleigh scattering for a sun 2 degrees above the horizon: orange at
+the horizon, green-gray above it, deep blue overhead.
 ```
 
 **Neighboring words:** *zenith* (straight up), *optical depth* (how much air light crosses), *Belt of Venus* (the pink band opposite a sunset)
@@ -44,7 +45,8 @@ Compute the sky with Rayleigh scattering for a sun 2 degrees above the horizon: 
 **Prompt phrase:**
 
 ```text
-Add Mie haze with g = 0.76 so there's a wide, soft white glow around the afternoon sun and a paler horizon.
+Add Mie haze with g = 0.76 so there's a wide, soft white glow around the afternoon sun and a
+paler horizon.
 ```
 
 **Neighboring words:** *aerosol* (tiny particles in air), *phase function* (which way light scatters), *turbidity* (one number for haziness)
@@ -69,7 +71,8 @@ Add Mie haze with g = 0.76 so there's a wide, soft white glow around the afterno
 **Prompt phrase:**
 
 ```text
-Add aerial perspective so the far peaks lose half their contrast and shift to pale blue, while trees within 20 m keep full color.
+Add aerial perspective so the far peaks lose half their contrast and shift to pale blue,
+while trees within 20 m keep full color.
 ```
 
 **Neighboring words:** *extinction* (light lost on the way), *in-scatter* (light added on the way), *depth cue* (anything that shows distance)
@@ -94,7 +97,8 @@ Add aerial perspective so the far peaks lose half their contrast and shift to pa
 **Prompt phrase:**
 
 ```text
-Add exponential height fog at lake level, falling off over about 3 m, so the cabin is half hidden and the peaks stay clear.
+Add exponential height fog at lake level, falling off over about 3 m, so the cabin is half
+hidden and the peaks stay clear.
 ```
 
 **Neighboring words:** *exponential falloff* (halving at even steps), *base height* (where thinning starts), *inversion layer* (the real cause of valley fog)
@@ -119,7 +123,8 @@ Add exponential height fog at lake level, falling off over about 3 m, so the cab
 **Prompt phrase:**
 
 ```text
-Sample fog color from the sky at the same direction, warm on the sun side and blue on the other, so distant hills melt into the horizon.
+Sample fog color from the sky at the same direction, warm on the sun side and blue on the
+other, so distant hills melt into the horizon.
 ```
 
 **Neighboring words:** *sky color mode* (Unity's name), *horizon line* (where land meets sky), *draw distance* (what fog often hides)
@@ -144,7 +149,8 @@ Sample fog color from the sky at the same direction, warm on the sun side and bl
 **Prompt phrase:**
 
 ```text
-Fill the alley with volumetric fog, density 0.05, lit by every sign, so RAMEN glows red and HOTEL glows cyan into the air around them.
+Fill the alley with volumetric fog, density 0.05, lit by every sign, so RAMEN glows red and
+HOTEL glows cyan into the air around them.
 ```
 
 **Neighboring words:** *froxel* (a camera-shaped 3D cell), *participating media* (anything light travels through), *fog volume* (a local patch of fog)
@@ -169,7 +175,8 @@ Fill the alley with volumetric fog, density 0.05, lit by every sign, so RAMEN gl
 **Prompt phrase:**
 
 ```text
-Let the morning sun cut through the chapel windows as soft god rays: shadowed volumetric fog, low density, beams falling at 36 degrees onto the benches.
+Let the morning sun cut through the chapel windows as soft god rays: shadowed volumetric
+fog, low density, beams falling at 36 degrees onto the benches.
 ```
 
 **Neighboring words:** *light shaft* (Unreal's name), *crepuscular rays* (the weather word), *shadowed volumetrics* (the technique)
@@ -194,7 +201,8 @@ Let the morning sun cut through the chapel windows as soft god rays: shadowed vo
 **Prompt phrase:**
 
 ```text
-March the fog with 8 steps, offset each pixel's start by tiled blue noise, and smooth it over time so no slices show.
+March the fog with 8 steps, offset each pixel's start by tiled blue noise, and smooth it
+over time so no slices show.
 ```
 
 **Neighboring words:** *banding* (visible steps), *ray marching* (walking along a ray), *temporal reprojection* (reusing past frames)
@@ -219,7 +227,8 @@ March the fog with 8 steps, offset each pixel's start by tiled blue noise, and s
 **Prompt phrase:**
 
 ```text
-Render volumetric cumulus between 1.4 and 3.2 km, coverage 0.55, sun from the upper left: bright tops, flat gray bases, soft shadows on the forest.
+Render volumetric cumulus between 1.4 and 3.2 km, coverage 0.55, sun from the upper left:
+bright tops, flat gray bases, soft shadows on the forest.
 ```
 
 **Neighboring words:** *coverage* (how much sky is filled), *light march* (steps toward the sun), *sky dome* (the plain painted alternative)
@@ -244,7 +253,8 @@ Render volumetric cumulus between 1.4 and 3.2 km, coverage 0.55, sun from the up
 **Prompt phrase:**
 
 ```text
-Erode the cloud edges with noise about 8 times finer than the base shape, so outlines break into crisp billows while the cores stay solid.
+Erode the cloud edges with noise about 8 times finer than the base shape, so outlines break
+into crisp billows while the cores stay solid.
 ```
 
 **Neighboring words:** *base shape* (the large noise), *billow* (a round puff), *wisp* (a thin torn strand)
@@ -269,7 +279,8 @@ Erode the cloud edges with noise about 8 times finer than the base shape, so out
 **Prompt phrase:**
 
 ```text
-Backlight the storm clouds with a low sun and strong forward scattering, g = 0.8, so thin edges near the sun blaze and thick centers stay dark.
+Backlight the storm clouds with a low sun and strong forward scattering, g = 0.8, so thin
+edges near the sun blaze and thick centers stay dark.
 ```
 
 **Neighboring words:** *Henyey-Greenstein* (a formula for scattering direction), *backlight* (light from behind), *anisotropy* (uneven scattering by direction)
@@ -294,7 +305,8 @@ Backlight the storm clouds with a low sun and strong forward scattering, g = 0.8
 **Prompt phrase:**
 
 ```text
-Generate 9,000 stars with a power-law brightness: a handful bright, most barely visible, slight blue to orange tints, denser along a dusty Milky Way band.
+Generate 9,000 stars with a power-law brightness: a handful bright, most barely visible,
+slight blue to orange tints, denser along a dusty Milky Way band.
 ```
 
 **Neighboring words:** *magnitude* (the star brightness scale), *Milky Way band* (the hazy strip of far stars), *light pollution* (city glow that hides stars)
@@ -319,7 +331,8 @@ Generate 9,000 stars with a power-law brightness: a handful bright, most barely 
 **Prompt phrase:**
 
 ```text
-Light the valley by moonlight: cool blue key from the upper right, color down 65%, readable shapes in the shadows, and one warm orange window.
+Light the valley by moonlight: cool blue key from the upper right, color down 65%, readable
+shapes in the shadows, and one warm orange window.
 ```
 
 **Neighboring words:** *day for night* (filming night in daylight), *Purkinje effect* (eyes seeing blue better in the dark), *warm-cool contrast* (orange against blue)
@@ -344,7 +357,8 @@ Light the valley by moonlight: cool blue key from the upper right, color down 65
 **Prompt phrase:**
 
 ```text
-Drive grass, flags, smoke, trees, and rain from one global wind vector. Let gusts travel across the field from left to right, so grass bends before the far tree does.
+Drive grass, flags, smoke, trees, and rain from one global wind vector. Let gusts travel
+across the field from left to right, so grass bends before the far tree does.
 ```
 
 **Neighboring words:** *gust* (a short stronger push), *wind direction vector* (the shared value), *phase offset* (a delay by position)
@@ -369,7 +383,8 @@ Drive grass, flags, smoke, trees, and rain from one global wind vector. Let gust
 **Prompt phrase:**
 
 ```text
-Add rain in three depth layers, thin and tilted 5 degrees, colored by nearby neon, with small splash rings on the wet ground. No thick white lines.
+Add rain in three depth layers, thin and tilted 5 degrees, colored by nearby neon, with
+small splash rings on the wet ground. No thick white lines.
 ```
 
 **Neighboring words:** *streak* (a drop blurred by motion), *splash* (the hit on the ground), *rain curtain* (a dense far sheet)
@@ -394,7 +409,8 @@ Add rain in three depth layers, thin and tilted 5 degrees, colored by nearby neo
 **Prompt phrase:**
 
 ```text
-Snow in three layers: many tiny slow flakes far away, some medium, a few large soft ones close to the lens, all swaying and drifting right.
+Snow in three layers: many tiny slow flakes far away, some medium, a few large soft ones
+close to the lens, all swaying and drifting right.
 ```
 
 **Neighboring words:** *parallax* (near things moving faster), *sway* (side-to-side motion), *whiteout* (snow so thick you see nothing)
@@ -419,7 +435,8 @@ Snow in three layers: many tiny slow flakes far away, some medium, a few large s
 **Prompt phrase:**
 
 ```text
-Add about 200 dust motes inside the window beam, slow and drifting, brighter where the beam hits them and invisible in shadow.
+Add about 200 dust motes inside the window beam, slow and drifting, brighter where the beam
+hits them and invisible in shadow.
 ```
 
 **Neighboring words:** *particle mask* (where specks may show), *twinkle* (a slow change of brightness), *Brownian motion* (random tiny drifting)
@@ -444,7 +461,8 @@ Add about 200 dust motes inside the window beam, slow and drifting, brighter whe
 **Prompt phrase:**
 
 ```text
-Add heat shimmer above the asphalt: 2 px rising distortion limited to the horizon band, plus a faint mirage reflecting the sky on the far road.
+Add heat shimmer above the asphalt: 2 px rising distortion limited to the horizon band, plus
+a faint mirage reflecting the sky on the far road.
 ```
 
 **Neighboring words:** *distortion* (bending the picture behind), *mirage* (sky mirrored by hot air), *screen-space effect* (one applied to the finished picture)
@@ -469,7 +487,8 @@ Add heat shimmer above the asphalt: 2 px rising distortion limited to the horizo
 **Prompt phrase:**
 
 ```text
-Blend from clear to storm over 60 seconds: clouds 0 to 18 s, wind 6 to 24 s, rain 18 to 34 s, puddles 26 to 58 s. Reverse it slower.
+Blend from clear to storm over 60 seconds: clouds 0 to 18 s, wind 6 to 24 s, rain 18 to 34
+s, puddles 26 to 58 s. Reverse it slower.
 ```
 
 **Neighboring words:** *weather state* (one named set of values), *blend time* (how long a change takes), *wetness lag* (ground reacting late)

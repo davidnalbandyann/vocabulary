@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Render the gallery with full path tracing at 1,024 samples per pixel and 8 bounces, then use it as the reference image for tuning the real-time version.
+Render the gallery with full path tracing at 1,024 samples per pixel and 8 bounces, then use
+it as the reference image for tuning the real-time version.
 ```
 
 **Neighboring words:** *bounce* (one step of a path), *unbiased* (converges to the true result), *ground truth* (the reference image)
@@ -44,7 +45,8 @@ Render the gallery with full path tracing at 1,024 samples per pixel and 8 bounc
 **Prompt phrase:**
 
 ```text
-Denoise the lantern light at 6 samples per pixel, guided by normals, depth, and base color. Keep wood grain and bottle edges sharp.
+Denoise the lantern light at 6 samples per pixel, guided by normals, depth, and base color.
+Keep wood grain and bottle edges sharp.
 ```
 
 **Neighboring words:** *SVGF* (a well-known filter over space and time), *NRD* (NVIDIA's denoiser library), *guide buffer* (extra image that steers the filter)
@@ -69,7 +71,8 @@ Denoise the lantern light at 6 samples per pixel, guided by normals, depth, and 
 **Prompt phrase:**
 
 ```text
-Accumulate up to 32 frames of lighting. Reuse history by motion, and drop it wherever depth or surface direction no longer match.
+Accumulate up to 32 frames of lighting. Reuse history by motion, and drop it wherever depth
+or surface direction no longer match.
 ```
 
 **Neighboring words:** *history buffer* (the stored past), *ghosting* (old image trailing behind), *history rejection* (throwing away bad past data)
@@ -94,7 +97,8 @@ Accumulate up to 32 frames of lighting. Reuse history by motion, and drop it whe
 **Prompt phrase:**
 
 ```text
-Importance sample the HDRI by brightness so the small sun gets most of the rays. The table must be free of grain at 16 samples per pixel.
+Importance sample the HDRI by brightness so the small sun gets most of the rays. The table
+must be free of grain at 16 samples per pixel.
 ```
 
 **Neighboring words:** *probability density* (how likely each direction is), *variance* (the math word for noise), *cosine sampling* (favoring rays straight out from a surface)
@@ -119,7 +123,8 @@ Importance sample the HDRI by brightness so the small sun gets most of the rays.
 **Prompt phrase:**
 
 ```text
-Use multiple importance sampling between light and material sampling, so both the tiny lamp on the rough plate and the big lamp on the mirror plate come out clean.
+Use multiple importance sampling between light and material sampling, so both the tiny lamp
+on the rough plate and the big lamp on the mirror plate come out clean.
 ```
 
 **Neighboring words:** *next event estimation* (aiming a ray at a light each bounce), *balance heuristic* (the rule for weighting), *light sampling* (choosing points on lights)
@@ -144,7 +149,8 @@ Use multiple importance sampling between light and material sampling, so both th
 **Prompt phrase:**
 
 ```text
-Drive the soft shadow rays with a tiled 128 px blue noise texture, offset every frame, so 1 ray per pixel looks like fine film grain, not blotches.
+Drive the soft shadow rays with a tiled 128 px blue noise texture, offset every frame, so 1
+ray per pixel looks like fine film grain, not blotches.
 ```
 
 **Neighboring words:** *white noise* (fully random), *low-discrepancy sequence* (evenly spread numbers), *dithering* (hiding steps with a pattern)
@@ -169,7 +175,8 @@ Drive the soft shadow rays with a tiled 128 px blue noise texture, offset every 
 **Prompt phrase:**
 
 ```text
-Clamp indirect samples to remove the fireflies around the decanter, but leave direct highlights alone so the glass still sparkles.
+Clamp indirect samples to remove the fireflies around the decanter, but leave direct
+highlights alone so the glass still sparkles.
 ```
 
 **Neighboring words:** *outlier* (a sample far from the rest), *caustics* (focused light, a common cause), *energy loss* (light removed by the clamp)
@@ -194,7 +201,8 @@ Clamp indirect samples to remove the fireflies around the decanter, but leave di
 **Prompt phrase:**
 
 ```text
-Fix the ray-tracing acne on distant planets: offset ray origins along the surface normal, scaled to floating-point precision, and render relative to the camera.
+Fix the ray-tracing acne on distant planets: offset ray origins along the surface normal,
+scaled to floating-point precision, and render relative to the camera.
 ```
 
 **Neighboring words:** *self-intersection* (a ray hitting its own surface), *epsilon* (a tiny safety value), *camera-relative rendering* (keeping numbers small)
@@ -219,7 +227,8 @@ Fix the ray-tracing acne on distant planets: offset ray origins along the surfac
 **Prompt phrase:**
 
 ```text
-Speed up the ray tracing: split long diagonal meshes, avoid large overlapping objects, and leave small debris out of the BVH.
+Speed up the ray tracing: split long diagonal meshes, avoid large overlapping objects, and
+leave small debris out of the BVH.
 ```
 
 **Neighboring words:** *traversal* (walking the tree), *bounding box* (the simple box around a shape), *SAH* (a rule for building good trees)
@@ -244,7 +253,8 @@ Speed up the ray tracing: split long diagonal meshes, avoid large overlapping ob
 **Prompt phrase:**
 
 ```text
-Build one BLAS for the barrel mesh and place 500 instances in the TLAS. Per frame, update only the instance transforms.
+Build one BLAS for the barrel mesh and place 500 instances in the TLAS. Per frame, update
+only the instance transforms.
 ```
 
 **Neighboring words:** *instance* (a placed copy), *refit* (updating boxes without rebuilding), *compaction* (shrinking a tree in memory)
@@ -269,7 +279,8 @@ Build one BLAS for the barrel mesh and place 500 instances in the TLAS. Per fram
 **Prompt phrase:**
 
 ```text
-Write the sun shadow as an inline ray query with ACCEPT_FIRST_HIT_AND_END_SEARCH and CULL_NON_OPAQUE. Return 1 if nothing was hit.
+Write the sun shadow as an inline ray query with ACCEPT_FIRST_HIT_AND_END_SEARCH and
+CULL_NON_OPAQUE. Return 1 if nothing was hit.
 ```
 
 **Neighboring words:** *any-hit shader* (runs on possible hits, such as leaves), *closest-hit shader* (runs on the nearest hit), *payload* (data carried by a ray)
@@ -294,7 +305,8 @@ Write the sun shadow as an inline ray query with ACCEPT_FIRST_HIT_AND_END_SEARCH
 **Prompt phrase:**
 
 ```text
-Ray trace the decanter as solid glass, index of refraction 1.5, at least 8 bounces, so the striped cloth appears bent and flipped through it.
+Ray trace the decanter as solid glass, index of refraction 1.5, at least 8 bounces, so the
+striped cloth appears bent and flipped through it.
 ```
 
 **Neighboring words:** *index of refraction* (how strongly a material bends light), *total internal reflection* (light trapped inside), *alpha blending* (simple see-through mixing)

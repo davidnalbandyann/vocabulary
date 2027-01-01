@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-Add a first-use empty state to the invoices table: a small icon, a positive title, one sentence on what will appear here, and one primary button that creates the first invoice.
+Add a first-use empty state to the invoices table: a small icon, a positive title, one
+sentence on what will appear here, and one primary button that creates the first invoice.
 ```
 
 **Neighboring words:** *skeleton screen* (gray shapes while loading), *zero results*, *call to action*
@@ -44,7 +45,8 @@ Add a first-use empty state to the invoices table: a small icon, a positive titl
 **Prompt phrase:**
 
 ```text
-Confirm saving with a toast at the bottom center for 5 s, one line, with an Undo action. Announce it with role="status".
+Confirm saving with a toast at the bottom center for 5 s, one line, with an Undo action.
+Announce it with role="status".
 ```
 
 **Neighboring words:** *snackbar* (Google's name), *banner* (a message that stays), *status message* (the accessibility word)
@@ -69,7 +71,8 @@ Confirm saving with a toast at the bottom center for 5 s, one line, with an Undo
 **Prompt phrase:**
 
 ```text
-Open a 440 px modal with a 50% black backdrop, focus the name field, close on Escape and backdrop click, and return focus to the button.
+Open a 440 px modal with a 50% black backdrop, focus the name field, close on Escape and
+backdrop click, and return focus to the button.
 ```
 
 **Neighboring words:** *backdrop* (the dark layer), *non-modal* (the page stays usable), *lightbox* (a modal for pictures)
@@ -93,7 +96,8 @@ Open a 440 px modal with a 50% black backdrop, focus the name field, close on Es
 **Prompt phrase:**
 
 ```text
-Show the share actions in a bottom sheet: 24 px top radius, grab handle, 52 px rows, closes by swiping down, tapping outside, or Back.
+Show the share actions in a bottom sheet: 24 px top radius, grab handle, 52 px rows, closes
+by swiping down, tapping outside, or Back.
 ```
 
 **Neighboring words:** *action sheet* (a sheet with only actions), *drawer* (a panel from the side), *detent* (a height where the sheet stops)
@@ -117,7 +121,8 @@ Show the share actions in a bottom sheet: 24 px top radius, grab handle, 52 px r
 **Prompt phrase:**
 
 ```text
-Add a command palette on ⌘K: fuzzy search over commands and pages, recent first, arrow keys and Enter, with shortcuts at the right.
+Add a command palette on ⌘K: fuzzy search over commands and pages, recent first, arrow keys
+and Enter, with shortcuts at the right.
 ```
 
 **Neighboring words:** *fuzzy search* (finds words with missing letters), *shortcut* (a key combination), *launcher* (the same idea for a whole computer)
@@ -141,7 +146,8 @@ Add a command palette on ⌘K: fuzzy search over commands and pages, recent firs
 **Prompt phrase:**
 
 ```text
-Replace the range dropdown with a segmented control: Day, Week, Month, with equal widths and a white sliding thumb.
+Replace the range dropdown with a segmented control: Day, Week, Month, with equal widths and
+a white sliding thumb.
 ```
 
 **Neighboring words:** *tabs* (switch between different content), *radio group* (the same choice in a form), *content switcher* (Carbon's name)
@@ -165,7 +171,8 @@ Replace the range dropdown with a segmented control: Day, Week, Month, with equa
 **Prompt phrase:**
 
 ```text
-Add a stepper with 4 named steps. Finished steps show a check and can be opened again, the current one is filled, and later ones are outlined.
+Add a stepper with 4 named steps. Finished steps show a check and can be opened again, the
+current one is filled, and later ones are outlined.
 ```
 
 **Neighboring words:** *progress indicator* (Carbon's name), *wizard* (a task split into pages), *number input* (sometimes also called stepper)
@@ -190,7 +197,8 @@ Add a stepper with 4 named steps. Finished steps show a check and can be opened 
 **Prompt phrase:**
 
 ```text
-Add a breadcrumb above the title: Home / Engine / Cooling / Water pumps, all but the last as links.
+Add a breadcrumb above the title: Home / Engine / Cooling / Water pumps, all but the last as
+links.
 ```
 
 **Neighboring words:** *back link* (one step back), *hierarchy* (levels of pages), *wayfinding* (knowing where you are)
@@ -215,7 +223,8 @@ Add a breadcrumb above the title: Home / Engine / Cooling / Water pumps, all but
 **Prompt phrase:**
 
 ```text
-Add typeahead to the port field: from 2 letters, 200 ms debounce, 6 results, bold match, country at the right, tolerant of accents.
+Add typeahead to the port field: from 2 letters, 200 ms debounce, 6 results, bold match,
+country at the right, tolerant of accents.
 ```
 
 **Neighboring words:** *autocomplete* (another name), *combobox* (field plus list), *debounce* (waiting for a pause in typing)
@@ -239,7 +248,8 @@ Add typeahead to the port field: from 2 letters, 200 ms debounce, 6 results, bol
 **Prompt phrase:**
 
 ```text
-Add faceted filters for type, length, and price with live counts. Show active filters as chips with × and a Clear all link.
+Add faceted filters for type, length, and price with live counts. Show active filters as
+chips with × and a Clear all link.
 ```
 
 **Neighboring words:** *filter* (one condition), *sort* (only changes the order), *chip* (a small removable tag)
@@ -263,7 +273,8 @@ Add faceted filters for type, length, and price with live counts. Show active fi
 **Prompt phrase:**
 
 ```text
-Show 24 items, then a "Show 24 more" button with "24 of 186". Keep the scroll position when coming back.
+Show 24 items, then a "Show 24 more" button with "24 of 186". Keep the scroll position when
+coming back.
 ```
 
 **Neighboring words:** *infinite scroll* (loads by itself), *pagination* (numbered pages), *scroll restoration* (coming back to the same place)
@@ -288,7 +299,8 @@ Show 24 items, then a "Show 24 more" button with "24 of 186". Keep the scroll po
 **Prompt phrase:**
 
 ```text
-Add tooltips to all icon buttons: name plus shortcut, 500 ms delay, shown on hover and keyboard focus, closed with Escape.
+Add tooltips to all icon buttons: name plus shortcut, 500 ms delay, shown on hover and
+keyboard focus, closed with Escape.
 ```
 
 **Neighboring words:** *popover* (a larger box with content), *toggletip* (opens with a click), *accessible name* (what a screen reader says)
@@ -312,7 +324,8 @@ Add tooltips to all icon buttons: name plus shortcut, 500 ms delay, shown on hov
 **Prompt phrase:**
 
 ```text
-Make the boat name editable in place: click turns it into a field of the same size, Enter saves, Escape cancels, with a short "Saved" note.
+Make the boat name editable in place: click turns it into a field of the same size, Enter
+saves, Escape cancels, with a short "Saved" note.
 ```
 
 **Neighboring words:** *edit in place* (another name), *autosave* (saving by itself), *read-only* (can't be changed)
@@ -336,7 +349,8 @@ Make the boat name editable in place: click turns it into a field of the same si
 **Prompt phrase:**
 
 ```text
-Don't show a tour. Show one coach mark at the ruler tool the first time someone zooms in: "Drag to measure a distance", with Got it.
+Don't show a tour. Show one coach mark at the ruler tool the first time someone zooms in:
+"Drag to measure a distance", with Got it.
 ```
 
 **Neighboring words:** *onboarding* (the first use as a whole), *empty state* (another place to teach), *progressive disclosure* (showing things when needed)
@@ -361,7 +375,8 @@ Don't show a tour. Show one coach mark at the ruler tool the first time someone 
 **Prompt phrase:**
 
 ```text
-Keep the table header sticky at the top with a thin shadow, and set scroll-padding-top, so focused rows aren't hidden.
+Keep the table header sticky at the top with a thin shadow, and set scroll-padding-top, so
+focused rows aren't hidden.
 ```
 
 **Neighboring words:** *sticky* (stays while its section is visible), *fixed* (always stays), *scroll padding* (space kept for the header)
@@ -385,7 +400,8 @@ Keep the table header sticky at the top with a thin shadow, and set scroll-paddi
 **Prompt phrase:**
 
 ```text
-Merge the three send buttons into a split button: "Send now" as the main part, with an arrow for "Send tomorrow at 8" and "Pick a time".
+Merge the three send buttons into a split button: "Send now" as the main part, with an arrow
+for "Send tomorrow at 8" and "Pick a time".
 ```
 
 **Neighboring words:** *menu button* (opens only a menu), *overflow menu* (the ⋯ menu), *default action* (what most people want)
@@ -409,7 +425,8 @@ Merge the three send buttons into a split button: "Send now" as the main part, w
 **Prompt phrase:**
 
 ```text
-When rows are checked, show a bar at the bottom: "3 selected", Export, Delete, and a × to clear. Support Shift+click for ranges.
+When rows are checked, show a bar at the bottom: "3 selected", Export, Delete, and a × to
+clear. Support Shift+click for ranges.
 ```
 
 **Neighboring words:** *multi-select* (choosing several), *batch* (Carbon's word), *partial failure* (what to show if some fail)
@@ -433,7 +450,8 @@ When rows are checked, show a bar at the bottom: "3 selected", Export, Delete, a
 **Prompt phrase:**
 
 ```text
-Format the card number in groups of 4 while typing, show the missing digits in gray, open the number keyboard, and accept pasting.
+Format the card number in groups of 4 while typing, show the missing digits in gray, open
+the number keyboard, and accept pasting.
 ```
 
 **Neighboring words:** *placeholder* (gray example text), *input mode* (which keyboard opens), *format hint* (a line of text above the field)
@@ -457,7 +475,8 @@ Format the card number in groups of 4 while typing, show the missing digits in g
 **Prompt phrase:**
 
 ```text
-Write testimonials with one measurable result, full name, job, and place. Put each next to the feature it proves.
+Write testimonials with one measurable result, full name, job, and place. Put each next to
+the feature it proves.
 ```
 
 **Neighboring words:** *social proof* (trust through others), *case study* (the long version), *logo wall* (weaker proof)
@@ -481,7 +500,8 @@ Write testimonials with one measurable result, full name, job, and place. Put ea
 **Prompt phrase:**
 
 ```text
-Compare the three tickets in a table: 5 rows sorted by importance, check marks with words, and the recommended column lightly tinted.
+Compare the three tickets in a table: 5 rows sorted by importance, check marks with words,
+and the recommended column lightly tinted.
 ```
 
 **Neighboring words:** *feature matrix* (another name), *anchor* (the option others are compared with), *parity row* (a row in which all are the same, which you can drop)

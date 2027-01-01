@@ -20,7 +20,8 @@
 **Prompt phrase:**
 
 ```text
-Here is the retention curve. Find the three steepest drops, tell me what's said and shown there, and suggest one cut for each.
+Here is the retention curve. Find the three steepest drops, tell me what's said and shown
+there, and suggest one cut for each.
 ```
 
 **Neighboring words:** *drop-off* (the place where people leave), *average view duration* (the mean time), *spike* (a place people watch again)
@@ -53,7 +54,8 @@ Here is the retention curve. Find the three steepest drops, tell me what's said 
 **Prompt phrase:**
 
 ```text
-Add a re-hook at the end of each chapter: one sentence that opens the next question before the old one is fully closed.
+Add a re-hook at the end of each chapter: one sentence that opens the next question before
+the old one is fully closed.
 ```
 
 **Neighboring words:** *open loop* (the unanswered question), *chapter change* (the risky moment), *tease* (showing a bit of what's coming)
@@ -86,7 +88,8 @@ Add a re-hook at the end of each chapter: one sentence that opens the next quest
 **Prompt phrase:**
 
 ```text
-Open one loop at 0:10 that closes at 90% of the length, and mention it once in the middle, so nobody forgets it.
+Open one loop at 0:10 that closes at 90% of the length, and mention it once in the middle,
+so nobody forgets it.
 ```
 
 **Neighboring words:** *Zeigarnik effect* (unfinished things stay in memory), *cliffhanger* (open at the end), *payoff* (the answer)
@@ -119,7 +122,8 @@ Open one loop at 0:10 that closes at 90% of the length, and mention it once in t
 **Prompt phrase:**
 
 ```text
-Mark every passage over 5 seconds without new information, a new picture, or a feeling, and suggest the cut.
+Mark every passage over 5 seconds without new information, a new picture, or a feeling, and
+suggest the cut.
 ```
 
 **Neighboring words:** *filler* (words without content), *jump cut* (the usual cure), *hold* (a pause on purpose)
@@ -152,7 +156,8 @@ Mark every passage over 5 seconds without new information, a new picture, or a f
 **Prompt phrase:**
 
 ```text
-Count the new facts per 30 seconds in this script. Shorten every part below 3 without losing a fact.
+Count the new facts per 30 seconds in this script. Shorten every part below 3 without losing
+a fact.
 ```
 
 **Neighboring words:** *padding* (stretching), *pace* (the speed you feel), *cognitive load* (how much people can take in)
@@ -176,7 +181,8 @@ Count the new facts per 30 seconds in this script. Shorten every part below 3 wi
 **Prompt phrase:**
 
 ```text
-Plan a visual change every 4 to 5 seconds: closer crop, hands, graphic, B-roll. Each must fit the sentence it covers.
+Plan a visual change every 4 to 5 seconds: closer crop, hands, graphic, B-roll. Each must
+fit the sentence it covers.
 ```
 
 **Neighboring words:** *B-roll* (additional footage), *punch-in* (a closer crop), *average shot length* (the number for it)
@@ -211,7 +217,8 @@ Plan a visual change every 4 to 5 seconds: closer crop, hands, graphic, B-roll. 
 **Prompt phrase:**
 
 ```text
-Add progress markers: "1 of 3" on screen at each step, and say before the last one why it's the hardest.
+Add progress markers: "1 of 3" on screen at each step, and say before the last one why it's
+the hardest.
 ```
 
 **Neighboring words:** *chapters* (sections to jump to), *countdown list* (from the last place to the first), *completion* (the wish to finish)
@@ -228,9 +235,9 @@ Add progress markers: "1 of 3" on screen at each step, and say before the last o
 
 </td><td valign="top">
 
-**1:10** Under the paint: oak
-**2:30** Under the oak: a name
-**4:00** The name is in the phone book
+**1:10** Under the paint: oak<br>
+**2:30** Under the oak: a name<br>
+**4:00** The name is in the phone book<br>
 **5:10** The finished table, and the woman whose father built it
 
 </td></tr>
@@ -247,7 +254,8 @@ Add progress markers: "1 of 3" on screen at each step, and say before the last o
 **Prompt phrase:**
 
 ```text
-Move the final reveal to 85% and place three small results before it, each one changing what we expect at the end.
+Move the final reveal to 85% and place three small results before it, each one changing what
+we expect at the end.
 ```
 
 **Neighboring words:** *reveal* (the moment of showing), *stretching* (delay without content), *partial payoff* (a smaller answer)
@@ -319,7 +327,8 @@ Find every exit cue in the last minute and remove it. End on the strongest line.
 **Prompt phrase:**
 
 ```text
-Hide the solution in plain sight in the first second, and point to it in the last line, so people go back.
+Hide the solution in plain sight in the first second, and point to it in the last line, so
+people go back.
 ```
 
 **Neighboring words:** *Easter egg* (a hidden detail), *seamless loop* (the end leads to the start), *replay* (watching again)

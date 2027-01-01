@@ -1,0 +1,190 @@
+# Activation | activation | =md
+bad: Counts who signed up
+good: Counts who felt the benefit
+I: The moment when a new user experiences the value for the first time.
+W: Define it for every product, and make everything before it shorter.
+R: a concrete action within a concrete time, which fits with staying later.
+P: Suggest 3 definitions of activation (action, number, and time window), check each against retention after 8 weeks, and recommend one.
+N: *aha moment* (the feeling), *setup moment* (everything's ready), *onboarding* (the way there)
+---
+**Activated:** account created
+
+81% activation!
+=====
+**Activated:** has heard back **the first own recording in a foreign language** within 24 hours
+
+34%. Of these, 6 in 10 are still there after two months. Of the rest, 1 in 20.
+
+# Time to value | time-to-value | =md
+bad: 9 steps before the first result
+good: The result first, the account later
+I: How long it takes until a new person gets something out of the product.
+W: Measure it in minutes, and ask of every step whether it could come later.
+R: under 2 minutes for apps and under a day for company software.
+P: List every step until the first value with its time. Remove, postpone, or prefill each one. Show the new order with the target time.
+N: *friction* (everything that slows down), *progressive profiling* (asking little by little), *empty state* (the first screen without data)
+---
+Email → confirm → password → name → company → team size → tour → import → **first invoice**
+
+*(14 min)*
+=====
+Type a name and an amount → **first invoice as PDF** → "Should I save it?" → email
+
+*(50 s)*
+
+# Retention plateau | retention-plateau | =md
+bad: The curve goes to zero
+good: The curve becomes flat
+I: The share of users at which the curve of those who stay stops falling.
+W: Check it before you spend money on advertising.
+S: Brian Balfour describes a curve that flattens out as a sign of product-market fit ([[X:https://brianbalfour.com/essays/product-market-fit|The Never Ending Road To Product Market Fit]]).
+R: what matters first is that it gets flat. How high depends on the kind of product.
+P: Plot retention curves for the last 6 cohorts. Tell me whether they flatten, at which level, and for which segment first.
+N: *leaky bucket* (new ones come, old ones leave), *product-market fit* (the product fits the market), *natural frequency* (how often people need it)
+---
+Week 1: 60%
+Week 4: 20%
+Week 8: 6%
+Week 12: 1%
+
+"We need more advertising."
+=====
+Week 1: 45%
+Week 4: 28%
+Week 8: 25%
+Week 12: 25%
+
+"A quarter stays. Who are they? Tree nurseries. More of those."
+
+# Product-market fit survey | pmf-survey | =md
+bad: "Do you like our product?"
+good: "How would you feel without it?"
+I: A survey question that measures whether people would really miss a product.
+W: Ask people who've used it at least twice in the last 2 weeks.
+S: Sean Ellis found that about 40% "very disappointed" is the mark that separates companies with strong traction from others ([[X:https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/|First Round Review, Superhuman]]).
+R: from about 40 answers on, you can see a direction.
+P: Write the survey: how would you feel without it, who benefits most, what's the main benefit, and what should be better. Evaluate the "very disappointed" group separately.
+N: *must-have* (people would miss it), *segment* (a group with the same needs), *benefit statement* (the value in their words)
+---
+"Do you like our app?"
+
+Yes: 92%
+=====
+"How would you feel if you couldn't use it anymore?"
+
+Very disappointed: **22%**
+Somewhat disappointed: 51%
+Not disappointed: 27%
+
+*Among choir directors: **58%***
+
+# Growth loop | growth-loop | =mermaid
+bad: Each new user costs money again
+good: Each user brings the next one along
+I: A circle in which using the product brings in new users.
+W: Look for it in everything people share, send, or publish.
+R: measure: of 100 new users, how many more come from them, and after how many days?
+P: Design 3 growth loops that come from normal use and not from begging. For each, give the steps, a rate per step, and the days per round.
+N: *viral coefficient* (new ones per user), *cycle time* (how long one round takes), *referral* (a recommendation)
+---
+flowchart LR
+  M[€100 of ads] --> U[20 users] --> E[End]
+=====
+flowchart LR
+  U[Someone plans a hike] --> S[Sends the plan to 5 friends]
+  S --> V[3 open it without an account]
+  V --> N[1 plans the next hike]
+  N --> U
+
+# Referral timing | referral-timing | =md
+bad: "Recommend us!" at the first start
+good: Asks right after the success
+I: Asking for a recommendation at the moment when someone is happiest.
+W: Use it after a visible success, never after a problem.
+R: once per success, and not again for at least 3 months after a "no".
+P: Find the 3 moments with the highest satisfaction in our product. Write a short, honest request for each, with an easy "no".
+N: *double-sided reward* (both get something), *peak moment* (the best moment), *nudge* (a small push)
+---
+*(first start, before anything else)*
+
+**Invite 5 friends and get 10% off!**
+=====
+*(the lost cat has been found)*
+
+**Mimi is home. 🐈**
+
+312 neighbors were looking. Would you like to tell the 313th? *[Share link]* *[Not now]*
+
+# Win-back | win-back | =md
+bad: "We miss you!"
+good: Names the reason and what's changed
+I: Bringing back people who've left.
+W: Use it if the reason for leaving has gone.
+R: once, 1 to 3 months later, with the reason from their cancellation. No discount if price wasn't the problem.
+P: Write win-back emails for the 3 most common cancellation reasons. Each names what's really different now. Leave out reasons we haven't fixed.
+N: *churn reason* (why they left), *dormant* (hasn't come for a long time), *resurrection* (returning by themselves)
+---
+**We miss you! 😢**
+
+Come back and get 20% off!
+=====
+**The app now works without a network**
+
+You left in May because nothing loaded in the mine.
+
+Since Tuesday, everything is stored on the phone. Your 84 reports are still there.
+
+# Empty network | cold-start | =md
+bad: A market without sellers opens its doors
+good: First one street, and it's full
+I: The problem that a marketplace or network has no value as long as nobody is there.
+W: Solve it before the launch of every marketplace, community, or chat.
+R: fill the harder side first, and only one place or topic.
+P: Plan the cold start: which side is harder, how do we make it useful for them without the other one, and what does "full" mean in numbers for the first neighborhood?
+N: *chicken and egg* (nobody comes first), *atomic network* (the smallest one that works), *single-player mode* (useful for one alone)
+---
+**Launch in 40 cities!**
+
+"3 babysitters near you" *(the next one is 60 km away)*
+=====
+**Launch: one school, 120 families**
+
+First 15 babysitters in person. Opened only when each evening had 4 free.
+
+*Then the next school.*
+
+# Channel fit | channel-fit | =md
+bad: A bit of everything, because everyone does it
+good: Where people already look for it
+I: How well a way of reaching people fits the product, price, and customers.
+W: Use it before spending money on advertising.
+R: 1 to 2 channels make most of the growth. Test 3 in small, then put everything into one.
+P: Suggest 3 channels for our product. For each: where are people when they have the problem, what does a customer cost at most, and what's a 2-week test for under €500?
+N: *CAC* (what a new customer costs), *intent* (someone is already looking), *saturation* (no more new people there)
+---
+Instagram, TikTok, LinkedIn, podcast, newsletter, trade fair, radio
+=====
+**Problem:** the heating fails at 10 p.m.
+
+**Where are people?** In front of the heating.
+
+**→** A sticker on the boiler with a phone number. €0.40 each, put on by the chimney sweep.
+
+# Dark pattern | dark-pattern | =md
+bad: Canceling only by phone, 9 to 11 a.m.
+good: As easy to leave as to come
+I: A design that tricks or pushes people into something they don't want.
+W: Check for it at signup, cancellation, cookies, and prices.
+R: test: would you show this screen to your customers and explain why it looks like that?
+P: Check this flow for dark patterns: hidden costs, guilt, trick questions, false urgency, hard to cancel. Rewrite each honestly.
+N: *confirmshaming* (making "no" embarrassing), *roach motel* (easy in, hard out), *false urgency* (an invented time limit)
+---
+**[Keep my benefits]**
+
+*no thanks, i'd rather pay more for everything*
+=====
+**Cancel your subscription?**
+
+It runs until 30 June. After that, you won't be charged, and you can export your data for 90 days.
+
+**[Cancel subscription]** **[Keep it]**

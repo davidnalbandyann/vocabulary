@@ -18,7 +18,9 @@
 **Prompt phrase:**
 
 ```text
-Make every nested corner concentric: inner radius equals outer radius minus padding. The shell is 64px with 16px padding, so the tile corners that touch the shell are 48px. Corners facing other tiles stay at 14px.
+Make every nested corner concentric: inner radius equals outer radius minus padding. The
+shell is 64px with 16px padding, so the tile corners that touch the shell are 48px. Corners
+facing other tiles stay at 14px.
 ```
 
 **Neighboring words:** *squircle* (a softer, continuous corner), *gutter* (the gap between tiles), *inset* (the padding inside an edge)
@@ -43,7 +45,8 @@ Make every nested corner concentric: inner radius equals outer radius minus padd
 **Prompt phrase:**
 
 ```text
-Lay out the book spread on the Van de Graaf canon: 2:3 pages, inner and top margins at 1/9, outer and bottom margins at 2/9, so the two text blocks lean toward the spine and sit high.
+Lay out the book spread on the Van de Graaf canon: 2:3 pages, inner and top margins at 1/9,
+outer and bottom margins at 2/9, so the two text blocks lean toward the spine and sit high.
 ```
 
 **Neighboring words:** *text block* (the area that holds the text), *gutter* (the inner margin at the spine), *recto* and *verso* (right and left pages)
@@ -68,7 +71,8 @@ Lay out the book spread on the Van de Graaf canon: 2:3 pages, inner and top marg
 **Prompt phrase:**
 
 ```text
-Put all text on an 8 px baseline grid: body 16/24, captions 13/16, headings 32/40, and space between blocks in multiples of 8.
+Put all text on an 8 px baseline grid: body 16/24, captions 13/16, headings 32/40, and space
+between blocks in multiples of 8.
 ```
 
 **Neighboring words:** *leading* (the distance between lines of text), *cross-alignment* (small text meeting body text every few lines), *vertical rhythm* (regular spacing down a page)
@@ -116,7 +120,8 @@ Hang all three text columns from one line at a third of the page. Leave the bott
 **Prompt phrase:**
 
 ```text
-Lay the poster out on a 4 by 4 modular grid with 10 px gaps. Every image and text block fills whole cells.
+Lay the poster out on a 4 by 4 modular grid with 10 px gaps. Every image and text block
+fills whole cells.
 ```
 
 **Neighboring words:** *module* (one cell), *spatial zone* (several cells joined), *Swiss style* (the school that made this grid famous)
@@ -141,7 +146,8 @@ Lay the poster out on a 4 by 4 modular grid with 10 px gaps. Every image and tex
 **Prompt phrase:**
 
 ```text
-Lay the plan cards on a shared grid with subgrid rows for name, description, price, and button, so all prices sit on one line.
+Lay the plan cards on a shared grid with subgrid rows for name, description, price, and
+button, so all prices sit on one line.
 ```
 
 **Neighboring words:** *grid track* (one row or column), *equal-height cards* (the same box size, but not the same rows), *row alignment* (the result you see)
@@ -165,7 +171,8 @@ Lay the plan cards on a shared grid with subgrid rows for name, description, pri
 **Prompt phrase:**
 
 ```text
-Export the postcard as a 148 × 105 mm PDF with 3 mm bleed on all sides, crop marks, and all text at least 5 mm from the edge.
+Export the postcard as a 148 × 105 mm PDF with 3 mm bleed on all sides, crop marks, and all
+text at least 5 mm from the edge.
 ```
 
 **Neighboring words:** *trim line* (where the paper is cut), *safe zone* (the area text must stay in), *crop marks* (small lines that guide the cut)
@@ -189,7 +196,8 @@ Export the postcard as a 148 × 105 mm PDF with 3 mm bleed on all sides, crop ma
 **Prompt phrase:**
 
 ```text
-Make the lake photo full-bleed to the top and both sides of the screen. Keep the text below on the normal 20 px margin.
+Make the lake photo full-bleed to the top and both sides of the screen. Keep the text below
+on the normal 20 px margin.
 ```
 
 **Neighboring words:** *edge to edge* (the same idea in apps), *breakout* (wider than the text, but not to the edge), *letterboxing* (bars around a picture)
@@ -214,7 +222,8 @@ Make the lake photo full-bleed to the top and both sides of the screen. Keep the
 **Prompt phrase:**
 
 ```text
-Let the background fill the whole screen, but keep the title and tab bar inside the safe area insets, plus 8 px.
+Let the background fill the whole screen, but keep the title and tab bar inside the safe
+area insets, plus 8 px.
 ```
 
 **Neighboring words:** *notch* (the camera cutout), *home indicator* (the line at the bottom), *overscan* (the old TV version of this problem)
@@ -238,7 +247,8 @@ Let the background fill the whole screen, but keep the title and tab bar inside 
 **Prompt phrase:**
 
 ```text
-Keep all text on the 12-column grid. Let only the radio break out: 25% larger, crossing the right edge of the green panel and overlapping the title.
+Keep all text on the 12-column grid. Let only the radio break out: 25% larger, crossing the
+right edge of the green panel and overlapping the title.
 ```
 
 **Neighboring words:** *overlap* (one thing lying over another), *anchor* (the element that holds the page), *scale contrast* (very large beside very small)
@@ -262,7 +272,8 @@ Keep all text on the 12-column grid. Let only the radio break out: 25% larger, c
 **Prompt phrase:**
 
 ```text
-Leave the left 60% of the ad empty and calm. Put the goblet low on the right, with one small line of text level with its rim.
+Leave the left 60% of the ad empty and calm. Put the goblet low on the right, with one small
+line of text level with its rim.
 ```
 
 **Neighboring words:** *white space* (any empty area), *passive space* (gaps left over by chance), *breathing room* (space around one element)
@@ -286,7 +297,8 @@ Leave the left 60% of the ad empty and calm. Put the goblet low on the right, wi
 **Prompt phrase:**
 
 ```text
-Balance the large pale circle on the left with a small black square near the right edge, and set the text below it.
+Balance the large pale circle on the left with a small black square near the right edge, and
+set the text below it.
 ```
 
 **Neighboring words:** *visual weight* (how strongly something pulls the eye), *symmetry* (both sides mirrored), *fulcrum* (the point the page seems to balance on)
@@ -310,7 +322,8 @@ Balance the large pale circle on the left with a small black square near the rig
 **Prompt phrase:**
 
 ```text
-Remove all tangents: let the sun sink a third behind the peak, and keep the sail at least 14 px from the frame.
+Remove all tangents: let the sun sink a third behind the peak, and keep the sail at least 14
+px from the frame.
 ```
 
 **Neighboring words:** *overlap* (shows depth), *kissing edges* (another name), *negative space* (the gap that separates shapes)
@@ -334,7 +347,8 @@ Remove all tangents: let the sun sink a third behind the peak, and keep the sail
 **Prompt phrase:**
 
 ```text
-Put each order in its own card with a light background, 16 px padding, and 10 px between cards. No boxes inside boxes.
+Put each order in its own card with a light background, 16 px padding, and 10 px between
+cards. No boxes inside boxes.
 ```
 
 **Neighboring words:** *proximity* (near things form a group), *similarity* (same-looking things form a group), *Gestalt principles* (the family these rules belong to)
@@ -358,7 +372,8 @@ Put each order in its own card with a light background, 16 px padding, and 10 px
 **Prompt phrase:**
 
 ```text
-Size the cards so 2.3 fit on screen. The third is cut by the edge, with no fade and no arrows on phones.
+Size the cards so 2.3 fit on screen. The third is cut by the edge, with no fade and no
+arrows on phones.
 ```
 
 **Neighboring words:** *carousel* (a row you swipe through), *false floor* (a page that wrongly looks finished), *scroll snapping* (stopping at a card's edge)
@@ -382,7 +397,8 @@ Size the cards so 2.3 fit on screen. The third is cut by the edge, with no fade 
 **Prompt phrase:**
 
 ```text
-Limit the hero to 85% of the window height, so the top of the next section, with its heading and photos, is always visible.
+Limit the hero to 85% of the window height, so the top of the next section, with its heading
+and photos, is always visible.
 ```
 
 **Neighboring words:** *the fold* (the bottom edge of the first view), *scroll cue* (a hint that there's more), *hero* (the large opening area)
@@ -407,7 +423,8 @@ Limit the hero to 85% of the window height, so the top of the next section, with
 **Prompt phrase:**
 
 ```text
-Rewrite the alerts so each starts with the place or line number, in bold, followed by what happened. Keep the left edge straight.
+Rewrite the alerts so each starts with the place or line number, in bold, followed by what
+happened. Keep the left edge straight.
 ```
 
 **Neighboring words:** *front-loading* (important words first), *scan line* (the path the eye takes), *left alignment* (what makes skimming possible)
@@ -431,7 +448,8 @@ Rewrite the alerts so each starts with the place or line number, in bold, follow
 **Prompt phrase:**
 
 ```text
-Build a bento grid with 5 tiles: battery is 2 × 2, camera is 2 × 1, and the rest are 1 × 1. Gap 10 px, radius 20 px, one fact per tile.
+Build a bento grid with 5 tiles: battery is 2 × 2, camera is 2 × 1, and the rest are 1 × 1.
+Gap 10 px, radius 20 px, one fact per tile.
 ```
 
 **Neighboring words:** *tile* (one box), *hero tile* (the largest one), *dashboard* (similar look, but for live data)
@@ -456,7 +474,8 @@ Build a bento grid with 5 tiles: battery is 2 × 2, camera is 2 × 1, and the re
 **Prompt phrase:**
 
 ```text
-Show the board as masonry with 3 columns and 8 px gaps. Keep each photo's real proportions, and reserve its height before it loads.
+Show the board as masonry with 3 columns and 8 px gaps. Keep each photo's real proportions,
+and reserve its height before it loads.
 ```
 
 **Neighboring words:** *justified rows* (equal row height, varied widths), *ragged bottom* (the uneven end), *reading order* (what masonry makes unclear)
@@ -480,7 +499,8 @@ Show the board as masonry with 3 columns and 8 px gaps. Keep each photo's real p
 **Prompt phrase:**
 
 ```text
-Pull the quote and photo together so no empty area is closed in. Let all spare space collect at the top right corner.
+Pull the quote and photo together so no empty area is closed in. Let all spare space collect
+at the top right corner.
 ```
 
 **Neighboring words:** *passive space* (space left by accident), *clustering* (pulling related things together), *negative space* (space used on purpose)
@@ -504,7 +524,8 @@ Pull the quote and photo together so no empty area is closed in. Let all spare s
 **Prompt phrase:**
 
 ```text
-Show each artwork with a passe-partout: an off-white border of 20% on three sides and 24% at the bottom, inside a thin dark frame.
+Show each artwork with a passe-partout: an off-white border of 20% on three sides and 24% at
+the bottom, inside a thin dark frame.
 ```
 
 **Neighboring words:** *mat* (the American word), *bottom weighting* (more space below than above), *padding* (space inside a box)
@@ -528,7 +549,8 @@ Show each artwork with a passe-partout: an off-white border of 20% on three side
 **Prompt phrase:**
 
 ```text
-Lay the photo across the spread, but move it so the fold crosses plain wall. Keep faces and text 15 mm from the spine.
+Lay the photo across the spread, but move it so the fold crosses plain wall. Keep faces and
+text 15 mm from the spine.
 ```
 
 **Neighboring words:** *spread* (two facing pages), *spine* (the back edge of a book), *creep* (inner pages sticking out in a folded booklet)
@@ -552,7 +574,8 @@ Lay the photo across the spread, but move it so the fold crosses plain wall. Kee
 **Prompt phrase:**
 
 ```text
-Use a master-detail layout: a 320 px list on the left with the chosen row highlighted, and the message on the right. Stack them on phones.
+Use a master-detail layout: a 320 px list on the left with the chosen row highlighted, and
+the message on the right. Stack them on phones.
 ```
 
 **Neighboring words:** *list-detail* (another name), *split view* (Apple's name), *drill-down* (going one level deeper each time)
@@ -577,7 +600,8 @@ Use a master-detail layout: a 320 px list on the left with the chosen row highli
 **Prompt phrase:**
 
 ```text
-Use a compact table with 32 px rows, 13 px text, and thin row lines. Let people switch to 48 px rows.
+Use a compact table with 32 px rows, 13 px text, and thin row lines. Let people switch to 48
+px rows.
 ```
 
 **Neighboring words:** *row height* (what usually sets density), *touch target* (the smallest area for a finger), *data-ink* (the part of a chart that shows data)
@@ -601,7 +625,8 @@ Use a compact table with 32 px rows, 13 px text, and thin row lines. Let people 
 **Prompt phrase:**
 
 ```text
-Add page furniture: book title at the top left, chapter at the top right, page number at the bottom outside, and a colored tab for the section.
+Add page furniture: book title at the top left, chapter at the top right, page number at the
+bottom outside, and a colored tab for the section.
 ```
 
 **Neighboring words:** *folio* (the page number), *running head* (the title at the top), *thumb tab* (a color mark on the edge)
@@ -625,7 +650,8 @@ Add page furniture: book title at the top left, chapter at the top right, page n
 **Prompt phrase:**
 
 ```text
-Set the facing pages with margins in the ratio 2 inner, 3 top, 4 outer, and 6 foot, mirrored left and right.
+Set the facing pages with margins in the ratio 2 inner, 3 top, 4 outer, and 6 foot, mirrored
+left and right.
 ```
 
 **Neighboring words:** *Van de Graaf canon* (a drawing method for similar margins), *type area* (the block of text), *mirrored margins* (left and right pages reflect each other)
@@ -649,7 +675,8 @@ Set the facing pages with margins in the ratio 2 inner, 3 top, 4 outer, and 6 fo
 **Prompt phrase:**
 
 ```text
-Overlap the book cover onto the photo by 25%, and the quote card onto the cover's lower corner by 15%. Give both a soft shadow.
+Overlap the book cover onto the photo by 25%, and the quote card onto the cover's lower
+corner by 15%. Give both a soft shadow.
 ```
 
 **Neighboring words:** *layering* (stacking in order), *occlusion* (covering as a sign of depth), *z-index* (the order in CSS)
@@ -673,7 +700,8 @@ Overlap the book cover onto the photo by 25%, and the quote card onto the cover'
 **Prompt phrase:**
 
 ```text
-Build the poster on one 12 degree axis rising to the right. Title, stripes, and photo all follow it. Small details stay level.
+Build the poster on one 12 degree axis rising to the right. Title, stripes, and photo all
+follow it. Small details stay level.
 ```
 
 **Neighboring words:** *dynamic tension* (a feeling of movement), *axis* (the line things follow), *Dutch angle* (a tilted camera)

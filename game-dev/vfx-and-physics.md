@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Make a campfire from 4 emitters: flames (0.6 s), embers (2 s, with turbulence), smoke (4 s, growing and fading), and a flickering light.
+Make a campfire from 4 emitters: flames (0.6 s), embers (2 s, with turbulence), smoke (4 s,
+growing and fading), and a flickering light.
 ```
 
 **Neighboring words:** *emitter* (the source of the particles), *lifetime* (how long one lives), *spawn rate* (how many per second)
@@ -44,7 +45,8 @@ Make a campfire from 4 emitters: flames (0.6 s), embers (2 s, with turbulence), 
 **Prompt phrase:**
 
 ```text
-Simulate 200,000 snowflakes in a compute shader and draw them straight from the buffer. Collide with the depth buffer.
+Simulate 200,000 snowflakes in a compute shader and draw them straight from the buffer.
+Collide with the depth buffer.
 ```
 
 **Neighboring words:** *compute shader* (a program for general work on the GPU), *dispatch* (starting it), *readback* (sending results to the CPU, which is slow)
@@ -68,7 +70,8 @@ Simulate 200,000 snowflakes in a compute shader and draw them straight from the 
 **Prompt phrase:**
 
 ```text
-Play an 8 × 8 flipbook of a simulated explosion over 1.2 seconds, with motion-vector blending, a random start angle, and heat from a color ramp.
+Play an 8 × 8 flipbook of a simulated explosion over 1.2 seconds, with motion-vector
+blending, a random start angle, and heat from a color ramp.
 ```
 
 **Neighboring words:** *sprite sheet* (another name), *frame blending* (mixing two frames), *color ramp* (colors chosen by a value such as heat)
@@ -93,7 +96,8 @@ Play an 8 × 8 flipbook of a simulated explosion over 1.2 seconds, with motion-v
 **Prompt phrase:**
 
 ```text
-Fade dust particles over 0.6 m where they touch scene depth, and also within 1 m of the camera.
+Fade dust particles over 0.6 m where they touch scene depth, and also within 1 m of the
+camera.
 ```
 
 **Neighboring words:** *depth fade* (another name), *hard edge* (the cut you want to avoid), *camera fade* (fading near the lens)
@@ -117,7 +121,8 @@ Fade dust particles over 0.6 m where they touch scene depth, and also within 1 m
 **Prompt phrase:**
 
 ```text
-Light the smoke with six-way lightmaps, so it picks up the lamp's warm side and a dark far side, and let it receive shadows.
+Light the smoke with six-way lightmaps, so it picks up the lamp's warm side and a dark far
+side, and let it receive shadows.
 ```
 
 **Neighboring words:** *six-way lighting* (smoke pictures lit from six sides), *normal map* (fakes roundness on a flat card), *self-shadowing* (smoke that darkens itself)
@@ -141,7 +146,8 @@ Light the smoke with six-way lightmaps, so it picks up the lamp's warm side and 
 **Prompt phrase:**
 
 ```text
-Use one premultiplied-alpha material for the torch: flames output alpha 0, smoke outputs alpha up to 0.8, and the change follows age.
+Use one premultiplied-alpha material for the torch: flames output alpha 0, smoke outputs
+alpha up to 0.8, and the change follows age.
 ```
 
 **Neighboring words:** *additive* (only adds light), *alpha blend* (only covers), *sorting* (drawing far particles first)
@@ -166,7 +172,8 @@ Use one premultiplied-alpha material for the torch: flames output alpha 0, smoke
 **Prompt phrase:**
 
 ```text
-Add a ribbon trail to the sword during the strike frames only: 0.12 seconds long, white at the blade, fading to blue.
+Add a ribbon trail to the sword during the strike frames only: 0.12 seconds long, white at
+the blade, fading to blue.
 ```
 
 **Neighboring words:** *afterimage* (faded copies of a character), *tessellation* (extra points so curves stay smooth), *smear* (stretching the object itself)
@@ -190,7 +197,8 @@ Add a ribbon trail to the sword during the strike frames only: 0.12 seconds long
 **Prompt phrase:**
 
 ```text
-Hit spark: full size on frame 1, down to 30% by 0.1 seconds, gone at 0.4 seconds. Smoke stays 1 second longer.
+Hit spark: full size on frame 1, down to 30% by 0.1 seconds, gone at 0.4 seconds. Smoke
+stays 1 second longer.
 ```
 
 **Neighboring words:** *envelope* (the whole curve), *sustain* (the time it stays strong), *impact frame* (the single strongest frame)
@@ -214,7 +222,8 @@ Hit spark: full size on frame 1, down to 30% by 0.1 seconds, gone at 0.4 seconds
 **Prompt phrase:**
 
 ```text
-Simulate the chimney smoke on a 128 × 256 2D grid with rising heat and vorticity, so it curls and spreads.
+Simulate the chimney smoke on a 128 × 256 2D grid with rising heat and vorticity, so it
+curls and spreads.
 ```
 
 **Neighboring words:** *advection* (carrying things along the flow), *vorticity* (the amount of swirl), *divergence* (flow that appears or vanishes, which must be removed)
@@ -238,7 +247,8 @@ Simulate the chimney smoke on a 128 × 256 2D grid with rising heat and vorticit
 **Prompt phrase:**
 
 ```text
-Pre-break the wall into 60 Voronoi pieces, 65% of them within 1 m of the hit point, with a rough stone material inside.
+Pre-break the wall into 60 Voronoi pieces, 65% of them within 1 m of the hit point, with a
+rough stone material inside.
 ```
 
 **Neighboring words:** *cell* (one piece), *cluster* (pieces that hold together until pushed harder), *interior material* (the look of the broken side)
@@ -262,7 +272,8 @@ Pre-break the wall into 60 Voronoi pieces, 65% of them within 1 m of the hit poi
 **Prompt phrase:**
 
 ```text
-Give the crate 4 states at 100, 66, 33, and 0% health. Each change has splinters and a crack sound, and the last leaves a pile.
+Give the crate 4 states at 100, 66, 33, and 0% health. Each change has splinters and a crack
+sound, and the last leaves a pile.
 ```
 
 **Neighboring words:** *swap* (replacing one model with another), *debris* (loose pieces), *health threshold* (the value that triggers a change)
@@ -286,7 +297,8 @@ Give the crate 4 states at 100, 66, 33, and 0% health. Each change has splinters
 **Prompt phrase:**
 
 ```text
-Set bounce by material: iron 0.1, wood 0.4, tennis ball 0.72. The beach ball also gets strong air drag, so it falls slowly.
+Set bounce by material: iron 0.1, wood 0.4, tennis ball 0.72. The beach ball also gets
+strong air drag, so it falls slowly.
 ```
 
 **Neighboring words:** *friction* (how much surfaces grip), *drag* (air slowing things down), *physics material* (a saved set of these values)
@@ -311,7 +323,8 @@ Set bounce by material: iron 0.1, wood 0.4, tennis ball 0.72. The beach ball als
 **Prompt phrase:**
 
 ```text
-Use continuous collision for arrows. For bullets, cast a ray from the last to the current position in every physics step.
+Use continuous collision for arrows. For bullets, cast a ray from the last to the current
+position in every physics step.
 ```
 
 **Neighboring words:** *tunneling* (passing through a wall), *sweep test* (checking along the path), *raycast* (checking along a line)
@@ -336,7 +349,8 @@ Use continuous collision for arrows. For bullets, cast a ray from the last to th
 **Prompt phrase:**
 
 ```text
-Run physics at a fixed 60 Hz with an accumulator, interpolate the drawing between steps, and allow at most 5 steps per frame.
+Run physics at a fixed 60 Hz with an accumulator, interpolate the drawing between steps, and
+allow at most 5 steps per frame.
 ```
 
 **Neighboring words:** *delta time* (the time since the last frame), *interpolation* (drawing between two steps), *accumulator* (saved-up time not yet simulated)
@@ -360,7 +374,8 @@ Run physics at a fixed 60 Hz with an accumulator, interpolate the drawing betwee
 **Prompt phrase:**
 
 ```text
-Give the pickup soft suspension: 1.3 Hz springs, 25 cm of travel, and damping of 0.35, so the wheels follow the bumps and the body barely moves.
+Give the pickup soft suspension: 1.3 Hz springs, 25 cm of travel, and damping of 0.35, so
+the wheels follow the bumps and the body barely moves.
 ```
 
 **Neighboring words:** *damper* (the part that calms the spring), *travel* (how far a wheel can move), *raycast wheel* (a wheel tested with a line)
@@ -385,7 +400,8 @@ Give the pickup soft suspension: 1.3 Hz springs, 25 cm of travel, and damping of
 **Prompt phrase:**
 
 ```text
-Lower the van's center of mass to axle height, 10 cm forward of the middle, so it leans in turns but doesn't roll over.
+Lower the van's center of mass to axle height, 10 cm forward of the middle, so it leans in
+turns but doesn't roll over.
 ```
 
 **Neighboring words:** *inertia* (how hard it is to turn something), *rollover* (tipping onto the side), *downforce* (air pushing a car down)
@@ -410,7 +426,8 @@ Lower the van's center of mass to axle height, 10 cm forward of the middle, so i
 **Prompt phrase:**
 
 ```text
-Make the slime a soft body: 22 points on a ring with stiff edges and inner pressure, settling within 1 second after landing.
+Make the slime a soft body: 22 points on a ring with stiff edges and inner pressure,
+settling within 1 second after landing.
 ```
 
 **Neighboring words:** *pressure* (what keeps the volume), *shape matching* (pulling back to the original form), *cage* (a simple shell that moves the model)
@@ -434,7 +451,8 @@ Make the slime a soft body: 22 points on a ring with stiff edges and inner press
 **Prompt phrase:**
 
 ```text
-Pick impact effects by surface type: wood gives splinters, metal gives sparks, water gives a splash, each with its own sound and mark.
+Pick impact effects by surface type: wood gives splinters, metal gives sparks, water gives a
+splash, each with its own sound and mark.
 ```
 
 **Neighboring words:** *physical material* (a label on a surface), *decal* (a mark laid on a surface), *lookup table* (a list that maps one to the other)
@@ -458,7 +476,8 @@ Pick impact effects by surface type: wood gives splinters, metal gives sparks, w
 **Prompt phrase:**
 
 ```text
-Add frost at the screen edges when the player is cold, growing over 5 seconds, never covering the middle 60%.
+Add frost at the screen edges when the player is cold, growing over 5 seconds, never
+covering the middle 60%.
 ```
 
 **Neighboring words:** *vignette* (dark edges), *lens drops* (water on the camera), *full-screen pass* (a shader over the whole picture)

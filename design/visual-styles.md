@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Render the photo as 1-bit art with Floyd–Steinberg error diffusion at 256 px wide, black on warm paper, then enlarge with nearest-neighbor scaling so every dot stays crisp.
+Render the photo as 1-bit art with Floyd–Steinberg error diffusion at 256 px wide, black on
+warm paper, then enlarge with nearest-neighbor scaling so every dot stays crisp.
 ```
 
 **Neighboring words:** *ordered dithering* (a repeating crosshatch pattern), *halftone* (dots that change size), *posterization* (flat bands of tone)
@@ -44,7 +45,8 @@ Render the photo as 1-bit art with Floyd–Steinberg error diffusion at 256 px w
 **Prompt phrase:**
 
 ```text
-Design a Swiss style poster: 4-column grid, one grotesque typeface in two sizes, flush left, black and red on white, 60% empty.
+Design a Swiss style poster: 4-column grid, one grotesque typeface in two sizes, flush left,
+black and red on white, 60% empty.
 ```
 
 **Neighboring words:** *International Typographic Style* (its other name), *grotesque* (an early sans serif), *grid* (the structure behind it)
@@ -68,7 +70,8 @@ Design a Swiss style poster: 4-column grid, one grotesque typeface in two sizes,
 **Prompt phrase:**
 
 ```text
-Use a neobrutalist style: 3 px black borders, 6 px hard black shadows without blur, yellow, pink, and mint fills, bold grotesque type.
+Use a neobrutalist style: 3 px black borders, 6 px hard black shadows without blur, yellow,
+pink, and mint fills, bold grotesque type.
 ```
 
 **Neighboring words:** *brutalism* (raw concrete buildings, and raw web pages), *flat design* (no depth), *hard shadow* (a shadow without blur)
@@ -92,7 +95,8 @@ Use a neobrutalist style: 3 px black borders, 6 px hard black shadows without bl
 **Prompt phrase:**
 
 ```text
-Use glass panels: backdrop blur 24 px, white at 18%, a 1 px white border at 40%, over large soft color shapes.
+Use glass panels: backdrop blur 24 px, white at 18%, a 1 px white border at 40%, over large
+soft color shapes.
 ```
 
 **Neighboring words:** *frosted glass* (the effect itself), *neumorphism* (another soft style), *aurora background* (soft color clouds)
@@ -116,7 +120,8 @@ Use glass panels: backdrop blur 24 px, white at 18%, a 1 px white border at 40%,
 **Prompt phrase:**
 
 ```text
-Design the tuner as a skeuomorphic brass meter: paper dial, thin needle, glass reflection, and a wooden case.
+Design the tuner as a skeuomorphic brass meter: paper dial, thin needle, glass reflection,
+and a wooden case.
 ```
 
 **Neighboring words:** *affordance* (a look that shows the use), *flat design* (the reaction against it), *metaphor* (a familiar thing used to explain a new one)
@@ -141,7 +146,8 @@ Design the tuner as a skeuomorphic brass meter: paper dial, thin needle, glass r
 **Prompt phrase:**
 
 ```text
-Use soft neumorphic keys, but fill the active one with solid blue, use dark icons, and add text labels.
+Use soft neumorphic keys, but fill the active one with solid blue, use dark icons, and add
+text labels.
 ```
 
 **Neighboring words:** *soft UI* (another name), *embossing* (raising a shape), *affordance* (seeing that it can be pressed)
@@ -165,7 +171,8 @@ Use soft neumorphic keys, but fill the active one with solid blue, use dark icon
 **Prompt phrase:**
 
 ```text
-Make a Bauhaus poster: a figure built only from circles, a square, and triangles in red, yellow, blue, and black on cream, text turned 90° at the edge.
+Make a Bauhaus poster: a figure built only from circles, a square, and triangles in red,
+yellow, blue, and black on cream, text turned 90° at the edge.
 ```
 
 **Neighboring words:** *constructivism* (its Russian relative), *De Stijl* (its Dutch relative), *geometric sans* (letters built from circles and lines)
@@ -189,7 +196,8 @@ Make a Bauhaus poster: a figure built only from circles, a square, and triangles
 **Prompt phrase:**
 
 ```text
-Design an Art Deco cover: mirrored gold sunburst and stepped frame on deep green, tall thin capitals, equal line weights.
+Design an Art Deco cover: mirrored gold sunburst and stepped frame on deep green, tall thin
+capitals, equal line weights.
 ```
 
 **Neighboring words:** *Art Nouveau* (the curvy style before it), *streamline moderne* (its smooth later form), *sunburst* (rays from one point)
@@ -213,7 +221,8 @@ Design an Art Deco cover: mirrored gold sunburst and stepped frame on deep green
 **Prompt phrase:**
 
 ```text
-Design an Art Nouveau label: a lily whose stem curves into an asymmetrical frame, whiplash lines, olive, gold, and cream, with a dark outline.
+Design an Art Nouveau label: a lily whose stem curves into an asymmetrical frame, whiplash
+lines, olive, gold, and cream, with a dark outline.
 ```
 
 **Neighboring words:** *whiplash line* (its typical S-curve), *Jugendstil* (the German name), *Arts and Crafts* (its earlier relative)
@@ -237,7 +246,8 @@ Design an Art Nouveau label: a lily whose stem curves into an asymmetrical frame
 **Prompt phrase:**
 
 ```text
-Design a Memphis style invitation: black squiggles, dotted and striped shapes in pink, yellow, turquoise, and orange, tilted, with one calm text block.
+Design a Memphis style invitation: black squiggles, dotted and striped shapes in pink,
+yellow, turquoise, and orange, tilted, with one calm text block.
 ```
 
 **Neighboring words:** *postmodernism* (its wider movement), *terrazzo* (a speckled pattern), *kitsch* (happy bad taste)
@@ -261,7 +271,8 @@ Design a Memphis style invitation: black squiggles, dotted and striped shapes in
 **Prompt phrase:**
 
 ```text
-Redraw the four icons flat: one background color, one white shape, one accent, no shadow or gloss.
+Redraw the four icons flat: one background color, one white shape, one accent, no shadow or
+gloss.
 ```
 
 **Neighboring words:** *skeuomorphism* (the opposite), *flat 2.0* (flat with a little shadow), *pictogram* (a sign made of simple shapes)
@@ -285,7 +296,8 @@ Redraw the four icons flat: one background color, one white shape, one accent, n
 **Prompt phrase:**
 
 ```text
-Create a Y2K promo: liquid chrome title with a hard horizon line, glossy blue bubbles, star sparkles, and icy gradients.
+Create a Y2K promo: liquid chrome title with a hard horizon line, glossy blue bubbles, star
+sparkles, and icy gradients.
 ```
 
 **Neighboring words:** *Frutiger Aero* (its later style with grass and glass), *vaporwave* (1990s irony), *chrome text* (its signature)
@@ -309,7 +321,8 @@ Create a Y2K promo: liquid chrome title with a hard horizon line, glossy blue bu
 **Prompt phrase:**
 
 ```text
-Give the cover a risograph look: fluorescent pink and medium blue only, multiply overlaps, 2 px misregistration, grainy fills on off-white paper.
+Give the cover a risograph look: fluorescent pink and medium blue only, multiply overlaps, 2
+px misregistration, grainy fills on off-white paper.
 ```
 
 **Neighboring words:** *misregistration* (inks out of place), *overprint* (inks mixing), *zine* (a small self-made magazine)
@@ -333,7 +346,8 @@ Give the cover a risograph look: fluorescent pink and medium blue only, multiply
 **Prompt phrase:**
 
 ```text
-Draw the ghost as 16 × 16 pixel art with 5 colors, scaled exactly 12× with nearest neighbor. Text uses the same pixel size.
+Draw the ghost as 16 × 16 pixel art with 5 colors, scaled exactly 12× with nearest neighbor.
+Text uses the same pixel size.
 ```
 
 **Neighboring words:** *nearest neighbor* (scaling without blur), *mixel* (mixed pixel sizes, a mistake), *palette* (the fixed set of colors)
@@ -357,7 +371,8 @@ Draw the ghost as 16 × 16 pixel art with 5 colors, scaled exactly 12× with nea
 **Prompt phrase:**
 
 ```text
-Use a terminal look: JetBrains Mono 14/20, everything on the character grid, box-drawing frames, amber for warnings only.
+Use a terminal look: JetBrains Mono 14/20, everything on the character grid, box-drawing
+frames, amber for warnings only.
 ```
 
 **Neighboring words:** *monospaced* (all characters equally wide), *TUI* (an app that runs in a terminal), *box-drawing characters* (signs such as ─ and ┐)
@@ -381,7 +396,8 @@ Use a terminal look: JetBrains Mono 14/20, everything on the character grid, box
 **Prompt phrase:**
 
 ```text
-Lay out the story in an editorial style: 84 px high-contrast serif title crossing the photo, a narrow text column with a drop cap, a caption, and thin rules.
+Lay out the story in an editorial style: 84 px high-contrast serif title crossing the photo,
+a narrow text column with a drop cap, a caption, and thin rules.
 ```
 
 **Neighboring words:** *longform* (long reading pieces), *spread* (two facing pages), *art direction* (a design made for one story)
@@ -405,7 +421,8 @@ Lay out the story in an editorial style: 84 px high-contrast serif title crossin
 **Prompt phrase:**
 
 ```text
-Design a maximalist label: mirrored chilies, leaves, and suns in red, pink, gold, and green, filling every corner, with one calm oval for the name.
+Design a maximalist label: mirrored chilies, leaves, and suns in red, pink, gold, and green,
+filling every corner, with one calm oval for the name.
 ```
 
 **Neighboring words:** *horror vacui* (the wish to fill every space), *ornament* (decoration), *minimalism* (the opposite)
@@ -429,7 +446,8 @@ Design a maximalist label: mirrored chilies, leaves, and suns in red, pink, gold
 **Prompt phrase:**
 
 ```text
-Create a vaporwave cover: sun with horizontal cuts, turquoise perspective grid, violet sky, palm silhouettes, and a wide-spaced title.
+Create a vaporwave cover: sun with horizontal cuts, turquoise perspective grid, violet sky,
+palm silhouettes, and a wide-spaced title.
 ```
 
 **Neighboring words:** *synthwave* (its darker, faster relative), *outrun* (the version with cars), *Y2K* (the shiny style of 2000)
@@ -453,7 +471,8 @@ Create a vaporwave cover: sun with horizontal cuts, turquoise perspective grid, 
 **Prompt phrase:**
 
 ```text
-Make a paper collage: an oversized cut-out wheel as the sun over a cut mountain, torn colored paper, white cut edges, small hard shadows.
+Make a paper collage: an oversized cut-out wheel as the sun over a cut mountain, torn
+colored paper, white cut edges, small hard shadows.
 ```
 
 **Neighboring words:** *photomontage* (collage with photos), *cut-out* (a thing without its background), *surrealism* (the art movement that loved it)

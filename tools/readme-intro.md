@@ -13,6 +13,14 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 ## Index
 
 {{INDEX}}
+## Use it with Claude
+
+This repo includes a small skill, so Claude opens the right file when you ask for this kind of work. Clone the repo to `~/vocabulary`, then install the skill:
+
+```bash
+mkdir -p ~/.claude/skills && cp -r ~/vocabulary/tools/skill/vocabulary ~/.claude/skills/
+```
+
 ## Rebuilding the images
 
 Design and motion design use Node. Game dev uses Python, with Blender for the 3D scenes (see below).
@@ -22,6 +30,14 @@ Still pairs are HTML files and motion pairs are [Remotion](https://www.remotion.
 ```bash
 npm install
 ```
+
+Most examples live in `.pairs` files, one per area. This command renders the changed ones and rewrites the area's text:
+
+```bash
+node tools/pairs.cjs video-content/lighting
+```
+
+The first examples of design and motion design have a file each:
 
 ```bash
 npm run render:stills -- typography

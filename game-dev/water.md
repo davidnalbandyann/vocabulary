@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Sum 6 Gerstner waves, 8 to 60 m long, within 40 degrees of the wind, total steepness 0.8, so crests are sharp but never fold over.
+Sum 6 Gerstner waves, 8 to 60 m long, within 40 degrees of the wind, total steepness 0.8, so
+crests are sharp but never fold over.
 ```
 
 **Neighboring words:** *steepness* (how pointed a crest is), *swell* (long waves from far away), *buoyancy* (making objects float)
@@ -44,7 +45,8 @@ Sum 6 Gerstner waves, 8 to 60 m long, within 40 degrees of the wind, total steep
 **Prompt phrase:**
 
 ```text
-Simulate the ocean with an FFT at 512 × 512 for a wind of 9 m per second, three layered tiles, with sideways motion for sharp crests.
+Simulate the ocean with an FFT at 512 × 512 for a wind of 9 m per second, three layered
+tiles, with sideways motion for sharp crests.
 ```
 
 **Neighboring words:** *wave spectrum* (how strong each wave size is), *cascade* (one tile size among several), *choppiness* (how sharp the crests get)
@@ -69,7 +71,8 @@ Simulate the ocean with an FFT at 512 × 512 for a wind of 9 m per second, three
 **Prompt phrase:**
 
 ```text
-Add whitecaps where the ocean's Jacobian drops near zero, fading over 4 seconds, broken by noise so it looks like streaks, not paint.
+Add whitecaps where the ocean's Jacobian drops near zero, fading over 4 seconds, broken by
+noise so it looks like streaks, not paint.
 ```
 
 **Neighboring words:** *Jacobian* (a number for how squeezed the surface is), *foam persistence* (how long it stays), *spindrift* (spray blown off the tops)
@@ -94,7 +97,8 @@ Add whitecaps where the ocean's Jacobian drops near zero, fading over 4 seconds,
 **Prompt phrase:**
 
 ```text
-Use Fresnel with a 2% base on the bay: pebbles visible near the camera, fading to a full mirror of the sunset toward the horizon.
+Use Fresnel with a 2% base on the bay: pebbles visible near the camera, fading to a full
+mirror of the sunset toward the horizon.
 ```
 
 **Neighboring words:** *grazing angle* (looking along a surface), *F0* (the head-on reflection), *see-through depth* (how far down you can see)
@@ -119,7 +123,8 @@ Use Fresnel with a 2% base on the bay: pebbles visible near the camera, fading t
 **Prompt phrase:**
 
 ```text
-Color the cove by depth: clear over sand up to 30 cm, turquoise at 1 to 2 m, dark teal beyond 4 m. Absorb red fastest.
+Color the cove by depth: clear over sand up to 30 cm, turquoise at 1 to 2 m, dark teal
+beyond 4 m. Absorb red fastest.
 ```
 
 **Neighboring words:** *absorption distance* (how far light gets), *turbidity* (cloudiness), *scattering color* (the glow of the water itself)
@@ -144,7 +149,8 @@ Color the cove by depth: clear over sand up to 30 cm, turquoise at 1 to 2 m, dar
 **Prompt phrase:**
 
 ```text
-Refract the pool floor through the ripples with an index of 1.33, so tile lines wobble, with no smearing of anything above the water.
+Refract the pool floor through the ripples with an index of 1.33, so tile lines wobble, with
+no smearing of anything above the water.
 ```
 
 **Neighboring words:** *index of refraction* (how much light bends), *depth check* (stops dry objects bleeding in), *apparent depth* (water looking shallower than it is)
@@ -169,7 +175,8 @@ Refract the pool floor through the ripples with an index of 1.33, so tile lines 
 **Prompt phrase:**
 
 ```text
-Add shoreline foam where depth is under 15 cm, broken by noise, plus one thin second line 1 m out. Wrap it around the rocks too.
+Add shoreline foam where depth is under 15 cm, broken by noise, plus one thin second line 1
+m out. Wrap it around the rocks too.
 ```
 
 **Neighboring words:** *depth fade* (softening where surfaces meet), *foam mask* (where foam may appear), *lacing* (thin, net-like foam)
@@ -194,7 +201,8 @@ Add shoreline foam where depth is under 15 cm, broken by noise, plus one thin se
 **Prompt phrase:**
 
 ```text
-Animate the swash: water runs 60 cm up the sand, pauses, and drains back over 6 seconds, leaving dark wet sand that dries slowly.
+Animate the swash: water runs 60 cm up the sand, pauses, and drains back over 6 seconds,
+leaving dark wet sand that dries slowly.
 ```
 
 **Neighboring words:** *backwash* (the return flow), *wet line* (the edge of dark sand), *set* (a group of larger waves)
@@ -219,7 +227,8 @@ Animate the swash: water runs 60 cm up the sand, pauses, and drains back over 6 
 **Prompt phrase:**
 
 ```text
-Underwater view of the temple: 25 m visibility, red gone by 5 m, darker downward, light shafts from above, and moving caustics on the floor.
+Underwater view of the temple: 25 m visibility, red gone by 5 m, darker downward, light
+shafts from above, and moving caustics on the floor.
 ```
 
 **Neighboring words:** *visibility* (how far a diver sees), *light shaft* (a visible beam), *caustics* (bright moving lines on the bottom)
@@ -244,7 +253,8 @@ Underwater view of the temple: 25 m visibility, red gone by 5 m, darker downward
 **Prompt phrase:**
 
 ```text
-Paint a flow map for the stream: currents split around the three rocks, slow down behind them, and leave a foam trail. Blend two phases to hide the loop.
+Paint a flow map for the stream: currents split around the three rocks, slow down behind
+them, and leave a foam trail. Blend two phases to hide the loop.
 ```
 
 **Neighboring words:** *vector field* (a direction at every point), *phase blending* (two overlapping copies), *wake* (the trail behind an object)
@@ -269,7 +279,8 @@ Paint a flow map for the stream: currents split around the three rocks, slow dow
 **Prompt phrase:**
 
 ```text
-Add rain ripples: about 25 rings at a time, each growing 60 cm and fading within 1 second, bending the tree reflections where they cross.
+Add rain ripples: about 25 rings at a time, each growing 60 cm and fading within 1 second,
+bending the tree reflections where they cross.
 ```
 
 **Neighboring words:** *ripple normal* (rings stored as surface tilt), *interference* (rings crossing), *wake* (the V behind a boat)

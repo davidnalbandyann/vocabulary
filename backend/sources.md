@@ -1,4 +1,22 @@
-# Backend sources
+
+
+<!-- databases:start -->
+
+## Databases
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [PostgreSQL, CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html) | Online migration | Read |
+| [PostgreSQL, Continuous Archiving and PITR](https://www.postgresql.org/docs/current/continuous-archiving.html) | Point-in-time recovery | Read |
+| [PostgreSQL, INSERT](https://www.postgresql.org/docs/current/sql-insert.html) | Upsert | Read |
+| [PostgreSQL, Log-Shipping Standby Servers](https://www.postgresql.org/docs/current/warm-standby.html) | Read replica | Read |
+| [PostgreSQL, Multicolumn Indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) | Composite index | Read |
+| [PostgreSQL, Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html) | Partitioning | Read |
+| [PostgreSQL, Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) | Isolation level | Read |
+| [PostgreSQL, Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html) | Transaction | Read |
+| [PostgreSQL, Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | Query plan | Read |
+
+<!-- databases:end -->
 
 <!-- api-design:start -->
 
@@ -20,41 +38,6 @@
 
 <!-- api-design:end -->
 
-<!-- data-modeling:start -->
-
-## Data modeling
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [IETF, RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html) | Time-ordered UUID | Read |
-| [PostgreSQL, Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) | Check constraint | Read |
-| [PostgreSQL, Date/Time Types](https://www.postgresql.org/docs/current/datatype-datetime.html) | Time zone storage | Read |
-| [PostgreSQL, Exclusion Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) | Exclusion constraint | Read |
-| [PostgreSQL, Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html) | Surrogate key | Read |
-| [PostgreSQL, Numeric Types](https://www.postgresql.org/docs/current/datatype-numeric.html) | Money as integer | Read |
-| [PostgreSQL, Partial Indexes](https://www.postgresql.org/docs/current/indexes-partial.html) | Soft delete | Read |
-| [PostgreSQL, Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) | Tenant isolation | Read |
-
-<!-- data-modeling:end -->
-
-<!-- databases:start -->
-
-## Databases
-
-| Source | Used for | Checked |
-| --- | --- | --- |
-| [PostgreSQL, CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html) | Online migration | Read |
-| [PostgreSQL, Continuous Archiving and PITR](https://www.postgresql.org/docs/current/continuous-archiving.html) | Point-in-time recovery | Read |
-| [PostgreSQL, INSERT](https://www.postgresql.org/docs/current/sql-insert.html) | Upsert | Read |
-| [PostgreSQL, Log-Shipping Standby Servers](https://www.postgresql.org/docs/current/warm-standby.html) | Read replica | Read |
-| [PostgreSQL, Multicolumn Indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) | Composite index | Read |
-| [PostgreSQL, Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html) | Partitioning | Read |
-| [PostgreSQL, Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) | Isolation level | Read |
-| [PostgreSQL, Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html) | Transaction | Read |
-| [PostgreSQL, Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | Query plan | Read |
-
-<!-- databases:end -->
-
 <!-- caching:start -->
 
 ## Caching
@@ -66,6 +49,38 @@
 | [Redis, Key eviction](https://redis.io/docs/latest/develop/reference/eviction/) | Eviction policy | Excerpt |
 
 <!-- caching:end -->
+
+<!-- concurrency:start -->
+
+## Concurrency
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [MDN, AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) | Cancellation | Read |
+| [Node.js, Don't Block the Event Loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) | Blocking the event loop | Excerpt |
+| [Node.js, Stream](https://nodejs.org/api/stream.html) | Backpressure | Excerpt |
+| [PostgreSQL, Deadlocks](https://www.postgresql.org/docs/current/explicit-locking.html) | Deadlock | Read |
+| [PostgreSQL, Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html) | Pessimistic locking | Read |
+| [PostgreSQL, SELECT](https://www.postgresql.org/docs/current/sql-select.html) | Queue with SKIP LOCKED | Read |
+
+<!-- concurrency:end -->
+
+<!-- observability:start -->
+
+## Observability
+
+| Source | Used for | Checked |
+| --- | --- | --- |
+| [Google SRE, Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) | Burn rate alert | Read |
+| [Google SRE, Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) | Symptom-based alert | Read |
+| [Google SRE, Postmortem Culture](https://sre.google/sre-book/postmortem-culture/) | Blameless postmortem | Read |
+| [Google SRE, Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) | Percentile | Read |
+| [Google SRE, The Four Golden Signals](https://sre.google/sre-book/monitoring-distributed-systems/) | Four golden signals | Read |
+| [OpenTelemetry, OpenTelemetry, Traces](https://opentelemetry.io/docs/concepts/signals/traces/) | Distributed trace | Read |
+| [Prometheus, Naming](https://prometheus.io/docs/practices/naming/) | Cardinality | Excerpt |
+| [W3C Trace Context](https://www.w3.org/TR/trace-context/) | Distributed trace | Excerpt |
+
+<!-- observability:end -->
 
 <!-- distributed-systems:start -->
 

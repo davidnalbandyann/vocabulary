@@ -43,7 +43,8 @@ List every distinct left edge on this page. Then reduce them to two: 24 px and 1
 **Prompt phrase:**
 
 ```text
-Move every Add button into the header of the list it changes, and name it: "Add stop", "Add guest".
+Move every Add button into the header of the list it changes, and name it: "Add stop", "Add
+guest".
 ```
 
 **Neighboring words:** *proximity* (near things belong together), *mapping* (control and effect match), *common region* (one frame for both)
@@ -67,7 +68,8 @@ Move every Add button into the header of the list it changes, and name it: "Add 
 **Prompt phrase:**
 
 ```text
-Audit this page: list every distinct color, radius, font size, and shadow, and merge all that differ by less than 10%.
+Audit this page: list every distinct color, radius, font size, and shadow, and merge all
+that differ by less than 10%.
 ```
 
 **Neighboring words:** *design debt* (small flaws that add up), *token* (one named value), *drift* (copies that slowly change)
@@ -92,7 +94,8 @@ Audit this page: list every distinct color, radius, font size, and shadow, and m
 **Prompt phrase:**
 
 ```text
-Mark every clickable thing with at least one visible sign without hover: underline, button shape, or arrow. Remove those signs from everything else.
+Mark every clickable thing with at least one visible sign without hover: underline, button
+shape, or arrow. Remove those signs from everything else.
 ```
 
 **Neighboring words:** *affordance* (what a thing lets you do), *false affordance* (looks clickable but isn't), *feedback* (what happens after)
@@ -117,7 +120,8 @@ Mark every clickable thing with at least one visible sign without hover: underli
 **Prompt phrase:**
 
 ```text
-Rewrite the decline button without guilt: "No thanks". Same size as the accept button, outline style.
+Rewrite the decline button without guilt: "No thanks". Same size as the accept button,
+outline style.
 ```
 
 **Neighboring words:** *deceptive pattern* (tricks against the user), *nudge* (an honest push), *consent* (a free choice)
@@ -141,7 +145,8 @@ Rewrite the decline button without guilt: "No thanks". Same size as the accept b
 **Prompt phrase:**
 
 ```text
-Remove one element at a time from this card: borders, icons, badges, extra text. Stop when a needed fact disappears. List what you removed.
+Remove one element at a time from this card: borders, icons, badges, extra text. Stop when a
+needed fact disappears. List what you removed.
 ```
 
 **Neighboring words:** *visual noise* (extras that distract), *data-ink ratio* (the same idea for charts), *minimalism* (a style that lives from this)
@@ -165,7 +170,8 @@ Remove one element at a time from this card: borders, icons, badges, extra text.
 **Prompt phrase:**
 
 ```text
-The reader is worried and tired. Use a quiet serif, dark blue on white, no exclamation marks, the amount first, and one phone number.
+The reader is worried and tired. Use a quiet serif, dark blue on white, no exclamation
+marks, the amount first, and one phone number.
 ```
 
 **Neighboring words:** *tone* (how something is said), *voice* (the steady character of a brand), *register* (formal or casual)
@@ -189,7 +195,8 @@ The reader is worried and tired. Use a quiet serif, dark blue on white, no excla
 **Prompt phrase:**
 
 ```text
-Show this screen in 6 states: empty, one item, 1,000 items, longest name, error, and loading.
+Show this screen in 6 states: empty, one item, 1,000 items, longest name, error, and
+loading.
 ```
 
 **Neighboring words:** *edge case* (a rare situation), *empty state* (nothing there yet), *stress test* (trying extreme content)
@@ -213,7 +220,8 @@ Show this screen in 6 states: empty, one item, 1,000 items, longest name, error,
 **Prompt phrase:**
 
 ```text
-Show me 3 rough gray versions that differ in content order only. No colors, shadows, or final text yet.
+Show me 3 rough gray versions that differ in content order only. No colors, shadows, or
+final text yet.
 ```
 
 **Neighboring words:** *fidelity* (how finished a draft looks), *wireframe* (a rough plan), *bikeshedding* (long talks about small things)
@@ -237,7 +245,8 @@ Show me 3 rough gray versions that differ in content order only. No colors, shad
 **Prompt phrase:**
 
 ```text
-Name the most decorative element on this screen, say what it costs the reader, and show the design without it.
+Name the most decorative element on this screen, say what it costs the reader, and show the
+design without it.
 ```
 
 **Neighboring words:** *premature polish* (detail too early), *form follows function* (use before looks), *subtraction* (removing to improve)
@@ -262,7 +271,8 @@ Name the most decorative element on this screen, say what it costs the reader, a
 **Prompt phrase:**
 
 ```text
-Rewrite this rule at a grade 7 reading level: sentences under 15 words, "you" and "we", no legal terms, the answer first.
+Rewrite this rule at a grade 7 reading level: sentences under 15 words, "you" and "we", no
+legal terms, the answer first.
 ```
 
 **Neighboring words:** *plain language* (writing for quick understanding), *front-loading* (answer first), *jargon* (words only insiders know)
@@ -287,7 +297,8 @@ Rewrite this rule at a grade 7 reading level: sentences under 15 words, "you" an
 **Prompt phrase:**
 
 ```text
-Move the closing notice out of the colored banner. Make it the first line above the opening hours, in body text with a warning icon.
+Move the closing notice out of the colored banner. Make it the first line above the opening
+hours, in body text with a warning icon.
 ```
 
 **Neighboring words:** *selective attention* (seeing only what we look for), *inline alert* (a message in the content), *ad-like styling* (what triggers it)

@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Render to 16-bit float HDR buffers. Keep lamps and sky above 1.0 and compress only in the final tone mapping step.
+Render to 16-bit float HDR buffers. Keep lamps and sky above 1.0 and compress only in the
+final tone mapping step.
 ```
 
 **Neighboring words:** *clipping* (values cut off at white), *dynamic range* (the span from darkest to brightest), *scene-referred* (values that describe light, not the screen)
@@ -44,7 +45,8 @@ Render to 16-bit float HDR buffers. Keep lamps and sky above 1.0 and compress on
 **Prompt phrase:**
 
 ```text
-Tone map with a neutral filmic curve. Keep 0.18 gray at the middle, roll off highlights gently, and apply it before the interface.
+Tone map with a neutral filmic curve. Keep 0.18 gray at the middle, roll off highlights
+gently, and apply it before the interface.
 ```
 
 **Neighboring words:** *rolloff* (how softly bright areas fade to white), *middle gray* (18% gray), *Reinhard* (a simple early curve)
@@ -69,7 +71,8 @@ Tone map with a neutral filmic curve. Keep 0.18 gray at the middle, roll off hig
 **Prompt phrase:**
 
 ```text
-Use a filmic curve with a short toe, a straight middle, and a long shoulder, so faces keep contrast and the sky doesn't burn out.
+Use a filmic curve with a short toe, a straight middle, and a long shoulder, so faces keep
+contrast and the sky doesn't burn out.
 ```
 
 **Neighboring words:** *toe* (the dark end of the curve), *shoulder* (the bright end), *contrast* (how steep the middle is)
@@ -94,7 +97,8 @@ Use a filmic curve with a short toe, a straight middle, and a long shoulder, so 
 **Prompt phrase:**
 
 ```text
-Tone map with AgX, then add 15% contrast, so the red and blue neon signs fade toward white instead of turning into flat color.
+Tone map with AgX, then add 15% contrast, so the red and blue neon signs fade toward white
+instead of turning into flat color.
 ```
 
 **Neighboring words:** *hue shift* (a color changing as it gets brighter), *gamut* (the colors a screen can show), *desaturation* (colors losing strength)
@@ -119,7 +123,8 @@ Tone map with AgX, then add 15% contrast, so the red and blue neon signs fade to
 **Prompt phrase:**
 
 ```text
-Use histogram auto-exposure limited to EV 6 to 13, 0.7 seconds toward bright and 2.5 seconds toward dark, ignoring the brightest 5%.
+Use histogram auto-exposure limited to EV 6 to 13, 0.7 seconds toward bright and 2.5 seconds
+toward dark, ignoring the brightest 5%.
 ```
 
 **Neighboring words:** *eye adaptation* (another name), *histogram* (a count of how many pixels are how bright), *metering* (choosing which part to measure)
@@ -144,7 +149,8 @@ Use histogram auto-exposure limited to EV 6 to 13, 0.7 seconds toward bright and
 **Prompt phrase:**
 
 ```text
-Set the outdoor exposure to EV100 14.5 and the tavern interior to EV100 6, with real light units for the sun and lamps.
+Set the outdoor exposure to EV100 14.5 and the tavern interior to EV100 6, with real light
+units for the sun and lamps.
 ```
 
 **Neighboring words:** *stop* (one step of 1), *aperture* (the size of the lens opening), *ISO* (how sensitive the sensor is)
@@ -168,7 +174,8 @@ Set the outdoor exposure to EV100 14.5 and the tavern interior to EV100 6, with 
 **Prompt phrase:**
 
 ```text
-Add local exposure: highlight contrast 0.7, shadow contrast 0.8, keeping fine detail, so both the room and the garden are readable.
+Add local exposure: highlight contrast 0.7, shadow contrast 0.8, keeping fine detail, so
+both the room and the garden are readable.
 ```
 
 **Neighboring words:** *dodge and burn* (the same idea by hand), *halo* (a bright ring when it is too strong), *bilateral grid* (a way to blur light but keep edges)
@@ -193,7 +200,8 @@ Add local exposure: highlight contrast 0.7, shadow contrast 0.8, keeping fine de
 **Prompt phrase:**
 
 ```text
-Add energy-conserving bloom at 5%, no threshold, built from 6 blur sizes, so only lamps and sun glints glow.
+Add energy-conserving bloom at 5%, no threshold, built from 6 blur sizes, so only lamps and
+sun glints glow.
 ```
 
 **Neighboring words:** *threshold* (the brightness where it starts), *scatter* (how far it spreads), *halation* (a red-orange glow from film)
@@ -217,7 +225,8 @@ Add energy-conserving bloom at 5%, no threshold, built from 6 blur sizes, so onl
 **Prompt phrase:**
 
 ```text
-Add a subtle lens flare on the sun: 4 faint ghosts at 10%, on the line through the center, fading in 0.1 seconds when hidden.
+Add a subtle lens flare on the sun: 4 faint ghosts at 10%, on the line through the center,
+fading in 0.1 seconds when hidden.
 ```
 
 **Neighboring words:** *ghost* (one reflected shape), *starburst* (rays around the light), *veiling glare* (haze over the whole picture)
@@ -241,7 +250,8 @@ Add a subtle lens flare on the sun: 4 faint ghosts at 10%, on the line through t
 **Prompt phrase:**
 
 ```text
-Add thin blue anamorphic streaks to the headlights, 8 times wider than the lamp, 25% strength, only on values above 5.0.
+Add thin blue anamorphic streaks to the headlights, 8 times wider than the lamp, 25%
+strength, only on values above 5.0.
 ```
 
 **Neighboring words:** *anamorphic lens* (a lens that squeezes the picture sideways), *streak filter* (a glass filter with lines), *oval bokeh* (the matching stretched blur)
@@ -266,7 +276,8 @@ Add thin blue anamorphic streaks to the headlights, 8 times wider than the lamp,
 **Prompt phrase:**
 
 ```text
-In dialogue, focus on the speaker's near eye with an 85 mm lens at f/2.8, and move focus over 0.4 seconds when the speaker changes.
+In dialogue, focus on the speaker's near eye with an 85 mm lens at f/2.8, and move focus
+over 0.4 seconds when the speaker changes.
 ```
 
 **Neighboring words:** *focal plane* (the sharp distance), *circle of confusion* (the size of the blur), *rack focus* (moving focus from one thing to another)
@@ -291,7 +302,8 @@ In dialogue, focus on the speaker's near eye with an 85 mm lens at f/2.8, and mo
 **Prompt phrase:**
 
 ```text
-Use a gather-based bokeh with 7 blades. Blur in HDR before tone mapping, so street lights become bright discs.
+Use a gather-based bokeh with 7 blades. Blur in HDR before tone mapping, so street lights
+become bright discs.
 ```
 
 **Neighboring words:** *aperture blades* (the parts that shape the opening), *Gaussian blur* (a soft blur without a shape), *cat-eye bokeh* (discs cut at the edges of the frame)
@@ -316,7 +328,8 @@ Use a gather-based bokeh with 7 blades. Blur in HDR before tone mapping, so stre
 **Prompt phrase:**
 
 ```text
-Add motion blur with a 180 degree shutter and 12 samples, limited to 2.5% of screen width, with an on/off setting.
+Add motion blur with a 180 degree shutter and 12 samples, limited to 2.5% of screen width,
+with an on/off setting.
 ```
 
 **Neighboring words:** *velocity buffer* (how far each pixel moved), *tile max* (a trick that lets the smear leave the object), *judder* (visible steps in motion)
@@ -341,7 +354,8 @@ Add motion blur with a 180 degree shutter and 12 samples, limited to 2.5% of scr
 **Prompt phrase:**
 
 ```text
-Blur moving objects from per-object motion vectors, including skinned characters, and leave the static street sharp.
+Blur moving objects from per-object motion vectors, including skinned characters, and leave
+the static street sharp.
 ```
 
 **Neighboring words:** *camera motion blur* (blur from camera movement only), *skinned mesh* (a model moved by bones), *smear frame* (a drawn version of the same idea)
@@ -366,7 +380,8 @@ Blur moving objects from per-object motion vectors, including skinned characters
 **Prompt phrase:**
 
 ```text
-Add chromatic aberration only toward the corners, 1.5 px at most. Raise it to 6 px for 0.2 seconds when the player is hit.
+Add chromatic aberration only toward the corners, 1.5 px at most. Raise it to 6 px for 0.2
+seconds when the player is hit.
 ```
 
 **Neighboring words:** *fringing* (the colored edges), *lateral* (sideways, toward the corners), *prism* (glass that splits colors)
@@ -416,7 +431,8 @@ Add a soft vignette: corners 15% darker, starting halfway out, and never pure bl
 **Prompt phrase:**
 
 ```text
-Add 3% film grain, strongest in the mid tones, at 1.5 px and changed every frame, after tone mapping.
+Add 3% film grain, strongest in the mid tones, at 1.5 px and changed every frame, after tone
+mapping.
 ```
 
 **Neighboring words:** *banding* (visible steps in a gradient), *dithering* (noise that hides those steps), *response curve* (where the grain is strong)
@@ -441,7 +457,8 @@ Add 3% film grain, strongest in the mid tones, at 1.5 px and changed every frame
 **Prompt phrase:**
 
 ```text
-Add 3% barrel distortion to the helmet camera view and scale it by 1.04, so no black corners show.
+Add 3% barrel distortion to the helmet camera view and scale it by 1.04, so no black corners
+show.
 ```
 
 **Neighboring words:** *barrel* (lines bow outward), *pincushion* (lines bow inward), *Panini projection* (a gentle way to show a wide view)
@@ -466,7 +483,8 @@ Add 3% barrel distortion to the helmet camera view and scale it by 1.04, so no b
 **Prompt phrase:**
 
 ```text
-Sharpen with contrast-adaptive sharpening at 0.3, after upscaling and before film grain, with no white halos.
+Sharpen with contrast-adaptive sharpening at 0.3, after upscaling and before film grain,
+with no white halos.
 ```
 
 **Neighboring words:** *CAS* (sharpening that is weaker where contrast is already high), *halo* (a false bright outline), *unsharp mask* (the classic method)
@@ -491,7 +509,8 @@ Sharpen with contrast-adaptive sharpening at 0.3, after upscaling and before fil
 **Prompt phrase:**
 
 ```text
-Shoot the reveal at 85 mm from far back, so the temple looms behind the traveler. Use 24 mm for the run through the halls.
+Shoot the reveal at 85 mm from far back, so the temple looms behind the traveler. Use 24 mm
+for the run through the halls.
 ```
 
 **Neighboring words:** *field of view* (the same thing as an angle), *compression* (the background looks closer), *dolly zoom* (moving while changing the lens)
@@ -516,7 +535,8 @@ Shoot the reveal at 85 mm from far back, so the temple looms behind the traveler
 **Prompt phrase:**
 
 ```text
-Apply the grade as a 33 × 33 × 33 LUT. Blend from the village LUT to the swamp LUT over 3 seconds at the border.
+Apply the grade as a 33 × 33 × 33 LUT. Blend from the village LUT to the swamp LUT over 3
+seconds at the border.
 ```
 
 **Neighboring words:** *grading* (choosing the colors of a picture), *cube file* (a common format), *log space* (a way to store HDR in a LUT)
@@ -541,7 +561,8 @@ Apply the grade as a 33 × 33 × 33 LUT. Blend from the village LUT to the swamp
 **Prompt phrase:**
 
 ```text
-Balance the camera to 4300 K inside the 3000 K tavern, so it stays warm but the tablecloth reads as white.
+Balance the camera to 4300 K inside the 3000 K tavern, so it stays warm but the tablecloth
+reads as white.
 ```
 
 **Neighboring words:** *color temperature* (warm to cool, in kelvin), *tint* (green to magenta), *neutral* (without a color cast)
@@ -565,7 +586,8 @@ Balance the camera to 4300 K inside the 3000 K tavern, so it stays warm but the 
 **Prompt phrase:**
 
 ```text
-Run effects in this order: TAA, depth of field, motion blur, and bloom in HDR, then tone mapping, LUT, and grain. Draw the interface last.
+Run effects in this order: TAA, depth of field, motion blur, and bloom in HDR, then tone
+mapping, LUT, and grain. Draw the interface last.
 ```
 
 **Neighboring words:** *HDR stage* (before tone mapping), *display stage* (after it), *uber pass* (several effects in one shader)

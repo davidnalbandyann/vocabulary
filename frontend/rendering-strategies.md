@@ -43,7 +43,8 @@ flowchart TD
 **Prompt phrase:**
 
 ```text
-Shorten the time between first paint and working buttons: send less JavaScript and hydrate the search box first.
+Shorten the time between first paint and working buttons: send less JavaScript and hydrate
+the search box first.
 ```
 
 **Neighboring words:** *hydration mismatch* (the two versions differ), *selective hydration* (important parts first), *uncanny valley* (looks ready, isn't)
@@ -95,7 +96,8 @@ function Departure({ at, zone }) {
 **Prompt phrase:**
 
 ```text
-Find the hydration mismatch. Render the same value on both sides and switch to the local one after mounting.
+Find the hydration mismatch. Render the same value on both sides and switch to the local one
+after mounting.
 ```
 
 **Neighboring words:** *isomorphic code* (runs on both sides), *suppressHydrationWarning* (the exception for one element), *layout flash* (a visible jump)
@@ -119,7 +121,8 @@ Find the hydration mismatch. Render the same value on both sides and switch to t
 **Prompt phrase:**
 
 ```text
-Render this page on the server with its data, so the headline is in the HTML and not behind a spinner.
+Render this page on the server with its data, so the headline is in the HTML and not behind
+a spinner.
 ```
 
 **Neighboring words:** *CSR* (the browser builds everything), *TTFB* (time until the first byte), *static generation* (built ahead of time)
@@ -169,7 +172,8 @@ flowchart TD
 **Prompt phrase:**
 
 ```text
-Generate these pages at build time and serve them from the CDN. Rebuild only the page that changed.
+Generate these pages at build time and serve them from the CDN. Rebuild only the page that
+changed.
 ```
 
 **Neighboring words:** *incremental regeneration* (rebuilding single pages), *CDN* (servers close to the reader), *build time* (before anyone visits)
@@ -193,7 +197,8 @@ Generate these pages at build time and serve them from the CDN. Rebuild only the
 **Prompt phrase:**
 
 ```text
-Stream the page: send header, photos, and text at once, and put the price list in a Suspense boundary with a skeleton of the same height.
+Stream the page: send header, photos, and text at once, and put the price list in a Suspense
+boundary with a skeleton of the same height.
 ```
 
 **Neighboring words:** *Suspense boundary* (the line around a slow part), *fallback* (shown while waiting), *chunk* (one piece of the page)
@@ -217,7 +222,8 @@ Stream the page: send header, photos, and text at once, and put the price list i
 **Prompt phrase:**
 
 ```text
-Ship static HTML and hydrate only the portion slider and the timer, when they scroll into view.
+Ship static HTML and hydrate only the portion slider and the timer, when they scroll into
+view.
 ```
 
 **Neighboring words:** *partial hydration* (the idea behind it), *client directive* (says when an island wakes up), *zero JS by default* (no code unless asked)
@@ -278,7 +284,8 @@ export async function Article({ id }) {
 **Prompt phrase:**
 
 ```text
-Keep this a server component. Move "use client" down to the smallest part that needs clicks or state.
+Keep this a server component. Move "use client" down to the smallest part that needs clicks
+or state.
 ```
 
 **Neighboring words:** *client boundary* (where browser code begins), *serializable props* (data that can be sent), *bundle size* (how much code is loaded)
@@ -324,7 +331,8 @@ flowchart TD
 **Prompt phrase:**
 
 ```text
-Regenerate a product page when its data changes, through a webhook with the product's tag, and at most hourly otherwise.
+Regenerate a product page when its data changes, through a webhook with the product's tag,
+and at most hourly otherwise.
 ```
 
 **Neighboring words:** *on-demand revalidation* (rebuild after a change), *cache tag* (a name for related pages), *full rebuild* (everything again)
@@ -372,7 +380,8 @@ flowchart TD
 **Prompt phrase:**
 
 ```text
-Run rendering in the same region as the database, and cache the result at the edge. Use edge code only for redirects and A/B tests.
+Run rendering in the same region as the database, and cache the result at the edge. Use edge
+code only for redirects and A/B tests.
 ```
 
 **Neighboring words:** *region* (where a server stands), *round trip* (there and back), *cold start* (the delay when code wakes up)

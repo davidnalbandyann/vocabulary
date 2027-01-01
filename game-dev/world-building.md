@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Split the 4 × 4 km world into 128 m cells, load within 300 m, show simple versions beyond, and start loading in the direction of travel.
+Split the 4 × 4 km world into 128 m cells, load within 300 m, show simple versions beyond,
+and start loading in the direction of travel.
 ```
 
 **Neighboring words:** *streaming* (loading while playing), *cell* (one piece of the map), *HLOD* (one simple model for a whole far area)
@@ -44,7 +45,8 @@ Split the 4 × 4 km world into 128 m cells, load within 300 m, show simple versi
 **Prompt phrase:**
 
 ```text
-When the player is 2,048 m from the origin, shift all objects, particles, and physics back in one frame, and keep the true position in 64-bit.
+When the player is 2,048 m from the origin, shift all objects, particles, and physics back
+in one frame, and keep the true position in 64-bit.
 ```
 
 **Neighboring words:** *floating point* (how computers store decimals), *precision* (the smallest step it can store), *camera-relative rendering* (drawing with the camera as zero)
@@ -69,7 +71,8 @@ When the player is 2,048 m from the origin, shift all objects, particles, and ph
 **Prompt phrase:**
 
 ```text
-Erode the height map with 200,000 droplets of 50 steps, then save flow and soil maps to place rock, gravel, and grass.
+Erode the height map with 200,000 droplets of 50 steps, then save flow and soil maps to
+place rock, gravel, and grass.
 ```
 
 **Neighboring words:** *height map* (a picture of heights), *thermal erosion* (loose rock sliding down), *flow map* (where the water ran), *sculpting* (shaping land by hand with brushes)
@@ -93,7 +96,8 @@ Erode the height map with 200,000 droplets of 50 steps, then save flow and soil 
 **Prompt phrase:**
 
 ```text
-Generate the village with rules: houses 8 m from the road and facing it, 15 m from water, none on slopes over 12 degrees, seed 5. The square is placed by hand.
+Generate the village with rules: houses 8 m from the road and facing it, 15 m from water,
+none on slopes over 12 degrees, seed 5. The square is placed by hand.
 ```
 
 **Neighboring words:** *seed* (a number that gives the same result again), *constraint* (a rule that must hold), *mask* (an area where rules are off)
@@ -118,7 +122,8 @@ Generate the village with rules: houses 8 m from the road and facing it, 15 m fr
 **Prompt phrase:**
 
 ```text
-Put the peaceful market and the attack in two data layers over one base level. Switch them during the cutscene, when the player can't see.
+Put the peaceful market and the attack in two data layers over one base level. Switch them
+during the cutscene, when the player can't see.
 ```
 
 **Neighboring words:** *base layer* (what is always there), *game state* (what has happened so far), *variant* (another version)
@@ -143,7 +148,8 @@ Put the peaceful market and the attack in two data layers over one base level. S
 **Prompt phrase:**
 
 ```text
-Make the cottage a level instance with 4 roof colors and 3 prop sets, so a fix to the door reaches all 40 cottages.
+Make the cottage a level instance with 4 roof colors and 3 prop sets, so a fix to the door
+reaches all 40 cottages.
 ```
 
 **Neighboring words:** *prefab* (the same idea in Unity), *override* (a change in one copy only), *nested* (an instance inside another)
@@ -167,7 +173,8 @@ Make the cottage a level instance with 4 roof colors and 3 prop sets, so a fix t
 **Prompt phrase:**
 
 ```text
-Build the fence on a spline: a post every 2.4 m along its length, rails bent between them, and everything set on the ground.
+Build the fence on a spline: a post every 2.4 m along its length, rails bent between them,
+and everything set on the ground.
 ```
 
 **Neighboring words:** *control point* (a point you drag), *tangent* (the direction at a point), *arc length* (real distance along a curve)
@@ -191,7 +198,8 @@ Build the fence on a spline: a post every 2.4 m along its length, rails bent bet
 **Prompt phrase:**
 
 ```text
-Route the road with a cost that rises sharply above 10% slope, allow hairpin turns, then smooth it and cut it into the terrain.
+Route the road with a cost that rises sharply above 10% slope, allow hairpin turns, then
+smooth it and cut it into the terrain.
 ```
 
 **Neighboring words:** *A\** (a way to find the cheapest route), *grade* (steepness in percent), *switchback* (a sharp turn on a slope)
@@ -216,7 +224,8 @@ Route the road with a cost that rises sharply above 10% slope, allow hairpin tur
 **Prompt phrase:**
 
 ```text
-Block out the level with 1 m grid boxes. Test that every jump can be made with 20% to spare before adding any art.
+Block out the level with 1 m grid boxes. Test that every jump can be made with 20% to spare
+before adding any art.
 ```
 
 **Neighboring words:** *greybox* (another name), *metrics* (fixed sizes for doors, jumps, and cover), *art pass* (replacing boxes with final models)
@@ -240,7 +249,8 @@ Block out the level with 1 m grid boxes. Test that every jump can be made with 2
 **Prompt phrase:**
 
 ```text
-Place one lighthouse visible from most of the island, 4 times taller than the trees, and lead the first path straight toward it.
+Place one lighthouse visible from most of the island, 4 times taller than the trees, and
+lead the first path straight toward it.
 ```
 
 **Neighboring words:** *weenie* (Walt Disney's word for it), *vista* (a planned wide view), *orientation* (knowing where you are)
@@ -264,7 +274,8 @@ Place one lighthouse visible from most of the island, 4 times taller than the tr
 **Prompt phrase:**
 
 ```text
-Mark climbable ledges with pale, worn edges and scratches, the same in the whole game. Put a torch at each correct turn.
+Mark climbable ledges with pale, worn edges and scratches, the same in the whole game. Put a
+torch at each correct turn.
 ```
 
 **Neighboring words:** *affordance* (when a thing's look shows its use), *breadcrumbs* (a trail of small rewards), *leading lines* (lines that guide the eye)
@@ -289,7 +300,8 @@ Mark climbable ledges with pale, worn edges and scratches, the same in the whole
 **Prompt phrase:**
 
 ```text
-Show that a bear drove the campers away: torn tent, claw marks at 2 m height, a dropped lantern still lit, and tracks leading into the forest. No text.
+Show that a bear drove the campers away: torn tent, claw marks at 2 m height, a dropped
+lantern still lit, and tracks leading into the forest. No text.
 ```
 
 **Neighboring words:** *vignette* (one small told scene), *prop* (an object placed for meaning), *implied narrative* (a story you conclude)
@@ -313,7 +325,8 @@ Show that a bear drove the campers away: torn tent, claw marks at 2 m height, a 
 **Prompt phrase:**
 
 ```text
-Dress the forge as if the smith left a minute ago: a hot blade on the anvil, soot above the fire, coal on the floor, tools hung by size.
+Dress the forge as if the smith left a minute ago: a hot blade on the anvil, soot above the
+fire, coal on the floor, tools hung by size.
 ```
 
 **Neighboring words:** *hero prop* (the one important object), *wear* (marks of use), *clutter* (small loose things)
@@ -337,7 +350,8 @@ Dress the forge as if the smith left a minute ago: a hot blade on the anvil, soo
 **Prompt phrase:**
 
 ```text
-Group the harbor props: one big crate, two medium, and three small per cluster, turned 5 to 20 degrees, with clear floor for walking.
+Group the harbor props: one big crate, two medium, and three small per cluster, turned 5 to
+20 degrees, with clear floor for walking.
 ```
 
 **Neighboring words:** *negative space* (empty area), *rule of odds* (groups of 3 or 5 look natural), *visual rest* (a calm area for the eye)
@@ -361,7 +375,8 @@ Group the harbor props: one big crate, two medium, and three small per cluster, 
 **Prompt phrase:**
 
 ```text
-Keep three value groups: sky at 85%, castle at 60%, hero at 15%. Check the view in gray at thumbnail size.
+Keep three value groups: sky at 85%, castle at 60%, hero at 15%. Check the view in gray at
+thumbnail size.
 ```
 
 **Neighboring words:** *value* (how light or dark), *contrast* (the size of the difference), *squint test* (half closing your eyes to check)
@@ -385,7 +400,8 @@ Keep three value groups: sky at 85%, castle at 60%, hero at 15%. Check the view 
 **Prompt phrase:**
 
 ```text
-Give the archer, brute, mage, and wolf outlines you can tell apart in black at 48 px: thin and tall, wide and low, cone, and four legs.
+Give the archer, brute, mage, and wolf outlines you can tell apart in black at 48 px: thin
+and tall, wide and low, cone, and four legs.
 ```
 
 **Neighboring words:** *shape language* (round is friendly, pointed is dangerous), *profile* (the side view), *read* (how fast you understand it)
@@ -409,7 +425,8 @@ Give the archer, brute, mage, and wolf outlines you can tell apart in black at 4
 **Prompt phrase:**
 
 ```text
-Show the gate is 60 m high: a 2 m door at its foot, a traveler on the path, small windows, birds near the top, and light haze.
+Show the gate is 60 m high: a 2 m door at its foot, a traveler on the path, small windows,
+birds near the top, and light haze.
 ```
 
 **Neighboring words:** *human scale* (sizes that fit people), *aerial perspective* (far things turn pale), *texel density* (how fine textures are per meter)
@@ -433,7 +450,8 @@ Show the gate is 60 m high: a 2 m door at its foot, a traveler on the path, smal
 **Prompt phrase:**
 
 ```text
-Plan five chapters: home gold, forest green, loss blue-gray, fire red and black, return pink and violet. The red appears only once.
+Plan five chapters: home gold, forest green, loss blue-gray, fire red and black, return pink
+and violet. The red appears only once.
 ```
 
 **Neighboring words:** *palette* (a chosen set of colors), *mood* (the feeling of a scene), *accent* (a small strong color)
@@ -457,7 +475,8 @@ Plan five chapters: home gold, forest green, loss blue-gray, fire red and black,
 **Prompt phrase:**
 
 ```text
-From the corner, keep a clear view of the lit gate. Move the wagon to the side and leave the fountain out of the line.
+From the corner, keep a clear view of the lit gate. Move the wagon to the side and leave the
+fountain out of the line.
 ```
 
 **Neighboring words:** *framing* (using shapes around a goal), *cover* (things to hide behind), *reveal* (the moment something comes into view)
@@ -482,7 +501,8 @@ From the corner, keep a clear view of the lit gate. Move the wagon to the side a
 **Prompt phrase:**
 
 ```text
-Bake a navmesh for a 0.45 m radius and 45 degree slopes. Doors are links, and mud costs 3 times more than road.
+Bake a navmesh for a 0.45 m radius and 45 degree slopes. Doors are links, and mud costs 3
+times more than road.
 ```
 
 **Neighboring words:** *pathfinding* (finding a route), *agent* (a character that walks), *link* (a jump or ladder between two areas)
@@ -506,7 +526,8 @@ Bake a navmesh for a 0.45 m radius and 45 degree slopes. Doors are links, and mu
 **Prompt phrase:**
 
 ```text
-Show the red door in the first hall. The key lies behind two rooms, and a shortcut leads back to the door within 20 seconds.
+Show the red door in the first hall. The key lies behind two rooms, and a shortcut leads
+back to the door within 20 seconds.
 ```
 
 **Neighboring words:** *gating* (stopping players until they have something), *backtracking* (going back), *shortcut* (a quick way that opens later)
@@ -530,7 +551,8 @@ Show the red door in the first hall. The key lies behind two rooms, and a shortc
 **Prompt phrase:**
 
 ```text
-Plan a 20 minute mission: small fight at 5, chase at 10, camp at 14, boss at 17 to 18, and a calm last minute.
+Plan a 20 minute mission: small fight at 5, chase at 10, camp at 14, boss at 17 to 18, and a
+calm last minute.
 ```
 
 **Neighboring words:** *beat* (one event), *breather* (a quiet part), *climax* (the highest point)

@@ -41,7 +41,8 @@ const total = sum(items);
 **Prompt phrase:**
 
 ```text
-Don't store the total. Calculate it from the items during rendering, and use useMemo only if it's measurably slow.
+Don't store the total. Calculate it from the items during rendering, and use useMemo only if
+it's measurably slow.
 ```
 
 **Neighboring words:** *single source of truth* (one place owns a fact), *memoization* (remembering a result), *redundant state* (the thing to remove)
@@ -91,7 +92,8 @@ const { data, error, isPending } = useQuery({
 **Prompt phrase:**
 
 ```text
-Move server data into a query cache keyed by resource and ID. Keep only real UI state in the store.
+Move server data into a query cache keyed by resource and ID. Keep only real UI state in the
+store.
 ```
 
 **Neighboring words:** *client state* (belongs to the browser), *query key* (the name of a cache entry), *cache invalidation* (marking a copy as old)
@@ -147,7 +149,8 @@ sequenceDiagram
 **Prompt phrase:**
 
 ```text
-Use stale-while-revalidate: show the cached list at once, refetch in the background, and update without moving the page.
+Use stale-while-revalidate: show the cached list at once, refetch in the background, and
+update without moving the page.
 ```
 
 **Neighboring words:** *stale* (older than its fresh time), *revalidate* (check again with the server), *background refetch* (loading nobody sees)
@@ -172,7 +175,8 @@ Use stale-while-revalidate: show the cached list at once, refetch in the backgro
 **Prompt phrase:**
 
 ```text
-Update the like optimistically, keep a snapshot, roll back on error with a toast, and refetch afterward.
+Update the like optimistically, keep a snapshot, roll back on error with a toast, and
+refetch afterward.
 ```
 
 **Neighboring words:** *rollback* (returning to the old value), *reconcile* (taking over the server's answer), *latency* (the wait)
@@ -196,7 +200,8 @@ Update the like optimistically, keep a snapshot, roll back on error with a toast
 **Prompt phrase:**
 
 ```text
-Load event, band, and seats in parallel with Promise.all in the route loader, not inside nested components.
+Load event, band, and seats in parallel with Promise.all in the route loader, not inside
+nested components.
 ```
 
 **Neighboring words:** *parallel fetching* (all at once), *preloading* (starting early), *render-as-you-fetch* (showing parts as they arrive)
@@ -253,7 +258,8 @@ useEffect(() => {
 **Prompt phrase:**
 
 ```text
-Cancel the previous search with an AbortController whenever the query changes, and ignore AbortError.
+Cancel the previous search with an AbortController whenever the query changes, and ignore
+AbortError.
 ```
 
 **Neighboring words:** *race condition* (the result depends on timing), *debounce* (fewer requests), *cleanup function* (runs before the next effect)
@@ -300,7 +306,8 @@ const sort = params.get("sort") ?? "price";
 **Prompt phrase:**
 
 ```text
-Store filters, sort, and page in the query string, read them on load, and make Back undo the last filter.
+Store filters, sort, and page in the query string, read them on load, and make Back undo the
+last filter.
 ```
 
 **Neighboring words:** *query string* (the part after the ?), *deep link* (an address that opens an exact view), *history entry* (one step for Back)
@@ -500,7 +507,8 @@ await load(last.cursor);
 **Prompt phrase:**
 
 ```text
-Load the feed with cursor pagination: pass the last item's cursor, 20 per request, and remove duplicates by ID.
+Load the feed with cursor pagination: pass the last item's cursor, 20 per request, and
+remove duplicates by ID.
 ```
 
 **Neighboring words:** *offset pagination* (page numbers), *cursor* (a bookmark in the list), *infinite scroll* (loads while you scroll)

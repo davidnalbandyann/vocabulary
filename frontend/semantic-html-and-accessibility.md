@@ -20,7 +20,8 @@
 **Prompt phrase:**
 
 ```text
-Give every icon-only button an accessible name with aria-label, and hide the SVG with aria-hidden="true".
+Give every icon-only button an accessible name with aria-label, and hide the SVG with
+aria-hidden="true".
 ```
 
 **Neighboring words:** *role* (what kind of control it is), *aria-label* (a name nobody sees), *accessibility tree* (what screen readers receive)
@@ -45,7 +46,8 @@ Give every icon-only button an accessible name with aria-label, and hide the SVG
 **Prompt phrase:**
 
 ```text
-Write alt text that says what matters for this article, in under 125 characters. Use alt="" for decorative pictures.
+Write alt text that says what matters for this article, in under 125 characters. Use alt=""
+for decorative pictures.
 ```
 
 **Neighboring words:** *decorative image* (adds nothing, gets an empty alt), *long description* (for charts), *caption* (text for everyone)
@@ -70,7 +72,8 @@ Write alt text that says what matters for this article, in under 125 characters.
 **Prompt phrase:**
 
 ```text
-Fix the heading levels so they form an outline: one h1, h2 for sections, h3 inside them. Keep the sizes with CSS classes.
+Fix the heading levels so they form an outline: one h1, h2 for sections, h3 inside them.
+Keep the sizes with CSS classes.
 ```
 
 **Neighboring words:** *document outline* (the list of headings), *landmark* (the big regions of a page), *screen reader* (software that reads aloud)
@@ -95,7 +98,8 @@ Fix the heading levels so they form an outline: one h1, h2 for sections, h3 insi
 **Prompt phrase:**
 
 ```text
-Replace the layout divs with header, nav, main, aside, and footer, and label the second nav with aria-label="Footer".
+Replace the layout divs with header, nav, main, aside, and footer, and label the second nav
+with aria-label="Footer".
 ```
 
 **Neighboring words:** *main* (the unique content), *aria-label* (names a region), *skip link* (the keyboard shortcut to main)
@@ -119,7 +123,8 @@ Replace the layout divs with header, nav, main, aside, and footer, and label the
 **Prompt phrase:**
 
 ```text
-Add a skip link as the first focusable element, hidden until focused, that moves focus to <main tabindex="-1" id="main">.
+Add a skip link as the first focusable element, hidden until focused, that moves focus to
+<main tabindex="-1" id="main">.
 ```
 
 **Neighboring words:** *visually hidden* (off screen but still read), *focus order* (the way of the Tab key), *bypass block* (the WCAG term)
@@ -171,7 +176,8 @@ Add a skip link as the first focusable element, hidden until focused, that moves
 **Prompt phrase:**
 
 ```text
-Replace clickable divs with <button type="button"> for actions and <a href> for navigation. Keep the look.
+Replace clickable divs with <button type="button"> for actions and <a href> for navigation.
+Keep the look.
 ```
 
 **Neighboring words:** *native element* (brings its behavior along), *role* (what a screen reader calls it), *progressive enhancement* (works before JavaScript)
@@ -229,7 +235,8 @@ Replace clickable divs with <button type="button"> for actions and <a href> for 
 **Prompt phrase:**
 
 ```text
-Put an empty <div role="status"> in the page from the start and write "3 books found" into it after each search.
+Put an empty <div role="status"> in the page from the start and write "3 books found" into
+it after each search.
 ```
 
 **Neighboring words:** *aria-live* (the attribute behind it), *role="alert"* (interrupts at once), *toast* (the visible message)
@@ -309,7 +316,8 @@ toolbar.addEventListener("keydown", (e) => {
 **Prompt phrase:**
 
 ```text
-Make the toolbar one Tab stop with a roving tabindex: left and right arrows move, Home and End jump to the edges.
+Make the toolbar one Tab stop with a roving tabindex: left and right arrows move, Home and
+End jump to the edges.
 ```
 
 **Neighboring words:** *aria-activedescendant* (the same idea without moving focus), *composite widget* (a control made of controls), *arrow-key navigation* (moving inside)
@@ -390,7 +398,8 @@ Give every icon button a 44 by 44 px target with padding, and keep the icon itse
 **Prompt phrase:**
 
 ```text
-Use <dialog> with showModal() and return the focus to the button that opened it. Don't build a focus trap by hand.
+Use <dialog> with showModal() and return the focus to the button that opened it. Don't build
+a focus trap by hand.
 ```
 
 **Neighboring words:** *focus trap* (the hand-made version), *backdrop* (the dark layer), *aria-modal* (only tells, doesn't block)
@@ -414,7 +423,8 @@ Use <dialog> with showModal() and return the focus to the button that opened it.
 **Prompt phrase:**
 
 ```text
-Add a transparent 2 px border to every button that relies on a background, and use Highlight for the selected one in forced-colors mode.
+Add a transparent 2 px border to every button that relies on a background, and use Highlight
+for the selected one in forced-colors mode.
 ```
 
 **Neighboring words:** *system colors* (names like ButtonText), *contrast theme* (the Windows setting), *use of color* (the rule against color alone)
@@ -465,7 +475,8 @@ Add a transparent 2 px border to every button that relies on a background, and u
 **Prompt phrase:**
 
 ```text
-Set lang on <html>, and mark foreign quotes and names of dishes with their own lang attribute.
+Set lang on <html>, and mark foreign quotes and names of dishes with their own lang
+attribute.
 ```
 
 **Neighboring words:** *hyphenation* (needs the right language), *BCP 47* (the standard for codes like pt-BR), *dir* (the reading direction)
@@ -521,7 +532,8 @@ Set lang on <html>, and mark foreign quotes and names of dishes with their own l
 **Prompt phrase:**
 
 ```text
-Build it as a real <table> with a caption, <th scope="col"> for columns, and <th scope="row"> for the first cell of each row.
+Build it as a real <table> with a caption, <th scope="col"> for columns, and <th
+scope="row"> for the first cell of each row.
 ```
 
 **Neighboring words:** *caption* (the table's title), *scope* (row or column), *data grid* (a table you can edit with arrow keys)

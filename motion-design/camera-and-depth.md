@@ -19,7 +19,9 @@
 **Prompt phrase:**
 
 ```text
-Dolly zoom on her realization: dolly in from 8m to 2.2m while widening the lens to keep her exactly the same size in frame, over 1.9 seconds with a slow ease-in-out. The hallway should stretch away behind her.
+Dolly zoom on her realization: dolly in from 8m to 2.2m while widening the lens to keep her
+exactly the same size in frame, over 1.9 seconds with a slow ease-in-out. The hallway should
+stretch away behind her.
 ```
 
 **Neighboring words:** *parallax* (near things move more than far ones), *compression* (long lenses flatten depth), *push-in* (a plain move toward the subject)
@@ -44,7 +46,9 @@ Dolly zoom on her realization: dolly in from 8m to 2.2m while widening the lens 
 **Prompt phrase:**
 
 ```text
-Create a seamless Droste loop: the painting on the wall shows this same room at 26% scale. Zoom into it for 3.6 s at a constant exponential rate, ending on a frame identical to the first.
+Create a seamless Droste loop: the painting on the wall shows this same room at 26% scale.
+Zoom into it for 3.6 s at a constant exponential rate, ending on a frame identical to the
+first.
 ```
 
 **Neighboring words:** *mise en abyme* (the art-history name for an image inside itself), *match loop* (a loop whose end equals its start), *fixed point* (the one spot that does not move during the zoom)
@@ -93,7 +97,8 @@ Split the scene into 4 layers and move them at 100, 50, 25, and 8% of the camera
 **Prompt phrase:**
 
 ```text
-Push in slowly on the castle door, 12% over 6 s, ease in and out, with the door in the center.
+Push in slowly on the castle door, 12% over 6 s, ease in and out, with the door in the
+center.
 ```
 
 **Neighboring words:** *dolly in* (the camera rolls forward), *zoom* (only the lens changes), *Ken Burns effect* (for photos)
@@ -117,7 +122,8 @@ Push in slowly on the castle door, 12% over 6 s, ease in and out, with the door 
 **Prompt phrase:**
 
 ```text
-Drift from the whole village to the purple houses, 100 to 118% over 6 s, linear, with a cross-fade to the next photo.
+Drift from the whole village to the purple houses, 100 to 118% over 6 s, linear, with a
+cross-fade to the next photo.
 ```
 
 **Neighboring words:** *pan and zoom* (another name), *push-in* (toward one point), *rostrum camera* (the old device for it)
@@ -165,7 +171,8 @@ Orbit the model by 360 degrees in 8 s at a height of 25 degrees, constant speed,
 **Prompt phrase:**
 
 ```text
-Rack focus from the cup in the foreground to the door in the background over 1 s, just when the light goes on.
+Rack focus from the cup in the foreground to the door in the background over 1 s, just when
+the light goes on.
 ```
 
 **Neighboring words:** *focus pull* (the camera crew's word), *depth of field* (how deep the sharp area is), *bokeh* (the look of the blur)
@@ -189,7 +196,8 @@ Rack focus from the cup in the foreground to the door in the background over 1 s
 **Prompt phrase:**
 
 ```text
-Add handheld motion from smooth noise: 6 px sway at 0.5 Hz plus 0.6 px tremor at 8 Hz, and 0.4 degrees of roll.
+Add handheld motion from smooth noise: 6 px sway at 0.5 Hz plus 0.6 px tremor at 8 Hz, and
+0.4 degrees of roll.
 ```
 
 **Neighboring words:** *camera shake* (a short hit), *Perlin noise* (the usual tool), *gimbal* (what removes the shaking)
@@ -213,7 +221,8 @@ Add handheld motion from smooth noise: 6 px sway at 0.5 Hz plus 0.6 px tremor at
 **Prompt phrase:**
 
 ```text
-Start at the small person at the bottom, tilt up along the tower for 2.5 s, and end at the clock.
+Start at the small person at the bottom, tilt up along the tower for 2.5 s, and end at the
+clock.
 ```
 
 **Neighboring words:** *pan* (the same to the side), *pedestal* (the whole camera rises), *reveal* (showing at the end)
@@ -237,7 +246,8 @@ Start at the small person at the bottom, tilt up along the tower for 2.5 s, and 
 **Prompt phrase:**
 
 ```text
-Start close on the fruit stall and crane up over 5 s until the whole city and the sea can be seen.
+Start close on the fruit stall and crane up over 5 s until the whole city and the sea can be
+seen.
 ```
 
 **Neighboring words:** *boom shot* (a smaller crane), *drone shot* (the free version), *establishing shot* (showing the place)
@@ -261,7 +271,8 @@ Start close on the fruit stall and crane up over 5 s until the whole city and th
 **Prompt phrase:**
 
 ```text
-Let the moon pass behind the planet on the far half of its orbit, and shrink it by 30% there.
+Let the moon pass behind the planet on the far half of its orbit, and shrink it by 30%
+there.
 ```
 
 **Neighboring words:** *z-index* (the CSS word), *occlusion* (near things cover far ones), *painter's algorithm* (drawing from back to front)
@@ -286,7 +297,8 @@ Let the moon pass behind the planet on the far half of its orbit, and shrink it 
 **Prompt phrase:**
 
 ```text
-Flip the card around its vertical axis in 600 ms with perspective 700 px, ease-in-out, lifting it by 6% in the middle.
+Flip the card around its vertical axis in 600 ms with perspective 700 px, ease-in-out,
+lifting it by 6% in the middle.
 ```
 
 **Neighboring words:** *backface visibility* (hiding the back side), *vanishing point* (where lines meet), *foreshortening* (things get shorter in depth)

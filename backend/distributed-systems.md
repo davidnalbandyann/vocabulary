@@ -42,7 +42,8 @@ queue.on("order.paid", async (msg) => {
 **Prompt phrase:**
 
 ```text
-Assume at-least-once delivery. Make the consumer idempotent: store the message ID with a unique constraint in the same transaction as the change.
+Assume at-least-once delivery. Make the consumer idempotent: store the message ID with a
+unique constraint in the same transaction as the change.
 ```
 
 **Neighboring words:** *idempotent consumer* (handles doubles), *acknowledgment* ("done, you can delete it"), *at-most-once* (may lose messages)
@@ -88,7 +89,8 @@ await db.transaction(async (tx) => {
 **Prompt phrase:**
 
 ```text
-Use a transactional outbox: write order and event in one transaction, a relay publishes unsent rows in order, and consumers are idempotent.
+Use a transactional outbox: write order and event in one transaction, a relay publishes
+unsent rows in order, and consumers are idempotent.
 ```
 
 **Neighboring words:** *dual write* (writing to two places without protection), *relay* (the process that sends), *change data capture* (reading the log of the database)
@@ -130,7 +132,8 @@ flowchart LR
 **Prompt phrase:**
 
 ```text
-Design the booking as a saga: flight, hotel, payment. Define the compensation for each step, what happens if the compensation fails, and where the state is stored.
+Design the booking as a saga: flight, hotel, payment. Define the compensation for each step,
+what happens if the compensation fails, and where the state is stored.
 ```
 
 **Neighboring words:** *compensation* (the undoing step), *orchestrator* (one place directs the steps), *choreography* (services react to events)
@@ -174,7 +177,8 @@ Stock    1650 ms left, or it stops
 **Prompt phrase:**
 
 ```text
-Propagate a deadline: 2 s at the edge, every service subtracts what it has used and refuses work if less than 50 ms is left.
+Propagate a deadline: 2 s at the edge, every service subtracts what it has used and refuses
+work if less than 50 ms is left.
 ```
 
 **Neighboring words:** *deadline propagation* (handing the limit down), *cascading failure* (one failure brings down the next), *timeout* (the limit of one call)
@@ -217,7 +221,8 @@ stateDiagram-v2
 **Prompt phrase:**
 
 ```text
-Wrap the recommendations in a circuit breaker: opens at 50% errors in 10 s, half-open after 30 s, and shows bestsellers while it's open.
+Wrap the recommendations in a circuit breaker: opens at 50% errors in 10 s, half-open after
+30 s, and shows bestsellers while it's open.
 ```
 
 **Neighboring words:** *open* (no calls go through), *half-open* (a few tests), *fallback* (the answer without the service)
@@ -230,22 +235,26 @@ Wrap the recommendations in a circuit breaker: opens at 50% errors in 10 s, half
 <tr><th width="50%">✕ Bad: 1,000 clients come back in the same second</th><th width="50%">✓ Good: They wait longer and at different times</th></tr>
 <tr><td valign="top">
 
-```ts
-for (let i = 0; i < 10; i++) {
-  try { return await call(); }
-  catch { await sleep(1000); }
+```js
+async function retry(call) {
+  for (let i = 0; i < 10; i++) {
+    try { return await call(); }
+    catch { await sleep(1000); }
+  }
 }
 ```
 
 </td><td valign="top">
 
-```ts
-for (let i = 0; ; i++) {
-  try { return await call(); }
-  catch (e) {
-    if (i >= 3 || !isTemporary(e)) throw e;
-    const max = Math.min(20_000, 200 * 2 ** i);
-    await sleep(Math.random() * max);
+```js
+async function retry(call) {
+  for (let i = 0; ; i++) {
+    try { return await call(); }
+    catch (e) {
+      if (i >= 3 || !isTemporary(e)) throw e;
+      const max = Math.min(20_000, 200 * 2 ** i);
+      await sleep(Math.random() * max);
+    }
   }
 }
 ```
@@ -265,7 +274,8 @@ for (let i = 0; ; i++) {
 **Prompt phrase:**
 
 ```text
-Retry only 429, 502, 503, 504, and network errors, at most 4 times, with full jitter and a base of 200 ms. Respect Retry-After.
+Retry only 429, 502, 503, 504, and network errors, at most 4 times, with full jitter and a
+base of 200 ms. Respect Retry-After.
 ```
 
 **Neighboring words:** *full jitter* (random from 0 to the limit), *retry storm* (retries make the failure worse), *retry budget* (at most 10% extra requests)
@@ -306,7 +316,8 @@ Profile: Mira Stone *(read from the main database for her)*
 **Prompt phrase:**
 
 ```text
-The search index is eventually consistent with a target of under 5 s. Show people their own changes at once, and write down which screens may be stale.
+The search index is eventually consistent with a target of under 5 s. Show people their own
+changes at once, and write down which screens may be stale.
 ```
 
 **Neighboring words:** *strong consistency* (everyone sees the newest), *stale read* (an old value), *convergence* (becoming the same)
@@ -343,7 +354,8 @@ The search index is eventually consistent with a target of under 5 s. Show peopl
 **Prompt phrase:**
 
 ```text
-For each feature, decide what happens during a network split: refuse or answer with old data. Give the reason in one sentence.
+For each feature, decide what happens during a network split: refuse or answer with old
+data. Give the reason in one sentence.
 ```
 
 **Neighboring words:** *partition* (the servers can't reach each other), *availability* (every request gets an answer), *linearizable* (looks like a single copy)
@@ -396,7 +408,8 @@ flowchart LR
 **Prompt phrase:**
 
 ```text
-Run 5 nodes in 3 zones with a majority quorum. Explain what happens if one zone fails and if two fail.
+Run 5 nodes in 3 zones with a majority quorum. Explain what happens if one zone fails and if
+two fail.
 ```
 
 **Neighboring words:** *split brain* (two leaders at once), *consensus* (agreeing in spite of failures), *Raft* (a well-known method for it)
@@ -445,7 +458,8 @@ bee     36      C          C
 **Prompt phrase:**
 
 ```text
-Assign keys with consistent hashing and 150 virtual nodes per server. Show how many keys move when a fourth server is added.
+Assign keys with consistent hashing and 150 virtual nodes per server. Show how many keys
+move when a fourth server is added.
 ```
 
 **Neighboring words:** *virtual node* (one of many points of a server), *rebalancing* (moving data), *hot key* (one key that everybody wants)
@@ -487,7 +501,8 @@ flowchart LR
 **Prompt phrase:**
 
 ```text
-Add a dead letter queue after 5 attempts, keep the error and the original message, alert at count over 0, and build a replay command.
+Add a dead letter queue after 5 attempts, keep the error and the original message, alert at
+count over 0, and build a replay command.
 ```
 
 **Neighboring words:** *poison message* (always fails), *replay* (sending it again), *triage* (looking through and deciding)

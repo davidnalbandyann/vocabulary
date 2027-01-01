@@ -19,7 +19,8 @@
 **Prompt phrase:**
 
 ```text
-Stagger the schedule rows from top to bottom: each fades in and rises 28px over 250ms, starting 50ms after the one before. Finish the whole sequence within 500ms.
+Stagger the schedule rows from top to bottom: each fades in and rises 28px over 250ms,
+starting 50ms after the one before. Finish the whole sequence within 500ms.
 ```
 
 **Neighboring words:** *cascade* (a visible ripple of items), *lead* and *follow* (which part moves first), *overlap*
@@ -44,7 +45,9 @@ Stagger the schedule rows from top to bottom: each fades in and rises 28px over 
 **Prompt phrase:**
 
 ```text
-Animate 200 birds as a flock using boids rules: strong separation at close range, medium alignment, weak cohesion, and a slow roaming target. They should bank and stretch as one body, never as a tight ball.
+Animate 200 birds as a flock using boids rules: strong separation at close range, medium
+alignment, weak cohesion, and a slow roaming target. They should bank and stretch as one
+body, never as a tight ball.
 ```
 
 **Neighboring words:** *boids* (Reynolds' name for the simulated birds), *murmuration* (a starling flock), *steering* (turning gradually toward a goal)
@@ -94,7 +97,8 @@ Flip the tiles outward from the tapped tile, with a delay of 0.8 ms per pixel of
 **Prompt phrase:**
 
 ```text
-Stagger the rows, but cap the total at 300 ms: delay = min(50, 300 / count) ms. Skip rows below the fold.
+Stagger the rows, but cap the total at 300 ms: delay = min(50, 300 / count) ms. Skip rows
+below the fold.
 ```
 
 **Neighboring words:** *stagger* (the delay from item to item), *fold* (the lower edge of the screen), *duration budget* (the time you may use)
@@ -118,7 +122,8 @@ Stagger the rows, but cap the total at 300 ms: delay = min(50, 300 / count) ms. 
 **Prompt phrase:**
 
 ```text
-Let the title lead: it slides up 60 px first. The other parts follow 150 ms later with only 16 px.
+Let the title lead: it slides up 60 px first. The other parts follow 150 ms later with only
+16 px.
 ```
 
 **Neighboring words:** *hierarchy* (the order of importance), *supporting motion* (what the rest does), *staging* (one idea at a time)
@@ -142,7 +147,8 @@ Let the title lead: it slides up 60 px first. The other parts follow 150 ms late
 **Prompt phrase:**
 
 ```text
-Move the card with its badge, price, and shadow as one unit: same transform, same easing, no delay between them.
+Move the card with its badge, price, and shadow as one unit: same transform, same easing, no
+delay between them.
 ```
 
 **Neighboring words:** *Gestalt principles* (how we see groups), *grouping* (making a unit), *parallax* (different speeds on purpose)
@@ -166,7 +172,8 @@ Move the card with its badge, price, and shadow as one unit: same transform, sam
 **Prompt phrase:**
 
 ```text
-While the fox runs to the right, move the trees to the left at 60% of its speed, and the front bushes at 150%.
+While the fox runs to the right, move the trees to the left at 60% of its speed, and the
+front bushes at 150%.
 ```
 
 **Neighboring words:** *parallax* (layers with different speeds), *tracking shot* (the camera runs along), *relative motion* (speed against something)
@@ -190,7 +197,8 @@ While the fox runs to the right, move the trees to the left at 60% of its speed,
 **Prompt phrase:**
 
 ```text
-Chain the motions by cause: the ball hits, the dominoes fall one by one, the last one rings the bell. No pauses.
+Chain the motions by cause: the ball hits, the dominoes fall one by one, the last one rings
+the bell. No pauses.
 ```
 
 **Neighboring words:** *chain reaction* (cause after cause), *match on action* (the editor's version), *velocity handoff* (passing on the speed)
@@ -215,7 +223,8 @@ Chain the motions by cause: the ball hits, the dominoes fall one by one, the las
 **Prompt phrase:**
 
 ```text
-Move forward with a shared x axis: the old step slides 30 px left and fades out, the new one comes from 30 px right.
+Move forward with a shared x axis: the old step slides 30 px left and fades out, the new one
+comes from 30 px right.
 ```
 
 **Neighboring words:** *fade through* (for unrelated pages), *spatial model* (where things live), *directional transition* (another name)
@@ -240,7 +249,8 @@ Move forward with a shared x axis: the old step slides 30 px left and fades out,
 **Prompt phrase:**
 
 ```text
-Switch tabs with a fade through: old content out in 90 ms, new content in over 210 ms while growing from 92%.
+Switch tabs with a fade through: old content out in 90 ms, new content in over 210 ms while
+growing from 92%.
 ```
 
 **Neighboring words:** *cross-fade* (both at the same time), *shared axis* (for related pages), *dip to black* (the film version)
@@ -288,7 +298,8 @@ Animate the 8 jellyfish with the same 2 s up-and-down loop, each shifted by 1/8 
 **Prompt phrase:**
 
 ```text
-Grow the ticket first (300 ms), and fade in its text during the last third. Never squash or rewrap the text.
+Grow the ticket first (300 ms), and fade in its text during the last third. Never squash or
+rewrap the text.
 ```
 
 **Neighboring words:** *container transform* (one thing becomes another), *sequencing* (one after the other), *reflow* (text wrapping anew)
@@ -312,7 +323,8 @@ Grow the ticket first (300 ms), and fade in its text during the last third. Neve
 **Prompt phrase:**
 
 ```text
-When a cover is chosen, push the others outward and fade them in 200 ms. The chosen one then moves to the center.
+When a cover is chosen, push the others outward and fade them in 200 ms. The chosen one then
+moves to the center.
 ```
 
 **Neighboring words:** *shared element* (the one that stays), *exit* (leaving), *focus* (where the eye should stay)

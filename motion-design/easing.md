@@ -20,7 +20,8 @@
 **Prompt phrase:**
 
 ```text
-Slide the bag panel in from the right over 400ms with a strong ease-out, cubic-bezier(0, 0, 0.2, 1). It should move the moment I tap and settle softly.
+Slide the bag panel in from the right over 400ms with a strong ease-out, cubic-bezier(0, 0,
+0.2, 1). It should move the moment I tap and settle softly.
 ```
 
 **Neighboring words:** *attack* (how suddenly motion starts), *settle* (the quiet end of a move), *deceleration curve*
@@ -46,7 +47,8 @@ Slide the bag panel in from the right over 400ms with a strong ease-out, cubic-b
 **Prompt phrase:**
 
 ```text
-When the task is done, slide the card out to the right in 220 ms with ease-in, cubic-bezier(0.4, 0, 1, 1). No slowing down at the edge.
+When the task is done, slide the card out to the right in 220 ms with ease-in,
+cubic-bezier(0.4, 0, 1, 1). No slowing down at the edge.
 ```
 
 **Neighboring words:** *accelerate* (another name), *ease-out* (the opposite, for entrances), *exit* (leaving the screen)
@@ -71,7 +73,8 @@ When the task is done, slide the card out to the right in 220 ms with ease-in, c
 **Prompt phrase:**
 
 ```text
-Move the card from the list to the header in 400 ms with a strong ease-in-out, cubic-bezier(0.45, 0, 0.15, 1).
+Move the card from the list to the header in 400 ms with a strong ease-in-out,
+cubic-bezier(0.45, 0, 0.15, 1).
 ```
 
 **Neighboring words:** *S-curve* (its shape in the graph), *slow in and slow out* (the animator's words), *standard easing* (Material's word)
@@ -95,7 +98,8 @@ Move the card from the list to the header in 400 ms with a strong ease-in-out, c
 **Prompt phrase:**
 
 ```text
-Rotate the record endlessly with linear easing, one turn every 1.8 s, with no pause at the loop point.
+Rotate the record endlessly with linear easing, one turn every 1.8 s, with no pause at the
+loop point.
 ```
 
 **Neighboring words:** *constant velocity* (another name), *seamless loop* (no visible seam), *easing* (what's missing on purpose)
@@ -120,7 +124,8 @@ Rotate the record endlessly with linear easing, one turn every 1.8 s, with no pa
 **Prompt phrase:**
 
 ```text
-Pop the badges in from scale 0 to 1 in 380 ms with overshoot, cubic-bezier(0.34, 1.56, 0.64, 1), 90 ms apart.
+Pop the badges in from scale 0 to 1 in 380 ms with overshoot, cubic-bezier(0.34, 1.56, 0.64,
+1), 90 ms apart.
 ```
 
 **Neighboring words:** *back easing* (the usual curve name), *spring* (overshoot from physics), *settle* (coming to rest)
@@ -144,7 +149,8 @@ Pop the badges in from scale 0 to 1 in 380 ms with overshoot, cubic-bezier(0.34,
 **Prompt phrase:**
 
 ```text
-Let the ball fall from 180 px with gravity easing and bounce 3 times, each at 36% of the last height, with sharp contact and slow tops.
+Let the ball fall from 180 px with gravity easing and bounce 3 times, each at 36% of the
+last height, with sharp contact and slow tops.
 ```
 
 **Neighboring words:** *coefficient of restitution* (how much bounce is left), *gravity* (what shapes the arcs), *linear()* (the CSS way to write it)
@@ -169,7 +175,8 @@ Let the ball fall from 180 px with gravity easing and bounce 3 times, each at 36
 **Prompt phrase:**
 
 ```text
-Play the 8-frame sprite sheet with steps(8) over 0.8 s, looping, so each frame holds for 100 ms.
+Play the 8-frame sprite sheet with steps(8) over 0.8 s, looping, so each frame holds for 100
+ms.
 ```
 
 **Neighboring words:** *sprite sheet* (frames side by side in one picture), *frame hold* (staying on a picture), *on twos* (12 drawings per second)
@@ -193,7 +200,8 @@ Play the 8-frame sprite sheet with steps(8) over 0.8 s, looping, so each frame h
 **Prompt phrase:**
 
 ```text
-Change the destination every 1.1 s: 250 ms slide with ease-in-out, then hold completely still for 850 ms.
+Change the destination every 1.1 s: 250 ms slide with ease-in-out, then hold completely
+still for 850 ms.
 ```
 
 **Neighboring words:** *beat* (a moment of rest), *hold frame* (staying on one picture), *moving hold* (almost still, but alive)
@@ -217,7 +225,8 @@ Change the destination every 1.1 s: 250 ms slide with ease-in-out, then hold com
 **Prompt phrase:**
 
 ```text
-Ramp the shot: 300% speed up to the jump, ease to 25% at the peak for 1 s, then snap back to 300%.
+Ramp the shot: 300% speed up to the jump, ease to 25% at the peak for 1 s, then snap back to
+300%.
 ```
 
 **Neighboring words:** *time remapping* (the tool's name), *slow motion* (without the change), *bullet time* (time stops, the camera moves)
@@ -241,7 +250,8 @@ Ramp the shot: 300% speed up to the jump, ease to 25% at the peak for 1 s, then 
 **Prompt phrase:**
 
 ```text
-On release, keep the finger's speed and let it decay exponentially, 0.95 per frame, until it stops. A touch stops it at once.
+On release, keep the finger's speed and let it decay exponentially, 0.95 per frame, until it
+stops. A touch stops it at once.
 ```
 
 **Neighboring words:** *inertia* (another name), *friction* (what takes the speed away), *velocity handoff* (passing the speed from finger to motion)
@@ -290,7 +300,8 @@ Interpolate the zoom in log space: scale = start * (end / start) ^ t, with ease-
 **Prompt phrase:**
 
 ```text
-Animate scale with a spring (stiffness 400, damping 18), but color and opacity with a 150 ms ease-out and no overshoot.
+Animate scale with a spring (stiffness 400, damping 18), but color and opacity with a 150 ms
+ease-out and no overshoot.
 ```
 
 **Neighboring words:** *overshoot* (going past the goal), *clamping* (cutting values at the limit), *property* (one thing that changes)
@@ -314,7 +325,8 @@ Animate scale with a spring (stiffness 400, damping 18), but color and opacity w
 **Prompt phrase:**
 
 ```text
-Fly the star to the counter in 600 ms with ease-in on x and ease-out on y, so it rises first and then swings over.
+Fly the star to the counter in 600 ms with ease-in on x and ease-out on y, so it rises first
+and then swings over.
 ```
 
 **Neighboring words:** *arc* (the animator's word), *motion path* (a drawn route), *arc motion* (Material's name for it)
@@ -338,7 +350,8 @@ Fly the star to the counter in 600 ms with ease-in on x and ease-out on y, so it
 **Prompt phrase:**
 
 ```text
-Move the bird along the whole path as one animation, with ease-in-out only at the start and end. No easing at the middle points.
+Move the bird along the whole path as one animation, with ease-in-out only at the start and
+end. No easing at the middle points.
 ```
 
 **Neighboring words:** *roving keyframes* (After Effects' tool for it), *motion path* (the route), *keyframe velocity* (the speed at a point)
@@ -363,7 +376,8 @@ Move the bird along the whole path as one animation, with ease-in-out only at th
 **Prompt phrase:**
 
 ```text
-Open the photo in 450 ms with cubic-bezier(0.2, 0, 0, 1): instant response, long soft landing.
+Open the photo in 450 ms with cubic-bezier(0.2, 0, 0, 1): instant response, long soft
+landing.
 ```
 
 **Neighboring words:** *emphasized easing* (Material's name), *front-loaded* (most happens early), *S-curve* (the even version)
@@ -387,7 +401,8 @@ Open the photo in 450 ms with cubic-bezier(0.2, 0, 0, 1): instant response, long
 **Prompt phrase:**
 
 ```text
-Animate the throw with ease-out quad on the way up and ease-in quad on the way down, and constant sideways speed.
+Animate the throw with ease-out quad on the way up and ease-in quad on the way down, and
+constant sideways speed.
 ```
 
 **Neighboring words:** *parabola* (the shape of the path), *hang time* (the pause at the top), *ballistic motion* (only gravity acts)

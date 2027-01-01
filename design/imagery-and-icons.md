@@ -18,7 +18,8 @@
 **Prompt phrase:**
 
 ```text
-Center the play triangle optically, not by its bounding box: shift it right by one sixth of its width so its centroid sits on the center of the circle.
+Center the play triangle optically, not by its bounding box: shift it right by one sixth of
+its width so its centroid sits on the center of the circle.
 ```
 
 **Neighboring words:** *centroid* (a shape's center of mass), *bounding box* (its outer rectangle), *overshoot* (round letters drawn slightly larger so they look equal)
@@ -44,7 +45,8 @@ Center the play triangle optically, not by its bounding box: shift it right by o
 **Prompt phrase:**
 
 ```text
-Crop the photo to 9:16 around the focal point at 72% x, 60% y, and keep the whole person visible.
+Crop the photo to 9:16 around the focal point at 72% x, 60% y, and keep the whole person
+visible.
 ```
 
 **Neighboring words:** *art direction* (a different crop for each screen), *aspect ratio* (width to height), *headroom* (space above a head)
@@ -68,7 +70,8 @@ Crop the photo to 9:16 around the focal point at 72% x, 60% y, and keep the whol
 **Prompt phrase:**
 
 ```text
-Show all product photos at 4:3 with object-fit: cover. Never stretch. Reserve the space before loading.
+Show all product photos at 4:3 with object-fit: cover. Never stretch. Reserve the space
+before loading.
 ```
 
 **Neighboring words:** *cover* (fills the box, cuts the rest), *contain* (shows all, leaves bars), *distortion* (what stretching does)
@@ -92,7 +95,8 @@ Show all product photos at 4:3 with object-fit: cover. Never stretch. Reserve th
 **Prompt phrase:**
 
 ```text
-Draw the icon set on a 24 px grid with keyline shapes: circle 20, square 18, portrait 16 × 20, landscape 20 × 16.
+Draw the icon set on a 24 px grid with keyline shapes: circle 20, square 18, portrait 16 ×
+20, landscape 20 × 16.
 ```
 
 **Neighboring words:** *live area* (the part icons may use), *optical size* (how large something looks), *overshoot* (the same idea in letters)
@@ -116,7 +120,8 @@ Draw the icon set on a 24 px grid with keyline shapes: circle 20, square 18, por
 **Prompt phrase:**
 
 ```text
-Redraw all icons with 2 px lines at 24 px, round caps and joins, 2 px corner radius, and no fills.
+Redraw all icons with 2 px lines at 24 px, round caps and joins, 2 px corner radius, and no
+fills.
 ```
 
 **Neighboring words:** *icon set* (icons made as a family), *stroke weight* (line thickness), *pixel fitting* (lines that sit on whole pixels)
@@ -140,7 +145,8 @@ Redraw all icons with 2 px lines at 24 px, round caps and joins, 2 px corner rad
 **Prompt phrase:**
 
 ```text
-Pixel-fit the 16 px icon: straight lines on whole pixels, 1 px strokes centered at .5 positions, no scaling from 24 px.
+Pixel-fit the 16 px icon: straight lines on whole pixels, 1 px strokes centered at .5
+positions, no scaling from 24 px.
 ```
 
 **Neighboring words:** *anti-aliasing* (gray pixels that soften edges), *hinting* (the same work inside fonts), *icon grid* (the grid used)
@@ -164,7 +170,8 @@ Pixel-fit the 16 px icon: straight lines on whole pixels, 1 px strokes centered 
 **Prompt phrase:**
 
 ```text
-Use only well-known metaphors: book, magnifier, bookmark, and person, each with a one-word label under it.
+Use only well-known metaphors: book, magnifier, bookmark, and person, each with a one-word
+label under it.
 ```
 
 **Neighboring words:** *pictogram* (a sign of an object), *label* (the word that helps), *affordance* (what a thing seems to offer)
@@ -188,7 +195,8 @@ Use only well-known metaphors: book, magnifier, bookmark, and person, each with 
 **Prompt phrase:**
 
 ```text
-Place the green radio alone on a plain warm cream background with a soft floor shadow, filling 60% of the frame.
+Place the green radio alone on a plain warm cream background with a soft floor shadow,
+filling 60% of the frame.
 ```
 
 **Neighboring words:** *cut-out* (a thing without its background), *depth of field* (blurring the background instead), *hero shot* (the main picture of a product)
@@ -212,7 +220,8 @@ Place the green radio alone on a plain warm cream background with a soft floor s
 **Prompt phrase:**
 
 ```text
-Generate the photo with the goblet in the right third and the left 60% as soft dark blur without detail, for white text.
+Generate the photo with the goblet in the right third and the left 60% as soft dark blur
+without detail, for white text.
 ```
 
 **Neighboring words:** *negative space* (empty area in general), *scrim* (a rescue if there is none), *rule of thirds* (a way to place the subject)
@@ -236,7 +245,8 @@ Generate the photo with the goblet in the right third and the left 60% as soft d
 **Prompt phrase:**
 
 ```text
-Apply one treatment to all photos: 1:1 crop, warm tint, contrast +10, saturation −20, the same soft shadow in the darks.
+Apply one treatment to all photos: 1:1 crop, warm tint, contrast +10, saturation −20, the
+same soft shadow in the darks.
 ```
 
 **Neighboring words:** *preset* (a saved recipe), *duotone* (a strong treatment), *color grading* (the film version)
@@ -260,7 +270,8 @@ Apply one treatment to all photos: 1:1 crop, warm tint, contrast +10, saturation
 **Prompt phrase:**
 
 ```text
-Draw a 140 px spot illustration of a bike under snow in 3 brand colors, with no background and no people.
+Draw a 140 px spot illustration of a bike under snow in 3 brand colors, with no background
+and no people.
 ```
 
 **Neighboring words:** *hero illustration* (a large picture), *pictogram* (simpler still), *line art* (drawn only with lines)
@@ -284,7 +295,8 @@ Draw a 140 px spot illustration of a bike under snow in 3 brand colors, with no 
 **Prompt phrase:**
 
 ```text
-Draw an exploded view of the watch along one vertical axis: strap, case, movement, dial, hands, glass, with equal gaps and labels at the right.
+Draw an exploded view of the watch along one vertical axis: strap, case, movement, dial,
+hands, glass, with equal gaps and labels at the right.
 ```
 
 **Neighboring words:** *cutaway* (a part of the shell removed), *cross-section* (sliced through), *callout* (a label with a line)
@@ -309,7 +321,8 @@ Draw an exploded view of the watch along one vertical axis: strap, case, movemen
 **Prompt phrase:**
 
 ```text
-Redraw the chart with only sorted bars, names at the left, and values at the bar ends. No grid, no axis, no legend. Highlight one bar.
+Redraw the chart with only sorted bars, names at the left, and values at the bar ends. No
+grid, no axis, no legend. Highlight one bar.
 ```
 
 **Neighboring words:** *chartjunk* (decoration in charts), *direct labeling* (names on the data), *sparkline* (a tiny chart in text)
@@ -333,7 +346,8 @@ Redraw the chart with only sorted bars, names at the left, and values at the bar
 **Prompt phrase:**
 
 ```text
-Remove the legend. Write each beach's name at the right end of its line, in the same color, without boxes.
+Remove the legend. Write each beach's name at the right end of its line, in the same color,
+without boxes.
 ```
 
 **Neighboring words:** *legend* (the separate key), *annotation* (a note on one point), *data-ink ratio* (why fewer extras help)
@@ -357,7 +371,8 @@ Remove the legend. Write each beach's name at the right end of its line, in the 
 **Prompt phrase:**
 
 ```text
-Split the chart into 6 small multiples in a 3 × 2 grid, same axes, one highlighted line each, the others in light gray behind.
+Split the chart into 6 small multiples in a 3 × 2 grid, same axes, one highlighted line
+each, the others in light gray behind.
 ```
 
 **Neighboring words:** *facet* (one small chart), *sparkline* (a chart the size of a word), *trellis* (another name)
@@ -405,7 +420,8 @@ Start the bar axis at 0. If the change matters, write it as text: "+3 points sin
 **Prompt phrase:**
 
 ```text
-Export the logo as SVG with a transparent background and paths instead of text. Never use a JPG for logos.
+Export the logo as SVG with a transparent background and paths instead of text. Never use a
+JPG for logos.
 ```
 
 **Neighboring words:** *SVG* (the web's vector format), *artifact* (dirt from compression), *resolution* (dots per area)
@@ -429,7 +445,8 @@ Export the logo as SVG with a transparent background and paths instead of text. 
 **Prompt phrase:**
 
 ```text
-Fade the base map to light gray. Show only the route in orange, 6 px wide, start and end as dots, and 3 landmarks with labels.
+Fade the base map to light gray. Show only the route in orange, 6 px wide, start and end as
+dots, and 3 landmarks with labels.
 ```
 
 **Neighboring words:** *visual hierarchy* (the general idea), *generalization* (leaving out detail on maps), *annotation* (notes on the map)
@@ -453,7 +470,8 @@ Fade the base map to light gray. Show only the route in orange, 6 px wide, start
 **Prompt phrase:**
 
 ```text
-Label the drawing with callout lines: 1 px, all horizontal, a 5 px dot at the part, and labels left-aligned in one column at the right.
+Label the drawing with callout lines: 1 px, all horizontal, a 5 px dot at the part, and
+labels left-aligned in one column at the right.
 ```
 
 **Neighboring words:** *leader line* (another name), *annotation* (the note itself), *direct labeling* (a name placed on the part)
