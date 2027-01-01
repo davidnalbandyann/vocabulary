@@ -1,0 +1,157 @@
+# Show, don't tell | show-dont-tell | =md
+bad: The voice says he's nervous
+good: We see it and understand it ourselves
+I: Letting pictures and actions carry a fact instead of saying it.
+W: Use it for feelings, character, and quality. Say things out loud when they're facts, such as prices or dates.
+R: for each adjective in the script, ask what a camera could film.
+P: Remove every sentence that names a feeling. Replace it with one action that a camera can film.
+N: *subtext* (meaning under the words), *exposition* (explaining), *on the nose* (too direct)
+---
+**VO:** "Marek is very nervous before his first day."
+=====
+Marek irons his shirt. He irons it again. He puts on one shoe, looks at the clock, and takes it off: 5:10.
+
+# Logline | logline | =md
+bad: A topic
+good: A person, a goal, an obstacle
+I: The whole story in one sentence.
+W: Write it before the script. If it doesn't work, the script won't either.
+R: under 30 words: who, wants what, but what stands in the way, and what's at stake.
+P: Write 5 loglines under 30 words with a hero, a goal, an obstacle, and a price. No names, only roles.
+N: *premise* (the basic idea), *elevator pitch* (the spoken version), *tagline* (the sentence on the poster)
+---
+"A documentary about a village and its library."
+=====
+"The librarian of a village with 90 people has one month to lend out 1,000 books, or the last light in the main street goes out."
+
+# Beat sheet | beat-sheet | =md
+bad: A text from top to bottom
+good: Ten lines: what changes, and when
+I: A list of the turning points of a video with their times.
+W: Write it between logline and script. Changing a line is cheaper than changing a scene.
+R: 5 to 10 beats for 8 minutes. In each one something must change.
+P: Give me a beat sheet with times: 8 beats for 6 minutes, one line each, and name what changes in every beat.
+N: *outline* (the order of the content), *scene* (one place, one time), *act* (a large part)
+---
+"First I'll talk about the history of the lock, then about how it works, and then we try to open it."
+=====
+**0:00** The lock won't open, the locksmith laughs
+**0:20** Only one key was ever made
+**1:10** Plan A: picking. Broken in 40 s
+**2:30** An old drawing shows a fake keyhole
+**4:00** The real one is under the crest
+**5:20** Open. Inside: another lock
+
+# Subtext | subtext | =md
+bad: They say exactly what they feel
+good: They talk about soup and mean goodbye
+I: What people mean without saying it.
+W: Use it for quarrels, love, and farewells.
+R: give the scene an everyday topic and let the real topic show in one action.
+P: Rewrite the dialogue with subtext: they only talk about the soup. The goodbye shows in what he does with the key.
+N: *on the nose* (says everything directly), *dialogue* (what's spoken), *tension* (what isn't said)
+---
+**EVA:** I'm sad that you're moving out.
+**LUIS:** Me too. I'll miss you.
+=====
+**EVA:** There's soup left. For four days.
+**LUIS:** You always cook too much.
+**EVA:** Yes.
+
+*(He puts the key next to the salt.)*
+
+# Writing for the ear | writing-for-the-ear | =md
+bad: Made for reading
+good: Made for one breath
+I: Writing sentences that people understand when they hear them once.
+W: Use it for every voice-over and every talk. Read it aloud before you record.
+R: under 15 words per sentence, one thought each, and the important word at the end.
+P: Rewrite this for the ear: sentences under 15 words, active verbs, contractions, and the key word last. Then mark the pauses with a slash.
+N: *read-through* (reading aloud as a test), *contraction* (it's, don't), *breath mark* (a sign for a pause)
+---
+"Due to the considerable increase in water temperature, which has been observed since 1985, the local herring population has declined."
+=====
+"Since 1985, the water has been getting warmer. / Herring like it cold. / So they left."
+
+# Script timing | script-timing | =md
+bad: 260 words for one minute
+good: 140 words and room to breathe
+I: Planning the length of a script by its number of words.
+W: Use it before recording, for every voice-over.
+R: 130 to 150 words per minute for calm narration, 160 to 180 for fast social videos. Subtract the time for pauses.
+P: Cut the voice-over to 140 words for 60 seconds, and leave 8 seconds without any words.
+N: *words per minute* (the unit), *padding* (words without meaning), *run time* (the length of the video)
+---
+**60 seconds, 260 words.**
+
+The speaker races, and in the edit every breath is cut out.
+=====
+**60 seconds, 138 words.**
+
+Silent from 0:22 to 0:27, when the glacier breaks.
+
+# Two-column script | two-column-script | =md
+bad: Nobody knows what to film
+good: Picture and sound side by side
+I: A script that puts what you see on the left and what you hear on the right.
+W: Use it for ads, explainers, and documentaries.
+R: each row is one shot. If picture and sound say the same thing, change one of them.
+P: Turn this text into a two-column script: shot number, picture, sound, and seconds. Never describe in the sound what the picture shows.
+N: *AV script* (another name), *storyboard* (the drawn version), *shot list* (only what has to be filmed)
+---
+"We show the bakery and say that the bread is made by hand, at night, with good flour."
+=====
+| Picture | Sound |
+| --- | --- |
+| Dark street, one window lit | A rolling pin knocks |
+| Flour on forearms | "He hasn't seen a sunrise from bed since 1987." |
+| Steam, a loaf cracks | *(the crack, close)* |
+
+# Voice-over counterpoint | vo-counterpoint | =md
+bad: The voice describes the picture
+good: Voice and picture contradict each other
+I: The voice says something different from the picture, and the meaning arises between them.
+W: Use it for humor, irony, and sad stories told calmly.
+P: Rewrite the voice-over so it never describes what we see. Let it claim the opposite in the first scene.
+R: if you can understand the video with your eyes closed or with the sound off, they say the same thing.
+N: *irony* (saying the opposite), *unreliable narrator* (a voice you can't trust), *redundancy* (saying it twice)
+---
+**Picture:** a chaotic kitchen, smoke
+**VO:** "The kitchen was chaotic, and there was smoke."
+=====
+**Picture:** a chaotic kitchen, smoke
+**VO:** "My grandmother never made mistakes. She made *discoveries*."
+
+# Single call to action | single-cta | =md
+bad: Five requests at once
+good: One thing, with a reason
+I: Asking for exactly one next step.
+W: Put it right after the most useful moment, not only at the end.
+R: one verb, one object, and one reason, in under 12 words.
+P: Write one call to action with one verb and a reason that helps the viewer, and place it directly after the repair works.
+N: *CTA* (the abbreviation), *friction* (everything that makes the step harder), *value exchange* (what people get for it)
+---
+"Like, subscribe, hit the bell, leave a comment, visit my shop, and follow me on all channels!"
+=====
+"The drawing for this jig is free. It's the first link."
+
+# Button | scene-button | =md
+bad: The scene runs on until it's empty
+good: One last small surprise, then the cut
+I: A short last line or look that closes a scene.
+W: Use it at the end of scenes, jokes, and whole videos.
+R: under 3 s, and after it nothing more.
+P: End the scene with a button: one line under 6 words that turns the meaning, then cut at once.
+N: *tag* (a joke after the joke), *out on a high* (leaving at the best moment), *hold* (staying longer instead)
+---
+"So the parrot flew away."
+"Oh no."
+"Yes. Well. Let's see what we do now."
+"Okay."
+=====
+"So the parrot flew away."
+"Oh no."
+
+*(from outside, far away)* **"OH NO."**
+
+*(cut)*

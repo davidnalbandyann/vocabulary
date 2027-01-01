@@ -1,7 +1,7 @@
 """Builds game-dev/coverage.md: where each item of the original request list lives. Fails on a missing term."""
 import re, pathlib
 R = pathlib.Path(__file__).parent.parent; T = {}
-for d in ('game-dev', 'design', 'motion-design'):
+for d in ('game-dev', 'design', 'motion-design', 'video-content'):
     for f in (R/d).glob('*.md'):
         if f.name in ('README.md', 'sources.md', 'coverage.md'): continue
         for t in re.findall(r'^## (.+)$', f.read_text(), re.M): T.setdefault(t, f'{"" if d == "game-dev" else "../"+d+"/"}{f.name}#'+re.sub(r'\s', '-', re.sub(r'[^\w\s-]', '', t.lower()).strip()))

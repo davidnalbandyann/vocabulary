@@ -1,0 +1,167 @@
+# Rule of thirds | rule-of-thirds | 300
+bad: Dead center, the sea is cut in half
+good: She stands on a line, the sky gets room
+scene: A woman by the sea in a travel film
+L: where her eyes and the horizon lie on the faint grid.
+I: Dividing the picture into nine equal parts and placing what matters on the lines.
+W: Use it as a start for interviews, landscapes, and travel shots. Break it on purpose for symmetry.
+R: eyes on the upper line, horizon on the upper or lower line, never in the middle without a reason.
+P: Frame her on the left vertical third, eyes on the upper third, horizon on the lower third, looking into the free space.
+N: *golden ratio* (a similar division), *center framing* (the deliberate opposite), *headroom* (space above the head)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{const h=g?200:150;p.querySelector('svg').innerHTML=`<path fill="#f7c59f" d="M0 0h476v300H0z"/><circle cx="380" cy="${h-52}" r="34" fill="#fff3d6"/><path fill="#1f6f8b" d="M0 ${h}h476v160H0z"/><path fill="#ffffff44" d="M330 ${h+14}h100v5H330zM300 ${h+34}h150v5H300z"/>${person({x:g?159:238,y:g?166:216,s:.8,style:'long',hair:'#4a1f14',shirt:'#c1121f',look:g?1:0})}<path d="M158.700 0v300M317.300 0v300M0 100h476M0 200h476" stroke="#fff9" stroke-width="2" stroke-dasharray="7 7"/>`})</script>
+
+# Lead room | lead-room | 290
+bad: His nose almost touches the edge
+good: Space in the direction he looks
+scene: A captain looks out of the picture
+L: the empty space in front of his face.
+I: Free space on the side toward which a person looks, walks, or drives.
+W: Use it for interviews and movement. Take it away on purpose to make someone look trapped.
+R: about two thirds of the free width in front, one third behind.
+P: Leave lead room: place him on the right third, looking left, with two thirds of the frame open in front of him.
+N: *nose room* (another name), *eyeline* (the direction of the look), *short-siding* (the uncomfortable opposite)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 290"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=`<path fill="#20394f" d="M0 0h476v290H0z"/><path fill="#dbe9f0" d="M20 24h436v150H20z"/><path fill="#6c98ad" d="M20 120h436v54H20z"/><path fill="#20394f" d="M160 20h14v160h-14zM306 20h14v160h-14z"/><path fill="#16293a" d="M0 176h476v114H0z"/>${person({x:g?340:92,y:168,s:1.05,style:'cap',hair:'#101820',shirt:'#0b1d2c',look:2,flip:-1,skin:'#c98a62'})}`})</script>
+
+# Headroom | headroom | 290
+bad: Half the picture is ceiling
+good: A little air above the hair
+scene: A baker in her shop
+L: the space between her hair and the upper edge.
+I: The space between the top of the head and the upper edge of the picture.
+W: Check it in every shot of a person. The closer the shot, the less you need.
+R: eyes on the upper third. In close-ups the frame may cut the hair, but never the chin.
+P: Medium close-up with tight headroom: eyes on the upper third line, a small gap above the hair.
+N: *chin room* (the same below), *cropping at joints* (cut between joints, not at them), *medium close-up* (from the chest up)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 290"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=`<path fill="#f2dfc2" d="M0 0h476v290H0z"/><path fill="#b9875a" d="M0 ${g?60:150}h476v12H0zM0 ${g?160:224}h476v12H0z"/><g fill="#a65e2e">${[30,90,360,420].map(x=>`<ellipse cx="${x}" cy="${g?46:138}" rx="26" ry="15"/>`).join('')}</g><g fill="#d79a5b">${[40,104,370,430].map(x=>`<ellipse cx="${x}" cy="${g?146:212}" rx="24" ry="14"/>`).join('')}</g>${person({x:238,y:g?192:278,s:g?1.1:.9,style:'bun',hair:'#6b3a1e',shirt:'#fff',mood:'happy',skin:'#e7b088'})}`})</script>
+
+# Shot size | shot-size | 300
+bad: The big news from far away
+good: Close enough to see the tear
+scene: Someone reads a letter
+L: how much of the face you can read.
+I: How much of a person the picture shows, from the whole place to one eye.
+W: Go closer when a feeling matters and wider when the place or the movement matters.
+R: wide = the whole body, medium = from the waist, close-up = the face. Skip one size between two cuts.
+P: Start with a wide shot of the kitchen, cut to a medium when he opens the letter, and to a close-up on the last line.
+N: *close-up* (the face), *medium shot* (from the waist up), *extreme close-up* (one detail)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=g?`<path fill="#3a4a3f" d="M0 0h476v300H0z"/><path fill="#58705d" d="M300 0h176v300H300z"/>${person({x:230,y:236,s:2,mood:'sad',skin:'#c68a64',hair:'#8a8a8a',shirt:'#6b2d1f'})}<path fill="#bfe6ff" d="M192 142q-9 18 0 24 9-6 0-24z"/>`:`<path fill="#4b6152" d="M0 0h476v300H0z"/><path fill="#2f3d33" d="M0 240h476v60H0z"/><path fill="#cfe3ea" d="M320 40h90v100h-90z"/><path stroke="#2f3d33" stroke-width="6" d="M365 40v100M320 90h90"/>${person({x:180,y:170,s:.4,mood:'sad',skin:'#c68a64',hair:'#8a8a8a',shirt:'#6b2d1f'})}<path fill="#8a5a34" d="M90 214h200v14H90zM110 228h10v50h-10zM260 228h10v50h-10z"/><path fill="#fff" d="M190 200l26-6 5 20-26 6z"/><path fill="#8a5a34" d="M30 60h60v180H30z"/>`})</script>
+
+# 180-degree rule | 180-degree-rule | 320
+bad: After the cut both look to the right
+good: After the cut they face each other
+scene: Two people talk, shown in two shots one after the other
+L: the direction of the noses in shot 1 and shot 2.
+I: Keeping the camera on one side of an imaginary line between two people, so left stays left.
+W: Use it in conversations, sports, and chases. Cross the line only with a visible camera move.
+R: if you must cross, cut to a neutral shot straight on the line first.
+P: Keep all angles of this conversation on one side of the axis: she always looks right, he always looks left.
+N: *axis* (the imaginary line), *screen direction* (left or right in the picture), *crossing the line* (the mistake)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 320"></svg>
+<script>each((p,g)=>{const fr=(x,who)=>`<g><clipPath id="c${g}${x}"><rect x="${x}" y="44" width="212" height="200" rx="10"/></clipPath><g clip-path="url(#c${g}${x})">${who}</g></g>`;p.querySelector('svg').innerHTML=`<path fill="#fff" d="M0 0h476v320H0z"/><g font-family="Inter Variable" font-weight="650" font-size="16" fill="#333"><text x="18" y="32">Shot 1</text><text x="246" y="32">Shot 2</text></g>`+fr(18,`<path fill="#e9c46a" d="M0 0h476v320H0z"/><path fill="#d3a93f" d="M150 44h90v200h-90z"/>${person({x:96,y:172,s:.95,style:'long',hair:'#2b1a12',shirt:'#7b2cbf',look:2.2})}`)+fr(246,`<path fill="#7fa3b5" d="M0 0h476v320H0z"/><path fill="#678b9d" d="M246 44h70v200h-70z"/>${person({x:g?380:324,y:172,s:.95,hair:'#9a5b2c',shirt:'#264653',look:g?-2.2:2.2,skin:'#edbf9a'})}`)+`<g stroke="${g?'#1a7f4b':'#b42318'}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 280h84m-14-13l14 13-14 13"/><path d="${g?'M394 280h-84m14-13l-14 13 14 13':'M310 280h84m-14-13l14 13-14 13'}"/></g>`})</script>
+
+# Over-the-shoulder shot | over-the-shoulder | 300
+bad: Alone in the picture: whom does she talk to?
+good: A shoulder in front ties them together
+scene: A job interview
+L: the dark shape in front.
+I: Looking at one person past the shoulder of another.
+W: Use it for conversations. Leave it out when someone should feel alone.
+R: the shoulder covers about a quarter to a third of the frame and stays out of focus.
+P: Shoot her over his right shoulder, his shoulder soft in the foreground, filling the left quarter of the frame.
+N: *dirty single* (only a bit of the other person), *clean single* (one person alone), *reverse shot* (the view back)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=`<path fill="#d9e4dd" d="M0 0h476v300H0z"/><path fill="#f4f8f5" d="M270 20h180v130H270z"/><path fill="#9db8a7" d="M330 150l30-60 34 60z"/>${person({x:g?300:238,y:176,s:1.05,style:'bun',hair:'#1f1410',shirt:'#e76f51',skin:'#9a6242',mood:'talk',look:g?-1:0})}${g?person({x:40,y:226,s:1.75,back:true,hair:'#1b1f2a',shirt:'#2b3244',blur:3}):''}`})</script>
+
+# Point of view (POV) | pov-shot | 300
+bad: We watch her look at something
+good: We look through her eyes
+scene: Someone looks through a keyhole in a castle
+L: from where you see the scene.
+I: A shot that shows exactly what a person sees.
+W: Use it after a shot of someone looking, for suspense, and in hands-on videos.
+R: show the look for about 1 s, then the POV, then the reaction.
+P: Cut from her looking to her POV through the keyhole, slightly handheld, then back to her reaction.
+N: *subjective camera* (another name), *eyeline match* (look first, then what's seen), *reaction shot* (the face afterward)
+<style>.p{position:absolute;inset:0;background:#000}.good .p{background:#000 url(photos/goblet.jpg) center/cover;}svg{position:absolute;inset:0}</style>
+<div class="p"></div><svg viewBox="0 0 476 300">{{<path fill="#3b2a20" d="M0 0h476v300H0z"/><path fill="#6b4a2e" d="M300 0h176v300H300z"/><path stroke="#4a301c" stroke-width="5" d="M358 0v300M416 0v300"/><circle cx="330" cy="150" r="16" fill="#c9a24a"/><path fill="#1a0f08" d="M330 142a5 5 0 1 1-.1 0zM327 150h6l3 12h-12z"/><g class="w"></g>|<path fill="#0a0604" fill-rule="evenodd" d="M0 0h476v300H0zM238 24a92 92 0 0 0-46 172l-26 88h144l-26-88a92 92 0 0 0-46-172z"/>}}</svg>
+<script>each((p,g)=>{if(!g)p.querySelector('.w').innerHTML=person({x:190,y:196,s:1.15,style:'long',hair:'#8a3b1a',shirt:'#3a5a40',look:2.4,mood:'shock'})})</script>
+
+# Low angle | low-angle | 310
+bad: Eye level: just a cook
+good: From below: the queen of the kitchen
+scene: The head cook of a canteen
+L: how large she seems, and the lamp above her.
+I: The camera stands below the eyes and looks up.
+W: Use it for power, pride, or danger. A high angle from above makes people look small and lost.
+R: 10 to 20 degrees is enough. From very low it turns into comedy or horror.
+P: Shoot her from a low angle at hip height, looking up about 20 degrees, with the lamp behind her head.
+N: *high angle* (from above), *worm's-eye view* (from the floor), *eye level* (neutral)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 310"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=g?`<path fill="#7c2d12" d="M0 0h476v310H0z"/><path fill="#9a3e1c" d="M0 0l180 90v220H0zM476 0L296 90v220h180z"/><path fill="#5c1f0b" d="M0 0h476L296 90H180z"/><circle cx="238" cy="44" r="36" fill="#ffe9a8"/><circle cx="238" cy="44" r="80" fill="#ffe9a833"/><g transform="translate(238 150) scale(1 1)"><path fill="#fff" d="M-190 180Q-170 30-50 20h100q120 10 140 160z"/><path fill="#d9d9d9" d="M-3 46h6v140h-6z"/><path fill="#a5653f" d="M-26 6h52l8 20-34 24-34-24z"/><g transform="translate(0 20) scale(.84 .74)">${person({style:'bald',hair:'#3a1c10',skin:'#b8764f',shirt:'#fff'}).replace(/<path fill="#(fff|b8764f)" d="M-112[^>]*>/g,'')}</g><path fill="#fff" d="M-40-58q-26-46 14-46 26-26 52 0 42 0 14 46z"/></g>`:`<path fill="#b9532b" d="M0 0h476v310H0z"/><path fill="#8c3c1c" d="M0 190h476v120H0z"/><path fill="#d8d8d8" d="M30 60h110v90H30zM340 60h110v90H340z"/>${person({x:238,y:200,s:.85,style:'bald',hair:'#3a1c10',skin:'#b8764f',shirt:'#fff'})}<path fill="#fff" d="M200 118q-22-40 12-40 24-22 50 0 36 0 14 40z"/>`})</script>
+
+# Dutch angle | dutch-angle | 290
+bad: Level: an ordinary corridor
+good: Tilted: something is wrong here
+scene: A dark temple corridor in a thriller
+flags: clip nofit
+L: the floor and the pillars.
+I: Tilting the camera to the side, so straight lines become slanted.
+W: Use it rarely, for fear, confusion, or madness. All the time it looks like a mistake.
+R: 10 to 25 degrees. Less than about 5 degrees only looks careless.
+P: Tilt the camera 15 degrees at the moment she hears the voice, then return to level when she's safe.
+N: *canted angle* (another name), *horizon line* (must be level otherwise), *unease* (the feeling it gives)
+<style>.i{position:absolute;inset:-70px;background:url(photos/temple.jpg) center/cover}.good .i{transform:rotate(-16deg) scale(1.05)}</style>
+<div class="i"></div>
+
+# Insert shot | insert-shot | 300
+bad: "He hid the key." Where?
+good: A close shot of the thing that counts
+scene: A key under a plant pot
+L: the key.
+I: A close shot of an object or detail within a scene.
+W: Use it for clues, phones, hands, and products. It also hides cuts in the edit.
+R: 1 to 2 s, long enough to read or recognize the thing.
+P: Add an insert of the key sliding under the pot: macro, 1.5 s, same light as the wide shot.
+N: *cutaway* (a shot of something outside the action), *macro* (very close), *coverage* (enough shots to edit with)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300">{{<path fill="#cfd8c9" d="M0 0h476v300H0z"/><path fill="#8b6b4f" d="M180 50h120v180H180z"/><circle cx="284" cy="146" r="6" fill="#e9c46a"/><path fill="#a9a294" d="M0 230h476v70H0z"/><path fill="#c8643c" d="M334 196h40l-6 36h-28z"/><path fill="#3f7d4c" d="M354 196q-26-20-20-50 20 12 20 50 2-34 22-46 4 34-22 46z"/><path fill="#e9c46a" d="M330 232h9v3h-9z"/><g class="w"></g>|<path fill="#a9a294" d="M0 0h476v300H0z"/><path fill="#8e8779" d="M0 190q240-30 476 10v100H0z"/><path fill="#c8643c" d="M250 0h226v170q-110 50-210 10z"/><path fill="#a34c2a" d="M266 180q100 40 210-10v18q-110 46-208 8z"/><g transform="translate(150 196) rotate(-12)"><g fill="none" stroke="#e9b93a" stroke-width="18"><circle r="40"/><path d="M40 0h150"/></g><path fill="#e9b93a" d="M128 0h18v40h-18zM162 0h18v32h-18z"/><path d="M-36-20a42 42 0 0 1 30-22" stroke="#fff3c4" stroke-width="5" fill="none"/></g><path fill="#0003" d="M100 246q120 20 250-10-100 50-250 10z"/>}}</svg>
+<script>each((p,g)=>{if(!g)p.querySelector('.w').innerHTML=person({x:110,y:170,s:.45,style:'cap',hair:'#26324a',shirt:'#31572c',look:2})})</script>
+
+# Establishing shot | establishing-shot | 310
+bad: Starts with a face: where are we?
+good: First the place, then the people
+scene: The first picture of a documentary
+L: whether you could name the place.
+I: A wide shot that shows where a scene takes place.
+W: Use it at the beginning of a new place. Short videos often show it second, after a strong close shot.
+R: 2 to 4 s, or 1 s in a short video.
+P: Open with a wide establishing shot of the village at dusk, 3 s, then cut to the kitchen window.
+N: *master shot* (the whole scene in one wide shot), *aerial* (from the air), *geography* (who stands where)
+<style>.p{position:absolute;inset:0}.good .p{background:url(photos/lake-dusk.jpg) center/cover}svg{position:absolute;inset:0}</style>
+<div class="p"></div><svg viewBox="0 0 476 310"></svg>
+<script>each((p,g)=>{if(!g)p.querySelector('svg').innerHTML='<path fill="#3a3f47" d="M0 0h476v310H0z"/>'+person({x:238,y:226,s:1.8,skin:'#e0ab85',hair:'#7a7a7a',shirt:'#4b5d3a'})})</script>
+
+# Frame within a frame | frame-within-frame | 300
+bad: She floats in an empty picture
+good: The doorway leads straight to her
+scene: A girl in a dark house
+L: the dark edges around her.
+I: Using a door, window, or arch in the scene as a second frame around the subject.
+W: Use it to lead the eye, to add depth, and to show that someone is watched or locked in.
+R: keep the inner frame darker than the subject.
+P: Shoot her through the dark doorway, so it frames her on both sides, with the bright room behind her.
+N: *foreground* (things close to the camera), *vignette* (darker edges), *depth layers* (near, middle, far)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=`<path fill="#f3cf8f" d="M0 0h476v300H0z"/><path fill="#d9ac62" d="M0 236h476v64H0z"/>${person({x:238,y:160,s:.72,style:'long',hair:'#1d1210',shirt:'#9d0208',skin:'#c98a62'})}${g?'<path fill="#14100f" fill-rule="evenodd" d="M0 0h476v300H0zM150 300V56q0-30 30-30h116q30 0 30 30v244z"/><path fill="#3a2a22" d="M150 300V56q0-30 30-30h8q-28 2-28 32v242zM326 300V56q0-30-30-30h-8q28 2 28 32v242z"/>':''}`})</script>

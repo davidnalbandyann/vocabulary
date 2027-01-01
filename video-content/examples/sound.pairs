@@ -1,0 +1,148 @@
+# Microphone distance | mic-distance | 290
+bad: Camera mic: you hear the room
+good: Mic a hand's width away: you hear him
+scene: A man records a podcast
+L: how much of the wave is voice and how much is gray room.
+I: How far the microphone is from the mouth decides how close and clear a voice sounds.
+W: Fix this before you buy anything. A cheap microphone nearby beats an expensive one far away.
+R: 15 to 25 cm for a boom or desk microphone, and 15 to 20 cm below the chin for a clip-on one. Halving the distance makes the voice about 6 dB louder than the room.
+P: Record close: microphone 15 to 20 cm from the mouth, slightly to the side, in a room with a carpet and curtains.
+N: *lavalier* (a small clip-on microphone), *boom* (a microphone on a pole), *proximity effect* (more bass up close)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 290"></svg>
+<script>each((p,g)=>{let v='',n='';for(let i=0;i<74;i++){const x=20+i*6,a=Math.abs(Math.sin(i*.24)*Math.sin(i*.9+1)),h=(g?34:13)*a+1,r=g?2:9+((i*29)%7);n+=`M${x} ${242-r}v${2*r}`;v+=`M${x} ${242-h}v${2*h}`}p.querySelector('svg').innerHTML=`<path fill="#3b2f52" d="M0 0h476v200H0z"/><path fill="#2c2340" d="M0 160h476v40H0z"/><clipPath id="mm${g}"><path d="M0 0h476v200H0z"/></clipPath><g clip-path="url(#mm${g})">${person({x:150,y:144,s:.95,style:'short',hair:'#17110e',shirt:'#e9c46a',skin:'#9a6242',mood:'talk',look:1.5})}</g>${g?'<path d="M300 200l-62-62" stroke="#111" stroke-width="7"/><rect x="206" y="96" width="30" height="50" rx="15" transform="rotate(-50 221 121)" fill="#111"/><path d="M212 106l18 24" stroke="#777" stroke-width="3"/>':'<path d="M410 200l-16-66M410 200l16-66M410 134v66" stroke="#111" stroke-width="6"/><rect x="380" y="92" width="66" height="44" rx="6" fill="#111"/><circle cx="380" cy="114" r="15" fill="#333"/><path d="M200 112q80-22 160 0" stroke="#fff8" stroke-width="3" stroke-dasharray="6 7" fill="none"/>'}<path fill="#14161d" d="M0 200h476v90H0z"/><path d="${n}" stroke="#7b8294" stroke-width="4"/><path d="${v}" stroke="#6ee7a8" stroke-width="4"/>`})</script>
+
+# Clipping | audio-clipping | 260
+bad: Too loud: the tops are cut off
+good: 6 dB of space above the loudest point
+scene: The sound wave of a shouted word in an audio editor
+L: the tops of the wave at the red line.
+I: Sound that's recorded louder than the device can store, so its peaks are cut off and crackle.
+W: Check the loudest place before you record. Clipping can hardly be repaired.
+S: digital sound ends at 0 dBFS. Recording in 32-bit float avoids the limit ([[X:https://www.sounddevices.com/32-bit-float-files-explained/|Sound Devices, 32-bit float files explained]]).
+R: let speech peak between −12 and −6 dBFS.
+P: Set the recording level so that the loudest shout reaches −6 dBFS, and record a safety track 10 dB lower.
+N: *headroom* (the space above the peaks), *limiter* (stops peaks before the limit), *distortion* (the crackling)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 260"></svg>
+<script>each((p,g)=>{let d='';for(let x=10;x<=466;x+=1.5){const e=Math.exp(-Math.pow((x-210)/120,2)),s=Math.sin(x*.21)*(.75+.25*Math.sin(x*.05))*e;let y=s*(g?62:170);y=Math.max(-92,Math.min(92,y));d+=(d?'L':'M')+x+' '+(130-y)}p.querySelector('svg').innerHTML=`<path fill="#14161d" d="M0 0h476v260H0z"/><path stroke="#ff4d5a" stroke-width="3" d="M0 38h476M0 222h476"/><path d="${d}" fill="none" stroke="${g?'#6ee7a8':'#ffb14d'}" stroke-width="3.500" stroke-linejoin="round"/><text x="466" y="28" text-anchor="end" font-family="Inter Variable" font-weight="650" font-size="14" fill="#ff8a92">0 dBFS</text>`+(g?'<path stroke="#fff" stroke-width="2" d="M440 40v26m-5-6l5 6 5-6m-10-14l5-6 5 6"/><text x="430" y="58" text-anchor="end" font-family="Inter Variable" font-weight="650" font-size="14" fill="#fff">headroom</text>':'')})</script>
+
+# Diegetic sound | diegetic-sound | =md
+bad: The music comes from nowhere
+good: It comes from her kitchen radio
+I: Sound that exists in the world of the scene, so the people in it can hear it too.
+W: Use it to make a place believable, and as a trick: let the radio music grow into the film music.
+R: make it smaller and thinner, as if it came out of that device, until it takes over.
+P: Start the song diegetically from the car radio, thin and quiet, then open it up to full film music when they leave the tunnel.
+N: *non-diegetic* (only the audience hears it), *worldizing* (making sound fit a room), *source music* (music from the scene)
+---
+She is cooking. Sad piano music plays over the picture.
+=====
+She is cooking. A tinny radio plays a tango. She turns it off. **Silence.** Then she hums the next line.
+
+# Room tone | room-tone | =md
+bad: Holes of dead silence between sentences
+good: The quiet of the room fills them
+I: The sound of a room in which nobody speaks.
+W: Record it at every location. In the edit it covers cuts and pauses.
+R: 30 to 60 s, with all people and devices exactly as during the recording.
+P: After the interview, record 60 seconds of room tone with everyone still in place. Use it under every cut.
+N: *ambience* (the audible surroundings), *wild track* (sound recorded without picture), *noise floor* (the quietest level)
+---
+"I came here in May." *(0.4 s of digital silence)* "My brother came later." *(digital silence)*
+
+The ear notices every cut.
+=====
+"I came here in May." *(the refrigerator hums)* "My brother came later." *(it still hums)*
+
+The cuts disappear.
+
+# Foley | foley | =md
+bad: Footsteps from a library: always the same
+good: Steps made for exactly this scene
+I: Everyday sounds performed while watching the picture, such as steps, cloth, and cups.
+W: Use it for close shots, animation, and every scene whose sound was unusable.
+R: three layers are usually enough: steps, clothing, and things in the hands.
+P: Plan foley for this shot: bare feet on wet tiles, a heavy towel, a cup set down too hard. Match each one to the frame.
+N: *sound effect* (any added sound), *sync* (fits the picture exactly), *sweetener* (a layer that makes it bigger)
+---
+She walks across the ice. *Footstep_04.wav* plays eight times.
+=====
+She walks across the ice. Eight different steps of **cornstarch in a leather bag**, the sixth one softer because she hesitates.
+
+# Music drop-out | music-dropout | =md
+bad: The music runs through everything
+good: It stops, and everyone listens
+I: Taking the music away suddenly, just before or during the most important moment.
+W: Use it before a punchline, a confession, or a result. Once per video.
+R: cut it off 0.5 to 1 s before the sentence, and wait at least 2 s before it returns.
+P: Drop the music completely one beat before she says the number. Keep 2 seconds of silence. Bring it back on the laugh.
+N: *silence* (the strongest contrast), *stinger* (a short musical accent), *needle drop* (a famous song starts at the right moment)
+---
+*(happy ukulele)* "The test came back positive." *(happy ukulele goes on)*
+=====
+*(happy ukulele)* "And then the test came back." *(music stops)*
+
+*(2 s: a clock, a bus)*
+
+"Positive."
+
+# Sound bridge | sound-bridge | =md
+bad: Scene 1 ends, scene 2 starts
+good: The kettle becomes the train
+I: A sound that runs across a scene change or turns into a similar one.
+W: Use it to join two places or times.
+R: let the sounds share pitch or rhythm, and overlap them for 0.5 to 2 s.
+P: Bridge the scenes with sound: the whistle of the kettle turns into the whistle of the train, cut in the middle of the tone.
+N: *J-cut* (the next sound comes early), *match cut* (the same with pictures), *segue* (a smooth passage)
+---
+Kitchen. The kettle whistles. *(fade out)*
+
+*(fade in)* A train station.
+=====
+Kitchen. The kettle whistles, louder and louder...
+
+**CUT** ...and it's the whistle of the 6:12 to Lviv.
+
+# Plosive | plosive | =md
+bad: "P" hits the microphone like a fist
+good: The air goes past it
+I: A burst of air from P, B, and T that makes the microphone boom.
+W: Listen for it in every test recording.
+R: turn the microphone 30 to 45 degrees away from the mouth, and put a pop filter 5 to 10 cm in front. Cutting everything below about 80 Hz removes the rest.
+P: Place the mic 30 degrees off the mouth axis with a pop filter, and add a high-pass filter at 80 Hz.
+N: *sibilance* (sharp S sounds), *pop filter* (the cloth screen), *high-pass filter* (removes low sounds)
+---
+Microphone directly in front of the lips:
+
+"**P**eter **P**iper" → *boom-eter boom-iper*
+=====
+Microphone at the corner of the mouth, pointing at it from the side:
+
+"Peter Piper" → clear, no boom
+
+# Dialogue first | dialogue-priority | =md
+bad: Music as loud as the voice
+good: Numbers for each layer
+I: Balancing a mix so that every word is clear, with everything else below it.
+W: Mix on small loudspeakers too. Most people listen on a phone.
+R: voice at about −12 dB peak, effects at −18 to −12 dB, and music 15 to 20 dB below the voice.
+P: Mix for a phone speaker: voice always on top, music 18 dB below it, and a gentle dip at 2 to 4 kHz in the music.
+N: *ducking* (music goes down when someone talks), *loudness* (how loud it feels), *masking* (one sound hides another)
+---
+"Make the music a bit quieter, please. Or the voice louder?"
+=====
+"Voice stays. Music from −14 to −30 dB while she talks, back to −18 dB in the pauses, 300 ms down, 800 ms up."
+
+# ADR | adr | =md
+bad: An airplane over the best line
+good: Spoken again in the studio, in sync
+I: Recording lines again later while the person watches themselves on the screen.
+W: Use it only if the original can't be saved. The original usually has more life.
+R: same microphone, same distance, three takes per line, with room tone underneath.
+P: Replace line 14 with ADR: match her breath and speed, use the same lavalier, and put the harbor room tone under it.
+N: *dubbing* (another language), *lip sync* (fits the mouth), *production sound* (recorded on the day)
+---
+"I have never told anyone ✈✈✈✈✈✈ the lighthouse."
+=====
+"I have never told anyone *(recorded again, same microphone, gulls underneath)* who really lit the lighthouse."

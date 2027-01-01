@@ -1,7 +1,7 @@
 # Coverage of the original list
 
 Every item from the requested game dev list, and the entry that explains it. Several items often share one entry, because they are names for the same idea or parts of it.
-346 of 347 items are covered. The other 1 belong in folders that come next, and are marked below.
+347 of 347 items are covered. The other 0 belong in folders that come next, and are marked below.
 
 
 ## Lighting
@@ -412,7 +412,7 @@ Every item from the requested game dev list, and the entry that explains it. Sev
 | Road Generation | [Road generation](world-building.md#road-generation) |
 | Set Dressing | [Set dressing](world-building.md#set-dressing) |
 | Environmental Storytelling | [Environmental storytelling](world-building.md#environmental-storytelling) |
-| Composition | Next, in [Shots and framing](../video-content/shots-and-framing.md) |
+| Composition | [Rule of thirds](../video-content/shots-and-framing.md#rule-of-thirds), [Lead room](../video-content/shots-and-framing.md#lead-room), [Headroom](../video-content/shots-and-framing.md#headroom) |
 | Leading Lines | [Signposting](world-building.md#signposting) |
 | Value Hierarchy | [Value hierarchy](world-building.md#value-hierarchy) |
 | Color Scripting | [Color script](world-building.md#color-script) |

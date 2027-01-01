@@ -28,7 +28,7 @@ const parts = t => {
 const page = t => {
   const { css, js, pick } = parts(t);
   const cell = (v, i) => `<div><div class="pair-label is-${v}"><b>${v === 'bad' ? '✕ Bad' : '✓ Good'}</b><span>${t[v]}</span></div><div class="pair-panel ${v}" style="height:${t.height}px">${pick(i)}</div></div>`;
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><base href="file://${root}/${folder}/examples/"><link rel="stylesheet" href="file://${root}/tools/pair.css"><link rel="stylesheet" href="file://${root}/tools/kit.css"><style>${css}</style><pair-sheet>${cell('bad', 0)}${cell('good', 1)}</pair-sheet><script>const each=f=>document.querySelectorAll('.pair-panel').forEach((p,i)=>f(p,!!i));${js}</script></html>`.replace(/photos\//g, `file://${root}/design/examples/photos/`);
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><base href="file://${root}/${folder}/examples/"><link rel="stylesheet" href="file://${root}/tools/pair.css"><link rel="stylesheet" href="file://${root}/tools/kit.css"><style>${css}</style><pair-sheet>${cell('bad', 0)}${cell('good', 1)}</pair-sheet><script src="file://${root}/tools/actors.js"></script><script>const each=f=>document.querySelectorAll('.pair-panel').forEach((p,i)=>f(p,!!i));${js}</script></html>`.replace(/photos\//g, `file://${root}/design/examples/photos/`);
 };
 async function render(list) {
   const { chromium } = require('playwright-core'), pre = '/opt/pw-browsers/chromium', cache = path.join(root, '.cache/pairs'); fs.mkdirSync(cache, { recursive: true });

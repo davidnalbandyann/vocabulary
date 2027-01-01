@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-785 terms so far.
+886 terms so far.
 
 ### [Design](design/README.md)
 
@@ -32,7 +32,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Video content](video-content/README.md)
 
-0 terms: [Hooks](video-content/hooks.md) · [Story structure](video-content/story-structure.md) · [Scripting](video-content/scripting.md) · [Shots and framing](video-content/shots-and-framing.md) · [Lighting](video-content/lighting.md) · [Editing and pacing](video-content/editing-and-pacing.md) · [Sound](video-content/sound.md) · [Color grading](video-content/color-grading.md) · [Platform formats](video-content/platform-formats.md) · [Retention](video-content/retention.md)
+101 terms: [Hooks](video-content/hooks.md) · [Story structure](video-content/story-structure.md) · [Scripting](video-content/scripting.md) · [Shots and framing](video-content/shots-and-framing.md) · [Lighting](video-content/lighting.md) · [Editing and pacing](video-content/editing-and-pacing.md) · [Sound](video-content/sound.md) · [Color grading](video-content/color-grading.md) · [Platform formats](video-content/platform-formats.md) · [Retention](video-content/retention.md)
 
 ### [Backend](backend/README.md)
 

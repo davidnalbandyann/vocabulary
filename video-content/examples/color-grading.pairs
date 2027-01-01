@@ -1,0 +1,131 @@
+# Correction before grading | correction-vs-grade | 280
+bad: A mood on top of a yellow cast
+good: First neutral, then the mood
+scene: A lake in the mountains for a travel film
+L: the mountains. Do they still look like stone?
+I: First repairing exposure and color, and only then adding a style.
+W: Always work in this order, in separate steps, so you can change the style later.
+R: node or layer 1 for exposure, 2 for white balance, 3 for matching, 4 for the look.
+P: Correct first: neutral grays, skin on the line, blacks at 2 to 5%. Then add a cool, calm look at 60% strength.
+N: *color correction* (repairing), *look* (the style), *node* (one step in the color tool)
+<style>.i{position:absolute;inset:0;background:url(photos/lake.jpg) center/cover}.bad .i{filter:sepia(.75) saturate(2.1) hue-rotate(-6deg) contrast(1.25) brightness(.88)}.good .i{filter:contrast(1.1) saturate(1.05)}.good .i:after{content:"";position:absolute;inset:0;background:#2a6fb0;mix-blend-mode:soft-light;opacity:.5}</style>
+<div class="i"></div>
+
+# Lifted blacks | lifted-blacks | 290
+bad: Crushed: the night eats the details
+good: Blacks a little raised: soft and deep
+scene: A lantern scene from a period film
+L: the dark wall and the folds of the robe.
+I: Making the darkest parts slightly brighter than pure black.
+W: Use it for memories, quiet films, and a printed look. Too much looks like fog.
+R: lift black to about 3 to 8%, and keep one tiny spot darker.
+P: Lift the blacks to about 5% and tint them slightly blue. Keep contrast in the midtones.
+N: *crushed blacks* (details lost in black), *toe* (the lower end of the curve), *matte look* (the popular name)
+<style>.i{position:absolute;inset:0;background:url(photos/lantern.jpg) center/cover}.bad .i{filter:contrast(1.9) brightness(.62)}.good .i{filter:brightness(1.3) contrast(.95)}.good .i:after{content:"";position:absolute;inset:0;background:#121829;mix-blend-mode:lighten}</style>
+<div class="i"></div>
+
+# Skin tone line | skin-tone-line | 300
+bad: Magenta skin, far from the line
+good: Skin lies on the line
+scene: A swimmer's interview, with the vectorscope next to it
+L: the face, and the bright cloud in the round scope.
+I: A line on the vectorscope where skin of every color lies if it's natural.
+W: Check it in every shot with faces, especially after adding a strong look.
+R: the line points to about 11 o'clock, between red and yellow. Darker and lighter skin differ in brightness, hardly in direction.
+P: Keep all skin tones on the skin tone line of the vectorscope, even with the teal look on top.
+N: *vectorscope* (shows hue and saturation), *hue* (the color's name), *qualifier* (selects only the skin)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{let c='';for(let i=0;i<150;i++){const r=Math.sqrt((i*37%100)/100)*9,a=i*2.4,d=26+(i*53%48),an=(g?-123:-52)*Math.PI/180;c+=`<circle cx="${378+Math.cos(an)*d+Math.cos(a)*r}" cy="${150+Math.sin(an)*d+Math.sin(a)*r}" r="1.700"/>`}p.querySelector('svg').innerHTML=`<path fill="#9fd3de" d="M0 0h476v300H0z"/><path fill="#5fb3c6" d="M0 200q60-20 120 0t160 0v100H0z"/>${person({x:140,y:196,s:1.3,hair:'#2a1a14',shirt:'#14213d',skin:g?'#c98a62':'#d0668f'})}<path fill="#0c0e13" d="M280 0h196v300H280z"/><g fill="none" stroke="#3c4250" stroke-width="2"><circle cx="378" cy="150" r="82"/><path d="M296 150h164M378 68v164"/></g><path d="M378 150L333 81" stroke="#ffd166" stroke-width="3"/><g fill="${g?'#7dffb0':'#ff7ab8'}">${c}</g><g font-family="Inter Variable" font-size="14" font-weight="650" fill="#aab"><text x="326" y="60">skin</text><text x="378" y="262" text-anchor="middle">Vectorscope</text></g>`})</script>
+
+# Shot matching | shot-matching | 280
+bad: Same minute, three different times of day
+good: Three shots, one afternoon
+scene: Three shots of the same scene at a lake
+L: the color of the grass from picture to picture.
+I: Making shots from one scene alike in brightness and color.
+W: Do it before any look, for every scene with more than one camera or angle.
+R: choose one shot as the reference. Match exposure first, then white balance, then saturation.
+P: Match shots 2 and 3 to shot 1: same exposure on the grass, same white balance, same saturation.
+N: *hero shot* (the reference), *still store* (saved frames for comparing), *continuity* (everything fits together)
+<style>.g{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#111}.g div{background:url(photos/lake.jpg);background-size:900px}.g div:nth-child(1){background-position:20% 70%}.g div:nth-child(2){background-position:55% 60%}.g div:nth-child(3){background-position:90% 75%}.bad .g div:nth-child(2){filter:sepia(.6) saturate(1.8) brightness(1.15)}.bad .g div:nth-child(3){filter:hue-rotate(38deg) brightness(.6) saturate(.8)}</style>
+<div class="g"><div></div><div></div><div></div></div>
+
+# Teal and orange | teal-orange | 300
+bad: Everything orange, skin included
+good: Cool shadows push the warm skin forward
+scene: A mechanic in a night garage
+L: how the face separates from the background.
+I: Blue-green shadows against warm skin, two opposite colors.
+W: Use it for action, cars, and night cities. Keep it weak, because it's been used very often.
+R: tint only the shadows, 10 to 20%, and protect the skin with a mask.
+P: Push the shadows 15% toward teal and protect the skin. No orange filter over the whole picture.
+N: *complementary colors* (opposite on the color wheel), *split toning* (two colors for dark and bright), *color contrast* (difference through color)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=`<path fill="${g?'#0d3b44':'#7a4518'}" d="M0 0h476v300H0z"/><g fill="${g?'#145661':'#96591f'}"><path d="M0 40h476v8H0zM0 90h476v8H0zM0 140h476v8H0z"/></g><path fill="${g?'#0a2a31':'#5c3210'}" d="M290 190q30-50 90-50h96v160H270z"/><path fill="${g?'#2c7f8c':'#c98a3a'}" d="M330 176q14-22 50-22h60v34H322z"/><circle cx="398" cy="262" r="38" fill="#0b0d10"/><circle cx="398" cy="262" r="18" fill="${g?'#2c7f8c':'#b06f26'}"/>${person({x:160,y:190,s:1.25,style:'cap',hair:g?'#0b2228':'#4a2708',shirt:g?'#1b4d57':'#8a4f1a',skin:g?'#e2925f':'#d98a3c',look:1})}`})</script>
+
+# Bleach bypass | bleach-bypass | 300
+bad: Cheerful colors for a war film
+good: Little color, hard contrast, silver light
+scene: An old wagon wheel
+L: the green of the grass and the brightest spots.
+I: A look from film labs: a silver layer stays in the film, so colors fade and contrast rises.
+W: Use it for war, winter, and harsh stories.
+R: saturation down by 40 to 60%, contrast up by 20 to 40%, highlights slightly cool.
+P: Give it a bleach bypass look: saturation minus 50%, strong contrast, bright silver highlights, visible grain.
+N: *desaturation* (less color), *silver retention* (the chemical reason), *film emulation* (imitating real film)
+<style>.i{position:absolute;inset:0;background:url(photos/wheel.jpg) center/cover}.bad .i{filter:saturate(1.35)}.good .i{filter:saturate(.35) contrast(1.55) brightness(1.02)}</style>
+<div class="i"></div>
+
+# Day for night | day-for-night | 290
+bad: Daylight, just darker
+good: Blue, little color, a lamp is on
+scene: A hut at a lake, filmed in the afternoon
+L: the window of the hut and the color of the whole picture.
+I: Making a shot filmed by day look like night.
+W: Use it for landscapes that are too large to light at night.
+R: exposure down 2 stops, saturation down by half, shift to blue, replace the sky, and add a few warm lights.
+P: Turn it into day for night: 2 stops darker, desaturated, blue, no visible sun, warm light in the window.
+N: *American night* (the old name), *moonlight* (the light it imitates), *sky replacement* (a new sky)
+<style>.i{position:absolute;inset:0;background:url(photos/lake.jpg) center/cover}.bad .i{filter:brightness(.55)}.good .i{filter:saturate(.35) brightness(.5) contrast(1.15)}.good .b2{position:absolute;inset:0;background:#173a8a;mix-blend-mode:soft-light}.good .b3{position:absolute;inset:0;background:linear-gradient(#050b24d0,#050b2420 60%)}.g1{position:absolute;display:none;width:120px;height:90px;left:74px;top:96px;background:radial-gradient(#ffb347cc,#ffb34700 65%);mix-blend-mode:screen}.good .g1{display:block}</style>
+<div class="i"></div><div class="b2"></div><div class="b3"></div><div class="g1"></div>
+
+# Power window | power-window | 290
+bad: The whole picture brighter: flat
+good: Only the radio gets more light
+scene: An old radio in a short documentary
+L: the corners compared with the radio.
+I: A soft-edged shape that changes color or brightness only inside or outside of it.
+W: Use it to lead the eye, rescue a dark face, or calm a bright window.
+R: a very soft edge, about a third to half a stop. If people see the window, it's too strong.
+P: Add a soft oval window on the radio, half a stop brighter, and bring the surroundings down by half a stop.
+N: *mask* (another word), *tracking* (the shape follows the movement), *dodge and burn* (the darkroom version)
+<style>.i{position:absolute;inset:0;background:url(photos/radio.jpg) center/cover}.bad .i{filter:brightness(1.25) contrast(.85)}.good .i:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 85% at 50% 52%,#060b1e00 38%,#060b1ed0 100%)}</style>
+<div class="i"></div>
+
+# Saturation restraint | saturation-restraint | 300
+bad: All colors shout at once
+good: One color may be loud
+scene: Houses of a village seen from above
+L: which house you notice first.
+I: Keeping most colors calm, so that one strong color leads the eye.
+W: Use it for travel, food, and fashion, and whenever a picture feels cheap.
+R: lower overall saturation by 10 to 25%, and raise only the hue that matters.
+P: Lower the overall saturation by 20% and keep only the orange houses strong. No neon greens.
+N: *vibrance* (raises only pale colors), *HSL* (hue, saturation, brightness), *color accent* (the one loud color)
+<style>.i{position:absolute;inset:0;background:url(photos/village.jpg) center/cover}.bad .i{filter:saturate(2.6) contrast(1.1)}.good .i{filter:saturate(.35)}.o{display:none;position:absolute;inset:0;background:url(photos/village.jpg) center/cover;filter:saturate(1.5);-webkit-mask:radial-gradient(ellipse 84px 92px at 34px 172px,#000 78%,#0000)}.good .o{display:block}</style>
+<div class="i"></div><div class="o"></div>
+
+# Log footage | log-footage | 280
+bad: Log without a conversion: gray soup
+good: Converted to the right color space
+scene: A lake shot from a cinema camera
+L: the darkest and brightest parts.
+I: A flat, gray recording that keeps more detail in dark and bright parts and has to be converted.
+W: Use it if you'll grade the video. For a quick upload, film in a standard profile.
+R: expose a little brighter than usual, about 1 stop, and always record in 10 bit.
+P: Convert the log footage to Rec. 709 with the camera maker's transform first, then grade. Don't just raise the contrast.
+N: *Rec. 709* (the standard for normal screens), *dynamic range* (from darkest to brightest), *10 bit* (fine color steps)
+<style>.i{position:absolute;inset:0;background:url(photos/lake.jpg) center/cover}.bad .i{filter:contrast(.42) saturate(.45) brightness(1.15)}</style>
+<div class="i"></div>

@@ -1,0 +1,155 @@
+# But, therefore | but-therefore | =md
+bad: And then, and then, and then
+good: But, therefore, but, therefore
+I: Joining scenes by cause and trouble instead of lining them up.
+W: Test every outline with it. Say "but" or "therefore" between all scenes.
+S: Trey Parker and Matt Stone, the makers of South Park, taught this rule to film students at NYU ([[X:https://www.youtube.com/watch?v=vGUNqq3jVLg|Parker and Stone, Writing advice]]).
+P: Rewrite the outline so that every two scenes are joined by "but" or "therefore". Cut scenes that only fit with "and then".
+R: if you can swap two scenes without noticing, the link is missing.
+N: *causality* (one thing leads to the next), *complication* (the "but"), *episodic* (loosely strung together)
+---
+We buy an old boat **and then** we paint it **and then** we go out to sea **and then** we have a picnic.
+=====
+We buy an old boat, **but** it leaks. **Therefore** we need Uncle Piet, **but** Piet hasn't spoken to Dad since 1998. **Therefore** Dad has to say sorry first.
+
+# Inciting incident | inciting-incident | =md
+bad: Daily life goes on for two minutes
+good: The letter that changes everything
+I: The event that throws a life off balance and starts the story.
+W: Place it early. Before it, show only what people need to understand the change.
+R: within the first 10 to 15% of the length. In a 60-second video, within 5 s.
+P: Move the inciting incident to 0:20. Show the normal life before it in two shots.
+N: *status quo* (life before), *call to adventure* (the hero's journey word), *point of no return* (no way back)
+---
+**0:00 to 2:10** Hana opens her shop, feeds the cat, sells noodles, closes the shop.
+
+**2:10** A letter arrives.
+=====
+**0:00 to 0:18** Hana opens her shop, as on every day for 31 years.
+
+**0:18** A letter: the house will be torn down in 30 days.
+
+# Want versus need | want-vs-need | =md
+bad: He wants the medal, he gets the medal
+good: He wants the medal, he needs a friend
+I: The difference between what a character is chasing and what they're really missing.
+W: Use it for portraits, documentaries, and brand stories with a person.
+R: the want is visible and can be filmed. The need shows itself only through a decision near the end.
+P: Give her a concrete want and a hidden need that contradicts it. Let her choose between them in the last scene.
+N: *character arc* (how someone changes), *motivation* (why someone acts), *dilemma* (two things you can't both have)
+---
+Tomek trains for the marathon. He trains harder. He wins.
+=====
+Tomek wants to finish under three hours, alone, as always.
+
+At kilometer 38 an old man sits at the roadside. Tomek looks at his watch. Then he sits down next to him.
+
+# Setup and payoff | setup-payoff | =md
+bad: The rescue falls from the sky
+good: We saw the whistle at the start
+I: Showing something small early that becomes important later.
+W: Use it for endings, jokes, and explanations. Each payoff needs a setup and the other way around.
+R: show it twice: once in passing and once almost forgotten, before it counts.
+P: The ending needs a setup. Plant the whistle in scene 1 as a joke, touch it once in the middle, and pay it off in the storm.
+N: *Chekhov's gun* (what's shown must be used), *plant* (the setup itself), *deus ex machina* (a rescue from nowhere)
+---
+**End:** Lost in the fog. Suddenly a helicopter comes.
+=====
+**Start:** The daughter gives him a pink plastic whistle. He's embarrassed.
+
+**Middle:** It falls out of his bag. He puts it back.
+
+**End:** Fog. Silence. A pink whistle.
+
+# Ticking clock | ticking-clock | =md
+bad: Someday the cake should be finished
+good: The bride arrives in 50 minutes
+I: A visible time limit that makes every delay count.
+W: Use it for cooking, building, journeys, and everything that's calm by nature.
+R: name the deadline early and remind people 2 or 3 times, closer each time.
+P: Add a deadline to the story, show it on screen at the start, and repeat it at 50% and 85%.
+N: *deadline* (the time limit), *suspense* (waiting for what comes), *countdown* (the visible numbers)
+---
+"We bake a wedding cake with five layers today."
+=====
+"Five layers. The bride comes at three. It's ten past two, and the oven has just switched itself off."
+
+# Kishōtenketsu | kishotenketsu | =md
+bad: Looks for an enemy where there is none
+good: Four steps: a turn instead of a fight
+I: A four-part structure from East Asia: introduction, development, turn, and conclusion.
+W: Use it for calm stories, essays, and product films without an opponent.
+R: the third part brings something unexpected from elsewhere, and the fourth joins both.
+P: Structure this as kishōtenketsu: introduce, develop, then an unrelated surprise, then the picture that joins both. No villain.
+N: *ten* (the turn, the third part), *conflict* (what it doesn't need), *yonkoma* (comics with four panels)
+---
+A potter. A rival says her cups are bad. They fight. She wins the fair.
+=====
+1. A woman makes a cup every morning.
+2. Each has one small dent.
+3. *A blind man in Osaka drinks tea.*
+4. His thumb finds the dent. He smiles.
+
+# Midpoint reversal | midpoint-reversal | =md
+bad: More of the same in the middle
+good: Everything we believed was wrong
+I: A discovery in the middle that gives the story a new direction.
+W: Use it when the middle sags.
+R: at 45 to 55% of the length. Afterward the question is a different one.
+P: Add a midpoint reversal: at 50%, a fact that makes the first half look different and raises a new question.
+N: *plot twist* (a surprise), *sagging middle* (the problem it solves), *reveal* (showing what was hidden)
+---
+**Minute 5 of 10:** "We also asked a fourth fisherman where the fish have gone."
+=====
+**Minute 5 of 10:** "Then we looked into his net. The fish aren't gone. They are *smaller*. And nobody is allowed to say so."
+
+# Bookend | bookend | =md
+bad: Ends somewhere
+good: Same picture as at the start, new meaning
+I: Starting and ending with the same picture or sentence, so the change becomes visible.
+W: Use it for portraits, before-and-after stories, and essays.
+R: repeat the place and the frame exactly, and change only one thing.
+P: Close with the first shot again: same angle, same light, but the second chair is taken.
+N: *circular structure* (the end returns to the start), *callback* (returning to an earlier detail), *motif* (something that keeps coming back)
+---
+**First shot:** two chairs on a balcony, one is empty.
+
+**Last shot:** a sunset with music.
+=====
+**First shot:** two chairs on a balcony, one is empty.
+
+**Last shot:** the same balcony. Both chairs are empty. Laughter comes from the kitchen.
+
+# Denouement | denouement | =md
+bad: The climax, then credits
+good: One quiet minute to come down
+I: The calm part after the climax that shows how life goes on.
+W: Use it after strong emotions. In short videos one single shot is enough.
+R: 5 to 10% of the length.
+P: After the climax, add a short denouement: one place, one small action, no explanation.
+N: *resolution* (the answer to the main question), *epilogue* (much later), *cliffhanger* (the answer is missing)
+---
+She crosses the finish line. Cheers. **End.**
+=====
+She crosses the finish line. Cheers.
+
+*(Evening. A bathtub full of ice. She eats fries. Her phone shows 84 missed calls. She turns it over.)*
+
+**End.**
+
+# Nut graf | nut-graf | =md
+bad: Nobody says why this matters
+good: One paragraph that says: this is the story
+I: The sentence or two that say what the story is about and why now.
+W: Use it after an opening with a scene, in reports, documentaries, and explainers.
+R: after 10 to 15% of the length, and in no more than 2 sentences.
+P: Write a nut graf of two sentences to follow the opening scene: what's going on, and why it concerns the viewer today.
+N: *lede* (the first lines), *thesis* (the main claim), *bury the lede* (hiding the important part)
+---
+*(Scene: an old man waters a traffic island at night.)*
+
+"He's been doing this since spring. Next we meet his neighbor."
+=====
+*(Scene: an old man waters a traffic island at night.)*
+
+"What he does is forbidden. And it's the reason why this street is four degrees cooler than the next one."

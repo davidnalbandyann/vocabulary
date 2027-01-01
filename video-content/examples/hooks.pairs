@@ -1,0 +1,141 @@
+# Curiosity gap | curiosity-gap | =md
+bad: Gives everything away in the first line
+good: Opens a question that needs an answer
+I: The space between what people know and what they now want to know.
+W: Use it in first lines, titles, and chapter changes. Close the gap in the video, or people feel cheated.
+R: one precise, surprising fact plus one missing piece.
+P: Write 5 first lines with a curiosity gap: name one concrete fact and leave out the reason. No "you won't believe".
+N: *open loop* (an unanswered question), *clickbait* (a gap that's never closed), *payoff* (the answer)
+---
+"Today I'll show you that salt makes coffee less bitter."
+=====
+"In the navy, they put something into the coffee that has nothing to do with coffee. I tried it for a week."
+
+# In medias res | in-medias-res | =md
+bad: Starts at the beginning, with the alarm clock
+good: Starts in the middle of the trouble
+I: Beginning in the middle of the action and explaining later how it came to this.
+W: Use it for stories, travel, and projects with a crisis.
+R: show 3 to 8 s from the worst moment, then go back.
+P: Start at the moment when the tent flies away. After 6 seconds, jump back to that morning.
+N: *cold open* (a scene before the title), *flash-forward* (a look ahead), *exposition* (the explanation)
+---
+"Hi! We're Mara and Jon. This morning we packed our bags, and now we're driving to the mountains..."
+=====
+*(Storm. Jon holds a tent pole. The tent is gone.)*
+
+"The tent is over there."
+"Where?"
+"In Italy."
+
+**Nine hours earlier.**
+
+# Cold open | cold-open | 300
+bad: Logo, music, and greeting first
+good: The crack in the vase, without a word
+scene: The first three seconds of a repair video
+flags: clip nofit
+L: what you'd see before you decide to scroll on.
+I: A scene that starts immediately, before any title, logo, or greeting.
+W: Use it for almost every video. Put the title after it or leave it out.
+R: 3 to 15 s for videos of up to 10 minutes. In short videos, the first frame is already the scene.
+P: Begin with the vase breaking in close-up. No logo, no greeting. Title card only after 8 seconds.
+N: *teaser* (a short look at what's coming), *title card* (the picture with the name), *bumper* (a tiny logo clip)
+<style>.i{position:absolute;inset:0}.good .i{background:url(photos/vase.jpg) center 40%/cover;transform:scale(1.8);transform-origin:0 58px}.bad .i{background:linear-gradient(135deg,#5b21b6,#1e3a8a);color:#fff;text-align:center;font:700 46px/52px var(--dm);padding-top:88px}.bad .i small{display:block;font:500 20px/30px Inter;margin-top:10px}svg{position:absolute;inset:0}.bad svg{display:none}</style>
+<div class="i">{{FixIt Studio<small>Welcome back to my channel!</small>|}}</div><svg viewBox="0 0 476 300"><g transform="translate(-58 62) scale(.75)"><path d="M232 40l10 42-18 30 24 34-14 40 22 30" stroke="#120c08" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M224 112l-34 14M248 146l36 8M234 186l-30 22" stroke="#120c08" stroke-width="3.500" fill="none"/></g></svg>
+
+# Pattern interrupt | pattern-interrupt | 300
+bad: One more person talking at a desk
+good: Same message, from inside a bathtub
+scene: The first frame of a video about saving money
+L: which one you'd stop at while scrolling.
+I: Something that breaks with what people have just seen, so they stop.
+W: Use it in the first second and again when attention drops. It must fit the topic.
+R: one clear break: an odd place, sudden silence, an unusual angle, or a wrong object.
+P: Give me 5 pattern interrupts for the first frame about saving money. Each has to be filmable at home and mean something for the topic.
+N: *scroll stopper* (another name), *visual hook* (the picture does the work), *gimmick* (a break without meaning)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=g?`<path fill="#8fd0c8" d="M0 0h476v300H0z"/><g stroke="#7cc0b8" stroke-width="3">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*68} 0v300M0 ${i*50}h476"/>`).join('')}</g>${person({x:238,y:168,s:1,style:'cap',hair:'#d62839',shirt:'#1d3557',mood:'calm'})}<path fill="#3f9b57" d="M90 196q20-26 50-10 22-22 54-4 30-20 60 0 30-20 60 2 30-16 62 10v30H90z"/><g fill="#57b36f" stroke="#2f7d45" stroke-width="2.500">${[[120,186,-14],[172,178,10],[300,182,-8],[352,188,14],[236,196,4],[200,160,-30]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-30" y="-16" width="60" height="32" rx="4"/><circle r="9" fill="#e6f5ea"/></g>`).join('')}</g><path fill="#fff" d="M50 208h376q0 82-60 88H110q-60-6-60-88z"/><path fill="#e8eef0" d="M42 200h392v16H42z"/>`:`<path fill="#dfe5ec" d="M0 0h476v300H0z"/><path fill="#c3ccd8" d="M30 40h90v130H30zM350 30h100v70H350z"/>${person({x:238,y:168,s:1,hair:'#3a2a20',shirt:'#1d3557',mood:'talk'})}<path fill="#a9825c" d="M0 262h476v38H0z"/><path fill="#333" d="M300 200h110v64H300z"/>`})</script>
+
+# Stakes first | stakes-first | =md
+bad: Describes a topic
+good: Says what you can lose
+I: Saying at once what can be won or lost.
+W: Use it for challenges, experiments, warnings, and business stories.
+R: one sentence with a person, a goal, and a price or a deadline.
+P: Rewrite the opening so the stakes are clear in the first sentence: who, what's at risk, and until when.
+N: *ticking clock* (the time limit), *tension* (not knowing how it ends), *so what?* (the question it answers)
+---
+"In this video, we look at how bridges are tested before they open."
+=====
+"At six tomorrow, 40 trucks will drive onto this bridge. If Lena has made a mistake in her math, she's standing below it."
+
+# Cost of inaction | negative-hook | =md
+bad: "5 tips for better sleep"
+good: Names a mistake you may be making right now
+I: A hook that shows what goes wrong if nothing changes.
+W: Use it for teaching, health, money, and tools. Only with facts, and without fear that isn't justified.
+R: say the mistake, who makes it, and that there's a simple way out.
+P: Write a hook that names one common mistake and its result, in under 12 words, true and without panic.
+N: *loss aversion* (losses feel stronger than wins), *pain point* (what bothers people), *fearmongering* (the dishonest version)
+---
+"Here are five tips for your sourdough."
+=====
+"If your bread is flat, you probably let it rise *too long*, not too short."
+
+# Specificity | specific-hook | =md
+bad: "Amazing results fast"
+good: A number, a place, a detail
+I: Using an exact number, name, or detail instead of a general claim.
+W: Use it in every hook, title, and headline.
+R: at least one odd detail. "11 days" is more believable than "quickly", and "€43" more than "cheap".
+P: Replace every general word in this hook with an exact number, place, or object from the facts I gave you.
+N: *concreteness* (things you can picture), *social proof* (others have done it), *superlative* (best, biggest: weak words)
+---
+"How I saved a lot of money by repairing my old car."
+=====
+"This part costs €1,140 at the dealer. I found it behind a pizzeria in Gdańsk for €43."
+
+# Promise and payoff | promise-payoff | =md
+bad: The title promises what never comes
+good: The answer comes, and then a bit more
+I: The title and hook make a promise, and the video keeps it.
+W: Check it last: does the video answer exactly the question from the title?
+R: mention the promise within 10 s, and keep it by 60 to 80% of the length at the latest.
+P: List every promise made in the title and the first 15 seconds, and the time when each one is kept. Mark broken ones.
+N: *clickbait* (promise without payoff), *expectation* (what people came for), *viewer trust* (what you lose)
+---
+**Title:** "I lived on €1 a day"
+
+**At 9:40:** "...and that's why I stopped on day two and ordered sushi."
+=====
+**Title:** "I lived on €1 a day for two weeks"
+
+**At 9:40:** the whole shopping list, what was left on day 14, and the one day it was €1.60
+
+# Audience callout | audience-callout | =md
+bad: "Hey guys!"
+good: The right people feel meant
+I: Naming the people for whom the video is made, in the first words.
+W: Use it for narrow topics. It loses the wrong people early, and that's good.
+R: describe a situation, not an age group. "If you've just moved in" is better than "for 25- to 34-year-olds".
+P: Start with a callout that names a situation only our audience knows, in under 10 words.
+N: *niche* (a narrow topic), *relatability* ("that's me"), *self-selection* (people sort themselves)
+---
+"Hey guys, what's up? So today's video is for everyone who likes plants."
+=====
+"Your basil from the supermarket always dies after six days? It's not you. It's the pot."
+
+# First frame | first-frame | 330
+bad: Black fade-in: an empty tile
+good: Readable before it even moves
+scene: The first frame of a short video in a feed
+L: what the picture tells you without any motion or sound.
+I: The very first picture of a video, which people often see still and without sound.
+W: Design it on purpose for every vertical video.
+R: no fade-in. Subject, place, and question must be visible at 0.0 s.
+P: Design frame 1 as a poster: one subject in motion, 3 to 5 words on screen, no black, no logo.
+N: *cover frame* (the chosen still picture), *autoplay* (starts by itself), *fade-in* (rising from black)
+<style>.ph{position:absolute;left:143px;top:12px;width:190px;height:306px;border:7px solid #15181f;border-radius:26px;overflow:hidden;background:#000}.good .ph{background:#1a1a1a url(photos/goblet.jpg) 60% center/cover}.t{position:absolute;left:12px;right:12px;top:42px;text-align:center;font:800 25px/28px var(--bri);color:#fff;-webkit-text-stroke:6px #111;paint-order:stroke}</style>
+<div class="ph">{{|<div class="t">Found under a parking lot</div>}}</div>

@@ -1,0 +1,142 @@
+# Retention curve | retention-curve | 300
+bad: Falls off a cliff in the first 10 seconds
+good: Small step at the start, then almost flat
+scene: How many viewers are still watching, for two videos
+L: the left part of the line.
+I: A chart that shows how many viewers are still there at each moment.
+W: Look at it after every upload, and compare it with your own videos of the same length.
+S: YouTube shows it as "key moments for audience retention", with the intro, top moments, spikes, and dips ([[X:https://support.google.com/youtube/answer/9314415|YouTube Help, Key moments for audience retention]]).
+R: a healthy start keeps about 65 to 75% at 0:30.
+P: Here is the retention curve. Find the three steepest drops, tell me what's said and shown there, and suggest one cut for each.
+N: *drop-off* (the place where people leave), *average view duration* (the mean time), *spike* (a place people watch again)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300" font-family="Inter Variable" font-weight="650" font-size="14"><path fill="#fff" d="M0 0h476v300H0z"/><g stroke="#e3e6ec"><path d="M56 40h396M56 96h396M56 152h396M56 208h396"/></g><g fill="#667" text-anchor="end"><text x="48" y="45">100%</text><text x="48" y="157">50%</text><text x="48" y="257">0%</text></g><path fill="{{#d92d2022|#1a7f4b22}}" d="{{M56 40C66 120 84 176 116 190S260 214 452 234V252H56z|M56 40C66 74 84 90 116 96S250 110 300 104 400 124 452 132V252H56z}}"/><path fill="none" stroke="{{#d92d20|#1a7f4b}}" stroke-width="6" stroke-linecap="round" d="{{M56 40C66 120 84 176 116 190S260 214 452 234|M56 40C66 74 84 90 116 96S250 110 300 104 400 124 452 132}}"/><path stroke="#333" stroke-width="2" d="M56 252h396"/><g fill="#667"><text x="56" y="274">0:00</text><text x="418" y="274">8:00</text></g><text x="{{150|150}}" y="{{150|74}}" font-size="17" fill="{{#b42318|#14683c}}">{{"Welcome to my channel..."|starts with the problem}}</text></svg>
+
+# Re-hook | re-hook | =md
+bad: After the intro, a plain list
+good: Every two minutes, a new reason to stay
+I: A new question or surprise at the moment when the first one has been answered.
+W: Put one at every place where a part ends, because people leave there.
+R: every 60 to 120 s in long videos, and at about 8 to 10 s in short ones.
+P: Add a re-hook at the end of each chapter: one sentence that opens the next question before the old one is fully closed.
+N: *open loop* (the unanswered question), *chapter change* (the risky moment), *tease* (showing a bit of what's coming)
+---
+"That was the engine. Next, the gearbox."
+=====
+"So the engine runs. But do you hear that knocking? That's not the engine."
+
+# Open loop | open-loop | =md
+bad: Every question is answered at once
+good: One question stays open until the end
+I: A question that's raised early and answered late.
+W: Use one large loop for the whole video and small ones for its parts.
+R: no more than 2 or 3 open at the same time, and close them in reverse order.
+P: Open one loop at 0:10 that closes at 90% of the length, and mention it once in the middle, so nobody forgets it.
+N: *Zeigarnik effect* (unfinished things stay in memory), *cliffhanger* (open at the end), *payoff* (the answer)
+---
+"The box was empty, by the way. Let's look at how I opened it."
+=====
+"I'll show you what was in the box. But first I have to tell you why I had to open it *under water*."
+
+# Dead air | dead-air | =md
+bad: Nine seconds of loading bar
+good: Cut to the result
+I: Time in which nothing new happens, no matter whether there's talking.
+W: Look for it while you watch with your hand on the mouse. Mark each place where you want to skip.
+R: if nothing new has been said or shown for about 5 s, cut it or add something. Silence with a purpose isn't dead air.
+P: Mark every passage over 5 seconds without new information, a new picture, or a feeling, and suggest the cut.
+N: *filler* (words without content), *jump cut* (the usual cure), *hold* (a pause on purpose)
+---
+"Now I save it... it's loading... it always takes a bit... almost... my computer is old... there we go."
+=====
+"Save." *(cut)* "There. And now look at the shadow."
+
+# Value density | value-density | =md
+bad: One fact in 40 seconds
+good: Four facts in 20 seconds
+I: How much that's new or useful comes per minute.
+W: Raise it in tutorials and news. Lower it on purpose in calm, emotional parts.
+R: at least one new thing every 5 to 10 s in teaching videos.
+P: Count the new facts per 30 seconds in this script. Shorten every part below 3 without losing a fact.
+N: *padding* (stretching), *pace* (the speed you feel), *cognitive load* (how much people can take in)
+---
+"So knives. We all use knives. I love knives. And a question I get a lot is, how do you actually sharpen one? Great question."
+=====
+"15 degrees: lay two coins under the back. Push edge first. Ten strokes per side. Test it on paper, never on your thumb."
+
+# Visual change rate | visual-change-rate | 300
+bad: 20 seconds, one picture
+good: Every few seconds something new to see
+scene: The timeline of 20 seconds from a talking video
+L: how many different pictures there are.
+I: How often the picture changes, through cuts, graphics, or a new picture size.
+W: Use it in talking videos. Change for a reason, not by the clock.
+R: every 3 to 6 s in teaching videos. Not every second, because that's tiring.
+P: Plan a visual change every 4 to 5 seconds: closer crop, hands, graphic, B-roll. Each must fit the sentence it covers.
+N: *B-roll* (additional footage), *punch-in* (a closer crop), *average shot length* (the number for it)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 300"></svg>
+<script>each((p,g)=>{let h='<path fill="#14161d" d="M0 0h476v300H0z"/>';const K=g?[0,1,2,3,0,4]:[0,0,0,0,0,0];K.forEach((k,i)=>{const x=14+i%3*152,y=18+(i/3|0)*126,b='<path fill="#c7d8e8" d="M0 0h144v106H0z"/>';h+=`<clipPath id="z${g}${i}"><rect x="${x}" y="${y}" width="144" height="106" rx="6"/></clipPath><g clip-path="url(#z${g}${i})"><g transform="translate(${x} ${y})">${[b+person({x:72,y:70,s:.5,style:'long',hair:'#7a3b1d',shirt:'#386641',mood:'talk'}),b+person({x:72,y:96,s:.95,style:'long',hair:'#7a3b1d',shirt:'#386641',mood:'happy'}),'<path fill="#e9d8a6" d="M0 0h144v106H0z"/><path fill="#8d99ae" d="M20 64l90-26 8 12-88 32z"/><path fill="#5a3b26" d="M104 34l34-12 8 16-32 12z"/><path fill="#e0a27c" d="M30 106q-6-40 26-38l14 8-12 30z"/>','<path fill="#ffcf33" d="M0 0h144v106H0z"/><path d="M26 84h92M26 84l84-34" stroke="#222" stroke-width="6" stroke-linecap="round"/><text x="72" y="36" text-anchor="middle" font-family="Bricolage Grotesque Variable" font-weight="800" font-size="30" fill="#222">15°</text>','<path fill="#bc4749" d="M0 0h144v106H0z"/><circle cx="72" cy="56" r="34" fill="#e63946"/><path fill="#386641" d="M72 26l-18-10 18 4 18-4z"/><path stroke="#fff" stroke-width="3" d="M60 20v74M76 20v74"/>'][k]}</g></g>`});p.querySelector('svg').innerHTML=h+`<text x="14" y="282" font-family="Inter Variable" font-weight="650" font-size="14" fill="#9aa3b5">0 s</text><text x="462" y="282" text-anchor="end" font-family="Inter Variable" font-weight="650" font-size="14" fill="#9aa3b5">20 s</text>`})</script>
+
+# Progress marker | progress-marker | =md
+bad: How long does this go on?
+good: "Two down, one to go"
+I: A sign that tells viewers how far they've come.
+W: Use it in lists, challenges, and long explanations.
+R: mention it at each step, and make the last step the most interesting one.
+P: Add progress markers: "1 of 3" on screen at each step, and say before the last one why it's the hardest.
+N: *chapters* (sections to jump to), *countdown list* (from the last place to the first), *completion* (the wish to finish)
+---
+"Okay, another thing you can do is check the chain."
+=====
+**2 of 3** *(on screen)*
+
+"Brakes, done. Chain, done. The last one is the reason why I fell off the bike."
+
+# Payoff delay | payoff-delay | =md
+bad: The result after 15 seconds
+good: The result late, with good reasons on the way
+I: Delaying the answer while each step there is worth watching.
+W: Use it for experiments and restorations. Never just stretch.
+R: show the result at 80 to 90%, and give a smaller result every 60 to 90 s.
+P: Move the final reveal to 85% and place three small results before it, each one changing what we expect at the end.
+N: *reveal* (the moment of showing), *stretching* (delay without content), *partial payoff* (a smaller answer)
+---
+**0:15** "And here's the finished table! Now let me show you how I did it."
+=====
+**1:10** Under the paint: oak
+**2:30** Under the oak: a name
+**4:00** The name is in the phone book
+**5:10** The finished table, and the woman whose father built it
+
+# Early exit cue | exit-cue | =md
+bad: Says "finally" and "to sum up"
+good: Stops before people can leave
+I: Words, music, or pictures that tell viewers the video is ending.
+W: Remove them from the last 20% of the video.
+R: avoid "in conclusion", "so, that's it", a fade in the music, and a wider picture. End within 5 s of the last new thought.
+P: Find every exit cue in the last minute and remove it. End on the strongest line.
+N: *outro* (the ending), *end screen* (the links at the end), *button* (a short last line)
+---
+"So, to sum up what we've learned today..." *(the music gets louder)*
+
+38% leave here.
+=====
+"...and that's why he never sold it." *(he starts the engine)*
+
+*(end)*
+
+# Rewatch trigger | rewatch-trigger | =md
+bad: Everything clear the first time
+good: One detail you want to check
+I: Something that makes people watch a part or the whole video again.
+W: Use it in short videos, where each new viewing counts.
+R: a detail that was visible from the start, a very fast list, or an end that flows into the beginning.
+P: Hide the solution in plain sight in the first second, and point to it in the last line, so people go back.
+N: *Easter egg* (a hidden detail), *seamless loop* (the end leads to the start), *replay* (watching again)
+---
+"The thief was the gardener. Bye!"
+=====
+"The thief was in the picture from the start. **Look at the mirror.**"
+
+*(the video starts again)*

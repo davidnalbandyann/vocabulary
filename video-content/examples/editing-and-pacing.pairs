@@ -1,0 +1,168 @@
+# J-cut | j-cut | 270
+bad: Sound and picture change together
+good: You hear the next scene before you see it
+scene: The editing timeline between a kitchen and a harbor
+L: where the blue sound begins.
+I: The sound of the next scene starts before its picture.
+W: Use it to pull people into a new scene and to make conversations flow.
+R: 0.3 to 1 s in conversations, 1 to 3 s between scenes.
+P: Start the harbor sounds 1.5 s before the cut, while we still see the kitchen.
+N: *L-cut* (the old sound goes on), *split edit* (the name for both), *sound bridge* (the same idea between scenes)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 270"></svg>
+<script>each((p,g)=>{const wave=(x,w,c)=>{let d='';for(let i=0;i<w;i+=6)d+=`M${x+i} ${202-(8+20*Math.abs(Math.sin(i*.31)*Math.cos(i*.13)))}v${2*(8+20*Math.abs(Math.sin(i*.31)*Math.cos(i*.13)))}`;return `<rect x="${x-3}" y="166" width="${w+2}" height="72" rx="6" fill="${c}33"/><path d="${d}" stroke="${c}" stroke-width="3.500"/>`};const c=g?158:238;p.querySelector('svg').innerHTML=`<path fill="#1c1f28" d="M0 0h476v270H0z"/><g font-family="Inter Variable" font-weight="650" font-size="14" fill="#aeb6c6"><text x="20" y="30">Picture</text><text x="20" y="158">Sound</text></g><clipPath id="a${g}"><rect x="20" y="40" width="215" height="94" rx="6"/></clipPath><g clip-path="url(#a${g})"><path fill="#f0b35a" d="M0 0h476v300H0z"/><path fill="#d98e32" d="M20 100h220v40H20z"/><path fill="#b9462c" d="M60 74h60v32H60z"/><path d="M76 66q-8-10 0-18M96 66q-8-10 0-18" stroke="#fff" stroke-width="4" fill="none"/>${person({x:180,y:96,s:.42,style:'bun',hair:'#4a2a18',shirt:'#fff'})}</g><clipPath id="b${g}"><rect x="238" y="40" width="218" height="94" rx="6"/></clipPath><g clip-path="url(#b${g})"><path fill="#9fd0ea" d="M200 0h276v300H200z"/><path fill="#2a6f97" d="M200 104h276v40H200z"/><path fill="#fff" d="M330 104l10-50 40 50z"/><path fill="#7a2e1d" d="M316 104h80l-14 16h-52z"/><path d="M270 66q8-8 14 0 6-8 14 0M420 56q8-8 14 0 6-8 14 0" stroke="#fff" stroke-width="3.500" fill="none"/></g>${wave(23,c-27,'#f0b35a')}${wave(c+4,452-c,'#5cb8e6')}<path d="M237 36v206" stroke="#fff" stroke-width="2.500" stroke-dasharray="6 5"/>`+(g?`<text x="162" y="258" font-family="Inter Variable" font-weight="650" font-size="14" fill="#5cb8e6">seagulls start here</text>`:'')})</script>
+
+# Kuleshov effect | kuleshov-effect | 290
+bad: Face, then a wall: we feel nothing
+good: Same face, then soup: he's hungry
+scene: Two shots after each other
+L: the man's face. It's the same drawing in both.
+I: People read a feeling into a face from the picture that comes after it.
+W: Use it to tell feelings through order instead of acting. Choose carefully what follows a face.
+R: face 2 s, object 2 s, face again 1 s.
+P: Keep his expression neutral and cut to the steaming soup, so that the audience reads the hunger into his face.
+N: *eyeline match* (look, then object), *reaction shot* (the face afterward), *juxtaposition* (meaning from two things side by side)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 290"></svg>
+<script>each((p,g)=>{p.querySelector('svg').innerHTML=`<path fill="#14151a" d="M0 0h476v290H0z"/><clipPath id="k1${g}"><path d="M14 40h220v200H14z"/></clipPath><g clip-path="url(#k1${g})"><path fill="#8c8c86" d="M0 0h476v300H0z"/>${person({x:124,y:172,s:1.05,hair:'#2c2c2c',shirt:'#4a4a48',skin:'#cfcac2'})}</g><clipPath id="k2${g}"><path d="M242 40h220v200H242z"/></clipPath><g clip-path="url(#k2${g})">${g?'<path fill="#6f6a62" d="M200 0h276v300H200z"/><path fill="#4a4641" d="M200 180h276v100H200z"/><path fill="#f0eee8" d="M276 150h152q-6 62-50 66h-52q-44-4-50-66z"/><ellipse cx="352" cy="150" rx="76" ry="17" fill="#fff"/><ellipse cx="352" cy="151" rx="64" ry="12" fill="#b5a68c"/><path d="M324 128q-14-18 0-34t0-32M352 126q-14-18 0-34t0-32M380 128q-14-18 0-34t0-32" stroke="#fff9" stroke-width="6" fill="none" stroke-linecap="round"/>':'<path fill="#a5a39c" d="M200 0h276v300H200z"/><path fill="#8d8b85" d="M200 214h276v60H200z"/>'}</g><g font-family="Inter Variable" font-weight="650" font-size="15" fill="#9aa0ad"><text x="14" y="28">1</text><text x="242" y="28">2</text></g>`})</script>
+
+# Cross-cutting | cross-cutting | 290
+bad: First all of her, then all of the train
+good: She, train, she, train: will she make it?
+scene: Six shots of a woman who must catch a train
+L: the order of the colors.
+I: Switching between two places where things happen at the same time.
+W: Use it for races, rescues, and two people who will meet.
+R: shorten the shots from about 4 s to under 1 s before the two lines meet.
+P: Cross-cut between her run and the train doors, each shot shorter than the last: 3 s, 2 s, 1.5 s, 1 s, 0.5 s.
+N: *parallel editing* (related stories, not always at the same time), *ticking clock* (the time limit), *convergence* (the lines meet)
+<style>svg{display:block}</style>
+<svg viewBox="0 0 476 290"></svg>
+<script>each((p,g)=>{const o=g?[0,1,0,1,0,1]:[0,0,0,1,1,1],c=[0,0];let h='<path fill="#14151a" d="M0 0h476v290H0z"/>';o.forEach((k,i)=>{const n=c[k]++,x=14+i%3*152,y=20+(i/3|0)*130;h+=`<clipPath id="q${g}${i}"><rect x="${x}" y="${y}" width="144" height="118" rx="6"/></clipPath><g clip-path="url(#q${g}${i})"><g transform="translate(${x} ${y})">`+(k?`<path fill="#1d4e89" d="M0 0h144v118H0z"/><g transform="translate(${-n*4} 0)"><path fill="#e8eef5" d="M10 24h150v66H10z"/><path fill="#c1121f" d="M10 62h150v10H10z"/><path fill="#1d4e89" d="M24 32h28v24H24zM112 32h28v24h-28z"/><path fill="#333" d="M62 30h40v60H62z"/><path fill="#9fb4c8" d="M62 30h${8+n*6}v60h-${8+n*6}zM${94-n*6} 30h${8+n*6}v60h-${8+n*6}z"/></g><path fill="#111" d="M0 92h144v26H0z"/>`:`<path fill="#f4a261" d="M0 0h144v118H0z"/><path fill="#d97b35" d="M0 88h144v30H0z"/><g transform="translate(${46+n*24} 50) scale(${1+n*.12})"><circle cy="-20" r="9" fill="#8a4b2d"/><path d="M-9-24q-14 0-16 10" stroke="#1d1210" stroke-width="7" fill="none" stroke-linecap="round"/><path fill="#7b2cbf" d="M-9-10H9l4 28h-22z"/><path d="M-4 18l-14 16M6 18l12 10-2 12M8-4l14 8M-8-4l-12 10" stroke="#1d1210" stroke-width="5.500" fill="none" stroke-linecap="round"/></g>`)+'</g></g>'});p.querySelector('svg').innerHTML=h})</script>
+
+# L-cut | l-cut | =md
+bad: We only look at the person who talks
+good: We hear her and see what it does to him
+I: The sound of a shot goes on while the picture has already moved to the next one.
+W: Use it in interviews and conversations to show a reaction, or to cover a cut with other pictures.
+R: change the picture 0.3 to 1 s before the sentence ends, or stay on the listener for the whole line.
+P: Keep her voice running over his reaction. Cut to his face on the word "sold", not after the sentence.
+N: *J-cut* (sound comes first), *reaction shot* (the listener's face), *B-roll* (pictures that go with the words)
+---
+**Picture:** ANNA talks, 4 s
+**Sound:** "I sold the boat, Dad."
+
+**Picture:** DAD, silent, 2 s
+**Sound:** silence
+=====
+**Picture:** ANNA, 1.5 s
+**Sound:** "I sold..."
+
+**Picture:** DAD puts down his cup
+**Sound:** "...the boat, Dad."
+
+# Jump cut | jump-cut | =md
+bad: Every pause stays in
+good: The pauses are gone, the thought runs
+I: A cut within the same shot that skips some time, so the person visibly jumps.
+W: Use it in talking videos for speed, or to show that time passes. Avoid it in calm, emotional scenes.
+R: cut pauses above about 0.3 s, and change the picture size by 10 to 20% at every second cut so it looks intended.
+P: Remove filler words and pauses over 0.3 s with jump cuts, and punch in 15% on every second cut. Keep the pause before the price.
+N: *punch-in* (a closer crop), *30-degree rule* (move the camera at least that much between shots), *dead air* (time without content)
+---
+"So, um... the thing is... *(breathes in)* ...this knife is, like, four hundred years old. *(looks for it)* Yeah. And it's still sharp."
+
+**11 seconds**
+=====
+"This knife is four hundred years old. | And it's still sharp. | *(cuts a tomato, silence)*"
+
+**5 seconds**, second part 15% closer
+
+# Smash cut | smash-cut | =md
+bad: Soft fade: the joke dies
+good: Hard cut into the exact opposite
+I: A sudden cut from one mood to its opposite, such as loud to silent.
+W: Use it for jokes, shocks, and waking from a dream.
+R: cut within the last word, without any fade, and jump in loudness by at least 10 dB.
+P: Smash cut from "I'd never do karaoke" to her screaming into the microphone, in the middle of her last word.
+N: *cut on the punchline* (the same for jokes), *contrast* (the reason why it works), *dissolve* (the soft opposite)
+---
+"I would never, ever sleep in a tent."
+
+*(slow fade to black, soft music)*
+
+Evening. She sits in a tent.
+=====
+"I would never, ever sleep in a t—"
+
+**SMASH CUT:** Night. Storm. A tent lies on her face. She stares at the camera.
+
+# Cutaway | cutaway | =md
+bad: A visible jump in the interview
+good: His hands cover the cut
+I: A short shot of something else that covers a cut or shows what people talk about.
+W: Film at least five cutaways for every interview: hands, tools, the room, details, a look out of the window.
+R: 2 to 4 s each. Start it before the cut and end it after.
+P: Cover each jump in the interview with a 3-second cutaway that shows what he's talking about at that moment.
+N: *B-roll* (all the additional footage), *insert shot* (a detail from the scene itself), *coverage* (enough shots to choose from)
+---
+**0:12** "My father built this oven."
+
+*(head jumps to the left)*
+
+**0:15** "It's never been cold since 1961."
+=====
+**0:12** "My father built this oven."
+
+**0:14, cutaway:** a hand runs over the black bricks
+
+**0:17** "It's never been cold since 1961."
+
+# Average shot length | average-shot-length | =md
+bad: "Make it faster"
+good: Shot lengths for each part
+I: The length of a video divided by its number of shots.
+W: Use it to talk about pace with numbers, and to compare your edit with a model.
+R: about 1.5 to 3 s for short social videos, 3 to 6 s for documentaries, and 10 s and more for calm films.
+P: Aim for an average shot length of 2 s in the first 15 s, 4 s in the explanation, and one shot of 9 s at the end.
+N: *pace* (how fast it feels), *rhythm* (the pattern of long and short), *long take* (one shot without a cut)
+---
+"The middle feels slow. Can you make it snappier and more dynamic?"
+=====
+"The middle has an average shot length of 7.5 s, the opening 2.1 s. Bring the middle to 4 s: cut shots 14 to 19 by half. Leave shot 20 at 9 s, it needs the silence."
+
+# Montage | montage-sequence | =md
+bad: Seven nice pictures without an order
+good: Each shot shows one step further
+I: A row of short shots that squeezes a long time into a few seconds.
+W: Use it for learning, building, traveling, and growing.
+R: 6 to 12 shots of 1 to 2 s, with one thing that visibly changes, and one failure in the middle.
+P: Write a 20-second montage in which the wall grows with every shot, one shot where it falls down, and the same camera position at the start and end.
+N: *time compression* (long time made short), *running gag* (a joke that returns), *match cut* (joining two shots by shape)
+---
+Training. Sunrise. Shoes. Sweat. Music. City. Smile.
+=====
+1. First day: 12 seconds under water
+2. Day 9: 40 seconds, she laughs
+3. Day 20: 31 seconds, she hits the water
+4. Day 48: 2:05, nobody is watching
+5. Same jetty as on day 1. She breathes in.
+
+# Hold | hold-shot | =md
+bad: Cut away at the strongest moment
+good: The camera stays two seconds too long
+I: Keeping a shot longer than expected, so a feeling can arrive.
+W: Use it after bad news, a good joke, or an important answer. Once or twice per video.
+R: 2 to 4 s without words or music.
+P: After "I never called him back", hold on her face for 3 seconds. No music, no cut.
+N: *beat* (a short pause), *breathing room* (time to understand), *button* (the small end of a scene)
+---
+"I never called him back."
+
+*(cut at once to drone footage, music)*
+=====
+"I never called him back."
+
+*(her face, 3 s. A tram passes outside. She looks at the phone and turns it over.)*
+
+*(cut)*

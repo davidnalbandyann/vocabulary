@@ -95,18 +95,18 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Forms and errors](frontend/forms-and-errors.md): 11 terms
 - [x] [Testing](frontend/testing.md): 10 terms
 
-## Video content (0 terms)
+## Video content (101 terms)
 
-- [ ] [Hooks](video-content/hooks.md): 0 terms
-- [ ] [Story structure](video-content/story-structure.md): 0 terms
-- [ ] [Scripting](video-content/scripting.md): 0 terms
-- [ ] [Shots and framing](video-content/shots-and-framing.md): 0 terms
-- [ ] [Lighting](video-content/lighting.md): 0 terms
-- [ ] [Editing and pacing](video-content/editing-and-pacing.md): 0 terms
-- [ ] [Sound](video-content/sound.md): 0 terms
-- [ ] [Color grading](video-content/color-grading.md): 0 terms
-- [ ] [Platform formats](video-content/platform-formats.md): 0 terms
-- [ ] [Retention](video-content/retention.md): 0 terms
+- [x] [Hooks](video-content/hooks.md): 10 terms
+- [x] [Story structure](video-content/story-structure.md): 10 terms
+- [x] [Scripting](video-content/scripting.md): 10 terms
+- [x] [Shots and framing](video-content/shots-and-framing.md): 12 terms
+- [x] [Lighting](video-content/lighting.md): 10 terms
+- [x] [Editing and pacing](video-content/editing-and-pacing.md): 10 terms
+- [x] [Sound](video-content/sound.md): 10 terms
+- [x] [Color grading](video-content/color-grading.md): 10 terms
+- [x] [Platform formats](video-content/platform-formats.md): 9 terms
+- [x] [Retention](video-content/retention.md): 10 terms
 
 ## Backend (0 terms)
 
