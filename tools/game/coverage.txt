@@ -244,7 +244,8 @@ Juice = Juice
 Haptics/Rumble = Haptics
 Responsive Controls = Input latency; Acceleration curve
 Easing Curves = Ease-out
-Squash & Stretch, Anticipation = ! Next, in [Animation principles](../motion-design/animation-principles.md)
+Squash & Stretch = Squash and stretch
+Anticipation = Anticipation
 Follow-Through = Successive breaking of joints
 # Audio
 Spatial Audio = Spatial audio

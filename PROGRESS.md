@@ -49,18 +49,18 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [Visual styles](design/visual-styles.md): 19 terms
 - [x] [Critique](design/critique.md): 12 terms
 
-## Motion design (15 terms)
+## Motion design (121 terms)
 
-- [ ] [Timing](motion-design/timing.md): 0 terms
-- [ ] [Easing](motion-design/easing.md): 1 terms (samples only)
-- [ ] [Springs](motion-design/springs.md): 2 terms (samples only)
-- [ ] [Animation principles](motion-design/animation-principles.md): 2 terms (samples only)
-- [ ] [Choreography and stagger](motion-design/choreography-and-stagger.md): 2 terms (samples only)
-- [ ] [Transitions](motion-design/transitions.md): 2 terms (samples only)
-- [ ] [Kinetic type](motion-design/kinetic-type.md): 2 terms (samples only)
-- [ ] [Camera and depth](motion-design/camera-and-depth.md): 2 terms (samples only)
-- [ ] [Effects](motion-design/effects.md): 2 terms (samples only)
-- [ ] [Remotion terms](motion-design/remotion-terms.md): 0 terms
+- [x] [Timing](motion-design/timing.md): 11 terms
+- [x] [Easing](motion-design/easing.md): 16 terms
+- [x] [Springs](motion-design/springs.md): 12 terms
+- [x] [Animation principles](motion-design/animation-principles.md): 14 terms
+- [x] [Choreography and stagger](motion-design/choreography-and-stagger.md): 13 terms
+- [x] [Transitions](motion-design/transitions.md): 12 terms
+- [x] [Kinetic type](motion-design/kinetic-type.md): 13 terms
+- [x] [Camera and depth](motion-design/camera-and-depth.md): 12 terms
+- [x] [Effects](motion-design/effects.md): 11 terms
+- [x] [Remotion terms](motion-design/remotion-terms.md): 7 terms
 
 ## Game dev (319 terms)
 

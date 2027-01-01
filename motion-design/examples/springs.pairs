@@ -1,0 +1,143 @@
+# Critically damped spring | critically-damped | 290 | 1900 50
+bad: Bouncy sheet over a serious form
+good: Fastest arrival without any bounce
+scene: A payment sheet slides up on a tablet
+L: the top edge of the sheet as it arrives.
+I: A spring set so that it reaches its goal as fast as possible without swinging past it.
+W: Use it for panels, sheets, menus, and everything serious.
+S: Material's default springs for color and opacity use a damping ratio of 1 ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: damping ratio 1. With mass 1 that means damping = 2 × √stiffness, such as 40 for a stiffness of 400.
+P: Open the sheet with a critically damped spring: stiffness 300, damping 35, mass 1. No bounce.
+N: *damping ratio* (how much a spring swings), *overdamped* (slower than needed), *underdamped* (bouncy)
+<style>.pair-panel{background:#cfe0ea!important}.pg0{padding:22px 28px;font-size:16px;line-height:26px}.s{position:absolute;left:18px;right:18px;top:96px;height:420px;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -10px 34px #1b304a44;padding:20px 26px;font-size:17px}.s div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e6e8ee}.s b.h{font-size:21px}</style>
+<div class="pg0"><h3>Rent for the boathouse</h3>July, 24 square meters</div><div class="s"><b class="h">Pay €640?</b><div><span>To</span><b>Harbor Trust</b></div><div><span>From</span><b>Main account</b></div><div><span>On</span><b>1 July</b></div></div>
+<script>const x=G?S(t-250,{stiffness:190,damping:27.6}):S(t-250,{stiffness:190,damping:7});T('.s',`translateY(${(1-x)*210+P(t,1720,170,E.quadIn)*210}px)`)</script>
+
+# Stiffness | spring-stiffness | 280 | 2400 50
+bad: Stiffness 50: the keys feel asleep
+good: Stiffness 700: quick and crisp
+scene: A row of keys pressed one after the other
+L: how long each key needs to come back up.
+I: How strongly a spring pulls toward its goal.
+W: Raise it for small, near, often-used things. Lower it for large things that travel far.
+S: Material uses 1400 for small parts such as switches, 700 for medium ones, and 300 for full screens ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: 4 times the stiffness makes the motion twice as fast.
+P: Give the keys a spring with stiffness 600 and damping ratio 0.8, so they come back within about 150 ms.
+N: *tension* (another name), *response* (Apple's way to set the speed), *mass* (weight, which slows things down)
+<style>.pair-panel{background:#241c2e!important}.k{position:absolute;top:70px;width:66px;height:150px;border-radius:0 0 12px 12px;transform-origin:50% 0}.k:after{content:"";position:absolute;inset:auto 0 0;height:16px;border-radius:0 0 12px 12px;background:#0004}</style>
+<div class="k" style="left:38px;background:#ff5a5f"></div><div class="k" style="left:110px;background:#ff9f45"></div><div class="k" style="left:182px;background:#ffd84d"></div><div class="k" style="left:254px;background:#4ad991"></div><div class="k" style="left:326px;background:#3fb8ff"></div><div class="k" style="left:398px;background:#a97bff"></div>
+<script>const k=G?700:50;$$('.k').forEach((e,i)=>{const a=150+i*230,d=t-a,down=d<0?0:d<90?d/90:1-S(d-90,{stiffness:k,damping:2*Math.sqrt(k)*.72});T(e,`translateY(${down*30}px) scaleY(${1-down*.12})`);e.style.filter=`brightness(${1+.35*clamp(down)})`})</script>
+
+# Mass | spring-mass | 300 | 2400 50
+bad: Feather and anvil move the same
+good: The heavy one starts late and swings long
+scene: A feather and an anvil hang on two springs
+L: the right-hand weight, the anvil.
+I: The weight of the thing on the spring. More of it means a slower start and longer swinging.
+W: Use it to make large things feel heavy next to light ones.
+R: keep mass at 1 for interfaces and change stiffness instead. Use 2 to 5 for heavy things in illustrations.
+P: Give the feather mass 0.4 and the anvil mass 6 with the same spring, stiffness 200, damping 12.
+N: *inertia* (what mass causes), *weight* (the animator's word), *stiffness* (the other way to change speed)
+<style>.pair-panel{background:#f7d9c4!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><path fill="#5a2a33" d="M60 0h356v18H60z"/><path class="s1" fill="none" stroke="#5a2a33" stroke-width="4"/><path class="s2" fill="none" stroke="#5a2a33" stroke-width="4"/><g class="a"><path d="M0 0q34 26 14 84-6-4-12-4-30-30-2-80z" fill="#fff" stroke="#5a2a33" stroke-width="2"/><path d="M0 0q8 50 4 98" stroke="#5a2a33" stroke-width="2.500" fill="none"/></g><g class="b"><path fill="#2f3542" d="M-62 0h108q22 2 34 16-24 14-46 14l-12 20 22 22v12h-88V72l22-22-10-20q-30-4-30-30z"/></g></svg>
+<script>const z=(y)=>{let d='';const n=9;for(let i=0;i<=n;i++)d+=(i?'L':'M')+(i==0||i==n?0:i%2?-15:15)+' '+(18+(y-18)*i/n);return d};const f=(m,s)=>{const x=S(t-200,{stiffness:120,damping:s,mass:m});return M(70,168,x)};const y1=G?f(.35,4):f(1,5),y2=G?f(5,7):f(1,5);A('.a',{transform:`translate(140 ${y1})`});A('.b',{transform:`translate(330 ${y2})`});A('.s1',{d:z(y1),transform:'translate(140 0)'});A('.s2',{d:z(y2),transform:'translate(330 0)'})</script>
+
+# Interruptible animation | interruptible-animation | 300 | 2600 50
+bad: Second tap ignored: it must finish first
+good: Turns around at once, keeping its speed
+scene: A side menu tapped open and closed again right away
+L: what the panel does at the second tap.
+I: A motion that can be stopped or turned around at any moment.
+W: Use it for everything people open, close, or drag. Blocking motion makes an app feel slow.
+S: fluid interfaces are described as responsive, interruptible, and redirectable, after Apple's WWDC 2018 talk ([[X:https://medium.com/@nathangitter/building-fluid-interfaces-ios-swift-9732bb934bf5|Nathan Gitter, Building Fluid Interfaces]]).
+R: react within one frame, start from the current position and speed, never from the end.
+P: Make the menu interruptible: a tap during the motion reverses it from its present position and speed, using a spring.
+N: *redirectable* (another word), *velocity handoff* (keeping the speed), *input blocking* (the mistake)
+<style>.pair-panel{background:#fff!important}.m{position:absolute;left:0;top:0;bottom:0;width:250px;background:#1d3b2f;color:#dff3e6;padding:74px 24px;font:600 20px/44px var(--dm)}.t0{position:absolute;left:20px;top:18px;width:46px;height:46px;border-radius:12px;background:#ffc53d;display:grid;place-items:center;font-size:22px;z-index:2}.x{position:absolute;left:280px;top:26px;right:20px;font-size:16px;line-height:25px}.d{position:absolute;left:32px;top:30px;width:44px;height:44px;border-radius:50%;background:#e4304f88;border:3px solid #e4304f;z-index:3}</style>
+<div class="x"><h3>Garden notes</h3>The frogs came back on Tuesday. Leave the pond alone until June.</div><div class="m">Plants<br>Pond<br>Tools<br>Weather</div><div class="t0">☰</div><div class="d"></div>
+<script>const a=300,b=620,k={stiffness:60,damping:14};let x;if(G){let p0=0,v=0,y=0;const dt=4;for(let q=a;q<t;q+=dt){const g=q<b?1:0,f=-60*(y-g)-14*v;v+=f*dt/1000;y+=v*dt/1000}x=y}else x=t<1500?S(t-a,k):1-S(t-1500,k);T('.m',`translateX(${(x-1)*252}px)`);const tap=q=>t>q-60&&t<q+230?1-clamp((t-q)/230):0;const o=tap(a)||tap(b);T('.d',`scale(${1.5-o*.5})`,o)</script>
+
+# Rubber banding | rubber-banding | 300 | 2300 50
+bad: Hits a wall: is it frozen?
+good: Gives a little, pulls back harder
+scene: A photo list pulled down past its beginning
+L: the space above the first photo while the finger keeps pulling.
+I: Letting content move a bit past its end with growing resistance.
+W: Use it at the ends of lists, maps, and sliders.
+R: move about half as far as the finger at first, and never more than about 25% of the screen height. Then spring back in 300 to 400 ms without a bounce.
+P: At the list's edge, let it follow the finger with growing resistance up to 80 px, then spring back, critically damped.
+N: *overscroll* (scrolling past the end), *elastic edge* (another name), *hard stop* (the version without it)
+<style>.pair-panel{background:#232733!important}.l{position:absolute;left:108px;right:108px;top:0}.l img{width:260px;height:150px;border-radius:10px;margin-bottom:10px;display:block}.f{position:absolute;left:330px;top:96px;width:50px;height:50px;border-radius:50%;background:#fff9;border:3px solid #fff}</style>
+<div class="l"><img src="photos/village.jpg"><img src="photos/lake.jpg"></div><div class="f"></div>
+<script>const f=170*P(t,250,900,E.sine),rel=t>1300,rb=x=>(1-1/(x*.55/300+1))*300,pull=rb(170);const y=!G?0:rel?pull*(1-S(t-1300,{stiffness:170,damping:26})):rb(f);T('.l',`translateY(${y}px)`);T('.f',`translateY(${f}px) scale(${rel?1.4:1})`,rel?1-clamp((t-1300)/160):clamp((t-60)/120))</script>
+
+# Snap point | snap-points | 290 | 2300 50
+bad: Stops between two cards
+good: Glides to the nearest card
+scene: A row of poster cards flicked sideways
+L: where the row comes to rest.
+I: A place where a moving thing likes to stop.
+W: Use it for carousels, pickers, sheets with several heights, and sliders with steps.
+S: CSS can do it for scrolling with scroll-snap-type and scroll-snap-align ([[M:Web/CSS/Guides/Scroll_snap|Scroll snap]]).
+R: choose the target from the speed at release, not only from the position. Move at most one card per flick for large cards.
+P: Snap the carousel to card centers. Pick the target from the projected end position, and land with a spring, damping ratio 0.9.
+N: *detent* (a snap point for sheets), *momentum projection* (guessing the end), *scroll snap* (the CSS feature)
+<style>.pair-panel{background:#ece4f7!important}.r{position:absolute;left:88px;top:28px;display:flex;gap:20px}.r div{width:300px;height:234px;border-radius:18px;flex:none;color:#fff;padding:24px;font:600 38px/40px var(--fra)}.c{position:absolute;left:236px;top:8px;height:14px;width:4px;background:#6a4bd0;border-radius:2px}</style>
+<div class="r"><div style="background:#d9573c">Moth<br>Season</div><div style="background:#1d6f74">The Glass<br>Orchard</div><div style="background:#5b3fb0">Nine<br>Owls</div></div><div class="c"></div>
+<script>const d=t<300?0:t<600?150*((t-300)/300)**1.5:0;let x;if(t<600)x=d;else x=G?150+(320-150)*S(t-600,{stiffness:120,damping:19,velocity:4.4}):150+70*(1-Math.exp(-(t-600)/200));T('.r',`translateX(${-x}px)`)</script>
+
+# Momentum projection | momentum-projection | 300 | 2200 50
+bad: A quick flick falls back
+good: A quick flick counts
+scene: A card is flicked away with a short, fast swipe
+L: what happens right after the finger lets go.
+I: Guessing where a thrown thing would end up, and deciding from that place.
+W: Use it for swiping cards away, closing sheets, and turning pages.
+R: projected end = position + speed × about 0.2 to 0.5 s. Dismiss if that is past half of the width.
+P: On release, project the end position from the velocity (px/s × 0.3 s). If it's past 50% of the width, throw the card out, otherwise spring back.
+N: *fling* (a quick throw), *threshold* (the deciding line), *velocity handoff* (keeping the speed)
+<style>.pair-panel{background:#17324a!important}.c{position:absolute;left:118px;top:30px;width:240px;height:236px;border-radius:20px;overflow:hidden;background:#fff}.c img{width:100%;height:170px;display:block}.c b{display:block;padding:18px;font-size:20px}.f{position:absolute;left:220px;top:180px;width:48px;height:48px;border-radius:50%;background:#fffa;border:3px solid #fff;box-shadow:0 0 0 2px #0003}</style>
+<div class="c" style="background:#2b5674"><b style="color:#fff">Goblet, 1740</b></div><div class="c m"><img src="photos/radio.jpg"><b>Radio, 1961</b></div><div class="f"></div>
+<script>const u=clamp((t-350)/160),x0=78*u*u,rel=t>510;const x=!rel?x0:G?78+(t-510)*.95:78*(1-S(t-510,{stiffness:200,damping:20}));T('.m',`translateX(${x}px) rotate(${x*.06}deg)`);T('.f',`translateX(${x0}px) scale(${rel?1.4:1})`,rel?1-clamp((t-510)/180):clamp((t-150)/100))</script>
+
+# Secondary spring | spring-follow | 300 | 2600 50
+bad: The kite's tail is a stiff stick
+good: Each link chases the one before it
+scene: A kite swings in the wind with a long tail
+L: the tail.
+I: A chain in which every part follows the part before it with its own small spring.
+W: Use it for tails, hair, ropes, cursor trails, and rows of cards.
+R: 6 to 14 links, each 20 to 60 ms behind the last. More damping toward the end keeps it calm.
+P: Attach 10 tail ribbons, each following the previous one with a spring (stiffness 180, damping 14).
+N: *follow-through* (parts that keep moving), *lag* (the delay), *verlet rope* (the game version)
+<style>.pair-panel{background:linear-gradient(#58b7e8,#c9ecf7)!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><g fill="#fff" opacity=".8"><ellipse cx="80" cy="60" rx="50" ry="16"/><ellipse cx="400" cy="100" rx="60" ry="16"/></g><path fill="#5e9c4b" d="M0 300v-26q240-40 476 0v26z"/><path class="l" fill="none" stroke="#7a2140" stroke-width="3"/><g class="r"></g><g class="k"><path fill="#ff4d5e" d="M0-54L40 0 0 60-40 0z"/><path fill="#ffc53d" d="M0-54L40 0H0zM0 60L-40 0H0z"/></g></svg>
+<script>const W=2*Math.PI/2600,pos=q=>[238+130*Math.sin(W*q),88+26*Math.sin(2*W*q)],[x,y]=pos(t),an=q=>24*Math.cos(W*q),a=an(t);A('.k',{transform:`translate(${x} ${y}) rotate(${a})`});let d='',h='';const C=['#ff4d5e','#ffc53d','#2b6fd6'];for(let i=0;i<=11;i++){let X,Y,r=0;if(G){const q=t-i*62,[u,v]=pos(q);X=u;Y=v+58+i*13;r=an(q)}else{const g=a/57.3,L=58+i*13;X=x-Math.sin(g)*L;Y=y+Math.cos(g)*L;r=a}d+=(i?'L':'M')+X+' '+Y;if(i%2)h+=`<path transform="translate(${X} ${Y}) rotate(${r+(G?20*Math.sin(t/140+i):0)})" fill="${C[(i>>1)%3]}" d="M0 0l-16-9v18zM0 0l16-9v18z"/>`}A('.l',{d});$('.r').innerHTML=h</script>
+
+# Settle time | settle-time | 280 | 2400 50
+bad: Still trembling a second later
+good: Arrives, one small swing, quiet
+scene: The needle of a pressure gauge jumps to a new value
+L: how soon you can read the number under the needle.
+I: The time from the start until a motion is close enough to its goal to look finished.
+W: Check it for every spring, because springs have no fixed length.
+R: call it settled within 1% of the way. Aim for under 500 ms for interface parts.
+P: Tune the needle's spring so it settles within 1% in 450 ms: stiffness 220, damping ratio 0.65. No long trembling.
+N: *rest threshold* (when the engine stops), *ringing* (long trembling), *duration* (fixed length, for curves)
+<style>.pair-panel{background:#0d2a2f!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><circle cx="238" cy="150" r="118" fill="#f6efdc" stroke="#c89b45" stroke-width="12"/><g class="t" stroke="#22302f" stroke-width="3"></g><path fill="none" stroke="#d6402b" stroke-width="10" d="M300 82a92 92 0 0 1 30 62"/><text x="238" y="216" text-anchor="middle" font-family="Oswald Variable" font-size="24" fill="#22302f">BAR</text><g class="n"><path fill="#d6402b" d="M-4 16L0-88 4 16z"/></g><circle cx="238" cy="150" r="11" fill="#22302f"/></svg>
+<script>let h='';for(let i=0;i<=20;i++){const a=(-120+i*12-90)/57.3,r=i%5?92:84;h+=`<path d="M${238+Math.cos(a)*102} ${150+Math.sin(a)*102}L${238+Math.cos(a)*r} ${150+Math.sin(a)*r}"/>`}$('.t').innerHTML=h;const x=S(t-250,G?{stiffness:200,damping:17}:{stiffness:900,damping:4});A('.n',{transform:`translate(238 150) rotate(${M(-80,40,x)})`})</script>
+
+# Press squeeze | press-spring | 270 | 1900 50
+bad: Only the color changes
+good: Gives under the finger, springs back
+scene: A big "like" button gets pressed
+L: the size of the button while the finger is down.
+I: A small shrink while pressed, with a spring back on release.
+W: Use it for buttons, cards, and tiles, above all on touch screens, where there's no hover.
+R: scale to 0.94 to 0.97 within 80 to 100 ms. Small buttons shrink more, large cards only to 0.98.
+P: On press, scale the button to 0.95 in 90 ms. On release, spring back with stiffness 500, damping 15.
+N: *tactile feedback* (feeling a push), *pressed state* (how it looks), *haptics* (real vibration)
+<style>.pair-panel{background:#ffd9e2!important}.b{position:absolute;left:118px;top:78px;width:240px;height:104px;border-radius:52px;background:#e02a5c;color:#fff;display:flex;gap:16px;align-items:center;justify-content:center;font:700 32px var(--dm)}.b svg{width:46px;height:46px}.f{position:absolute;left:296px;top:140px;width:54px;height:54px;border-radius:50%;background:#fff9;border:3px solid #fff}</style>
+<div class="b"><svg viewBox="0 0 24 24"><path class="hh" fill="none" stroke="#fff" stroke-width="2" d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z"/></svg><span class="n">2,418</span></div><div class="f"></div>
+<script>const dn=t>500&&t<800,x=t<500?0:t<800?P(t,500,90,E.out):1-S(t-800,{stiffness:480,damping:11});const b=$('.b');b.style.background=dn?'#b81644':'#e02a5c';T(b,G?`scale(${1-.09*x})`:'');A('.hh',{fill:t>800?'#fff':'none'});$('.n').textContent=t>800?'2,419':'2,418';T('svg',G&&t>800?`scale(${1+.5*Math.exp(-(t-800)/110)*Math.sin((t-800)/60)})`:'');T('.f',`scale(${dn?.85:1.1})`,t<350?0:t<500?(t-350)/150:t<800?1:1-clamp((t-800)/160))</script>

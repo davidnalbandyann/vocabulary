@@ -20,7 +20,7 @@ for d in D:
             t = b.split('\n')[0]; n[d] += 1; w = f'{d}/{f.name}: {t}'; seen[re.sub(r' \(.*\)', '', t.lower())].append(w)
             for need in ('**Look at:**', '**What it is:**', '**When to use it:**', '**Typical value:**', '**Prompt phrase:**'):
                 if need not in b and not (need == '**Look at:**' and d in ('backend', 'product', 'video-content')): bad.append(f'missing {need} in {w}')
-            if d in D[:3] and '](images/' not in b: bad.append(f'no picture pair in {w}')
+            if '](images/' not in b and (d in D[:3] or '✕ Bad' not in b or '✓ Good' not in b): bad.append(f'no bad and good pair in {w}')
     for i in (R/d/'images').rglob('*.*') if (R/d/'images').exists() else []:
         if i.suffix in ('.png', '.gif') and i.resolve() not in used: bad.append(f'unused image {i.relative_to(R)}')
         if i.suffix == '.gif' and i.stat().st_size > 2_000_000: bad.append(f'GIF over 2 MB: {i.relative_to(R)}')

@@ -1,0 +1,215 @@
+# Ease-in | ease-in | 260 | 2200
+bad: Ease-out exit: hesitates at the edge
+good: Ease-in exit: speeds up and is gone
+scene: A finished task card leaves the screen
+L: the card near the right edge. The left one slows down there although it's leaving.
+I: Motion that starts slowly and keeps getting faster.
+W: Use it for things leaving the screen and for things that fall.
+S: Material uses its accelerate curves for things that leave the screen, such as cubic-bezier(0.3, 0, 1, 1) ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: 150 to 250 ms, shorter than the entrance.
+P: When the task is done, slide the card out to the right in 220 ms with ease-in, cubic-bezier(0.4, 0, 1, 1). No slowing down at the edge.
+N: *accelerate* (another name), *ease-out* (the opposite, for entrances), *exit* (leaving the screen)
+<style>.pair-panel{background:#eef1f8!important}.k{position:absolute;left:28px;right:28px;height:58px;border-radius:12px;background:#fff;border:1px solid #dbe0ec;display:flex;align-items:center;gap:14px;padding:0 18px;font-size:17px;font-weight:550}.k i{width:24px;height:24px;border-radius:50%;border:2.5px solid #9aa3b8;display:grid;place-items:center;color:#fff;font:800 14px Inter}.k.d i{background:#0b7a4b;border-color:#0b7a4b}</style>
+<div class="k" style="top:24px"><i></i>Feed the lighthouse cat</div><div class="k m" style="top:94px"><i></i>Oil the big lamp</div><div class="k n" style="top:164px"><i></i>Write to Aud</div>
+<script>const m=$('.m'),d=t>300;m.classList.toggle('d',d);m.querySelector('i').textContent=d?'✓':'';const x=P(t,550,700,G?E.quadIn:E.soft);T(m,`translateX(${x*(G?520:470)}px)`);T('.n',`translateY(${-70*P(t,1350,350,E.out)}px)`)</script>
+
+# Ease-in-out | ease-in-out | 270 | 2600 50
+bad: Linear: a machine, no weight
+good: Slow, fast, slow: it has weight
+scene: A cable car travels between two stations
+L: the first and the last moment of the ride. The left car starts and stops without any effort.
+I: Motion that starts gently, is fastest in the middle, and ends gently.
+W: Use it for things that move from one visible place to another, and for camera moves.
+S: the CSS keyword is cubic-bezier(0.42, 0, 0.58, 1) ([[M:Web/CSS/Reference/Values/easing-function|easing-function]]).
+R: 300 to 500 ms in interfaces, 1 to 3 s for a camera.
+P: Move the card from the list to the header in 400 ms with a strong ease-in-out, cubic-bezier(0.45, 0, 0.15, 1).
+N: *S-curve* (its shape in the graph), *slow in and slow out* (the animator's words), *standard easing* (Material's word)
+<style>.pair-panel{background:linear-gradient(#ffd9a8,#ff9f80)!important}svg.s{position:absolute;inset:0}.plot{position:absolute;right:14px;bottom:12px;width:150px;height:84px;background:#fffc;border-radius:8px}.bad .plot{color:#c0282d}.good .plot{color:#12753f}</style>
+<svg class="s" viewBox="0 0 476 270"><path fill="#a8405a" d="M0 270V170l80-70 70 60 90-110 80 100 60-50 96 80v90z"/><path fill="#6b2747" d="M0 270v-50l120-40 130 50 120-60 106 40v60z"/><path stroke="#3a1530" stroke-width="3" fill="none" d="M40 70L436 40"/><path fill="#3a1530" d="M30 60h18v90H30zM428 32h18v120h-18z"/><g class="c"><path stroke="#3a1530" stroke-width="3" d="M0 0v22"/><rect x="-26" y="22" width="52" height="38" rx="9" fill="#fff"/><path fill="#3a1530" d="M-19 29h16v15h-16zM3 29h16v15H3z"/></g></svg><svg class="plot"></svg>
+<script>const e=G?E.io:E.lin,f=x=>e(clamp((x-.12)/.76)),x=f(t/2560);A('.c',{transform:`translate(${M(70,404,x)} ${M(68,42,x)})`});plot(f,clamp(t/2560))</script>
+
+# Linear motion | linear-motion | 250 | 2000 50
+bad: Eased spin: it lurches every turn
+good: Constant speed: smooth forever
+scene: A record on a turntable, looping
+L: the label in the middle. On the left it slows and jumps once per turn.
+I: Motion at one constant speed.
+W: Use it for endless movement: spinners, records, scrolling tickers, clouds. Avoid it for things that start and stop.
+R: loaders 0.8 to 1.2 s per turn. The last frame must lead into the first.
+P: Rotate the record endlessly with linear easing, one turn every 1.8 s, with no pause at the loop point.
+N: *constant velocity* (another name), *seamless loop* (no visible seam), *easing* (what's missing on purpose)
+<style>.pair-panel{background:#f3c64b!important}svg.s{position:absolute;inset:0}</style>
+<svg class="s" viewBox="0 0 476 250"><rect x="70" y="16" width="336" height="218" rx="16" fill="#3b2314"/><g transform="translate(200 125)"><circle r="96" fill="#111"/><g fill="none" stroke="#333"><circle r="84"/><circle r="74"/><circle r="64"/><circle r="54"/></g><g class="r"><path d="M0-94A94 94 0 0 1 66-66L28-28A40 40 0 0 0 0-40z" fill="#fff" opacity=".13"/><circle r="36" fill="#e4472e"/><path d="M-30-8h60" stroke="#fff" stroke-width="0"/><text y="-12" text-anchor="middle" font-family="Oswald Variable" font-weight="700" font-size="17" fill="#fff">SIDE A</text><path fill="#f3c64b" d="M0 34A34 34 0 0 1-34 0H0z"/></g><circle r="4" fill="#ddd"/></g><path d="M352 48v80l-62 34" stroke="#d8d8d8" stroke-width="8" fill="none" stroke-linejoin="round"/><circle cx="352" cy="48" r="17" fill="#c9c9c9"/></svg>
+<script>A('.r',{transform:`rotate(${360*(G?E.lin:E.io)(t/2000)})`})</script>
+
+# Overshoot easing | overshoot | 260 | 1900 50
+bad: Stops dead at full size
+good: Goes 12% past, then settles
+scene: Reaction badges pop up on a photo
+L: the size of each badge just before it stops.
+I: Moving a little past the goal and then coming back.
+W: Use it for playful, light things: badges, likes, stickers. Avoid it for fades, colors, large panels, and serious tools.
+S: a cubic-bezier may leave the 0 to 1 range vertically, and that makes the overshoot ([[M:Web/CSS/Reference/Values/easing-function|easing-function]]).
+R: 5 to 12% for interfaces, 15 to 30% for cartoons. The return is slower than the hit.
+P: Pop the badges in from scale 0 to 1 in 380 ms with overshoot, cubic-bezier(0.34, 1.56, 0.64, 1), 90 ms apart.
+N: *back easing* (the usual curve name), *spring* (overshoot from physics), *settle* (coming to rest)
+<style>.pair-panel{background:url(photos/lake-dusk.jpg) center/cover!important}.b{position:absolute;width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 18px #0006}.b svg{width:50px;height:50px}</style>
+<div class="b" style="left:62px;top:86px"><svg viewBox="0 0 24 24"><path fill="#e8304f" d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z"/></svg></div><div class="b" style="left:194px;top:86px"><svg viewBox="0 0 24 24"><path fill="#ffb800" d="M12 1l3.4 7 7.6 1-5.600 5.300L18.800 22 12 18.200 5.200 22l1.400-7.700L1 9l7.600-1z"/></svg></div><div class="b" style="left:326px;top:86px"><svg viewBox="0 0 24 24"><path fill="#1f9bd6" d="M12 1c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z"/></svg></div>
+<script>$$('.b').forEach((b,i)=>T(b,`scale(${P(t,250+i*130,430,G?E.bez(.34,1.7,.5,1):E.lin)*(1-P(t,1700,160,E.quadIn))})`))</script>
+
+# Bounce easing | bounce-easing | 290 | 2100 50
+bad: The ball lands like a feather
+good: Each bounce lower, shorter, sharp at the floor
+scene: A rubber ball falls on a stage
+L: the moments at the floor. The bounce turns around at full speed, never slowly.
+I: An ending in which something hits a surface and springs up a few times, each time less.
+W: Use it for objects that really hit something. Almost never for menus and panels.
+R: each bounce reaches 25 to 50% of the last height, with 3 or 4 bounces. The time per bounce shrinks with the square root of the height.
+P: Let the ball fall from 180 px with gravity easing and bounce 3 times, each at 36% of the last height, with sharp contact and slow tops.
+N: *coefficient of restitution* (how much bounce is left), *gravity* (what shapes the arcs), *linear()* (the CSS way to write it)
+<style>.pair-panel{background:#17122b!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#3a2b66" d="M0 236h476v54H0z"/><path fill="#ffe6a0" opacity=".16" d="M170 0h136l80 250H90z"/><g class="g"></g><ellipse class="s" cx="238" cy="244" rx="30" ry="6" fill="#0008"/><g class="b"><circle r="27" fill="#ff5a36"/><path d="M-27 0a27 27 0 0 1 54 0q-27 14-54 0z" fill="#ff8a5c"/><circle cx="-9" cy="-11" r="6" fill="#fff9"/></g></svg>
+<script>const H=170,k=.36,T0=430;const h=x=>{if(x<0)return H;if(x<T0)return H*(1-(x/T0)**2);x-=T0;let a=H;for(let i=0;i<4;i++){a*=k;const d=2*T0*Math.sqrt(a/H);if(x<d){const u=x/d*2-1;return a*(1-u*u)}x-=d}return 0},y=x=>G?h(x-200):H*(1-P(x,200,1000,E.soft));A('.b',{transform:`translate(238 ${215-y(t)})`});A('.s',{rx:34-y(t)*.1,opacity:1-y(t)/260});let g='';for(let q=0;q<=t;q+=40)g+=`<circle cx="${60+q*.17}" cy="${215-y(q)}" r="2.6" fill="#ffd9a0" opacity=".75"/>`;$('.g').innerHTML=g</script>
+
+# Stepped easing | stepped-easing | 270 | 2000
+bad: Smooth slide: sprite sheet smears by
+good: 8 steps: each picture holds still
+scene: A sprite sheet of a running fox shown through a window
+L: the window. On the left you see the sheet slide, on the right a fox runs.
+I: Motion that jumps from value to value in a fixed number of steps.
+W: Use it for sprite sheets, typing effects, clocks, and a handmade look.
+S: in CSS it's steps(n, position), where the position says at which end the jump happens ([[M:Web/CSS/Reference/Values/easing-function/steps|steps()]]).
+R: 8 to 12 steps per second for a hand-drawn look, one step per second for a clock hand.
+P: Play the 8-frame sprite sheet with steps(8) over 0.8 s, looping, so each frame holds for 100 ms.
+N: *sprite sheet* (frames side by side in one picture), *frame hold* (staying on a picture), *on twos* (12 drawings per second)
+<style>.pair-panel{background:#e9f2dc!important}.w{position:absolute;left:118px;top:24px;width:240px;height:180px;overflow:hidden;border-radius:16px;background:#bfe3f2;border:5px solid #2d3b1d}.st{position:absolute;left:0;top:0;height:170px;width:1840px}.mini{position:absolute;left:38px;bottom:14px;width:400px;height:37px;opacity:.75}</style>
+<div class="w"><svg class="st" viewBox="0 0 1840 170"></svg></div><svg class="mini" viewBox="0 0 1840 170"></svg>
+<script>const fox=i=>{const a=i/8*Math.PI*2,s=Math.sin(a),c=Math.cos(a),y=-Math.abs(s)*12;const leg=(x,ph)=>{const q=a+ph;return `<path d="M${x} ${92+y}q${Math.cos(q)*14} 14 ${Math.cos(q)*34} ${34-Math.max(0,Math.sin(q))*20}" stroke="#8a3412" stroke-width="10" stroke-linecap="round" fill="none"/>`};return `<g transform="translate(${i*230+100} 12)">${leg(-28,0)}${leg(-18,.8)}${leg(34,3.1)}${leg(44,3.9)}<path d="M-34 ${76+y}q-46 ${-20+s*16}-58 ${10+c*12} 26 22 58 6z" fill="#e8622a"/><ellipse cx="6" cy="${80+y}" rx="50" ry="${21+c*2}" fill="#e8622a"/><path d="M44 ${70+y}l4-34 14 14 16-12 2 26 26 16q-28 16-48 6z" fill="#e8622a"/><path d="M106 ${80+y}l-10-2 6 8z" fill="#222"/><circle cx="80" cy="${66+y}" r="3.5" fill="#222"/></g>`};let h='';for(let i=0;i<8;i++)h+=fox(i);if(!$('.st').innerHTML){$('.st').innerHTML=h;$('.mini').innerHTML=h}const u=(t/800)%1,x=G?Math.floor(u*8+1e-6)/8:u;T('.st',`translateX(${-x*1840}px)`)</script>
+
+# Hold keyframe | hold-keyframe | 260 | 2400
+bad: Words never rest: hard to read
+good: Slide, hold 700 ms, slide
+scene: Destinations change on a departure sign
+L: how long each word stands completely still.
+I: A keyframe that keeps its value until the next one, so that things rest.
+W: Use it for words, numbers, and poses people must read.
+R: hold a word for at least 600 to 800 ms, and add about 200 ms per further word.
+P: Change the destination every 1.1 s: 250 ms slide with ease-in-out, then hold completely still for 850 ms.
+N: *beat* (a moment of rest), *hold frame* (staying on one picture), *moving hold* (almost still, but alive)
+<style>.pair-panel{background:#10141f!important;color:#ffd84d}.w{position:absolute;left:34px;right:34px;top:78px;height:104px;overflow:hidden;background:#1d2433;border-radius:12px}.w div{position:absolute;left:24px;font:700 68px/104px var(--osw);text-transform:uppercase}.h{position:absolute;left:36px;top:32px;font:600 19px Inter;color:#aab6d0}.f{position:absolute;left:36px;top:202px;font:550 17px Inter;color:#aab6d0}</style>
+<div class="h">Platform 9</div><div class="w"><div>Narvik</div><div>Trieste</div><div>Samarkand</div></div><div class="f">Night trains, daily</div>
+<script>const q=t/800,i=Math.floor(q),u=q-i,s=G?i+E.io(clamp((u-.68)/.32)):q-.35;$$('.w div').forEach((d,k)=>{let o=((k-s)%3+4.5)%3-1.5;T(d,`translateY(${o*104}px)`)})</script>
+
+# Speed ramp | speed-ramp | 290 | 2400
+bad: One speed: nothing stands out
+good: Fast, slow at the peak, fast
+scene: A skateboarder jumps over a fire hydrant
+L: the moment at the top of the jump.
+I: Changing the playback speed inside one shot, usually slowing down at the best moment.
+W: Use it for sport, product shots, and trailers.
+R: 200 to 400% speed on the way in, 20 to 40% at the peak, over 6 to 12 frames of easing between them.
+P: Ramp the shot: 300% speed up to the jump, ease to 25% at the peak for 1 s, then snap back to 300%.
+N: *time remapping* (the tool's name), *slow motion* (without the change), *bullet time* (time stops, the camera moves)
+<style>.pair-panel{background:#ff7a4d!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><circle cx="360" cy="90" r="50" fill="#ffd27a"/><path fill="#b8325a" d="M0 240V150h50v-40h44v60h40v-90h52v110h50v-50h60v70h50v-90h48v60h42v-30h40v110z"/><path fill="#3d1540" d="M0 236h476v54H0z"/><path fill="#ffe14a" d="M230 236v-30q0-12 12-12t12 12v30zM222 212h40v9h-40z"/><g class="k"><path d="M-34 0h68l8-7M-34 0l-8-7" stroke="#16101f" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="-22" cy="7" r="6" fill="#fff"/><circle cx="22" cy="7" r="6" fill="#fff"/><g class="bd" stroke="#16101f" stroke-width="13" stroke-linecap="round" fill="none"><path d="M-20-6l6-22 16-14M20-6l0-24-16-12"/><path d="M4-42l4-34" stroke="#fff" stroke-width="20"/><path d="M8-72l-28 6M8-72l26-8" stroke="#fff" stroke-width="8"/></g><circle cx="12" cy="-100" r="13" fill="#16101f"/><path d="M-2-104a14 14 0 0 1 28 0h8z" fill="#2ad1c9"/></g></svg>
+<script>const u=clamp(t/2360),r=G?(u<.2?u/.2*.4:u<.8?.4+(u-.2)/.6*.2:.6+(u-.8)/.2*.4):u,x=M(-60,540,r),j=clamp((r-.27)/.46),y=4*j*(1-j)*92;A('.k',{transform:`translate(${x} ${226-y}) rotate(${j>0&&j<1?-26*Math.cos(j*Math.PI):0})`})</script>
+
+# Decay | momentum-decay | 300 | 2200 50
+bad: Let go and it stops at once
+good: Glides on and slowly runs out
+scene: A list of tapes flicked with a finger
+L: what happens after the finger leaves.
+I: Motion that keeps the speed it had and loses a fixed share of it every moment.
+W: Use it for scrolling, throwing, and spinning by hand.
+R: keep about 95% of the speed per 16 ms frame, and stop below 0.5 px per frame.
+P: On release, keep the finger's speed and let it decay exponentially, 0.95 per frame, until it stops. A touch stops it at once.
+N: *inertia* (another name), *friction* (what takes the speed away), *velocity handoff* (passing the speed from finger to motion)
+<style>.pair-panel{background:#262033!important}.l{position:absolute;left:78px;right:78px;top:0}.l div{height:58px;margin-bottom:10px;border-radius:10px;display:flex;align-items:center;padding:0 18px;font:700 22px var(--osw);letter-spacing:.03em;color:#fff}.f{position:absolute;left:300px;width:46px;height:46px;border-radius:50%;background:#fff8;border:3px solid #fff}</style>
+<div class="l"></div><div class="f"></div>
+<script>const l=$('.l');if(!l.innerHTML){const N='NIGHT BUS,FERN,LOW TIDE,PAPER MOON,ENGINE ROOM,SALT,HONEY & RUST,OLD RADIO,GREEN DOOR,WINTER SUN,LANTERN,THE DIVER,MOSS,ATLAS,COPPER,SOUTH WIND'.split(','),C=['#e4572e','#17a398','#c98a00','#6a4bd0','#d6336c'];l.innerHTML=N.map((n,i)=>`<div style="background:${C[i%5]}">${n}</div>`).join('')}const v=1.05,D=t<700?0:t-700,y=t<300?0:t<700?v*.5*(t-300)**2/400:v*.5*400+(G?v*330*(1-Math.exp(-D/330)):0);l.style.top=20-y*1+'px';T('.f',`translateY(${230-Math.min(y,210)}px) scale(${t>700?1.35:1})`,t<300?1:t<700?1:1-clamp((t-700)/150))</script>
+
+# Exponential zoom | exponential-zoom | 300 | 3000
+bad: Linear zoom: rushes, then crawls
+good: Exponential zoom: steady dive
+scene: Zooming into a map from the coast to one house
+L: the speed at the start and at the end. The left one races, then almost stops.
+I: Zooming by multiplying the size by the same factor every moment.
+W: Use it for every zoom over more than about 3 times, such as maps, canvases, and picture viewers.
+R: about 2 to 4 times per second feels calm. Ease the exponent, not the size.
+P: Interpolate the zoom in log space: scale = start * (end / start) ^ t, with ease-in-out on t.
+N: *log-space interpolation* (another name), *Zeno zoom* (a zoom without an end), *scale* (the size factor)
+<style>.pair-panel{background:#7cc4d4!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><g class="z"></g></svg>
+<script>const z=$('.z');if(!z.innerHTML){let h='<path fill="#e7d9a4" d="M-2000-1400q900 500 1100 900t500 200 300-500 900 100 1700-600V2400H-2000z"/><path fill="#a9c97c" d="M-2000-1200q900 500 1080 980t560 160 300-420 900 140 1660-500V2400H-2000z"/>';for(let i=0;i<8;i++){const s=2**(8-i)*2.2;h+=`<circle r="${s*.9}" fill="none" stroke="${['#fff','#d9573c'][i%2]}" stroke-width="${s*.05}" stroke-dasharray="${s*.18} ${s*.12}"/>`;for(let k=0;k<7;k++){const a=k*.9+i*.7,d=s*(.55+.3*R(i*9+k));h+=`<g transform="translate(${Math.cos(a)*d} ${Math.sin(a)*d}) scale(${s/60})"><path fill="${['#3f7a3c','#4f8f46','#2f6638'][k%3]}" d="M0-9l7 14H-7z"/></g>`}}h+='<g transform="scale(.034)"><path fill="#fff" d="M-26-4h52v34h-52z"/><path fill="#c23a2b" d="M-34-4L0-32 34-4z"/><path fill="#3b2314" d="M-6 10H6v20H-6z"/><path fill="#ffd84d" d="M12 6h9v9h-9zM-21 6h9v9h-9z"/></g>';z.innerHTML=h}const u=P(t,150,2500,G?E.sine:E.lin),s=G?.5*Math.pow(120,u):M(.5,60,u);A(z,{transform:`translate(238 150) scale(${s})`})</script>
+
+# Spatial and effects easing | effects-easing | 270 | 1900 50
+bad: Overshoot on color: a flash of light
+good: Bounce the size, fade the color plainly
+scene: A play button turns on
+L: the color at the end of the change. The left one gets too bright and comes back.
+I: Using springy curves only for position, size, and rotation, and calm curves for color and opacity.
+W: Use it whenever several properties change at once.
+S: Material has separate springs for movement (damping 0.9, a tiny overshoot) and for color and opacity (damping 1, none) ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: movement 300 to 500 ms with a small overshoot, color 100 to 200 ms with ease-out.
+P: Animate scale with a spring (stiffness 400, damping 18), but color and opacity with a 150 ms ease-out and no overshoot.
+N: *overshoot* (going past the goal), *clamping* (cutting values at the limit), *property* (one thing that changes)
+<style>.pair-panel{background:#1b1430!important}.b{position:absolute;left:168px;top:65px;width:140px;height:140px;border-radius:50%;display:grid;place-items:center}.b:before{content:"";border-left:46px solid #fff;border-top:28px solid #0000;border-bottom:28px solid #0000;margin-left:12px}</style>
+<div class="b"></div>
+<script>const s=t<350?0:S(t-350,{stiffness:260,damping:9}),c=G?P(t,350,150,E.out):s,b=$('.b');T(b,`scale(${.72+.28*s})`);const m=(a,z)=>Math.round(M(a,z,c));b.style.background=`rgb(${clamp(m(70,226),0,255)},${clamp(m(58,74),0,255)},${clamp(m(110,120),0,255)})`;if(!G){const o=Math.max(0,c-1);b.style.boxShadow=`0 0 ${o*200}px ${o*120}px #fff`;b.style.background=`color-mix(in srgb,#fff ${clamp(o*170,0,90)}%,rgb(${clamp(m(70,226),0,255)},${clamp(m(58,74),0,255)},${clamp(m(110,120),0,255)}))`}else b.style.boxShadow='none'</script>
+
+# Separate axis easing | axis-easing | 300 | 2100 50
+bad: Same ease on x and y: a straight line
+good: Different eases: it flies in a curve
+scene: A star flies from a book into the collection
+L: the dots the star leaves behind.
+I: Giving the sideways and the up-and-down part of a move different curves, so the path bends.
+W: Use it for things that fly to a cart, a folder, or a counter.
+R: ease-out on one axis and ease-in on the other. The path stays short and free of loops.
+P: Fly the star to the counter in 600 ms with ease-in on x and ease-out on y, so it rises first and then swings over.
+N: *arc* (the animator's word), *motion path* (a drawn route), *arc motion* (Material's name for it)
+<style>.pair-panel{background:#fdf0dc!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300" font-family="Inter Variable" font-weight="700"><path fill="#24507a" d="M40 210l70-14v64l-70 14zM180 210l-70-14v64l70 14z"/><path fill="#fff" d="M46 204q34-14 64 0v60q-30-14-64 0zM174 204q-34-14-64 0v60q30-14 64 0z"/><rect x="332" y="30" width="116" height="56" rx="28" fill="#24507a"/><text x="396" y="67" fill="#fff" font-size="25" class="n">12</text><path fill="#ffc53d" d="M364 44l4.500 9 10 1.500-7.200 7 1.700 10-9-4.700-9 4.700 1.700-10-7.200-7 10-1.500z"/><g class="tr"></g><path class="s" fill="#ff9d1f" stroke="#fff" stroke-width="1.500" d="M0-24l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/></svg>
+<script>const at=x=>{const u=clamp((x-300)/850);return [M(110,364,G?E.quadIn(u):E.sine(u)),M(200,58,G?1-(1-u)**2.6:E.sine(u))]},[x,y]=at(t),u=clamp((t-300)/850);A('.s',{transform:`translate(${x} ${y}) rotate(${u*360}) scale(${M(1,.6,u)})`,opacity:u<1?1:0});let h='';for(let q=300;q<Math.min(t,1150);q+=42){const [a,b]=at(q);h+=`<circle cx="${a}" cy="${b}" r="4" fill="#ff9d1f" opacity=".5"/>`}$('.tr').innerHTML=h;$('.n').textContent=t>1150?13:12</script>
+
+# Velocity continuity | velocity-continuity | 280 | 3000 50
+bad: Eases at every point: stop and go
+good: Eases only at the ends: one flow
+scene: A bird flies past three towers
+L: the bird at the towers. The left one brakes at each of them.
+I: Passing through the points in the middle of a path without losing speed.
+W: Use it for paths with more than two points: flights, tours, camera moves.
+R: ease only the first and the last point. Let the tool place the middle ones in time.
+P: Move the bird along the whole path as one animation, with ease-in-out only at the start and end. No easing at the middle points.
+N: *roving keyframes* (After Effects' tool for it), *motion path* (the route), *keyframe velocity* (the speed at a point)
+<style>.pair-panel{background:#bfe1ee!important}svg.s{position:absolute;inset:0}.plot{position:absolute;left:14px;top:12px;width:150px;height:76px;background:#fffc;border-radius:8px}.bad .plot{color:#c0282d}.good .plot{color:#12753f}</style>
+<svg class="s" viewBox="0 0 476 280"><path fill="#6f9d8c" d="M0 280v-40q120-30 240 0t236-10v50z"/><g fill="#8a4a35"><path d="M144 280V150h30v130zM138 150h42l-21-34zM232 280V120h30v160zM226 120h42l-21-34zM320 280V170h30v110zM314 170h42l-21-34z"/></g><path id="w{{0|1}}" class="w" fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="3 8" d="M20 200C70 150 110 96 159 92S210 60 247 62s50 60 88 50 70-50 120-70"/><g class="b"><path fill="#1d2b44" d="M-18 2q14-12 28-4l10-2-6 8q-14 10-32-2z"/><path class="wg" fill="#33486e" d="M-6 0q4-24 20-30-2 20-6 30z"/></g></svg><svg class="plot"></svg>
+<script>const w=$('.w'),L=w.getTotalLength(),c=[0,.35,.56,.78,1],f=x=>{const u=clamp((x-.06)/.86);if(G){return u<.12?u*u/.24/.88:u>.88?1-(1-u)**2/.24/.88:(u-.06)/.88}const k=Math.min(3,Math.floor(u*4));return M(c[k],c[k+1],E.sine(u*4-k))},s=f(t/3000),a=w.getPointAtLength(s*L),b=w.getPointAtLength(Math.min(L,s*L+2)),q=w.getPointAtLength(Math.max(0,s*L-2));A('.b',{transform:`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-q.y,b.x-q.x)*57.3})`});A('.wg',{transform:`scale(1 ${Math.cos(t/70)})`});plot(f,t/3000)</script>
+
+# Asymmetric easing | asymmetric-easing | 280 | 2300 25
+bad: Even S-curve: slow to react
+good: Quick start, long soft landing
+scene: A photo opens to full size after a tap
+L: the first moments after the tap. The right one is already large while the left one still waits.
+I: A curve whose fast part comes early, so most of the way is done in the first third.
+W: Use it for almost every answer to a tap.
+S: Carbon also uses different curves for entering, leaving, and staying ([[B:elements/motion/overview|Motion]]).
+R: about 80% of the way in the first 35% of the time, such as cubic-bezier(0.2, 0, 0, 1).
+P: Open the photo in 450 ms with cubic-bezier(0.2, 0, 0, 1): instant response, long soft landing.
+N: *emphasized easing* (Material's name), *front-loaded* (most happens early), *S-curve* (the even version)
+<style>.pair-panel{background:#fff!important}.g{position:absolute;inset:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g img,.z{border-radius:8px;object-fit:cover}.g img{width:100%;height:78px}.z{position:absolute}.d{position:absolute;border:3px solid #fff;background:#fff8;border-radius:50%;width:38px;height:38px;left:60px;top:38px}</style>
+<div class="g"><img src="photos/lake.jpg"><img src="photos/castle.jpg"><img src="photos/vase.jpg"><img src="photos/rover.jpg"><img src="photos/door.jpg"><img src="photos/gear.jpg"><img src="photos/rock.jpg"><img src="photos/temple.jpg"><img src="photos/village.jpg"></div><img class="z" src="photos/lake.jpg"><div class="d"></div>
+<script>const q=P(t,450,900,G?E.bez(.2,0,0,1):E.bez(.65,0,.35,1))-P(t,2000,220,E.out)*1,z=$('.z').style;z.left=M(16,16,q)+'px';z.top=M(16,16,q)+'px';z.width=M(142.7,444,q)+'px';z.height=M(78,248,q)+'px';z.boxShadow=`0 ${q*20}px ${q*40}px #0005`;T('.d',`scale(${1-.3*Math.sin(clamp((t-250)/300)*Math.PI)})`,t>150&&t<620?1:0)</script>
+
+# Gravity easing | gravity-easing | 290 | 1900 50
+bad: Constant speed: like on a string
+good: Rises slower, hangs, falls faster
+scene: A juggler throws three balls
+L: the top of the path. The right balls almost stand still there.
+I: Motion in which up is slowing down and down is speeding up, just as in a real throw.
+W: Use it for jumps, throws, drops, and particles.
+R: height changes with the square of time. A throw of 1 m takes about 0.9 s from hand to hand.
+P: Animate the throw with ease-out quad on the way up and ease-in quad on the way down, and constant sideways speed.
+N: *parabola* (the shape of the path), *hang time* (the pause at the top), *ballistic motion* (only gravity acts)
+<style>.pair-panel{background:#0f5c5c!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#0a4444" d="M0 250h476v40H0z"/><g stroke-linecap="round" fill="none"><path stroke="#f6d9b8" stroke-width="15" d="M238 196l-46 26-14-16M238 196l46 26 14-16"/><path stroke="#e4472e" stroke-width="58" d="M238 206v70"/></g><circle cx="238" cy="150" r="27" fill="#f6d9b8"/><path fill="#ffc53d" d="M208 144a30 30 0 0 1 60 0q-30-12-60 0zM238 112l9-18-20 4z"/><circle cx="229" cy="146" r="3" fill="#222"/><circle cx="247" cy="146" r="3" fill="#222"/><g class="t"></g><circle class="b" r="14" fill="#ffd84d"/><circle class="b" r="14" fill="#ff7a59"/><circle class="b" r="14" fill="#7ee0c3"/></svg>
+<script>const at=(q)=>{const n=Math.floor(q),u=q-n,d=n%2?-1:1,h=G?4*u*(1-u):1-Math.abs(2*u-1);return [238+d*M(-62,62,u),200-h*150]},C=['#ffd84d','#ff7a59','#7ee0c3'];let h='';$$('.b').forEach((b,i)=>{const q=t/950+i*2/3,[x,y]=at(q);A(b,{cx:x,cy:y});for(let k=1;k<9;k++){const [a,c]=at(q-k*.045+2);h+=`<circle cx="${a}" cy="${c}" r="${10-k}" fill="${C[i]}" opacity="${.5-k*.05}"/>`}});$('.t').innerHTML=h</script>

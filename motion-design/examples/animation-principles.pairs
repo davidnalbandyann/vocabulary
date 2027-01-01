@@ -1,0 +1,167 @@
+# Squash and stretch | squash-and-stretch | 300 | 1800 50
+bad: A hard ball that keeps its shape
+good: Flat on impact, long in flight
+scene: A jelly slime hops across a kitchen shelf
+L: the slime's shape at the floor and in the middle of the jump.
+I: Flattening a body when it hits something and lengthening it when it moves fast, with the same volume.
+W: Use it for soft, living, and playful things. Leave it out for glass and steel.
+R: 10 to 20% for small touches, 30 to 50% for cartoons. If it gets 1.25 times taller, make it 0.8 times as wide.
+P: Squash the slime to 130% width and 70% height on landing, stretch it to 85% × 118% in flight, and keep the volume.
+N: *volume preservation* (same size overall), *smear* (the extreme version), *overshoot* (going past the goal)
+<style>.pair-panel{background:#ffe9c7!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><path fill="#8a5a34" d="M0 236h476v18H0z"/><path fill="#6f4526" d="M0 254h476v8H0z"/><g transform="translate(238 236)"><path fill="#e4e0d8" d="M-34 0v-46h68V0z"/><path fill="#4a8fb8" d="M-34-34h68v14h-68z"/><path fill="#e4e0d8" d="M34-36q22 0 22 14t-22 14v-7q13 0 13-7t-13-7z"/></g><ellipse class="s" cy="240" rx="40" ry="5" fill="#0003"/><g class="b"><path fill="#38c172" d="M-46 0Q-52-76 0-78 52-76 46 0q-46 10-92 0z"/><path fill="#7fe3a6" d="M-28-46q4-18 20-20 2 8-8 14z"/><circle cx="-13" cy="-36" r="6" fill="#103a22"/><circle cx="15" cy="-36" r="6" fill="#103a22"/><path d="M-6-22q8 8 14 0" stroke="#103a22" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>
+<script>const u=t/1800,h=u<.5?0:1,q=(u*2)%1,x0=[96,380][h],x1=[380,96][h];let x=x0,y=0,sx=1,sy=1;if(q<.16){const k=Math.sin(q/.16*Math.PI);sx=1+.22*k;sy=1-.26*k}else if(q<.72){const v=(q-.16)/.56;x=M(x0,x1,v);y=4*v*(1-v)*140;const f=Math.abs(1-2*v);sy=1+.24*f;sx=1/sy}else{x=x1;const v=(q-.72)/.28,k=Math.exp(-v*4)*Math.cos(v*11);sx=1+.34*k;sy=1-.34*k}if(!G)sx=sy=1;A('.b',{transform:`translate(${x} ${236-y}) scale(${sx} ${sy})`});A('.s',{cx:x,rx:44*(1-y/260),opacity:1-y/200})</script>
+
+# Anticipation | anticipation | 300 | 1900 50
+bad: He jumps out of nowhere
+good: Crouches first, so you expect the jump
+scene: A cat jumps onto a shelf
+L: the short moment before the jump.
+I: A small move in the opposite direction before the main move.
+W: Use it before jumps, throws, hits, and fast exits. In interfaces keep it tiny.
+R: 100 to 200 ms and 10 to 20% of the main move in cartoons. The faster the action, the longer the preparation.
+P: Before the jump, let the cat crouch down for 220 ms and lean back 8 degrees, then launch in 3 frames.
+N: *wind-up* (the game word), *telegraph* (a warning to the player), *back easing* (the curve for it)
+<style>.pair-panel{background:#2c3e63!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><circle cx="396" cy="60" r="0" fill="#ffe7a3"/><path fill="#1c2947" d="M0 262h476v38H0z"/><path fill="#c98f4e" d="M300 122h176v14H300z"/><path fill="#e8604c" d="M418 122v-46h34v46z"/><path fill="#5fbf7a" d="M435 76q-30-10-26-36 22 4 26 30 4-34 28-38 0 32-28 44z"/><g class="c"><path class="tl" fill="none" stroke="#f2a33c" stroke-width="13" stroke-linecap="round" d="M-44-24q-34 0-30-44"/><g class="bd"><path fill="#f2a33c" d="M-52 0q-6-58 40-58h20Q46-56 44 0z"/><path stroke="#c97716" stroke-width="7" stroke-linecap="round" d="M-26-54v16M-10-56v18M6-56v14"/><g transform="translate(40 -62)"><path fill="#f2a33c" d="M-28 6l-2-38 18 14h20l18-14-2 38q-26 26-52 0z"/><circle cx="-8" cy="-4" r="4.500" fill="#222"/><circle cx="12" cy="-4" r="4.500" fill="#222"/><path d="M-1 6h6l-3 4z" fill="#d6402b"/></g></g></g></svg>
+<script>const a=G?P(t,300,330,E.out):0,go=640,v=clamp((t-go)/430),l=t-go-430;let x=M(110,350,v),y=v<=0?0:M(0,140,v)+4*v*(1-v)*52,sy=1-.36*a,sx=1+.2*a,r=-7*a;if(t>go&&v<1){const k=1-v;sy=1+(G?.22:0)*k;sx=1/sy;r=-22*k+14*v}if(v>=1){const k=Math.exp(-l/110)*Math.cos(l/70)*(G?.22:0);sy=1-k;sx=1+k;r=0}A('.c',{transform:`translate(${x} ${262-y}) rotate(${r}) scale(${sx} ${sy})`})</script>
+
+# Follow-through | follow-through | 300 | 2000 50
+bad: The scarf stops with the body
+good: The scarf swings on after the stop
+scene: A skater brakes hard
+L: the scarf after the skater stops.
+I: Loose parts keep moving after the main body has stopped.
+W: Use it for hair, cloth, tails, and in interfaces for badges and lines on a moving card.
+R: loose parts settle 200 to 500 ms after the body, with 1 or 2 swings.
+P: When the body stops, let the scarf swing forward 40 degrees and settle over 500 ms with two smaller swings.
+N: *overlapping action* (parts start and stop at different times), *drag* (parts lag behind), *secondary motion* (the game word)
+<style>.pair-panel{background:#d8edf5!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><path fill="#fff" d="M0 246h476v54H0z"/><path fill="#8fb9cc" d="M40 246l30-70 30 70zM380 246l36-90 36 90z"/><g class="k"><path d="M-12-40l-16 38M10-40l20 38" stroke="#24345c" stroke-width="16" stroke-linecap="round"/><path d="M-42 4h30M16 4h30" stroke="#555" stroke-width="4" stroke-linecap="round"/><g class="u"><path fill="#e4472e" d="M-22-36q-6-62 22-66 30 4 24 66z"/><path d="M-10-86l-30 24M12-86l30 20" stroke="#e4472e" stroke-width="12" stroke-linecap="round"/><path class="sc" fill="none" stroke="#ffc53d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16-102h34" stroke="#ffc53d" stroke-width="15" stroke-linecap="round"/><circle cy="-126" r="23" fill="#f6d2b0"/><path fill="#24345c" d="M-24-128a24 24 0 0 1 48-3z"/><circle cx="12" cy="-122" r="3" fill="#222"/></g></g></svg>
+<script>const x=t<700?M(-70,250,t/700):250+44*(1-Math.exp(-(t-700)/90)),D=t-800,k=D>0?Math.exp(-D/260)*Math.cos(D/105):1;A('.k',{transform:`translate(${x} 240)`});const lean=t<700?8:t<900?M(8,-14,(t-700)/200):-14*Math.exp(-(t-900)/200);A('.u',{transform:`rotate(${lean})`});const w=q=>{const d=t-800-q;return d<0?86:G?-Math.exp(-d/420)*Math.sin(d/130)*105+6:6};let X=-12,Y=-100,d=`M${X} ${Y}`;for(let i=0;i<6;i++){const an=(w(i*34)+(t<800?Math.sin(t/70-i)*9:0))/57.3;X-=Math.sin(an)*13;Y+=Math.cos(an)*13;d+=`L${X} ${Y}`}A('.sc',{d})</script>
+
+# Arc | arcs | 300 | 2000 50
+bad: The hand travels in a straight line
+good: The hand swings in a curve
+scene: A robot arm waves a flag from left to right
+L: the dotted path of the hand.
+I: The curved path that most natural movement follows, because limbs turn around joints.
+W: Use it for arms, heads, throws, and for cards that fly across the screen.
+R: bend the path by 10 to 25% of its length. Machines may move in straight lines on purpose.
+P: Move the hand along an arc that rises 60 px in the middle, never in a straight line between the two poses.
+N: *motion path* (the route of a move), *spacing* (how far apart the steps are), *axis easing* (an easy way to bend a path)
+<style>.pair-panel{background:#f4e6fb!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><path fill="#cdb3e0" d="M0 262h476v38H0z"/><g class="tr"></g><path fill="#4a3170" d="M196 262v-46q42-26 84 0v46z"/><path class="arm" fill="none" stroke="#8a63c4" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="214" r="17" fill="#ffc53d"/><circle class="e" r="13" fill="#ffc53d"/><g class="h"><path d="M0 20v-74" stroke="#4a3170" stroke-width="6" stroke-linecap="round"/><path class="f" fill="#ff4d7a"/><circle r="15" fill="#ff4d7a"/></g></svg>
+<script>const at=q=>{const u=E.sine(q<.5?q*2:2-q*2);if(G){const a=M(-150,-30,u)/57.3;return [238+Math.cos(a)*150,214+Math.sin(a)*136]}return [M(108,368,u),146]},q=t/2000,[x,y]=at(q),dx=x-238,dy=y-214,L=Math.min(184,Math.hypot(dx,dy)),m=Math.atan2(dy,dx),b=Math.acos(clamp(L/2/94,-1,1))*(dx<0?1:-1),ex=238+Math.cos(m+b)*94,ey=214+Math.sin(m+b)*94;A('.arm',{d:`M238 214L${ex} ${ey}L${x} ${y}`});A('.e',{cx:ex,cy:ey});const v=q<.5?1:-1;A('.h',{transform:`translate(${x} ${y})`});A('.f',{d:`M0-54q${-20*v} ${8+4*Math.sin(t/60)} ${-52*v} 2v34q${-4*v*-8} ${8+5*Math.sin(t/60+1)} ${52*v} ${-2}z`});let h='';for(let i=0;i<=16;i++){const [a,c]=at(i/32);h+=`<circle cx="${a}" cy="${c}" r="4" fill="#4a3170" opacity=".55"/>`}$('.tr').innerHTML=h</script>
+
+# Secondary action | secondary-action | 290 | 2400
+bad: He only walks
+good: He walks, and his mood shows
+scene: A man walks home with a balloon
+L: the head, the free arm, and the notes.
+I: A second, smaller action that supports the main one and tells more about it.
+W: Use it to show mood or character. If it draws more attention than the main action, remove it.
+R: one per character, smaller and slower than the main action.
+P: While he walks, let him whistle and swing his keys around one finger. Keep the walk the clearest motion.
+N: *follow-through* (parts moved by physics, not by will), *character acting* (showing thoughts through motion), *staging* (making the main thing clear)
+<style>.pair-panel{background:#f9c784!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><g class="bg" fill="#e79b4e"></g><path fill="#7a3b2e" d="M0 250h476v40H0z"/><g class="m" transform="translate(238 250)"><path class="l2" stroke="#1f2a48" stroke-width="17" stroke-linecap="round" fill="none"/><path class="l1" stroke="#2b3a63" stroke-width="17" stroke-linecap="round" fill="none"/><g class="u"><path fill="#1d8a7a" d="M-24-62q-6-64 24-66 32 2 24 66z"/><path class="a1" stroke="#15695d" stroke-width="13" stroke-linecap="round" fill="none"/><g class="ky" fill="none" stroke="#fff3c4" stroke-width="4"><circle r="7" cy="16"/><path d="M0 22v14M0 32h7"/></g><g class="hd"><circle cy="-154" r="26" fill="#f3c9a2"/><path fill="#7a3b2e" d="M-28-158q0-30 30-30 26 2 27 24-30-6-57 6z"/><circle cx="14" cy="-154" r="3.500" fill="#222"/><circle class="mo" cx="25" cy="-141" r="4" fill="#a8432f"/></g></g></g><g class="nt" fill="#7a3b2e" font-size="34" font-family="Inter Variable"></g></svg>
+<script>const w=t/600*Math.PI*2/1,leg=o=>{const a=Math.sin(w/1+o)*.5,k=Math.max(0,Math.cos(w+o))*.9,hx=0,hy=-64,kx=hx+Math.sin(a+k*.3)*32,ky=hy+Math.cos(a)*32;return `M${hx} ${hy}L${kx} ${ky}L${kx+Math.sin(a-k)*32} ${ky+Math.cos(a-k)*32}`};A('.l1',{d:leg(0)});A('.l2',{d:leg(Math.PI)});let g='';for(let i=0;i<6;i++){const x=((i*110-t*.11*1)%660+660)%660-90;g+=`<path d="M${x} 250v-${90+R(i)*70}h64v${200}z"/>`}$('.bg').innerHTML=g;A('.u',{transform:`translate(0 ${-3*Math.abs(Math.sin(w))})`});const s=G?-1.1:Math.sin(w+Math.PI)*.6,ex=Math.sin(s)*-30,ey=-112+Math.cos(s)*30,hx=G?ex+24:ex+Math.sin(-s)*26,hy=G?ey-8:ey+26;A('.a1',{d:`M0-112L${ex} ${ey}L${hx} ${hy}`});A('.ky',{transform:`translate(${hx} ${hy}) rotate(${G?t*.9:0})`,opacity:G?1:0});A('.hd',{transform:G?`rotate(${7*Math.sin(w/2)} 0 -128)`:''});A('.mo',{opacity:G?1:0});$('.nt').innerHTML=G?[0,1,2].map(i=>{const u=(t/1200+i/3)%1;return `<text x="${282+u*110+8*Math.sin(u*9)}" y="${118-u*66}" opacity="${Math.sin(u*Math.PI)}">${i%2?'♪':'♫'}</text>`}).join(''):''</script>
+
+# Timing and weight | timing-and-weight | 300 | 2200 50
+bad: Both boxes fall alike: same weight
+good: Fast heavy hit, slow drifting fall
+scene: A paper bag and an iron safe drop from a crane
+L: when each of them lands and what the floor does.
+I: Using speed and pauses to show how heavy something is.
+W: Use it to make anything feel light or heavy, from game props to cards.
+R: heavy: fast fall, short bounce under 5%, shaking floor. Light: 2 to 3 times longer, swinging sideways, no shaking.
+P: Let the safe drop in 8 frames, crack the floor, and shake the camera 6 px for 150 ms. Let the paper bag sway down over 1.4 s.
+N: *spacing* (distance between frames), *impact* (the hit), *hit stop* (freezing the picture for a moment)
+<style>.pair-panel{background:#f2efe6!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><g class="w"><path fill="#6b7a8f" d="M-20 240h516v80H-20z"/><path class="cr" fill="none" stroke="#2a3140" stroke-width="4" d="M330 242l-22 14 10 10-20 14M350 242l26 12-6 14 26 8M340 242l4 26"/><g class="s"><rect x="-52" y="-96" width="104" height="96" rx="8" fill="#39465c"/><rect x="-42" y="-86" width="84" height="76" rx="4" fill="#4d5d78"/><circle cy="-48" r="17" fill="#c9d1de"/><path d="M0-64v32M-16-48h32" stroke="#39465c" stroke-width="5"/></g><g class="b"><path fill="#d9a066" d="M-32 0l-4-76 10 6 10-6 10 6 10-6 10 6 10-6 10 6-4 70z"/><path fill="#c2884d" d="M-32 0l-4-76 10 6 4 70z"/><circle cx="8" cy="-34" r="9" fill="#e4472e"/></g><g class="d" fill="#fff"></g></g></svg>
+<script>const y0=-10,f=(a,d)=>240-(240-y0)*(1-clamp((t-a)/d)**2);let sy,by,bx=130,br=0,sh=0;if(G){sy=f(300,300);const u=P(t,300,1450);by=M(y0,240,u);const k=1-u**4;bx=130+Math.sin(u*13)*46*k;br=Math.cos(u*13)*22*k;const D=t-600;if(D>0){sh=Math.exp(-D/90)*Math.sin(D/12)*9;if(D<160)sy=240-6*Math.sin(D/160*Math.PI)}}else{sy=by=M(y0,240,P(t,300,900,E.sine))}A('.s',{transform:`translate(340 ${sy})`});A('.b',{transform:`translate(${bx} ${by}) rotate(${br})`});A('.w',{transform:`translate(0 ${sh})`});A('.cr',{opacity:G&&t>600?1:0});const D=t-600;$('.d').innerHTML=G&&D>0&&D<600?[...Array(12)].map((_,i)=>{const s=i%2?1:-1,u=D/600;return `<circle cx="${340+s*(56+R(i)*90*E.quadOut(u))}" cy="${236-R(i+20)*40*u}" r="${(8+R(i+9)*12)*(1-u*.4)}" opacity="${1-u}" fill="#c8cedb"/>`}).join(''):''</script>
+
+# Staging | staging | 300 | 2200
+bad: Five things move: where to look?
+good: The rest holds still for one action
+scene: A magician pulls a rabbit out of a hat
+L: where your eyes go in the first second.
+I: Arranging a scene so one idea is clear at a time.
+W: Use it for every scene and every screen change. Move one important thing, then the next.
+R: one main action at a time. Pause or slow the rest by at least 70% while it happens.
+P: While the rabbit appears, freeze the birds, curtains, and lights, and dim the stage by 30%, so only the hat moves.
+N: *focal point* (where the eye goes), *choreography* (the order of moves), *silhouette* (clear shape against the background)
+<style>.pair-panel{background:#2a1238!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><g class="cu"></g><path fill="#5c2a4e" d="M0 246h476v54H0z"/><path class="sp" fill="#ffe7a3" d="M210 0h56l90 250H120z"/><g class="lt"></g><g class="bi"></g><g class="tb"><path fill="#d6a23c" d="M170 204h136v12H170zM182 216h10v40h-10zM284 216h10v40h-10z"/></g><g class="rb"><path fill="#fff" d="M-26 0q-6-52 26-54 32 2 26 54z"/><path fill="#fff" d="M-18-48q-16-46-4-50 14 2 14 46zM18-48q16-46 4-50-14 2-14 46z"/><path fill="#ffb3c4" d="M-14-54q-8-30-4-36 8 6 8 34zM14-54q8-30 4-36-8 6-8 34z"/><circle cx="-10" cy="-32" r="4" fill="#222"/><circle cx="10" cy="-32" r="4" fill="#222"/><path d="M-4-23h8l-4 5z" fill="#ff7a98"/></g><g transform="translate(238 206)"><path fill="#111" d="M-40-56h80L34 0h-68z"/><path fill="#d6304f" d="M-39-48h78l-2 14h-74z"/><ellipse cy="-56" rx="58" ry="9" fill="#1d1d1d"/></g></svg>
+<script>const k=G?0:1;let c='';for(let i=0;i<8;i++){const w=Math.sin(t/200+i)*7*k,x=i<4?i*30:356+(i-4)*30;c+=`<path fill="${i%2?'#b3203f':'#8e1532'}" d="M${x} 0h32v250h${-32+w}z"/>`}$('.cu').innerHTML=c;$('.lt').innerHTML=[...Array(9)].map((_,i)=>`<circle cx="${40+i*50}" cy="14" r="8" fill="${(Math.floor(t/140)+i)%2&&k?'#ff5a5f':'#ffd84d'}" opacity="${G?.35:1}"/>`).join('');$('.bi').innerHTML=[0,1,2].map(i=>{const u=G?.3+i*.2:(t/2200+i/3)%1,x=G?[140,350,330][i]:u*520-20,y=G?[250,250,60][i]:70+i*36+20*Math.sin(t/160+i);return `<g transform="translate(${x} ${y})" opacity="${G?.45:1}"><path fill="#fff" d="M-14 0q14-10 28 0-14 8-28 0zM-2-2q${G?2:-10} ${G?-4:-22*Math.cos(t/60+i)} 8 0z"/></g>`}).join('');A('.sp',{opacity:G?.28:.06});const b=t<700?0:S(t-700,{stiffness:120,damping:10});A('.rb',{transform:`translate(238 ${204-b*56}) rotate(${G?0:Math.sin(t/100)*4})`});A('.tb',{transform:G?'':`rotate(${Math.sin(t/130)*1.6} 238 250)`})</script>
+
+# Exaggeration | exaggeration | 290 | 1900 50
+bad: Correct and boring surprise
+good: Eyes jump out: you feel it
+scene: An owl sees the price of a coffee
+L: the owl's eyes and feathers.
+I: Pushing a pose or a motion past reality, so the feeling is clear at once.
+W: Use it in characters, stickers, and big moments. In interfaces push only by a few percent.
+R: push the key pose until it looks wrong, then go back by about a third.
+P: Exaggerate the owl's surprise: eyes 180% for 4 frames, feathers up, body stretched 25%, then settle at 120%.
+N: *key pose* (the most telling moment), *squash and stretch* (a tool for it), *caricature* (the drawn version)
+<style>.pair-panel{background:#1b4d5c!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#6b4226" d="M0 236q240-24 476 0v14q-240-22-476 0z"/><g transform="translate(356 110)"><rect x="-54" y="-44" width="108" height="84" rx="8" fill="#fff8e6"/><text text-anchor="middle" y="-8" font-family="Oswald Variable" font-weight="600" font-size="22" fill="#1b4d5c">COFFEE</text><text class="pr" text-anchor="middle" y="28" font-family="Oswald Variable" font-weight="700" font-size="32" fill="#d6402b"></text></g><g class="o"><g class="ft"></g><path fill="#a0672f" d="M-54 0q-14-128 54-132 68 4 54 132-54 16-108 0z"/><path fill="#e2bb86" d="M-32 0q-8-70 32-74 40 4 32 74-32 10-64 0z"/><path class="e1" fill="#a0672f" d="M-46-108l-8-44 34 24zM46-108l8-44-34 24z"/><g class="ey"><circle cx="-24" cy="-88" r="24" fill="#fff"/><circle cx="24" cy="-88" r="24" fill="#fff"/><circle class="pu" cx="-20" cy="-88" r="9" fill="#111"/><circle class="pu" cx="28" cy="-88" r="9" fill="#111"/></g><path fill="#ffb02e" d="M-8-76h16l-8 18z"/></g></svg>
+<script>const on=t>600,D=t-600,s=on?S(D,{stiffness:260,damping:9}):0,k=G?1:.12;$('.pr').textContent=on?'€14':'€4';A('.o',{transform:`translate(150 238) scale(${1-.16*s*k} ${1+.26*s*k})`});A('.ey',{transform:`translate(0 -88) scale(${1+.62*s*k}) translate(0 88)`});$$('.pu').forEach(e=>A(e,{r:9-(on?4.500*k:0)}));$('.ft').innerHTML=G&&on&&D<900?[...Array(9)].map((_,i)=>{const u=D/900,a=-2.8+i*.32;return `<path transform="translate(${Math.cos(a)*(60+u*90)} ${-80+Math.sin(a)*(60+u*70)+u*u*70}) rotate(${i*50+u*300})" opacity="${1-u}" fill="#e2bb86" d="M0-9q8 9 0 20-8-11 0-20z"/>`}).join(''):'';A('.e1',{transform:`translate(0 ${-14*s*k})`})</script>
+
+# Overlapping action | overlapping-action | 290 | 2200 50
+bad: Everything starts and stops together
+good: Head, ears, body, and tail take turns
+scene: A dog shakes itself dry
+L: the ears and the tail compared with the head.
+I: Different parts of a body start and stop at different moments.
+W: Use it for bodies, machines with many parts, and groups of interface elements.
+R: shift the parts by 40 to 100 ms each, starting with the part that leads the motion.
+P: Let the shake start at the nose and travel back: head, then ears 60 ms later, body 90 ms later, tail 180 ms later.
+N: *offset* (the shift in time), *stagger* (the same for lists), *successive breaking of joints* (the same for a limb)
+<style>.pair-panel{background:#bfe8d4!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#7fc7a4" d="M0 236h476v54H0z"/><ellipse cx="230" cy="244" rx="150" ry="12" fill="#5aa883"/><g class="dr" fill="#fff"></g><path class="tl" fill="none" stroke="#5a4030" stroke-width="15" stroke-linecap="round"/><path d="M160 180v58M186 186v52M270 186v52M296 178v60" stroke="#5a4030" stroke-width="18" stroke-linecap="round"/><g class="bd"><rect x="140" y="112" width="180" height="84" rx="42" fill="#8a6448"/><path fill="#fff3e0" d="M190 112h56q-6 40-30 40t-26-40z"/></g><g class="hd"><path class="e2" fill="#5a4030" d="M300 72q-34 8-30 58 22 6 34-22z"/><path fill="#8a6448" d="M288 100q0-44 44-44 34 0 40 34l40 8q4 32-34 34-90 14-90-32z"/><circle cx="408" cy="98" r="9" fill="#222"/><circle cx="352" cy="88" r="5" fill="#222"/><path class="e1" fill="#5a4030" d="M318 62q-30 14-20 64 26 2 32-32z"/></g></svg>
+<script>const f=l=>{const D=t-250-(G?l:0);if(D<0||D>1500)return 0;return Math.sin(D/1500*Math.PI)*Math.sin(D/48)},h=f(0),e=f(75),b=f(130),q=f(260);A('.hd',{transform:`rotate(${h*13} 330 120)`});A('.e1',{transform:`rotate(${(G?e*46:0)} 318 64)`});A('.e2',{transform:`rotate(${(G?e*46:0)} 300 74)`});A('.bd',{transform:`skewX(${b*9}) translate(${-b*9*2.6} 0) rotate(${b*3} 230 150)`});A('.tl',{d:`M150 140q-40 ${-10+q*30} -56 ${-40+q*(G?64:20)}`});$('.dr').innerHTML=[...Array(22)].map((_,i)=>{const D=t-350-i*45;if(D<0||D>650)return '';const u=D/650,a=R(i)*Math.PI*2;return `<circle cx="${240+Math.cos(a)*(60+u*150)}" cy="${140+Math.sin(a)*(40+u*80)+u*u*60}" r="${6*(1-u*.6)}"/>`}).join('')</script>
+
+# Pose to pose | pose-to-pose | 280 | 2400
+bad: Evenly mixed: no clear pose
+good: Strong poses held, quick changes
+scene: A conductor directs an orchestra
+L: how long each arm position can be seen.
+I: Planning the few most important poses first and then the movement between them.
+W: Use it for characters, logos, and explainer scenes. Its opposite, straight ahead, suits fire and water.
+R: hold each main pose 6 to 12 frames, change within 3 to 5 frames.
+P: Animate pose to pose with 4 strong key poses. Hold each for 400 ms and move between them in 160 ms.
+N: *key pose* (the main moments), *in-betweens* (the frames between), *straight ahead* (drawing frame after frame)
+<style>.pair-panel{background:#7d1f2f!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><path fill="#5a1220" d="M0 236h476v44H0z"/><path fill="#ffe7c2" opacity=".12" d="M190 0h96l90 280H100z"/><path fill="#111" d="M190 280q-6-130 48-134 54 4 48 134z"/><path fill="#fff" d="M224 148h28l-14 40z"/><circle cx="238" cy="112" r="28" fill="#f3c9a2"/><path fill="#ddd" d="M208 108q-6-40 32-38 34 0 28 40l-10-18q-24 4-38-2z"/><path class="l" stroke="#111" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path class="r" stroke="#111" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle class="lh" r="12" fill="#f3c9a2"/><g class="rh"><circle r="12" fill="#f3c9a2"/><path d="M0 0l30-46" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></svg>
+<script>const K=[[-140,-40,140,-40,20],[-60,30,150,40,70],[-150,60,70,-70,-30],[-110,-70,110,-70,-10]],q=t/600,i=Math.floor(q)%4,u=q%1,e=G?E.io(clamp((u-.72)/.28)):u,a=K[i],b=K[(i+1)%4],v=a.map((x,k)=>M(x,b[k],e)+(G?0:0));const f=(sx,x,y,c,h)=>{const X=238+x,Y=170+y,mx=(sx+X)/2+(x<0?-26:26),my=(166+Y)/2+26;A(c,{d:`M${sx} 166L${mx} ${my}L${X} ${Y}`});A(h,{transform:`translate(${X} ${Y})${h=='.rh'?` rotate(${v[4]})`:''}`})};f(206,v[0],v[1],'.l','.lh');f(270,v[2],v[3],'.r','.rh')</script>
+
+# Moving hold | moving-hold | 280 | 3000
+bad: Frozen: looks like a crash
+good: Breathes, blinks, sways a little
+scene: A dragon waits in a quest screen
+L: the dragon's chest, eyes, and tail.
+I: Keeping something almost still but alive, with tiny ongoing movement.
+W: Use it for waiting characters, posters, and pauses in explainers.
+R: 1 to 3% size change over 2 to 4 s, one blink every 3 to 6 s, and different rhythms for each part.
+P: While waiting, let the dragon breathe (chest +3% over 3 s), blink once, and curl the tail tip slowly.
+N: *idle animation* (the game word), *hold* (without any motion), *breathing loop* (the simplest kind)
+<style>.pair-panel{background:#3b2a56!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><circle cx="370" cy="74" r="40" fill="#ffe9ad"/><path fill="#221736" d="M0 232q230-40 476 0v48H0z"/><path class="tl" fill="none" stroke="#2fa37c" stroke-width="22" stroke-linecap="round"/><g class="b"><path fill="#1f7a5c" d="M210 130q-50-90-96-84 26 20 20 44-22-4-32 8 30 6 40 30-16 4-20 18 40 2 88 24z"/><path fill="#2fa37c" d="M150 226q-10-94 74-96 74 6 66 96z"/><path fill="#ffd98a" d="M214 226q-10-70 30-76 34 10 30 76z"/></g><g class="h"><path fill="#2fa37c" d="M226 110q0-46 48-46 30 0 42 24l34 8q6 32-32 34h-54q-38 0-38-20z"/><path fill="#ffd98a" d="M246 68l-14-34 30 26zM272 64l0-36 18 34z"/><circle cx="282" cy="92" r="9" fill="#fff"/><circle cx="285" cy="92" r="4.500" fill="#111"/><path class="bl" fill="#2fa37c" d="M270 80h24v24h-24z"/><circle cx="342" cy="104" r="3" fill="#14402f"/></g><g class="sm" fill="#fff"></g></svg>
+<script>const k=G?1:0,w=t/3000*Math.PI*2,b=(1-Math.cos(w))/2*k;A('.b',{transform:`translate(220 226) scale(${1+b*.035} ${1+b*.075}) translate(-220 -226)`});A('.h',{transform:`translate(0 ${-8*b}) rotate(${-2.500*Math.sin(w-.6)*k} 240 130)`});const bl=k&&(t>1700&&t<1860)?1:0;A('.bl',{opacity:bl});A('.tl',{d:`M166 216q-70 14-90-20-8-${30+k*12*Math.sin(w)} ${20+k*16*Math.sin(w+1)} -40`});$('.sm').innerHTML=k?[0,1,2].map(i=>{const u=((t-900)/1500-i*.12);return u>0&&u<1?`<circle cx="${352+u*50}" cy="${100-u*40-i*5}" r="${3+u*9}" opacity="${.5*(1-u)}"/>`:''}).join(''):''</script>
+
+# Smear frame | smear-frame | 290 | 1700 25
+bad: The paddle jumps from A to B
+good: One stretched frame joins A and B
+scene: A paddle hits a ping-pong ball
+L: the paddle during the hit. Pause the picture to see it.
+I: A drawing stretched along the path to show very fast motion.
+W: Use it for hits, turns, and fast moves of only 1 to 3 frames.
+R: 1 or 2 frames long, stretched over 60 to 100% of the distance.
+P: Use one smear frame for the hit: stretch the paddle along its arc, about 80% of the way, then show it clean again.
+N: *motion blur* (the camera's version), *multiples* (several copies in one frame), *shutter angle* (how much blur)
+<style>.pair-panel{background:#0f6fae!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#0b4f80" d="M0 210h476v80H0z"/><path stroke="#fff" stroke-width="5" d="M0 212h476"/><g class="p"></g><circle class="b" r="11" fill="#fff"/></svg>
+<script>const pad=(x,y,r,o=1)=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity="${o}"><path d="M0 20v52" stroke="#e9b872" stroke-width="15" stroke-linecap="round"/><ellipse cy="-18" rx="38" ry="44" fill="#e2323f"/></g>`,A0=[110,190,-50],B0=[250,120,24];const f=Math.floor(t/40+.01),s=16;let h;if(f<s)h=pad(A0[0]-P(t,250,350,E.out)*30,A0[1]+P(t,250,350,E.out)*10,A0[2]-P(t,250,350,E.out)*22);else if(f<s+3&&G){const k=f-s;h=`<path fill="#e2323f" opacity="${k==2?.55:1}" d="M${70+k*60} ${200-k*22}Q${120+k*30} ${70} ${250+k*10} ${62+k*6}Q${304} ${84} ${280} ${140}Q${190+k*20} ${140} ${120+k*50} ${226-k*30}z"/><path d="M${230} 150l-30 60" stroke="#e9b872" stroke-width="15" stroke-linecap="round"/>`}else h=pad(B0[0]+8*Math.exp(-(f-s)/3),B0[1],B0[2]+12*Math.exp(-(f-s)/3));$('.p').innerHTML=h;const u=t<(s+1)*40?M(476,262,t/((s+1)*40)):262+(t-(s+1)*40)*.75;A('.b',{cx:u,cy:t<680?M(60,110,t/680):110-(t-680)*.12+((t-680)/20)**2*.05})</script>

@@ -1,0 +1,103 @@
+# useCurrentFrame | use-current-frame | 270 | 2000 25
+bad: Runs on the clock: frames come out wrong
+good: Each picture follows from its number
+scene: Rendering a clock hand, picture by picture
+L: the hand. Its position should fit the frame number.
+I: The Remotion hook that tells a component which frame it has to draw.
+W: Use it for every movement. CSS transitions, timers, and Math.random() don't fit, because frames are rendered in any order.
+S: animations must be driven by useCurrentFrame(), otherwise they flicker during rendering ([[D:https://www.remotion.dev/docs/flickering|Remotion, Flickering]]).
+R: seconds = frame / fps. Never write durations as bare frame numbers.
+P: Drive every animation from useCurrentFrame() and fps. No CSS transitions, no setTimeout, no Math.random().
+N: *deterministic* (same input, same picture), *random()* (Remotion's repeatable random numbers), *fps* (frames per second)
+<style>.pair-panel{background:#10151f!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 270" font-family="JetBrains Mono Variable" font-weight="600"></svg>
+<script>const f=Math.floor(t/40+.01),n=Math.floor(f/5);let h='';for(let i=0;i<10;i++){const x=56+(i%5)*91,y=76+(i/5|0)*118,on=i<=n,a=G?i*36:R(i*7+3)*360;h+=`<g transform="translate(${x} ${y})" opacity="${on?1:.18}"><circle r="37" fill="#f1ead9"/><path d="M0 0V-27" transform="rotate(${on?a:0})" stroke="#d62839" stroke-width="6" stroke-linecap="round"/><circle r="5" fill="#222"/><text y="58" text-anchor="middle" fill="${i==n?'#ffd84d':'#8a96ad'}" font-size="16">${i*6}</text></g>`}$('svg').innerHTML=h</script>
+
+# interpolate and clamp | interpolate-clamp | 280 | 2400 25
+bad: No clamp: the bar leaves its track
+good: extrapolateRight: "clamp" stops it
+scene: A battery is charged
+L: what happens after 100%.
+I: interpolate() turns a frame number into a value. Clamping keeps that value inside its range.
+W: Use it for opacity, size, and position whenever the movement should stop.
+S: outside the input range the value simply goes on (extend), unless you set extrapolateLeft and extrapolateRight to clamp ([[D:https://www.remotion.dev/docs/interpolate|Remotion, interpolate()]]).
+R: clamp both sides as a habit. Leave extend only for endless movement.
+P: Use interpolate(frame, [0, 30], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }).
+N: *extrapolation* (values outside the range), *easing* (the option for the curve), *input range* (from which frame to which)
+<style>.pair-panel{background:#e6f0ea!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><rect x="70" y="60" width="250" height="110" rx="16" fill="#fff" stroke="#1b3a2d" stroke-width="8"/><path fill="#1b3a2d" d="M326 94h18v42h-18z"/><rect class="b" x="82" y="72" height="86" rx="7" fill="#2dc26b"/><text class="t" x="70" y="232" font-family="JetBrains Mono Variable" font-weight="700" font-size="36" fill="#1b3a2d"></text></svg>
+<script>const f=t/40,v=G?clamp(f/30)*100:f/30*100;A('.b',{width:226*v/100,fill:v>100.5?'#e63946':'#2dc26b'});$('.t').textContent=`frame ${Math.floor(f)}: ${Math.round(v)}%`</script>
+
+# Sequence | sequence | 280 | 3000 25
+bad: Three titles start at frame 0 together
+good: Each Sequence starts at its own time
+scene: Three titles of a cooking video
+L: the timeline at the bottom.
+I: A Remotion component that shifts its content in time, so inside it the frame count starts at 0 again.
+W: Use it for scenes, titles, and sounds with their own start.
+S: useCurrentFrame() inside a Sequence gives the frame relative to its start ([[D:https://www.remotion.dev/docs/sequence|Remotion, Sequence]]).
+R: write from and durationInFrames as seconds × fps. Use Series for scenes that follow each other.
+P: Put each title in a <Sequence from={i * 1 * fps} durationInFrames={1 * fps}>, with its animation starting at local frame 0.
+N: *Series* (one scene after the other), *offset* (shift in time), *premounting* (loading a scene before it's shown)
+<style>.pair-panel{background:#fff1d6!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280" font-family="Bricolage Grotesque Variable" font-weight="800"><g class="w" font-size="66" text-anchor="middle"></g><g class="l"></g></svg>
+<script>const N=['CHOP','FRY','EAT'],C=['#2a9d8f','#e76f51','#264653'],D=1000;let h='',l='';N.forEach((n,i)=>{const a=G?i*D:0,d=t-a,vis=d>=0&&d<D;if(vis){const s=S(d,{stiffness:200,damping:14});h+=`<text x="238" y="126" fill="${C[i]}" fill-opacity="${G?1:.75}" transform="translate(238 104) scale(${s}) translate(-238 -104)">${n}</text>`}l+=`<rect x="${30+a/3000*416}" y="${192+i*24}" width="${416/3-4}" height="19" rx="5" fill="${C[i]}"/><text x="${40+a/3000*416}" y="${207+i*24}" font-size="13" font-family="Inter Variable" font-weight="700" fill="#fff">${n}</text>`});$('.w').innerHTML=h;$('.l').innerHTML=l+`<path d="M${30+t/3000*416} 182v86" stroke="#d62839" stroke-width="4"/>`</script>
+
+# Series and overlap | transition-series | 280 | 2800 25
+bad: Scenes follow with a black gap
+good: The second scene starts under the first
+scene: Two shots of a travel film
+L: the timeline and the moment of the change.
+I: Letting two scenes run at the same time for some frames, so a transition can join them.
+W: Use it for every fade, slide, or wipe between scenes.
+S: TransitionSeries does this in Remotion, and the total gets shorter by the length of the transition ([[D:https://www.remotion.dev/docs/transitions/transitionseries|Remotion, TransitionSeries]]).
+R: overlap by 10 to 20 frames at 30 fps.
+P: Use <TransitionSeries> with two 60-frame scenes and a 15-frame fade, so the total is 105 frames, not 120.
+N: *cross-fade* (the simplest transition), *handles* (extra footage for the overlap), *total duration* (sum minus overlaps)
+<style>.pair-panel{background:#000!important}.i{position:absolute;left:0;right:0;top:0;height:206px;width:476px;object-fit:cover}svg{position:absolute;left:0;bottom:0}</style>
+<img class="i a" src="photos/rover.jpg"><img class="i b" src="photos/rock.jpg"><svg width="476" height="74" viewBox="0 0 476 74"><path fill="#14181f" d="M0 0h476v74H0z"/><rect x="20" y="12" width="{{180|240}}" height="22" rx="5" fill="#ff9f45"/><rect x="{{276|196}}" y="{{12|40}}" width="{{180|260}}" height="22" rx="5" fill="#4ad9c4"/><path class="h" stroke="#ff3b5c" stroke-width="4"/></svg>
+<script>const u=t/2800,x=20+u*436;A('.h',{d:`M${x} 4v66`});if(G){$('.a').style.opacity=1;$('.b').style.opacity=clamp((x-196)/64)}else{$('.a').style.opacity=x<200?1:0;$('.b').style.opacity=x>276?1:0}</script>
+
+# Seeded random | seeded-random | 270 | 2000 25
+bad: Math.random(): stars jump every frame
+good: random(seed): each star keeps its place
+scene: A night sky above a tent
+L: the stars.
+I: Random numbers that come out the same each time for the same key.
+W: Use it for scattered things, noise, and wobble in every rendered video.
+S: Remotion offers random(seed), because Math.random() gives different values in each render tab ([[D:https://www.remotion.dev/docs/using-randomness|Remotion, Using randomness]]).
+R: build the key from the item's number, never from the frame, unless it should flicker.
+P: Place the stars with random(`x-${i}`) and random(`y-${i}`), so they stay the same in every frame.
+N: *deterministic rendering* (same input, same picture), *noise* (smooth randomness), *seed* (the starting key)
+<style>.pair-panel{background:#0a0f2b!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 270"><g class="s" fill="#fff"></g><path fill="#04060f" d="M0 230q120-30 240-10t236-6v60H0z"/><path fill="#f4a261" d="M170 232l66-92 66 92z"/><path fill="#ffd9a0" d="M216 232l20-52 20 52z"/></svg>
+<script>const f=Math.floor(t/40+.01);let h='';for(let i=0;i<70;i++){const k=G?i:i+f*97;h+=`<circle cx="${R(k)*476}" cy="${R(k+500)*200}" r="${(1+R(k+900)*2)*(G?.8+.3*Math.sin(t/2000*Math.PI*4+i):1)}"/>`}$('.s').innerHTML=h</script>
+
+# Loop point | seamless-loop | 280 | 2000 25
+bad: Last picture ≠ first: it jumps
+good: Ends exactly where it began
+scene: A water wheel in an endless clip
+L: the wheel at the moment the clip starts again.
+I: The place where a clip starts again. It's invisible if the end leads into the beginning.
+W: Use it for GIFs, backgrounds, and short videos that repeat.
+R: use whole turns only: angle = 360° × n × frame / total. The frame after the last one must equal frame 0.
+P: Make the loop seamless: rotate by exactly 90 degrees for the 4-fold wheel, linear, and don't render the duplicate last frame.
+N: *cycle* (one round), *ping-pong loop* (forward and back), *periodic function* (a curve that repeats, such as sine)
+<style>.pair-panel{background:#cfe8d5!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><path fill="#7a5a3a" d="M300 40h150v210H300z"/><path fill="#4a3322" d="M286 44l90-40 90 40z"/><path fill="#2f8fb5" d="M0 226h476v54H0z"/><g class="w" transform="translate(200 146)"></g><circle cx="200" cy="146" r="12" fill="#222"/><g class="d"></g></svg>
+<script>const u=t/2000,a=u*(G?90:68);let h='';for(let i=0;i<8;i++)h+=`<g transform="rotate(${i*45})"><path d="M0 0V-100" stroke="#8a5a34" stroke-width="10"/><path fill="${i%2?'#e9c46a':'#d62839'}" d="M-26-112h52l-8 26h-36z"/></g>`;$('.w').innerHTML=`<g transform="rotate(${a})">${h}<circle r="70" fill="none" stroke="#8a5a34" stroke-width="8"/></g>`;$('.d').innerHTML=`<rect x="20" y="256" width="${436*u}" height="8" rx="4" fill="#fff"/><rect x="20" y="256" width="436" height="8" rx="4" fill="#fff5"/>`</script>
+
+# Delay render | delay-render | 270 | 2000 25
+bad: Photo and font missing in some frames
+good: Waits until everything is loaded
+scene: The first frames of a rendered film title
+L: the first pictures on the left.
+I: Telling the renderer to wait until fonts, pictures, or data have arrived.
+W: Use it for fetched data and custom fonts. Remotion's own Img and Video components already wait.
+S: delayRender() returns a handle, and continueRender(handle) lets the screenshot go on ([[D:https://www.remotion.dev/docs/delay-render|Remotion, delayRender()]]).
+R: always give it a label, and call continueRender in both the success and the error case.
+P: Wrap the data loading in delayRender("weather data") and continueRender, and use <Img> instead of <img>.
+N: *flickering* (what happens without it), *asset* (a file the video needs), *timeout* (how long it waits)
+<style>.pair-panel{background:#fff!important}.i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.w{position:absolute;left:28px;bottom:26px;color:#fff;font:600 66px/62px var(--fra);text-shadow:0 2px 14px #0008}</style>
+<img class="i" src="photos/lake-dusk.jpg"><div class="w">Still<br>Water</div>
+<script>const f=Math.floor(t/40+.01),bad=!G&&(f<14||(f>24&&f<30)),nf=!G&&(f<22||(f>24&&f<34));$('.i').style.opacity=bad?0:1;const w=$('.w').style;w.fontFamily=nf?'serif':'';w.fontWeight=nf?400:'';w.color=bad?'#000':'#fff';w.textShadow=bad?'none':''</script>

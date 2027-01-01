@@ -1,0 +1,156 @@
+# Origin-based stagger | stagger-from-origin | 300 | 2300 50
+bad: Always starts at the top left
+good: Spreads out from where you tapped
+scene: Tiles of a mosaic flip after a tap
+L: the first tiles that move. On the right they're next to the finger.
+I: Delaying each item by its distance from the point of touch.
+W: Use it for grids, maps, and keyboards, so the motion answers the finger.
+R: 0.4 to 1 ms delay per px of distance, with at most 400 ms in total.
+P: Flip the tiles outward from the tapped tile, with a delay of 0.8 ms per pixel of distance.
+N: *ripple* (a ring that spreads), *radial stagger* (another name), *wave* (the shape you see)
+<style>.pair-panel{background:#17213a!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 300"><g class="g"></g><circle class="f" cx="336" cy="190" r="22" fill="#fff8" stroke="#fff" stroke-width="3"/></svg>
+<script>let h='';const C=['#f2b134','#ed553b','#20639b','#3caea3'],f=(r,c,k)=>((r-4)**2+(c-7)**2<14)==!!k;for(let r=0;r<8;r++)for(let c=0;c<13;c++){const x=20+c*34+16,y=16+r*34+16,d=G?Math.hypot(x-336,y-190)*1.5:(r*13+c)*7,u=P(t,350+d,320,E.sine),s=Math.abs(Math.cos(u*Math.PI)),on=u>.5,in1=(r-3.5)**2/8+(c-6)**2/20<1;const a='#2c3b63',b=in1?C[(r+c)%2]:C[2+(r*c)%2];h+=`<rect transform="translate(${x} ${y}) scale(${s} 1)" x="-15" y="-15" width="30" height="30" rx="4" fill="${on?b:a}"/>`}$('.g').innerHTML=h;A('.f',{opacity:t<250?1:1-clamp((t-300)/200),r:t>200&&t<330?17:22})</script>
+
+# Stagger cap | stagger-cap | 300 | 2600 50
+bad: 24 rows × 80 ms: wait 2 seconds
+good: Whole list in 300 ms, however long
+scene: A long passenger list appears
+L: the lower rows.
+I: Limiting the total time of a stagger instead of giving every item the same delay.
+W: Use it for lists whose length you don't know.
+S: Carbon staggers table rows by about 20 ms and keeps the total within 500 ms ([[B:elements/motion/choreography|Motion choreography]]).
+R: total delay up to 300 ms. Delay per item = 300 ms divided by the number of items, at most 50 ms. Animate only what's visible.
+P: Stagger the rows, but cap the total at 300 ms: delay = min(50, 300 / count) ms. Skip rows below the fold.
+N: *stagger* (the delay from item to item), *fold* (the lower edge of the screen), *duration budget* (the time you may use)
+<style>.pair-panel{background:#fff!important}.l{padding:12px 24px;display:grid;grid-template-columns:1fr 1fr;column-gap:26px;font-size:15.5px}.l div{height:23px;display:flex;justify-content:space-between}.l div span{color:#6b7280;font-variant-numeric:tabular-nums}.l div{border-bottom:1px solid #e9ebf0}</style>
+<div class="l"></div>
+<script>const N='Aud,Bela,Cato,Dagny,Emre,Femke,Goran,Hana,Ilse,Joao,Kira,Leif,Mina,Noor,Odile,Pavel,Quinn,Runa,Sora,Tomasz,Una,Vito,Wren,Yara'.split(','),l=$('.l');if(!l.innerHTML)l.innerHTML=N.map((n,i)=>`<div>${n}<span>${i+1}${'ABCD'[i*7%4]}</span></div>`).join('');$$('.l div').forEach((e,i)=>{const r=i,u=P(t,200+r*(G?12:80),280,E.out);T(e,`translateY(${(1-u)*16}px)`,u)})</script>
+
+# Leading element | leading-element | 290 | 2600 50
+bad: All four blocks compete
+good: The title leads, the rest follows
+scene: A concert page appears
+L: what moves first and farthest.
+I: The one element that moves first and most, so the eye knows where to start.
+W: Use it for page openings, slides, and dialogs.
+R: it starts 100 to 200 ms before the others and travels 2 to 3 times as far.
+P: Let the title lead: it slides up 60 px first. The other parts follow 150 ms later with only 16 px.
+N: *hierarchy* (the order of importance), *supporting motion* (what the rest does), *staging* (one idea at a time)
+<style>.pair-panel{background:#ff6b4a!important;color:#23102e}.e{position:absolute;left:30px}.a{top:34px;font:800 64px/62px var(--bri);letter-spacing:-.03em}.b1{top:176px;font:600 19px Inter}.c1{top:216px;height:46px;background:#23102e;color:#fff;border-radius:23px;padding:0 24px;font:600 17px/46px Inter}.d{left:300px;top:30px;width:146px;height:230px;border-radius:73px;background:#ffd84d}</style>
+<div class="e a">Low<br>Tide</div><div class="e b1">9 August, Pier 4, from €18</div><div class="e c1">Get a ticket</div><div class="e d"></div>
+<script>const D=G?[[ '.a',0,90],['.d',230,24],['.b1',330,20],['.c1',420,20]]:[['.a',0,-60],['.d',0,60],['.b1',0,-60],['.c1',0,60]];D.forEach(([s,d,y],i)=>{const u=P(t,250+d,G&&i==0?650:480,G?E.soft:E.sine);T(s,G?`translateY(${(1-u)*y}px)`:`translateX(${(1-u)*y*3}px) rotate(${(1-u)*(i%2?20:-20)}deg)`,clamp(u*2))})</script>
+
+# Common fate | common-fate | 290 | 2400 50
+bad: Badge and price move on their own
+good: Things that belong together move together
+scene: A picnic card is dragged
+L: the badge and the price while the card moves.
+I: Things moving in the same direction at the same speed are seen as one group.
+W: Use it to show what belongs together, and break it to separate things.
+R: the same curve, start, and length for everything in a group. A difference of over 50 ms already breaks it.
+P: Move the card with its badge, price, and shadow as one unit: same transform, same easing, no delay between them.
+N: *Gestalt principles* (how we see groups), *grouping* (making a unit), *parallax* (different speeds on purpose)
+<style>.pair-panel{background:#dcebc8!important}.o{position:absolute;left:0;top:0}.k{width:190px;height:180px;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 10px 24px #3b5a1a44}.k svg{width:190px;height:180px}.b{background:#e4304f;color:#fff;font:700 17px/34px Inter;border-radius:17px;padding:0 13px}.p0{font:800 30px var(--bri);background:#ffd84d;padding:4px 12px;border-radius:9px}</style>
+<div class="o k"><svg viewBox="0 0 190 180"><path fill="#c98f4e" d="M30 90h130l-14 64H44z"/><path d="M44 90q50-90 102 0" stroke="#8a5a34" stroke-width="8" fill="none"/><path stroke="#8a5a34" stroke-width="4" d="M36 110h118M40 130h110M70 90v62M96 90v62M122 90v62"/><circle cx="66" cy="80" r="17" fill="#e4304f"/><circle cx="98" cy="74" r="18" fill="#7cb342"/><circle cx="128" cy="80" r="16" fill="#e4304f"/></svg></div><div class="o b">2 left</div><div class="o p0">€12</div>
+<script>const f=(d,k)=>{const u=P(t,350+d,k,E.io)-P(t,1650+d,k,E.io);return [30+u*220,44+u*20-60*u*(1-u)]};const [x,y]=f(0,650),[a,b]=G?[x,y]:f(260,500),[c,e]=G?[x,y]:f(-150,980);T('.k',`translate(${x}px,${y}px)`);T('.b',`translate(${a+118}px,${b-14}px)`);T('.p0',`translate(${c-12}px,${e+150}px)`)</script>
+
+# Counter-motion | counter-motion | 280 | 2600 50
+bad: Fox runs, the forest stands still
+good: Forest rushes the other way: speed
+scene: A fox runs through a forest
+L: the trees.
+I: Moving two layers in opposite directions, so both seem faster.
+W: Use it for chases, title sequences, and page changes with energy.
+R: move the background at 20 to 60% of the speed of the main part, in the opposite direction.
+P: While the fox runs to the right, move the trees to the left at 60% of its speed, and the front bushes at 150%.
+N: *parallax* (layers with different speeds), *tracking shot* (the camera runs along), *relative motion* (speed against something)
+<style>.pair-panel{background:#f7b267!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><circle cx="350" cy="90" r="46" fill="#fff1c9"/><g class="t"></g><path fill="#5a2a27" d="M0 236h476v44H0z"/><g class="f"></g><g class="b"></g></svg>
+<script>const u=t/2600,m=(v,W)=>((v%W)+W)%W;let h='';const s=G?-1:0;for(let i=0;i<9;i++){const x=m(i*80+s*u*640,720)-120;h+=`<path fill="${i%2?'#b5533c':'#9c4332'}" d="M${x} 240l${36+i%3*6}-${150+i*31%60} ${36+i%3*6} ${150+i*31%60}z"/>`}$('.t').innerHTML=h;const a=t/325*Math.PI*2,q=Math.sin(a),y=-Math.abs(Math.sin(a/1))*10,leg=(x,p0)=>`<path d="M${x} ${4+y}q${Math.cos(a+p0)*14} 12 ${Math.cos(a+p0)*32} ${32-Math.max(0,Math.sin(a+p0))*18}" stroke="#3b1a18" stroke-width="10" stroke-linecap="round" fill="none"/>`,X=G?238:M(-80,540,u);$('.f').innerHTML=`<g transform="translate(${X} 202)">${leg(-28,0)}${leg(-18,.8)}${leg(34,3.1)}${leg(44,3.9)}<path d="M-34 ${-12+y}q-46 ${-20+q*16}-58 10 26 22 58 6z" fill="#e8622a"/><ellipse cx="6" cy="${-8+y}" rx="50" ry="21" fill="#e8622a"/><path d="M44 ${-18+y}l4-34 14 14 16-12 2 26 26 16q-28 16-48 6z" fill="#e8622a"/><circle cx="80" cy="${-22+y}" r="3.500" fill="#222"/></g>`;h='';for(let i=0;i<5;i++){const x=m(i*170+s*u*1700,850)-140;h+=`<path fill="#3b1a18" d="M${x} 284q10-50 40-44 16-26 40 2 34-6 36 42z"/>`}$('.b').innerHTML=h</script>
+
+# Hand-off | motion-handoff | 280 | 2600 50
+bad: Ball stops, then the bell rings by itself
+good: The hit passes the energy on
+scene: A ball rolls into a row of dominoes that ring a bell
+L: the moment of each contact.
+I: Letting one movement cause the next, with no gap between them.
+W: Use it for explainers, logo reveals, and steps that follow from each other.
+R: start the next part on the exact frame of contact, at the speed the last part had.
+P: Chain the motions by cause: the ball hits, the dominoes fall one by one, the last one rings the bell. No pauses.
+N: *chain reaction* (cause after cause), *match on action* (the editor's version), *velocity handoff* (passing on the speed)
+<style>.pair-panel{background:#2e4057!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><path fill="#8aa1b8" d="M0 226h476v10H0z"/><path fill="#22303f" d="M0 236h476v44H0z"/><g class="d"></g><path d="M402 226V90h40" stroke="#c9d6e2" stroke-width="7" fill="none"/><g class="bl"><path fill="#ffc53d" d="M-26 40q6-8 6-24 0-18 20-18t20 18q0 16 6 24z"/><circle cy="44" r="6" fill="#c98a00"/></g><g class="w" fill="none" stroke="#ffc53d" stroke-width="4"></g><g class="b"><circle r="22" fill="#ff5a4f"/><path d="M-22 0h44M0-22v44" stroke="#fff" stroke-width="3" opacity=".6"/></g></svg>
+<script>const H=700,g=G?75:0;const x=M(-30,118,P(t,0,H));A('.b',{transform:`translate(${x+(t>H?6*(1-Math.exp(-(t-H)/150)):0)} 204) rotate(${x*2.6})`});let h='';for(let i=0;i<6;i++){const a0=G?H+i*g:H+500+[3,0,4,1,5,2][i]*90,u=clamp((t-a0)/230),an=u*u*(i==5?74:63);h+=`<g transform="translate(${152+i*36} 226) rotate(${an})"><rect x="-10" y="-72" width="12" height="72" rx="2" fill="#f4f1de"/><circle cx="-4" cy="-54" r="2.500" fill="#222"/><circle cx="-4" cy="-20" r="2.500" fill="#222"/></g>`}$('.d').innerHTML=h;const B=G?H+5*g+190:H+300,d=t-B,sw=d>0?Math.exp(-d/380)*Math.sin(d/60)*28:0;A('.bl',{transform:`translate(440 92) rotate(${sw})`});$('.w').innerHTML=d>0&&d<900?[0,1,2].map(i=>{const v=d/600-i*.2;return v>0&&v<1?`<path opacity="${1-v}" d="M${404-v*30} ${100}a40 40 0 0 0 0 40"/>`:''}).join(''):''</script>
+
+# Shared axis | shared-axis | 280 | 2400 50
+bad: New page falls in from above
+good: Old out left, new in from the right
+scene: Turning from page 2 to page 3 of a recipe
+L: whether the movement tells you that you went forward.
+I: Moving the old and the new content along the same line, in the same direction.
+W: Use it for steps, tabs, and calendar months. Go back in the opposite direction.
+S: Material names it as a pattern for parts with a spatial or navigational relationship ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: 30 px of movement plus a fade in 300 ms is enough. The whole width isn't needed.
+P: Move forward with a shared x axis: the old step slides 30 px left and fades out, the new one comes from 30 px right.
+N: *fade through* (for unrelated pages), *spatial model* (where things live), *directional transition* (another name)
+<style>.pair-panel{background:#7a2e39!important}.g{position:absolute;inset:26px 30px;border-radius:14px;background:#fff7ea;padding:24px 28px;color:#3a1518;font:500 20px/29px var(--src)}.g b{display:block;font:600 27px/34px var(--fra);margin-bottom:8px}.g i{position:absolute;right:26px;top:24px;font:600 17px Inter;color:#b0626c}.cl{position:absolute;inset:0;overflow:hidden}</style>
+<div class="cl"><div class="g a"><b>Fold the dough</b><i>2 of 4</i>Fold it three times over itself, turn it, and let it rest under a wet towel for one hour.</div><div class="g b0"><b>Shape two loaves</b><i>3 of 4</i>Cut it in half with one push. Roll each part toward you until the top is tight.</div></div>
+<script>const u=P(t,800,G?420:650,E.io),v=1-P(t,2250,150);if(G){T('.a',`translateX(${-90*u}px)`,1-clamp(u*2.2));T('.b0',`translateX(${90*(1-u)}px)`,clamp((u-.35)/.5))}else{T('.a','',1);T('.b0',`translateY(${-(1-u)*300}px) rotate(${(1-u)*8}deg)`,1)}</script>
+
+# Fade through | fade-through | 270 | 2200 50
+bad: Cross-fade: two texts on top of each other
+good: Old out first, then the new one in
+scene: Switching between two museum rooms
+L: the middle of the change.
+I: Fading the old content out completely before the new content fades in.
+W: Use it for unrelated content in the same place, such as tabs in a bottom bar.
+S: Material describes it for elements without a strong relationship to each other ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: 90 ms out, 210 ms in, and the new part grows from 92 to 100%.
+P: Switch tabs with a fade through: old content out in 90 ms, new content in over 210 ms while growing from 92%.
+N: *cross-fade* (both at the same time), *shared axis* (for related pages), *dip to black* (the film version)
+<style>.pair-panel{background:#fff!important}.g{position:absolute;inset:0;padding:30px;font:500 19px/28px var(--src)}.g b{display:block;font:600 40px/46px var(--pla);margin-bottom:10px}</style>
+<div class="g a" style="color:#1d3b5f"><b>Room of clocks</b>Forty clocks, none of them agrees with the others. The oldest one still loses four minutes a day.</div><div class="g b0" style="color:#7a2e10"><b>Room of maps</b>Every map in here shows an island that was never found again, though three captains swore to it.</div>
+<script>const D=G?300:700,u=clamp((t-750)/D);if(G){T('.a','',1-clamp(u/.3));const v=clamp((u-.3)/.7);T('.b0',`scale(${M(.92,1,E.out(v))})`,v)}else{T('.a','',1-u);T('.b0','',u)}</script>
+
+# Wave offset | wave-offset | 290 | 2000 25
+bad: All go up together: an elevator
+good: Each one a bit later: a wave
+scene: Eight jellyfish in a row
+L: the line through the tops of the jellyfish.
+I: Giving each item of a row the same loop with a shifted start, so a wave runs through them.
+W: Use it for loaders, crowds, flags, and equalizers.
+R: shift by the loop time divided by the number of items, or by 60 to 120 ms.
+P: Animate the 8 jellyfish with the same 2 s up-and-down loop, each shifted by 1/8 of the loop.
+N: *phase offset* (the exact name), *stagger* (the same idea, once), *sine wave* (the shape of the loop)
+<style>.pair-panel{background:linear-gradient(#0a2a5e,#061430)!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><g class="g"></g></svg>
+<script>let h='';for(let i=0;i<8;i++){const a=t/2000*Math.PI*2-(G?i*Math.PI/4:0),y=120+Math.sin(a)*48,s=1+.12*Math.cos(a),x=44+i*55.5,c=['#ff8fc7','#8fd3ff','#c9a2ff','#8fffd6'][i%4];h+=`<g transform="translate(${x} ${y})"><path fill="${c}" opacity=".9" transform="scale(${1/s} ${s})" d="M-22 0q-2-34 22-34T22 0q-5 6-11 0-5 6-11 0-5 6-11 0-6 6-11 0z"/>${[-13,-4,5,14].map((k,j)=>`<path d="M${k} 2q${Math.sin(a-1-j*.5)*9} 22 0 40t${Math.sin(a-2-j*.4)*8} ${26-j%2*10}" stroke="${c}" stroke-width="3" fill="none" opacity=".7"/>`).join('')}<circle cx="-7" cy="-14" r="3" fill="#123"/><circle cx="7" cy="-14" r="3" fill="#123"/></g>`}$('.g').innerHTML=h</script>
+
+# Two-stage reveal | build-then-fill | 280 | 2600 50
+bad: Frame and text arrive in one lump
+good: First the frame, then the content
+scene: A ticket opens from a small button
+L: the text while the frame is still growing.
+I: Changing the size of the container first and showing its content only when the size is almost final.
+W: Use it for cards, dialogs, and accordions that grow. Text in a growing box wraps again and again.
+R: content starts at 60 to 70% of the growth and fades in over 100 to 150 ms.
+P: Grow the ticket first (300 ms), and fade in its text during the last third. Never squash or rewrap the text.
+N: *container transform* (one thing becomes another), *sequencing* (one after the other), *reflow* (text wrapping anew)
+<style>.pair-panel{background:#274c43!important}.k{position:absolute;background:#ffe9c2;color:#1f3029;overflow:hidden}.in{position:absolute;padding:24px 26px;font:500 17px/25px var(--dm)}.in b{font:700 30px/36px var(--bri);display:block;margin-bottom:6px}.bt{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--dm);white-space:nowrap}</style>
+<div class="k"><div class="in"><b>Night train to Oslo</b>Coach 7, bed 22, lower. Breakfast from 6:30. Please wake the dog in bed 21 gently.<br><br><b style="font-size:24px">21:40 from platform 2</b></div><div class="bt">Show ticket</div></div>
+<script>const u=P(t,500,G?420:700,E.io),k=$('.k').style;k.left=M(168,34,u)+'px';k.top=M(112,28,u)+'px';k.width=M(140,408,u)+'px';k.height=M(50,224,u)+'px';k.borderRadius=M(25,16,u)+'px';const i=$('.in');i.style.width=G?'408px':'100%';T(i,G?`translateY(${(1-P(t,770,220,E.out))*12}px)`:'',G?P(t,770,180):clamp(u*3));$('.bt').style.opacity=1-clamp(u*4)</script>
+
+# Choreographed exit | choreographed-exit | 290 | 2600 50
+bad: Others vanish, the chosen one jumps
+good: Others make room, the chosen one stays
+scene: One of six record covers is chosen
+L: what happens to the covers that weren't chosen.
+I: Letting the things that aren't needed leave in a way that points to the chosen one.
+W: Use it when a choice in a list opens a detail page.
+R: others move away from the chosen item or fade in 150 to 200 ms, nearest first.
+P: When a cover is chosen, push the others outward and fade them in 200 ms. The chosen one then moves to the center.
+N: *shared element* (the one that stays), *exit* (leaving), *focus* (where the eye should stay)
+<style>.pair-panel{background:#14110f!important}.c{position:absolute;width:120px;height:120px;border-radius:8px}</style>
+<div class="g"></div>
+<script>const g=$('.g'),B=['#e4572e','#2e86ab','#f2b134','#6a4c93','#1b998b','#d7263d'];if(!g.innerHTML)g.innerHTML=B.map((b,i)=>`<svg class="c" viewBox="0 0 100 100" style="background:${b}">${[`<circle cx="50" cy="50" r="34" fill="#fff3"/><circle cx="50" cy="50" r="16" fill="#0004"/>`,`<path d="M0 70q25-30 50 0t50 0v30H0z" fill="#fff5"/>`,`<path d="M50 10l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 41l30-3z" fill="#b3202a"/>`,`<path d="M10 90L50 15l40 75z" fill="#fff4"/>`,`<path d="M0 0h50v100H0z" fill="#0003"/><circle cx="50" cy="50" r="24" fill="#ffe9c2"/>`,`<path d="M0 20h100v12H0zM0 48h100v12H0zM0 76h100v12H0z" fill="#fff5"/>`][i]}</svg>`).join('');$$('.c').forEach((e,i)=>{const x=38+(i%3)*140,y=18+(i/3|0)*134;if(!G){const on=t>800;T(e,i==2?(on?'translate(178px,85px) scale(1.7)':`translate(${x}px,${y}px)`):`translate(${x}px,${y}px)`,on&&i!=2?0:1);return}const X=318,Y=18,d=Math.hypot(x-X,y-Y),u=i==2?0:P(t,700+d*.4,260,E.quadIn),v=P(t,860,420,E.io);T(e,i==2?`translate(${M(x,178,v)}px,${M(y,85,v)}px) scale(${1+.7*v+.06*Math.sin(P(t,600,200)*Math.PI)})`:`translate(${x+(x-X)/(d||1)*90*u}px,${y+(y-Y)/(d||1)*90*u}px)`,1-u)})</script>

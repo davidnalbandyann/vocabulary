@@ -1,0 +1,158 @@
+# Duration by distance | duration-by-distance | 280 | 2300 50
+bad: Same 300 ms for short and long way
+good: Longer way, a bit more time
+scene: Three darts fly to three boards at different distances
+L: the speed of the third dart. On the left it's a blur.
+I: Giving longer moves more time, but not in full proportion.
+W: Use it for lists, maps, and panels where the same kind of move has different lengths.
+R: 4 times the distance needs about 1.5 to 2 times the duration. Stay between 150 and 500 ms.
+P: Scale the duration with the square root of the distance: 150 ms at 50 px, 300 ms at 200 px, capped at 500 ms.
+N: *velocity* (distance per time), *duration token* (a named length of time), *constant velocity* (full proportion, usually too slow)
+<style>.pair-panel{background:#f8ecd2!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><g class="b"></g><g class="d"></g></svg>
+<script>const D=[90,200,360];$('.b').innerHTML=D.map((d,i)=>`<path d="M30 ${54+i*86}H${40+d}" stroke="#d9c69a" stroke-width="3" stroke-dasharray="2 8"/><g transform="translate(${66+d} ${54+i*86})"><ellipse rx="13" ry="34" fill="#1d3b4f"/><ellipse rx="9" ry="24" fill="#f6efdc"/><ellipse rx="5" ry="13" fill="#d6402b"/></g>`).join('');$('.d').innerHTML=D.map((d,i)=>{const T0=G?300*Math.sqrt(d/90)*1.15:300,u=E.quadOut(clamp((t-400)/T0)),x=30+d*u,w=u>=1?Math.sin((t-400-T0)/14)*Math.exp(-(t-400-T0)/120)*7:0;return `<g transform="translate(${x} ${54+i*86}) rotate(${w} 34 0)"><path fill="#d6402b" d="M0-9h16l6 9-6 9H0l6-9z"/><path d="M12 0h20" stroke="#8a5a34" stroke-width="6"/><path d="M32 0h12" stroke="#666" stroke-width="3"/></g>`}).join('')</script>
+
+# Exit faster than enter | exit-faster | 300 | 3000 50
+bad: 800 ms in, 800 ms out
+good: 300 ms in, 150 ms out
+scene: A weather warning appears and is closed
+L: how long you wait after pressing the ×.
+I: Letting things leave in less time than they needed to arrive.
+W: Use it for dialogs, menus, and messages. What people close has done its job.
+S: Material's Android motion uses 300 ms for the incoming and 250 ms for the outgoing part of its transitions ([[D:https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md|Material Android, Motion]]).
+R: exits take 50 to 75% of the entrance time.
+P: Open the warning in 300 ms with ease-out, and close it in 150 ms with ease-in.
+N: *ease-in* (the curve for exits), *asymmetric timing* (another name), *dismissal* (closing by the user)
+<style>.pair-panel{background:url(photos/lake-dusk.jpg) center/cover!important}.w{position:absolute;left:48px;right:48px;top:64px;background:#ffcf33;color:#2b2200;border-radius:18px;padding:22px 24px;font-size:17px;line-height:25px}.w h3{font-size:24px;margin-bottom:6px}.x{position:absolute;right:18px;top:16px;width:40px;height:40px;border-radius:50%;background:#2b2200;color:#ffcf33;display:grid;place-items:center;font-size:20px}</style>
+<div class="w"><h3>Storm from the north</h3>Take in the sails before 18:00 and stay away from the lake.<div class="x">✕</div></div>
+<script>const inn=P(t,250,G?300:800,G?E.out:E.sine),q=P(t,1700,G?150:800,G?E.quadIn:E.sine),k=inn*(1-q);T('.w',`translateY(${(1-inn)*40+q*20}px) scale(${M(.9,1,k)})`,k);T('.x',`scale(${t>1620&&t<1720?.82:1})`)</script>
+
+# Response time limit | response-time | 270 | 2400 50
+bad: The key answers after 600 ms
+good: The key answers within 100 ms
+scene: Typing a code on a door keypad
+L: the time between the finger and the light.
+I: The longest wait after which an answer no longer feels immediate.
+W: Use it for every tap, key, and drag. Show something at once, even if the result comes later.
+S: about 0.1 s feels instant, 1 s keeps the flow of thought, and 10 s is the limit for attention ([[X:https://www.nngroup.com/articles/response-times-3-important-limits/|NN/g, Response Times]]).
+R: first visible reaction within 100 ms, for dragging within one frame.
+P: Light up the key within one frame of the touch, even while the door is still checking the code.
+N: *latency* (the delay), *optimistic UI* (showing the result early), *perceived performance* (how fast it feels)
+<style>.pair-panel{background:linear-gradient(#5b6473,#39404d)!important}.k{position:absolute;left:118px;top:20px;display:grid;grid-template-columns:repeat(3,72px);gap:10px}.k div{height:50px;border-radius:12px;background:#262b35;color:#dfe6f2;display:grid;place-items:center;font:600 24px var(--mono)}.f{position:absolute;width:44px;height:44px;border-radius:50%;background:#fff7;border:3px solid #fff}</style>
+<div class="k"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>*</div><div>0</div><div>#</div></div><div class="f"></div>
+<script>const H=[[4,300],[8,900],[1,1500]],L=G?40:620;$$('.k div').forEach((d,i)=>{let o=0;H.forEach(([k,a])=>{if(k==i&&t>a+L)o=Math.max(o,1-clamp((t-a-L-120)/260))});d.style.background=o?`color-mix(in srgb,#46f0a8 ${o*100}%,#262b35)`:'#262b35';d.style.boxShadow=o?`0 0 ${o*30}px #46f0a8`:'none';d.style.color=o>.4?'#0b2a1c':'#dfe6f2'});let i=H.findIndex(([k,a])=>t<a+200);if(i<0)i=2;const [k,a]=H[i],pr=i?H[i-1][0]:k,u=i?P(t,a-380,340,E.io):1,c=n=>[136+n%3*82+0,24+(n/3|0)*60],[x0,y0]=c(pr),[x1,y1]=c(k);T('.f',`translate(${M(x0,x1,u)}px,${M(y0,y1,u)}px) scale(${t>a&&t<a+110?.78:1})`,t>1900?0:1)</script>
+
+# Reading time | reading-time | 280 | 4200
+bad: 0.7 s for ten words
+good: Stays until you've read it
+scene: A caption appears on a museum screen
+L: try to read the whole sentence on each side.
+I: The time a text must stay still so that people can read it calmly.
+W: Use it for titles, captions, messages, and slides.
+R: 1 s plus about 0.25 to 0.3 s per word. Read it aloud once at normal speed, and that's the minimum.
+P: Keep each caption on screen for 1 s + 0.28 s per word, fully still, before the next one fades in.
+N: *dwell time* (time on screen), *hold* (standing still), *title safe* (where text may stand)
+<style>.pair-panel{background:#1a1410 url(photos/vase.jpg) center/cover!important}.c{position:absolute;left:0;right:0;bottom:0;padding:70px 26px 22px;background:linear-gradient(#0000,#000c);color:#fff;font:500 23px/30px var(--src)}</style>
+<div class="c"></div>
+<script>const W=['The potter signed it on the bottom with her thumb.','It broke twice and was mended both times with gold.','Nobody knows what it held.'],d=700;let i,o;if(G){i=0;o=P(t,150,250)*(1-P(t,4000,200))}else{const u=t/d;i=Math.floor(u)%3;o=clamp((u%1)*4)*(1-clamp((u%1-.85)/.15))}$('.c').textContent=W[i];$('.c').style.opacity=o</script>
+
+# On twos | on-twos | 290 | 2000 25
+bad: 25 drawings per second: slippery
+good: 12 drawings per second: handmade
+scene: A paper-cut witch flies past the moon
+L: the edges of the cloak.
+I: Showing each drawing for two frames, so 12 drawings make one second at 24 fps.
+W: Use it for a hand-drawn or stop-motion look. Move the camera and the background smoothly.
+R: twos for normal action, ones for very fast moves, threes or fours for calm or stylized scenes.
+P: Animate the witch on twos (12 drawings per second at 24 fps), but keep the camera pan on ones.
+N: *on ones* (a new drawing every frame), *stepped keys* (how software does it), *frame rate* (frames per second)
+<style>.pair-panel{background:#1c1a3a!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><circle cx="300" cy="130" r="92" fill="#ffe9ad"/><g class="st" fill="#fff"></g><g class="w"></g><path class="h" fill="#0e0c22"/></svg>
+<script>const q=G?Math.floor(t/80+.01)*80:t,u=q/2000,x=M(-90,560,u),y=140-30*Math.sin(u*6),j=i=>G?(R(Math.floor(t/80+.01)*7+i)-.5)*9:0,s=i=>Math.sin(q/110+i)*9;$('.w').innerHTML=`<g transform="translate(${x} ${y}) rotate(${Math.sin(q/200)*7})"><path d="M-80 26L70 6" stroke="#8a5a34" stroke-width="7"/><path fill="#c98f4e" d="M-78 24l-46 ${-8+s(1)+j(1)} 4 20-6 16 48-10z"/><path fill="#7a2bd0" d="M18-42q-40 0-74 ${10+s(0)+j(2)} 14 8 12 ${20+j(3)} 14 0 16 ${16+s(2)+j(4)} 20-10 46-6z"/><path fill="#5fbf7a" d="M10-52q24-6 26 12-2 16-18 14-14-4-8-26z"/><path fill="#111" d="M-6-50l52-10-20-6 ${-24+j(5)} -42-8 50z"/><path d="M14 0l22 10M8-24l34 28" stroke="#5fbf7a" stroke-width="8" stroke-linecap="round"/></g>`;const o=(t/2000)*476;let d='M0 290';for(let i=0;i<30;i++)d+=`L${i*40-o} ${246-((i%12)*37%50)}`;A('.h',{d:d+'V290z'})</script>
+
+# Rhythm | motion-rhythm | 270 | 3200 50
+bad: Tick, tick, tick: like a metronome
+good: Short, short, long: like music
+scene: Three posters drop onto a wall
+L: the pauses between the hits.
+I: The pattern of long and short pauses between movements.
+W: Use it for title sequences, product films, and lists of facts.
+R: combine at least two lengths, such as 200, 200, and 700 ms. Put the longest pause before the most important hit.
+P: Time the three hits in the rhythm short, short, long: at 0.2 s, 0.45 s, and 1.4 s.
+N: *beat* (one hit), *syncopation* (a hit off the beat), *cutting to music* (edits on the beat)
+<style>.pair-panel{background:#d8c3a5!important}.k{position:absolute;top:26px;width:130px;height:214px;border-radius:4px;color:#fff;display:grid;place-items:center;text-align:center;font:800 34px/34px var(--bri);box-shadow:0 8px 16px #0004}</style>
+<div class="k" style="left:24px;background:#1f3a5f">ONE<br>ROOM</div><div class="k" style="left:173px;background:#1f8a70">ONE<br>NIGHT</div><div class="k" style="left:322px;background:#e4472e;font-size:42px;line-height:40px">1,000<br>OWLS</div>
+<script>const B=G?[200,470,1550]:[400,1100,1800];let sh=0;$$('.k').forEach((e,i)=>{const d=t-B[i],u=clamp(d/130);T(e,`translateY(${(1-u*u)*-300}px) rotate(${[-3,2,-2][i]*u}deg) scale(${d>130?1+(i==2&&G?.12:.04)*Math.exp(-(d-130)/60):1})`,d<0?0:1);if(d>130)sh+=Math.exp(-(d-130)/60)*Math.sin((d-130)/11)*(i==2&&G?9:3)});p.style.transform='';$$('.k').forEach(e=>e.style.marginTop=sh+'px')</script>
+
+# Overlapping start | timing-overlap | 270 | 3000 50
+bad: One after another: takes 2.4 seconds
+good: Next one starts at 35%: done in half
+scene: A sandwich is put together
+L: when the last slice lands.
+I: Starting the next movement before the last one has ended.
+W: Use it for every sequence. Without it, sequences feel like a slide show.
+R: start the next part when the last one has done 30 to 60% of its way.
+P: Overlap the layers: each one lasts 400 ms and starts 150 ms after the one before.
+N: *stagger* (equal delays for similar things), *choreography* (the whole order), *cascade* (a row of overlapping starts)
+<style>.pair-panel{background:#bfe3e0!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 270"><ellipse cx="238" cy="238" rx="170" ry="16" fill="#fff"/><g class="l"><path fill="#d99a4e" d="M130 206h216v14q0 12-12 12H142q-12 0-12-12z"/></g><g class="l"><path fill="#4caf50" d="M118 196q18-12 36 0t36 0 36 0 36 0 36 0 36 0 24 0l-6 12H122z"/></g><g class="l"><path fill="#e4472e" d="M136 178h96v18h-96zM244 178h96v18h-96z"/></g><g class="l"><path fill="#ffcf33" d="M126 166h224l-30 26-24-14H126z"/></g><g class="l"><path fill="#c9764f" d="M132 146h212v20H132z"/></g><g class="l"><path fill="#e0a65c" d="M128 146q-2-52 110-52t110 52z"/><g fill="#fff3d6"><ellipse cx="200" cy="116" rx="6" ry="3"/><ellipse cx="240" cy="106" rx="6" ry="3"/><ellipse cx="282" cy="118" rx="6" ry="3"/></g></g></svg>
+<script>$$('.l').forEach((e,i)=>{const a=150+i*(G?140:400),d=t-a,u=clamp(d/400),y=d<0?-280:-(1-u*u)*240;const k=u>=1?Math.exp(-(d-400)/80)*Math.cos((d-400)/40)*5:0;A(e,{transform:`translate(0 ${y+k})`,opacity:d<0?0:1})})</script>
+
+# Delay before loading | loader-delay | 270 | 3000 50
+bad: Loader flashes for 260 ms: flicker
+good: Fast result: no loader at all
+scene: Search results load quickly three times
+L: the moment after each new word.
+I: Waiting a little before showing a loading sign, because fast answers don't need one.
+W: Use it for searches, tabs, and buttons that usually answer quickly.
+R: show the loader only after 300 to 500 ms, and then for at least 500 ms.
+P: Delay the spinner by 400 ms. Once shown, keep it for at least 500 ms, so it never flickers.
+N: *flicker* (a very short change), *minimum display time* (the second half of the rule), *skeleton screen* (another way to wait)
+<style>.pair-panel{background:#fff!important}.q{margin:22px 26px 14px;height:46px;border:2px solid #2447d8;border-radius:10px;padding:0 15px;font:500 20px/42px Inter}.r{margin:0 26px;font-size:17px}.r div{display:flex;gap:12px;align-items:center;height:52px;border-bottom:1px solid #e6e8ee}.r i{width:34px;height:34px;border-radius:8px}.sp{position:absolute;left:214px;top:134px;width:48px;height:48px;border-radius:50%;border:6px solid #d5daea;border-top-color:#2447d8}</style>
+<div class="q"></div><div class="r"></div><div class="sp"></div>
+<script>const Q=[['heron',['Gray heron','Night heron','Purple heron'],'#7a94b8'],['owl',['Barn owl','Snowy owl','Little owl'],'#c9985a'],['wren',['House wren','Winter wren','Cactus wren'],'#6fae7c']],i=Math.min(2,Math.floor(t/1000)),u=t-i*1000,busy=u<260,k=busy&&G?(i+2)%3:i;$('.q').textContent=Q[i][0];$('.r').innerHTML=Q[k][1].map(n=>`<div><i style="background:${Q[k][2]}"></i>${n}</div>`).join('');$('.r').style.opacity=busy&&!G?0:1;T('.sp',`rotate(${t*.6}deg)`,busy&&!G?1:0)</script>
+
+# Frame-rate independence | frame-rate-independence | 280 | 2400 25
+bad: Moves per frame: slow phone, slow snail
+good: Moves per second: both arrive together
+scene: The same race on a 120 Hz and a 30 Hz screen
+L: the lower snail in each picture.
+I: Calculating motion from the time that has passed, not from the number of frames.
+W: Use it for every animation written in code.
+S: requestAnimationFrame hands your function a time stamp for exactly this, and it runs as often as the screen refreshes ([[M:Web/API/Window/requestAnimationFrame|requestAnimationFrame()]]).
+R: position = start + speed × time. Limit one step to about 50 ms, so a pause doesn't cause a jump.
+P: Drive the animation by elapsed time, not by frame count, so it looks the same at 30, 60, and 120 Hz.
+N: *delta time* (the time since the last frame), *refresh rate* (pictures per second of a screen), *dropped frame* (one that came too late)
+<style>.pair-panel{background:#3f7d4e!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280" font-family="JetBrains Mono Variable" font-weight="700" font-size="18"><path fill="#356b42" d="M0 60h476v80H0zM0 180h476v80H0z"/><path stroke="#fff" stroke-width="8" stroke-dasharray="10 10" d="M430 50v220"/><text x="18" y="46" fill="#fff">120 Hz</text><text x="18" y="168" fill="#fff">30 Hz</text><g class="a"><path fill="#e9c46a" d="M-34 0h70q10 0 12-30l-8 0q0 18-14 18h-60z"/><circle cx="-4" cy="-24" r="24" fill="#c8553d"/><path d="M-4-24m-13 0a13 13 0 1 0 13-13 7 7 0 1 0 5 10" fill="none" stroke="#7a2b1b" stroke-width="4"/><path d="M42-30l-3-14M47-30l4-14" stroke="#e9c46a" stroke-width="4"/></g><g class="b"><path fill="#e9c46a" d="M-34 0h70q10 0 12-30l-8 0q0 18-14 18h-60z"/><circle cx="-4" cy="-24" r="24" fill="#5b6fc8"/><path d="M-4-24m-13 0a13 13 0 1 0 13-13 7 7 0 1 0 5 10" fill="none" stroke="#24306b" stroke-width="4"/><path d="M42-30l-3-14M47-30l4-14" stroke="#e9c46a" stroke-width="4"/></g></svg>
+<script>const u=clamp((t-200)/1700),x=M(50,376,u),q=Math.floor(t/120)*120,v=clamp((q-200)/1700);A('.a',{transform:`translate(${x} 128)`});A('.b',{transform:`translate(${G?M(50,376,v):M(50,376,v*.25)} 248)`})</script>
+
+# Reduced motion | reduced-motion | 280 | 2200
+bad: Zoom and spin for everyone
+good: With the setting on: a simple fade
+scene: A new room opens in a game menu, with "reduce motion" switched on
+L: how the picture arrives.
+I: A calmer version for people who asked their device for less motion.
+W: Provide it for every large movement, zoom, spin, and parallax. Motion can make people sick.
+S: the media query prefers-reduced-motion tells you about the setting ([[M:Web/CSS/Reference/At-rules/@media/prefers-reduced-motion|prefers-reduced-motion]]). WCAG's strictest level asks that motion started by an interaction can be turned off ([[W:animation-from-interactions|Animation from Interactions]]).
+R: replace movement by a fade of 150 to 250 ms. Keep color and opacity changes.
+P: Under prefers-reduced-motion: reduce, replace all slides, zooms, and parallax with a 200 ms cross-fade.
+N: *vestibular disorder* (why it matters), *cross-fade* (the calm replacement), *essential motion* (motion that carries the meaning)
+<style>.pair-panel{background:#120d1c!important}.pair-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<img class="a" src="photos/door.jpg"><img class="b" src="photos/temple.jpg">
+<script>const k=P(t,500,G?250:1000,G?E.lin:E.sine);if(G){T('.a','');T('.b','',k)}else{T('.a',`scale(${1+k*3}) rotate(${k*140}deg)`,1-k);T('.b',`scale(${M(.15,1,k)}) rotate(${(1-k)*-200}deg)`,k)}</script>
+
+# Flash limit | three-flashes | 260 | 2000
+bad: 6 flashes per second (shown dimmed)
+good: One soft pulse per second
+scene: An alarm in a control room app
+L: how often the red area changes. Look away from the left one if flashing bothers you.
+I: The highest number of flashes per second that is considered safe for people with photosensitive epilepsy.
+W: Check it for alarms, party effects, glitches, and fast cuts.
+S: nothing may flash more than three times in any one second, unless the flash is small or weak enough ([[W:three-flashes-or-below-threshold|Three Flashes or Below Threshold]]).
+R: pulse once per second or slower, with a soft change of brightness.
+P: Replace the strobe with one soft pulse per second between two similar reds. Never more than 3 flashes per second.
+N: *photosensitivity* (reacting to flashes), *strobe* (fast flashing light), *pulse* (a soft change)
+<style>.pair-panel{background:#16191f!important;color:#fff}.b{position:absolute;left:138px;top:34px;width:200px;height:120px;border-radius:16px;display:grid;place-items:center;font:700 44px var(--osw);letter-spacing:.06em}.t{position:absolute;left:0;right:0;top:178px;text-align:center;font:600 22px/30px Inter}</style>
+<div class="b">ALARM</div><div class="t">Pump 3 is too hot<br><span style="opacity:.7;font-weight:450;font-size:17px">94 °C, limit 80 °C</span></div>
+<script>const k=G?.5-.5*Math.cos(t/1000*Math.PI*2):Math.floor(t/80)%2;$('.b').style.background=G?`color-mix(in srgb,#ff3b30 ${k*60+40}%,#8f1510)`:(k?'#a02c2c':'#3b1416')</script>

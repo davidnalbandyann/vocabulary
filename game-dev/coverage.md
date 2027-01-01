@@ -1,7 +1,7 @@
 # Coverage of the original list
 
 Every item from the requested game dev list, and the entry that explains it. Several items often share one entry, because they are names for the same idea or parts of it.
-344 of 347 items are covered. The other 3 belong in folders that come next, and are marked below.
+346 of 347 items are covered. The other 1 belong in folders that come next, and are marked below.
 
 
 ## Lighting
@@ -377,8 +377,8 @@ Every item from the requested game dev list, and the entry that explains it. Sev
 | Haptics/Rumble | [Haptics](game-feel.md#haptics) |
 | Responsive Controls | [Input latency](game-feel.md#input-latency), [Acceleration curve](game-feel.md#acceleration-curve) |
 | Easing Curves | [Ease-out](../motion-design/easing.md#ease-out) |
-| Squash & Stretch | Next, in [Animation principles](../motion-design/animation-principles.md) |
-| Anticipation | Next, in [Animation principles](../motion-design/animation-principles.md) |
+| Squash & Stretch | [Squash and stretch](../motion-design/animation-principles.md#squash-and-stretch) |
+| Anticipation | [Anticipation](../motion-design/animation-principles.md#anticipation) |
 | Follow-Through | [Successive breaking of joints](../motion-design/animation-principles.md#successive-breaking-of-joints) |
 
 ## Audio

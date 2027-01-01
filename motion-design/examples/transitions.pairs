@@ -1,0 +1,141 @@
+# Match on action | match-on-action | 290 | 2000 25
+bad: Cut while nothing connects the shots
+good: The turn goes on after the cut
+scene: A key turns, then a steering wheel turns
+L: the direction and speed of the turn before and after the cut.
+I: A cut in the middle of a movement that continues in the next picture.
+W: Use it to join two scenes so smoothly that nobody notices the cut.
+R: cut at about the middle of the movement, with the same direction, speed, and place in the picture.
+P: Cut from the turning key to the steering wheel halfway through the turn. Keep the center, direction, and speed the same.
+N: *graphic match* (same shape, not same motion), *invisible cut* (hidden from the viewer), *continuity editing* (the whole craft)
+<style>.pair-panel{background:#222!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><g class="a"><path fill="#7a1f2b" d="M0 0h476v290H0z"/><circle cx="238" cy="145" r="66" fill="#c9a24a"/><circle cx="238" cy="145" r="50" fill="#a27e2f"/><g class="k"><path fill="#f3e7c4" d="M-9-34h18v68H-9z"/><circle cy="-62" r="36" fill="none" stroke="#f3e7c4" stroke-width="15"/></g></g><g class="b"><path fill="#27405e" d="M0 0h476v290H0z"/><path fill="#8fc1e3" d="M0 0h476v96q-238-50-476 0z"/><g class="w"><circle r="104" fill="none" stroke="#111" stroke-width="24"/><path d="M-100 0h200M0 0v100" stroke="#111" stroke-width="22"/><circle r="30" fill="#333"/><path fill="#f3e7c4" d="M-7-112h14v18H-7z"/></g></g></svg>
+<script>const C=1000,on=t<C;A('.a',{opacity:on?1:0});A('.b',{opacity:on?0:1});const u=clamp((t-350)/1300),ang=E.sine(u)*150;A('.k',{transform:`translate(238 145) rotate(${G?ang:0})`});A('.w',{transform:`translate(${G?238:300} ${G?145:170}) rotate(${G?ang:-30*Math.sin(t/200)*(t>C?1:0)})`})</script>
+
+# Wipe | wipe | 280 | 2200 25
+bad: Hard cut: did the place change?
+good: A moving line uncovers the new place
+scene: From the desert to the lake
+L: the line between the two pictures.
+I: A line that crosses the picture and uncovers the next one.
+W: Use it for before and after, travel, retro films, and sports.
+R: 0.4 to 0.8 s, in the direction of the story or of the movement in the picture.
+P: Change the scene with a diagonal wipe from left to right over 600 ms, with a soft 20 px edge.
+N: *iris wipe* (a circle opens), *push* (both pictures move), *clock wipe* (a line turns like a hand)
+<style>.pair-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ln{position:absolute;inset:0}</style>
+<img src="photos/rover.jpg"><img class="b" src="photos/lake.jpg"><svg class="ln" viewBox="0 0 476 280"><path fill="#ffe14a"/></svg>
+<script>const u=G?P(t,600,900,E.io):(t>1050?1:0),x=M(-90,570,u);$('.b').style.clipPath=`polygon(0 0,${x+40}px 0,${x-40}px 280px,0 280px)`;A('.ln path',{d:G&&u>0&&u<1?`M${x+34} 0h12l-80 280h-12z`:''})</script>
+
+# Iris | iris | 290 | 2400 25
+bad: The end just stops
+good: The circle closes on the last joke
+scene: The last shot of a cartoon with a snail
+L: where the circle closes.
+I: A circle that opens or closes the picture around one point.
+W: Use it for retro, comic, and playful endings, and to point at one detail.
+R: close in 0.8 to 1.2 s, stop for 0.4 s around the detail, then close fully.
+P: End with an iris out: the circle closes on the snail's face, holds for 400 ms at 60 px, then shuts.
+N: *iris in* (opening), *iris out* (closing), *vignette* (only dark edges)
+<style>.pair-panel{background:#8fd0e8!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#f7e08a" d="M0 200q240-40 476 0v90H0z"/><circle cx="90" cy="60" r="28" fill="#fff6c9"/><path fill="#5ba84f" d="M60 210q-20-60 10-90 20 40 10 90zM420 214q30-70 0-110-26 50-10 110z"/><g transform="translate(300 214)"><path fill="#f2b98a" d="M-60 0h110q22 0 24-50l-16 0q0 28-24 28h-90z"/><circle cx="-10" cy="-34" r="38" fill="#d4573c"/><path d="M-10-34m-21 0a21 21 0 1 0 21-21 12 12 0 1 0 8 16" fill="none" stroke="#7a2b1b" stroke-width="6"/><path d="M60-50l-4-24M72-50l8-22" stroke="#f2b98a" stroke-width="6"/><circle cx="56" cy="-78" r="7" fill="#fff"/><circle cx="81" cy="-75" r="7" fill="#fff"/><circle class="e" cx="57" cy="-78" r="3" fill="#111"/><circle class="e" cx="82" cy="-75" r="3" fill="#111"/><path d="M58-36q8 8 14-2" stroke="#7a2b1b" stroke-width="3" fill="none"/></g><path class="m" fill="#0c0a12" fill-rule="evenodd"/></svg>
+<script>let r=600;if(G)r=t<500?600:t<1300?M(600,58,E.io((t-500)/800)):t<1800?58:M(58,0,P(t,1800,300,E.quadIn));else r=t>2000?0:600;A('.m',{d:`M0 0h476v290H0z M${366-r} 150a${r} ${r} 0 1 0 ${2*r||.01} 0a${r} ${r} 0 1 0 ${-2*r||.01} 0z`})</script>
+
+# Morph | shape-morph | 280 | 2400 50
+bad: Play vanishes, pause appears
+good: The same shape becomes the other
+scene: The main button of a podcast player
+L: the two halves of the triangle.
+I: One shape turning into another without a cut.
+W: Use it for icons with two states, and for logos. The shapes need the same number of points.
+S: CSS can animate clip-path between shapes with the same number of points ([[M:Web/CSS/Reference/Properties/clip-path|clip-path]]).
+R: 200 to 300 ms for icons, 500 to 900 ms for large shapes.
+P: Morph the play triangle into the pause bars in 250 ms: split it down the middle and straighten both halves.
+N: *shape tween* (another name), *point matching* (which corner goes where), *container transform* (the same for whole cards)
+<style>.pair-panel{background:#3c1361!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><circle cx="238" cy="122" r="84" fill="#ffd166"/><path class="i" fill="#3c1361"/><path stroke="#fff4" stroke-width="7" stroke-linecap="round" d="M60 244h356"/><path class="b" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/></svg>
+<script>const on=t>600&&t<1700,D=G?320:0,u=G?P(t,600,D,E.io)-P(t,1700,D,E.io):(on?1:0),A0=[[204,76],[242,99],[242,145],[204,168],[242,99],[282,122],[282,122],[242,145]],B0=[[204,82],[229,82],[229,162],[204,162],[247,82],[272,82],[272,162],[247,162]];const q=A0.map((a,i)=>[M(a[0],B0[i][0],u),M(a[1],B0[i][1],u)]);A('.i',{d:`M${q.slice(0,4).join('L')}zM${q.slice(4).join('L')}z`,opacity:G?1:Math.min(1,Math.abs(t-600)/120,Math.abs(t-1700)/120)});A('.b',{d:`M60 244h${80+(t<600?0:Math.min(t,1700)-600)*.06}`})</script>
+
+# Whip pan | whip-pan | 280 | 1900 25
+bad: Slow turn past an empty wall
+good: A blur of 6 frames hides the cut
+scene: From the inventor to her machine
+L: the short streak between the two people.
+I: Turning the camera so fast that the picture smears, and cutting inside the smear.
+W: Use it for comedy, energy, and linking two places.
+R: 4 to 8 frames of blur, the same direction before and after the cut.
+P: Join the shots with a whip pan to the right: 3 frames of rising blur, cut, 3 frames of falling blur, then a tiny overshoot.
+N: *swish pan* (another name), *motion blur* (the streaks), *hidden cut* (a cut nobody sees)
+<style>.pair-panel{background:#e9d8a6!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><defs><filter id="w{{0|1}}" x="-50%" width="200%"><feGaussianBlur class="gb" stdDeviation="0 0"/></filter></defs><g class="all" filter="url(#w{{0|1}})"><g class="a"><path fill="#e9d8a6" d="M-400 0h1400v280H-400z"/><path fill="#bb8b3c" d="M-400 236h1400v44H-400z"/><path fill="#94612a" d="M60 40h90v120H60zM330 60h110v80H330z"/><g transform="translate(238 236)"><path fill="#2a6f6b" d="M-60 0q-6-96 60-98 66 2 60 98z"/><circle cy="-126" r="40" fill="#f0c39a"/><path fill="#c1121f" d="M-44-124q-4-54 44-52 48-2 44 52-20-26-44-26t-44 26z"/><circle cx="-14" cy="-126" r="13" fill="#fff" stroke="#333" stroke-width="4"/><circle cx="16" cy="-126" r="13" fill="#fff" stroke="#333" stroke-width="4"/><path d="M-12-104q12 12 24 0" stroke="#333" stroke-width="4" fill="none"/></g></g><g class="b"><path fill="#005f73" d="M-400 0h1400v280H-400z"/><path fill="#0a3a46" d="M-400 236h1400v44H-400z"/><g transform="translate(238 236)"><path fill="#ee9b00" d="M-90 0v-120h180V0z"/><circle cx="-36" cy="-64" r="32" fill="#e9d8a6"/><path class="nd" stroke="#c1121f" stroke-width="6" d="M-36-64l0-24"/><path fill="#94d2bd" d="M20-104h52v36H20z"/><circle cx="34" cy="-36" r="11" fill="#c1121f"/><circle cx="62" cy="-36" r="11" fill="#fff"/><path d="M-60-120v-50M60-120v-34" stroke="#94612a" stroke-width="13"/></g></g></g></svg>
+<script>let x=0,b=0,A1=1,X=0;if(G){const u=(t-700)/240;if(u<=0){}else if(u<.5){x=-u*u*4*420;b=u*2*46}else if(u<1){A1=0;const v=(1-u)*2;x=v*v*420;b=v*46}else{A1=0;x=-14*Math.exp(-(t-940)/90)*Math.sin((t-940)/60)}A('.a',{transform:`translate(${x} 0)`,opacity:A1});A('.b',{transform:`translate(${x} 0)`,opacity:1-A1})}else{const u=P(t,500,1100,E.sine);A('.a',{transform:`translate(${-u*900} 0)`});A('.b',{transform:`translate(${(1-u)*900+0} 0)`})}A('.gb',{stdDeviation:`${b} 0`});A('.nd',{transform:`rotate(${Math.sin(t/90)*50} -36 -64)`})</script>
+
+# Object wipe | object-wipe | 280 | 2200 25
+bad: Cross-fade: soft, but without a reason
+good: A passing tram hides the change
+scene: A street by day turns to night
+L: the tram. Behind it the city changes.
+I: A thing passes close to the camera, and the scene changes behind it.
+W: Use it for time jumps and hidden cuts.
+R: the object must cover the whole height for at least one frame. It passes in 0.6 to 1 s.
+P: Let a tram pass in front of the camera from left to right. Behind it, day becomes night at its rear edge.
+N: *natural wipe* (another name), *hidden cut* (the effect), *foreground* (what's closest to the camera)
+<style>svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 280"><defs><clipPath id="t{{0|1}}"><rect class="cp" x="0" y="0" width="0" height="280"/></clipPath></defs><g class="d"></g><g class="n" clip-path="url(#t{{0|1}})"></g><g class="tr"><path fill="#d62839" d="M-560 6h560v244h-560z"/><path fill="#fff3d6" d="M-560 134h560v14h-560z"/><g fill="#ffe08a"><path d="M-540 34h90v84h-90zM-430 34h90v84h-90zM-320 34h90v84h-90zM-210 34h90v84h-90zM-100 34h80v84h-80z"/></g><path fill="#333" d="M-560 250h560v20h-560z"/></g></svg>
+<script>const s=(sky,b1,b2,w,c,g)=>`<path fill="${sky}" d="M0 0h476v280H0z"/><circle cx="370" cy="64" r="28" fill="${c}"/>${[0,1,2,3,4,5].map(i=>`<path fill="${i%2?b1:b2}" d="M${i*80} 250v-${110+i*47%70}h78v${200}z"/>`+[0,1,2,3,4,5].map(k=>`<rect x="${i*80+14+k%2*32}" y="${165+(k>>1)*28}" width="17" height="17" fill="${R(i*9+k)>.35?w:b1}"/>`).join('')).join('')}<path fill="${g}" d="M0 250h476v30H0z"/>`;$('.d').innerHTML=s('#a8dff0','#f3a469','#f7c59f','#fff','#fff3b0','#8d99ae');$('.n').innerHTML=s('#10163a','#2b2f5e','#383d73','#ffd84d','#f4f1de','#1a1e3f');if(G){const x=t<450?-10:M(-10,1060,(t-450)/1250);A('.tr',{transform:`translate(${x} 0)`});A('.cp',{width:Math.max(0,x-545)});A('.n',{opacity:1})}else{A('.tr',{opacity:0});A('.cp',{width:476});A('.n',{opacity:P(t,700,700)})}</script>
+
+# Zoom through | zoom-through | 290 | 2200 25
+bad: Two rooms with no connection
+good: Fly through the keyhole into the room
+scene: From a door into the room behind it
+L: the keyhole.
+I: Moving into a small opening until the next scene fills the picture.
+W: Use it to go deeper: from the outside in, from the map to the place, from a detail to its story.
+R: 0.7 to 1.2 s, with exponential zoom, and the opening exactly at the center of the zoom.
+P: Zoom into the keyhole with an exponential ease over 900 ms. The next room is already visible inside it.
+N: *exponential zoom* (the even speed), *Droste effect* (a picture inside itself), *dive transition* (another name)
+<style>.pair-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}svg{position:absolute;inset:0}</style>
+<img src="photos/temple.jpg"><svg viewBox="0 0 476 290"><g class="z"><path fill="#5a2f1a" fill-rule="evenodd" d="M-238-145h476v290h-476zM0-22a14 14 0 0 1 7 26l5 26h-24l5-26a14 14 0 0 1 7-26z"/><g fill="none" stroke="#3f1f10" stroke-width="5"><path d="M-200-145v290M-120-145v290M120-145v290M200-145v290"/></g><path fill="none" stroke="#c9a24a" stroke-width="13" d="M-34-60h68V56h-68z"/><circle cy="-47" r="5" fill="#7a5a1a"/><circle cy="45" r="5" fill="#7a5a1a"/></g></svg>
+<script>const u=P(t,450,1050,E.io),s=G?Math.pow(42,u):1;A('.z',{transform:`translate(238 145) scale(${s})`});$('svg').style.opacity=G?(s>40?0:1):(t<1000?1:0);if(!G)T('img','',1);else T('img',`scale(${M(1.25,1,u)})`)</script>
+
+# Dip to color | dip-to-color | 280 | 2400 25
+bad: Jump from funeral to party
+good: Through white: a breath between scenes
+scene: From a dark tavern to a morning lake
+L: the moment between the two scenes.
+I: Fading to one color and then from that color into the next scene.
+W: Use it for a new chapter, a memory, a dream, or a jump in time.
+R: 300 to 500 ms down, 100 ms hold, 300 to 700 ms up. Black feels like an ending, white like a memory or waking up.
+P: Dip to white between the tavern and the lake: 350 ms up, 100 ms hold, 600 ms into the new scene.
+N: *fade to black* (the most common one), *cross dissolve* (without a color between), *act break* (where it belongs)
+<style>.pair-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.w{position:absolute;inset:0;background:#fffaf0}</style>
+<img src="photos/tavern.jpg"><img class="b" src="photos/lake.jpg"><div class="w"></div>
+<script>$('.b').style.opacity=t>1050?1:0;$('.w').style.opacity=G?(t<1050?P(t,600,400,E.quadIn):1-P(t,1150,700,E.sine)):0</script>
+
+# Layout animation | layout-animation | 290 | 2400 50
+bad: Items teleport to new places
+good: Each item travels to its new place
+scene: A shelf of plants sorted by height
+L: follow the cactus.
+I: Animating things from their old place to their new one when a layout changes.
+W: Use it for sorting, filtering, adding, and removing.
+S: browsers offer this with the View Transition API ([[M:Web/API/View_Transition_API|View Transition API]]).
+R: 250 to 400 ms with ease-in-out. Nothing appears where something else is still leaving.
+P: When the order changes, animate every plant from its old to its new position in 350 ms (FLIP technique).
+N: *FLIP* (first, last, invert, play), *reordering* (changing the order), *object permanence* (knowing it's the same thing)
+<style>.pair-panel{background:#f3ead7!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290"><path fill="#8a5a34" d="M20 236h436v14H20z"/><g class="p0"></g></svg>
+<script>const L=[[120,`<path fill="#2f9e6e" d="M-14 0v-120q14-16 28 0V0z"/><path d="M-14-60h-18v-24M14-46h18v-28" stroke="#2f9e6e" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,'#d6402b'],[48,`<path fill="#6fbf4a" d="M0 0q-34-10-30-44Q-4-36 0 0q4-36 30-44Q34-10 0 0z"/>`,'#2e6fa8'],[160,`<path d="M0 0v-150" stroke="#7a5a2a" stroke-width="6"/><path fill="#1f7a5c" d="M0-150q-40-10-44 26Q-10-122 0-150q40-10 44 26Q10-122 0-150zM0-90q-34-8-38 22Q-8-66 0-90q34-8 38 22Q8-66 0-90z"/>`,'#6a4c93'],[84,`<path d="M0 0v-60" stroke="#3a8a3a" stroke-width="5"/><circle cy="-66" r="20" fill="#f2b134"/><circle cy="-66" r="9" fill="#7a4a10"/>`,'#1b998b']],O=[1,3,0,2];const u=G?P(t,700,520,E.io):(t>700?1:0);$('.p0').innerHTML=L.map((l,i)=>{const x=M(80+i*106,80+O.indexOf(i)*106,u),h=G?Math.sin(u*Math.PI)*(O.indexOf(i)>i?-26:0):0;return `<g transform="translate(${x} ${206+h})">${l[1]}<path fill="${l[2]}" d="M-26 0h52l-7 30h-38z"/></g>`}).join('')</script>
+
+# Skeleton-to-content swap | content-swap | 290 | 2400 50
+bad: Placeholders blink away, all jumps
+good: Same places, soft change
+scene: A bird guide finishes loading
+L: the positions of the picture and the text during the change.
+I: Changing from placeholders to real content without moving anything.
+W: Use it for every loading state with known sizes.
+R: cross-fade in 150 to 250 ms. Placeholder and content have the same size to the pixel.
+P: Reserve exact sizes for the picture and text, then cross-fade the skeleton into the content in 200 ms. Nothing moves.
+N: *layout shift* (things that jump), *skeleton screen* (the placeholders), *progressive loading* (blurry first, sharp later)
+<style>.pair-panel{background:#fff!important}.s,.c{position:absolute;inset:26px}.s i{position:absolute;border-radius:8px;background:linear-gradient(100deg,#e3e6ed 30%,#f4f6fa 48%,#e3e6ed 66%);background-size:300% 100%}.c img{position:absolute;left:0;top:0;width:180px;height:230px;object-fit:cover;border-radius:10px}.c div{position:absolute;left:202px;right:0;font-size:16.500px;line-height:25px}.c h3{font:600 30px/36px var(--fra);margin-bottom:10px}</style>
+<div class="s"><i style="left:0;top:0;width:180px;height:230px"></i><i style="left:202px;top:4px;width:180px;height:28px"></i><i style="left:202px;top:52px;width:220px;height:14px"></i><i style="left:202px;top:77px;width:210px;height:14px"></i><i style="left:202px;top:102px;width:190px;height:14px"></i></div><div class="c"><img src="photos/rock.jpg"><div><h3>Old Man Rock</h3>Home to two hundred gannets, who come back in the first week of March.</div></div>
+<script>$$('.s i').forEach(e=>e.style.backgroundPosition=`${100-(t%1200)/12}% 0`);const u=G?P(t,1000,240):0;if(G){$('.s').style.opacity=1-u;$('.c').style.opacity=u}else{const a=t>1000,b=t>1400;$('.s').style.opacity=a?0:1;$('.c').style.opacity=a?1:0;$('.c img').style.opacity=b?1:0;$('.c div').style.left=b?'202px':'0';$('.c div').style.top=b?'0':'0'}</script>

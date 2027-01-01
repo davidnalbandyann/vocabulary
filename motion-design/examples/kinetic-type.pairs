@@ -1,0 +1,156 @@
+# Per-letter animation | per-letter | 260 | 2400 50
+bad: The word slides in as one block
+good: Letter after letter drops into place
+scene: The title of a circus poster
+L: the letters in the first half second.
+I: Animating each letter of a word separately, with a small delay between them.
+W: Use it for short titles of 1 to 3 words. Never for sentences, because reading gets hard.
+R: 20 to 40 ms from letter to letter, with a total under 600 ms.
+P: Drop the letters in one by one, 35 ms apart, each with a small overshoot and a random tilt of up to 12 degrees.
+N: *per-word animation* (for longer lines), *stagger* (the delay), *split text* (cutting text into parts)
+<style>.pair-panel{background:#d62839!important}.w{position:absolute;left:0;right:0;top:66px;text-align:center;font:800 104px/120px var(--bri);color:#ffe9c2;letter-spacing:-.03em;white-space:nowrap}.w span{display:inline-block}</style>
+<div class="w"></div>
+<script>$('.w').innerHTML=[...'ZIRKUS'].map((c,i)=>{if(!G)return c;const s=t<200+i*60?0:S(t-200-i*60,{stiffness:240,damping:13});return `<span style="transform:translateY(${(1-s)*-190}px) rotate(${(1-s)*(R(i+2)-.5)*90}deg)">${c}</span>`}).join('');T('.w',G?'':`translateX(${(1-P(t,200,600,E.sine))*-500}px)`)</script>
+
+# Tracking animation | tracking-animation | 260 | 2800 50
+bad: The title just stands there
+good: Letters drift apart, very slowly
+scene: The title of a film about the deep sea
+L: the gaps between the letters.
+I: Slowly changing the space between letters while the title is on screen.
+W: Use it for calm, large, or uneasy titles in capitals. Move it slowly enough that people feel it rather than see it.
+R: from 0.2 to 0.3 em over 3 to 5 s, with constant speed. Keep the center fixed.
+P: Let the title's letter spacing grow from 0.18 em to 0.3 em over 4 s, linear, centered, with a 600 ms fade-in.
+N: *letter-spacing* (the value), *moving hold* (almost still but alive), *slow push-in* (the camera version)
+<style>.pair-panel{background:radial-gradient(#0b3a55,#020a14)!important}.w{position:absolute;left:-100px;right:-100px;top:98px;text-align:center;font:500 44px/60px var(--gar);color:#dff4ff;white-space:nowrap}</style>
+<div class="w">THE LONG DARK</div>
+<script>const w=$('.w'),x=G?M(.02,.22,t/2800):.1;w.style.letterSpacing=x+'em';w.style.textIndent=x+'em';w.style.opacity=P(t,0,500)*(1-P(t,2550,250))</script>
+
+# Typewriter effect | typewriter | 260 | 3000 25
+bad: Each letter after exactly 54 ms
+good: Uneven, with pauses at commas
+scene: A letter from a lighthouse keeper
+L: the pause after the comma and the full stop.
+I: Letters appear one after another, as if someone were typing.
+W: Use it for letters, terminals, and characters that think. Keep it short.
+R: 40 to 90 ms per letter, varied by about 40%, 250 ms after a comma and 500 ms after a full stop.
+P: Type the line at about 60 ms per letter with random variation, pause 250 ms at commas, and blink the cursor while waiting.
+N: *stepped reveal* (the simple version), *caret* (the blinking line), *text speed* (the game setting)
+<style>.pair-panel{background:#efe4cc!important}.w{position:absolute;left:38px;right:30px;top:50px;font:500 25px/40px var(--cal);color:#2a2320}.w i{border-left:3px solid #a4322a;margin-left:3px}</style>
+<div class="w"></div>
+<script>const s='Dear Aud, the lamp is out. I am coming down.';let n=0,q=150;if(G){for(;n<s.length;n++){const c=s[n];q+=34+R(n)*34+(n&&s[n-1]==','?330:0)+(n&&s[n-1]=='.'?560:0);if(q>t)break}}else n=clamp(Math.floor((t-150)/54),0,s.length);const w=G&&/[,.]/.test(s[n-1]||'');$('.w').innerHTML=s.slice(0,n)+`<i style="opacity:${n==s.length||w?(Math.floor(t/260)%2):1}"></i>`</script>
+
+# Baseline rise | baseline-rise | 260 | 2400 50
+bad: The lines float in from empty space
+good: Lines rise from behind their baseline
+scene: The opening line of a magazine film
+L: the lower edge of each line. The letters are cut off there.
+I: Lines of text that rise from an invisible edge at their own baseline.
+W: Use it for titles and quotes that should look elegant.
+R: 600 to 900 ms per line with a strong ease-out, and 80 to 120 ms from line to line.
+P: Reveal each line from below behind a mask at its baseline, 800 ms, cubic-bezier(0.16, 1, 0.3, 1), 100 ms apart.
+N: *mask reveal* (the general technique), *line by line* (the unit), *clipping* (what hides the letters)
+<style>.pair-panel{background:#e8e2f4!important}.l{position:absolute;left:36px;overflow:hidden;height:62px;width:420px}.bad .l{overflow:visible}.l b{display:block;font:500 52px/60px var(--pla);color:#2a1a4a;letter-spacing:-.01em}</style>
+<div class="l" style="top:32px"><b>Nobody owns</b></div><div class="l" style="top:94px"><b>the sound of</b></div><div class="l" style="top:156px"><b>rain.</b></div>
+<script>$$('.l b').forEach((b,i)=>{const u=P(t,200+i*110,G?900:700,G?E.soft:E.sine);T(b,`translateY(${(1-u)*(G?64:46)}px)`,G?1:u)})</script>
+
+# Scale punch | scale-punch | 270 | 2400 25
+bad: Three words at one size
+good: The key word jumps out on its beat
+scene: A trailer for a football match
+L: the size of the third word at the moment it appears.
+I: A short jump in size on the word that matters.
+W: Use it once per sentence, on the beat or on the spoken word.
+R: from 130 to 100% within 4 to 6 frames, with the word 1.5 to 3 times larger than its neighbors.
+P: Punch the word NOISE in at 160%, settling to 100% in 5 frames, on the beat, with a 4 px shake.
+N: *impact* (the hit), *emphasis* (what it's for), *slam* (the louder version)
+<style>.pair-panel{background:#0b7a3b!important}.w{position:absolute;left:0;right:0;text-align:center;font:700 58px/64px var(--osw);color:#fff;text-transform:uppercase}</style>
+<div class="w" style="top:22px">Bring</div><div class="w" style="top:82px">the</div><div class="w" style="top:142px">noise</div>
+<script>const B=[200,560,920],w=$$('.w');w.forEach((e,i)=>{const d=t-B[i];if(d<0)return T(e,'',0);if(G&&i==2){const k=Math.exp(-d/70);e.style.color='#ffe14a';e.style.fontSize='150px';e.style.lineHeight='130px';e.style.top='112px';T(e,`scale(${1+k*.9}) translate(${k*Math.sin(d/9)*9}px,0) rotate(${-2}deg)`,1)}else T(e,'',1)});if(G){w[0].style.top='14px';w[1].style.top='62px';w[0].style.fontSize=w[1].style.fontSize='42px'}</script>
+
+# Text on a path | text-on-path | 290 | 2400 25
+bad: Straight line across the bowl
+good: The words run around the rim
+scene: A neon sign for a noodle bar
+L: how the words follow the bowl.
+I: Setting letters along a curve and moving them on it.
+W: Use it for badges, logos, seals, and endless running lines.
+S: in SVG it's the textPath element ([[M:Web/SVG/Reference/Element/textPath|textPath]]).
+R: add 5 to 10% letter spacing on the outside of a curve, and avoid tight curves for long words.
+P: Run the text around the circle at one turn per 10 s, letters standing on the outside, with a small star between the repeats.
+N: *circular type* (text in a ring), *marquee* (text running in a line), *motion path* (the same for objects)
+<style>.pair-panel{background:#1b0f2e!important}svg{position:absolute;inset:0}</style>
+<svg viewBox="0 0 476 290" font-family="Oswald Variable" font-weight="600" font-size="31" fill="#ff5c9a"><defs><path id="r{{0|1}}" d="M238 145m-105 0a105 105 0 1 1 210 0a105 105 0 1 1-210 0"/></defs><g transform="translate(238 150)" fill="none" stroke="#5cf0ff" stroke-width="6" stroke-linecap="round"><path d="M-62-6h124q-4 56-44 60h-36q-40-4-44-60z"/><path d="M-40-6q6-22 20-6t20 0 20 0 20 6M14-20l34-44M26-16l36-36" stroke="#ffe14a"/><g class="sm" stroke="#fff" stroke-width="4" opacity=".7"></g></g>{{<text class="tx" y="156">NOODLES ALL NIGHT ★ NOODLES ALL NIGHT ★</text>|<g class="tx"><text textLength="652" lengthAdjust="spacing"><textPath href="#r1">NOODLES ALL NIGHT ★ NOODLES ALL NIGHT ★</textPath></text></g>}}</svg>
+<script>A('.tx',G?{transform:`rotate(${t/2400*180} 238 145)`}:{x:-(t/2400)*272+0})</script>
+
+# Rolling digits | text-count | 260 | 2600 50
+bad: Whole number replaced: what changed?
+good: Only the changed digits roll
+scene: A counter of saved trees
+L: the digits that stay still.
+I: Showing a changing number by moving only the digits that differ.
+W: Use it for prices, scores, and counters.
+R: 250 to 400 ms per change, tabular figures, and up for more, down for less.
+P: Roll only the changed digits upward in 300 ms, with tabular figures, so nothing shifts sideways.
+N: *odometer* (the rolling numbers in a car), *tabular figures* (digits of equal width), *count-up* (from zero to the value)
+<style>.pair-panel{background:#10402f!important;color:#eafbe6}.t{position:absolute;left:40px;top:46px;font:600 21px Inter;color:#9fdcb8}.n{position:absolute;left:36px;top:92px;font:700 96px/104px var(--flex);display:flex;font-variant-numeric:tabular-nums}.n span{height:104px;overflow:hidden;display:block;width:56px;text-align:center}.n span.c{width:26px}.n i{display:block;font-style:normal;height:104px}</style>
+<div class="t">Trees standing thanks to you</div><div class="n"></div>
+<script>const V=['48,097','48,103','48,118'],q=clamp((t-500)/800,0,1.9999),i=Math.min(1,Math.floor(q)),u=E.io(clamp((q-i)/.5)),a=V[i],b=V[i+1];if(t<500)$('.n').innerHTML=[...V[0]].map(c=>`<span class="${c==','?'c':''}"><i>${c}</i></span>`).join('');else if(G)$('.n').innerHTML=[...a].map((c,k)=>c==b[k]?`<span class="${c==','?'c':''}"><i>${c}</i></span>`:`<span><i style="margin-top:${-104*u}px">${c}</i><i>${b[k]}</i></span>`).join('');else{$('.n').innerHTML=[...(u>.5?b:a)].map(c=>`<span class="${c==','?'c':''}"><i>${c}</i></span>`).join('');$('.n').style.opacity=u>0&&u<1?Math.abs(u-.5)*2:1}if(!G&&t<500)$('.n').style.opacity=1</script>
+
+# Variable font animation | variable-font-animation | 270 | 2400 25
+bad: Scaled up: letters bump into each other
+good: Weight flows through the word
+scene: The word "breathe" in a meditation app
+L: the thickness of the letters and the width of the whole word.
+I: Animating the axes of a variable font, such as weight or width.
+W: Use it for logos, sound, and calm loops.
+S: CSS can animate font-variation-settings between two lists with the same axes ([[M:Web/CSS/Reference/Properties/font-variation-settings|font-variation-settings]]).
+R: move one axis at a time, over 1.5 to 4 s for calm loops.
+P: Let a wave of weight, from 200 to 900, run through the letters every 2.4 s while each letter's place stays fixed.
+N: *variable font* (one file, many styles), *axis* (one adjustable property), *grade* (weight without a change in width)
+<style>.pair-panel{background:#ffd3c2!important}.w{position:absolute;left:0;right:0;top:84px;display:flex;justify-content:center;font:400 84px/100px var(--flex);color:#7a1f3d}.w span{width:56px;text-align:center}</style>
+<div class="w"></div>
+<script>$('.w').innerHTML=[...'breathe'].map((c,i)=>{const k=.5+.5*Math.sin(t/2400*Math.PI*2-i*.75);return G?`<span style="font-variation-settings:'wght' ${200+k*750}">${c}</span>`:`<span style="transform:scale(${.7+k*.75})">${c}</span>`}).join('')</script>
+
+# Scramble reveal | scramble-reveal | 250 | 2400 25
+bad: All letters flicker for the whole time
+good: Fixed from left to right, readable early
+scene: A code name in a spy game
+L: how soon you can read the first letters.
+I: Letters change at random until each one stops at the right sign.
+W: Use it for technology, secrets, and data. Only for short words.
+R: 30 to 60 ms per change, 400 to 800 ms in total, each letter fixed 40 ms after the one before.
+P: Decode the name from left to right: random letters at 25 per second, one fixed every 70 ms, in a monospaced font.
+N: *decode effect* (another name), *glitch* (broken signal), *monospace* (keeps the width stable)
+<style>.pair-panel{background:#041a12!important}.w{position:absolute;left:30px;right:30px;top:74px;font:600 58px/70px var(--mono);color:#39ff9a;white-space:pre;text-align:center}.s{position:absolute;left:0;right:0;top:158px;text-align:center;font:500 17px var(--mono);color:#1f9a62}</style>
+<div class="w"></div><div class="s">AGENT 0044, STATUS UNKNOWN</div>
+<script>const s='NIGHT HERON',Z='ABCDEFGHKLMNPRSTUVXYZ0123456789#%&';$('.w').innerHTML=[...s].map((c,i)=>{const fix=G?250+i*95:1900;if(c==' ')return ' ';if(t>=fix)return `<span style="color:${G&&t<fix+90?'#fff':''}">${c}</span>`;return `<span style="opacity:.55">${Z[Math.floor(R(i*31+Math.floor(t/40)*7)*Z.length)]}</span>`}).join('')</script>
+
+# Karaoke highlight | karaoke-highlight | 260 | 3000 25
+bad: The whole line at once
+good: Each word lights up as it's sung
+scene: The words of a sea shanty
+L: which word is being sung.
+I: Marking each word at the moment it's spoken or sung.
+W: Use it for short videos, songs, and learning to read.
+R: highlight 0 to 80 ms before the word is heard, 3 to 6 words on screen, and only one highlight color.
+P: Highlight the captions word by word from the timestamps, 60 ms early, in yellow, with a jump of 6% in size.
+N: *word-level timestamps* (the data for it), *burned-in captions* (part of the picture), *subtitle* (without the marking)
+<style>.pair-panel{background:url(photos/rock.jpg) center/cover!important}.w{position:absolute;left:20px;right:20px;bottom:30px;text-align:center;font:800 40px/50px var(--bri);color:#fff;-webkit-text-stroke:7px #111;paint-order:stroke}.w span{display:inline-block;margin:0 6px}</style>
+<div class="w"></div>
+<script>const W=['Haul','the','moon','up,','pull','it','slow'],B=[200,650,820,1300,1650,1950,2130];const c=B.filter(b=>t>=b).length-1;$('.w').innerHTML=W.map((x,i)=>{const on=G&&i==c;return `<span style="${on?`color:#ffe14a;transform:scale(${1.1+.08*Math.exp(-(t-B[i])/90)})`:''}">${x}</span>`}).join('')</script>
+
+# Marquee | marquee | 250 | 3000 25
+bad: Runs out, jumps back to the start
+good: Two copies: no seam, no gap
+scene: The running line above a record shop
+L: the moment when the text begins again.
+I: A line of text that runs past without an end.
+W: Use it as decoration or for news that is also available elsewhere. Give it a way to pause.
+S: motion that starts by itself and lasts more than 5 s needs a way to pause, stop, or hide it ([[W:pause-stop-hide|Pause, Stop, Hide]]).
+R: 40 to 100 px per second for reading. Move by exactly the width of one copy, linear.
+P: Loop the line by placing two copies side by side and moving them by one copy's width in 18 s, linear. Pause on hover and focus.
+N: *ticker* (for news), *seamless loop* (no visible seam), *infinite scroll* (something else: loading more)
+<style>.pair-panel{background:#111!important}.m{position:absolute;left:0;right:0;height:84px;overflow:hidden;white-space:nowrap}.m div{display:inline-block;font:700 54px/84px var(--osw);text-transform:uppercase}</style>
+<div class="m" style="top:30px;background:#ff5a1f;color:#111"><div class="a">New records every Friday ✸ </div></div><div class="m" style="top:134px;background:#c7f464;color:#111"><div class="b">Dig deep ✸ Play loud ✸ </div></div>
+<script>const f=(s,x,d)=>{const e=$(s);if(!e.dataset.w){e.dataset.w=e.offsetWidth;if(G)e.innerHTML=(e.textContent.replace(/ $/,'&nbsp;')).repeat(3).replace(/✸/g,'✸')}const w=e.dataset.w?+e.dataset.w:0;if(G){const c=e.offsetWidth/3;T(e,`translateX(${d>0?-x*c:-c+x*c}px)`)}else{const u=(x*1.0)%1;T(e,`translateX(${d>0?120-u*(w+0):-w+u*(w+300)}px)`)}};f('.a',t/3000,1);f('.b',t/3000,-1)</script>
