@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1096 terms so far.
+1127 terms so far.
 
 ### [Design](design/README.md)
 
@@ -25,6 +25,10 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 ### [Game dev](game-dev/README.md)
 
 319 terms: [Lighting](game-dev/lighting.md) · [Shadows and occlusion](game-dev/shadows-and-occlusion.md) · [Reflections](game-dev/reflections.md) · [Ray tracing](game-dev/ray-tracing.md) · [Materials and surfaces](game-dev/materials-and-surfaces.md) · [Geometry and detail](game-dev/geometry-and-detail.md) · [Atmosphere and sky](game-dev/atmosphere-and-sky.md) · [Water](game-dev/water.md) · [Foliage and nature](game-dev/foliage-and-nature.md) · [Post-processing and camera](game-dev/post-processing-and-camera.md) · [Anti-aliasing and upscaling](game-dev/anti-aliasing-and-upscaling.md) · [Animation and characters](game-dev/animation-and-characters.md) · [VFX and physics](game-dev/vfx-and-physics.md) · [Game feel](game-dev/game-feel.md) · [Audio](game-dev/audio.md) · [World building](game-dev/world-building.md) · [Performance](game-dev/performance.md)
+
+### [3D](3d/README.md)
+
+31 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md)
 
 ### [Frontend](frontend/README.md)
 

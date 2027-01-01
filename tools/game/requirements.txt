@@ -6,3 +6,5 @@ OpenEXR
 fonttools
 brotli
 resvg-py
+scikit-image==0.26.0
+pynanoinstantmeshes==0.0.3

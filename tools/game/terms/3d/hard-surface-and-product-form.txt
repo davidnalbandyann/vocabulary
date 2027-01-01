@@ -1,0 +1,112 @@
+@hard-surface-and-product-form Hard surface and product form
+# Curvature continuity (G2) | curvature-continuity
+L: the width of the stripes at the corner. On the left they go from wide to very thin at once.
+I: A join where not only the direction but also the amount of bend matches on both sides.
+W: Use it on shiny corners: phones, cars, kettles, and glass.
+S: Rhino's zebra test names three levels: G0 means the edges touch, G1 means they also share a direction, G2 means they also share the curve ([[D:https://docs.mcneel.com/rhino/8/help/en-us/commands/zebra.htm|McNeel, Zebra]]).
+R: use G2 on every large corner that reflects light. G1 is fine for edges under about 3 mm.
+P: Make the body corners curvature-continuous (G2). Check with zebra stripes: no stripe may kink or suddenly change width at the corner.
+N: *G1* (smooth direction only), *class A surface* (a show surface with perfect reflections), *squircle* (a flat shape with a similar soft corner)
+# Shut line | shut-line
+L: the dark line between lid and base. On the right it is thin and the same width all along.
+I: The gap between two parts that open or fit together.
+W: Use it on lids, doors, battery covers, and body panels.
+S: Car Design News defines it as the gap between two panels, especially ones that open ([[D:https://www.cardesignnews.com/designers/a-is-fora-comprehensive-glossary-of-automotive-design-terms/506932|Car Design News, glossary]]).
+R: about 0.2 to 0.5 mm on small electronics and 3 to 5 mm on cars. Evenness matters more than size.
+P: Give the lid a shut line of 0.3 mm, the same width all around, with both edges rounded by 0.2 mm. The two halves must sit flush.
+N: *flush* (both surfaces at one height), *parting line* (the seam left by a mold), *panel gap* (the same idea on cars)
+# Greebles | greebles
+L: the empty areas. On the right they make the busy patches look like machines.
+I: Small, mostly fake mechanical parts added to a surface to suggest function and size.
+W: Use them on spaceships, robots, and industrial sets, near places where something would really happen.
+S: they can create an illusion of scale ([[D:https://en.wikipedia.org/wiki/Greeble|Wikipedia, Greeble]]).
+R: leave about 70% of the surface calm. Group the rest into two or three clusters of different sizes.
+P: Add greebles in two clusters only: one around the engine hatch and a smaller one by the sensor. Keep 70% of the hull as plain plating.
+N: *nurnies* (another name for them), *rest area* (calm space for the eye), *kitbashing* (reusing parts from other models)
+# Recess | recess
+L: the screen and the pads. On the right they sit inside pockets with a dark edge.
+I: A pocket cut into a surface so a part can sit inside it.
+W: Use it for screens, buttons, labels, and handles that should look built in.
+S: the inset tool makes the border you need before you push a face inward ([[B:modeling/meshes/editing/face/inset_faces|Inset Faces]]).
+R: about 0.5 to 2 mm deep, with a gap of about 0.3 mm around the part.
+P: Recess the screen 1 mm into the panel and set each pad in its own pocket, with a 0.3 mm gap around it.
+N: *pocket* (the machinist's word), *bezel* (the frame around a screen), *proud* (sticking out above the surface)
+# Edge hierarchy | edge-hierarchy
+L: the corners. On the right the body is soft while the metal parts stay crisp.
+I: Giving edges two or three clearly different radii, by the size and role of each part.
+W: Use it on any product with a body and smaller parts.
+R: use three sizes, each about three to five times the last: for example 20, 5, and 1 mm.
+P: Use three edge radii only: 20 mm on the cabinet, 4 mm on the feet, and 1 mm on the metal rings.
+N: *bevel* (a softened edge), *radius* (the size of the rounding), *form language* (the shapes a product family shares)
+# Taper | taper
+L: the legs. On the right they get thinner toward the floor, and the chair looks light.
+I: A gradual change in width from one end to the other.
+W: Use it on legs, handles, blades, and bodies that look too heavy.
+S: many classical columns also get thinner toward the top, in a gentle curve called entasis ([[D:https://en.wikipedia.org/wiki/Entasis|Wikipedia, Entasis]]).
+R: make the thin end about 50% to 70% of the thick end.
+P: Taper the chair legs from 45 mm at the seat to 22 mm at the floor, and splay them outward by 6 degrees.
+N: *splay* (legs that lean out), *draft angle* (a small taper that helps a part leave its mold), *entasis* (a slight swelling curve)
+# Shadow gap | shadow-gap
+L: the bottom of the block and the base of the sculpture. A dark line lifts each one.
+I: A narrow recess between two parts that reads as a dark line.
+W: Use it under plinths, counters, and boxes, or where two materials meet.
+S: it also hides small movement between materials, such as plaster and timber ([[D:https://www.designingbuildings.co.uk/wiki/Shadow_gap|Designing Buildings, Shadow gap]]).
+R: about 10 to 20 mm in a room, and 1 to 2 mm on a small product. Paint the inside dark.
+P: Lift the plinth off the floor with a 15 mm shadow gap, set back 100 mm on each side, and make the inside matte black.
+N: *reveal* (the visible depth of a recess), *floating* (looking as if nothing holds it), *toe kick* (the same idea under kitchen units)
+# Fillet | fillet
+L: the two places where the handle meets the mug. On the right the glaze runs through without a seam.
+I: A rounded transition in an inner corner where two surfaces meet.
+W: Use it where parts of one cast, molded, or clay body join.
+S: on real parts, a fillet spreads stress over a wider area and makes the part stronger ([[D:https://en.wikipedia.org/wiki/Fillet_(mechanics)|Wikipedia, Fillet]]).
+R: use about half to one times the thickness of the thinner part.
+P: Blend the handle into the mug with 8 mm fillets at both joins, as if it was made from one piece of clay.
+N: *chamfer* (a flat cut on an edge), *round* (the same curve on an outer edge), *blend* (the name some programs use)
+# Knurling | knurling
+L: the focus ring and the silver band. On the right your fingers know where to turn.
+I: A pattern of fine ridges cut or rolled into metal for grip.
+W: Use it on dials, rings, screws, and tool handles that people turn or hold.
+S: the lines can be straight, angled, or crossed ([[D:https://en.wikipedia.org/wiki/Knurling|Wikipedia, Knurling]]).
+R: about 0.5 to 1.5 mm between ridges. Use straight ridges for turning and diamonds for holding.
+P: Add straight knurling to the focus ring, with 1 mm between ridges, and a fine diamond knurl to the aperture ring.
+N: *pitch* (the distance between ridges), *fluting* (wider grooves), *tactile cue* (a shape that tells the hand what to do)
+# Loft | loft
+L: the shoulders of the bottle. On the right the square changes into the circle little by little.
+I: A smooth surface stretched over a series of outlines, even if the outlines have different shapes.
+W: Use it for bottle necks, handles, hulls, and ducts.
+S: Rhino's Loft fits a surface through the chosen curves, in the order you pick them ([[D:https://docs.mcneel.com/rhino/8/help/en-us/commands/loft.htm|McNeel, Loft]]).
+R: start with three to five outlines. More outlines often make the surface wavy.
+P: Loft the shoulder from the rounded square body (60 mm) to the round neck (18 mm) over a height of 30 mm.
+N: *cross-section* (one of the outlines), *sweep* (one outline moved along a path), *transition* (the part where a shape changes)
+# Crowned surface | crowned-surface
+L: the light stripes on the door. On the right they bend, so the metal looks full.
+I: A nearly flat panel that bulges out a little.
+W: Use it on large flat faces: doors, hoods, lids, and screens' back covers.
+S: for engineers a crown adds stiffness. For designers it controls highlights ([[D:https://www.cardesignnews.com/designers/a-is-fora-comprehensive-glossary-of-automotive-design-terms/506932|Car Design News, glossary]]).
+R: a bulge of about 0.5% to 2% of the width is enough. Big flat faces look hollow without it.
+P: Crown the refrigerator door by 8 mm at the center so reflections bend softly and the panel doesn't look dented.
+N: *highlight* (the bright reflection that shows the form), *oil canning* (a thin flat panel that looks wavy), *compound curve* (bending in two directions)
+# Character line | character-line
+L: the crease on the side of the car. It catches light above and shade below, then fades out.
+I: A crease along a body panel that adds tension and guides the eye.
+W: Use it on large sides that look empty or swollen.
+S: designers use such lines for definition and interest, and to direct the viewer's eye ([[D:https://www.cardesignnews.com/designers/a-is-fora-comprehensive-glossary-of-automotive-design-terms/506932|Car Design News, glossary]]).
+R: one strong line is enough. Let it start sharp, rise by 2 to 4 degrees, and fade before the end.
+P: Add one character line from the front wheel arch, rising 3 degrees toward the rear. Keep it crisp at the door and fade it out before the tail light.
+N: *shoulder line* (the line under the windows), *feature line* (a stronger fold), *swage line* (a pressed ridge)
+# Polished chamfer | polished-chamfer
+L: the thin bright line around the screen. Only the right watch has it.
+I: A narrow angled cut on an edge, polished so it shines against a matte body.
+W: Use it where a premium object needs one precise highlight, such as a watch, phone, or knob.
+S: a chamfer is a flat bevel, while a fillet is round ([[D:https://en.wikipedia.org/wiki/Fillet_(mechanics)|Wikipedia, Fillet]]).
+R: about 0.3 to 0.8 mm wide, at 45 degrees. Use it on one edge only.
+P: Cut a 0.5 mm polished chamfer at 45 degrees around the watch glass. Keep the rest of the case bead-blasted and matte.
+N: *bead-blasted* (an even matte metal finish), *diamond-cut* (cut to a mirror with a diamond tool), *edge highlight* (the line of light itself)
+# Material break | material-break
+L: the grip, the trigger, and the chuck. On the right each one has the material its job needs.
+I: The line where one material or finish stops and another begins.
+W: Use it on tools, appliances, and gadgets that look like one lump of plastic.
+S: this work belongs to color, material, and finish (CMF), a field of industrial design ([[D:https://en.wikipedia.org/wiki/CMF_design|Wikipedia, CMF design]]).
+R: use two or three materials, and change them only at a real seam. Keep one of them on over half the surface.
+P: Split the drill into three materials: matte yellow plastic for the body, black textured rubber for the grip, and brushed steel for the chuck. Put each break on a real seam.
+N: *CMF* (color, material, finish), *overmold* (soft rubber molded onto hard plastic), *accent part* (one small part in a strong color)

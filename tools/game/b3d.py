@@ -6,7 +6,7 @@ from kit import CACHE, W, H
 C = bpy.context; D = bpy.data
 def col(c):
     if isinstance(c, str):
-        c = c.lstrip('#'); v = [int(c[i:i+2], 16) / 255 for i in (0, 2, 4)]; return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v) + (1,)
+        c = c.lstrip('#'); c = ''.join(x*2 for x in c) if len(c) == 3 else c; v = [int(c[i:i+2], 16) / 255 for i in (0, 2, 4)]; return tuple(x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v) + (1,)
     return tuple(c)[:3] + (1,)
 def reset(bg='#000000', strength=1.):
     bpy.ops.wm.read_factory_settings(use_empty=True); global C, D; C = bpy.context; D = bpy.data

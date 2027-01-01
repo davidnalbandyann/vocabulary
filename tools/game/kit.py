@@ -1,4 +1,4 @@
-"""Frame, registry, 2D drawing, and image effects for the game-dev examples.
+"""Frame, registry, 2D drawing, and image effects for the game-dev and 3d examples.
 
 @still / @anim register one term. The function returns a panel image: float RGB, 0..1, already in display space.
 It is called once with good=False and once with good=True, so the scene is shared and only the term changes.
@@ -35,8 +35,8 @@ _fonts()
 # ---------- registry ----------
 def _reg(kind, slug, scene, bad, good, h, **k):
     def d(f):
-        area = os.path.basename(sys.modules[f.__module__].__file__)[:-3].replace('_', '-')
-        REG[f'{area}/{slug}'] = dict(kind=kind, area=area, slug=slug, scene=scene, bad=bad, good=good, h=h, f=f, **k); return f
+        src = sys.modules[f.__module__].__file__; area = os.path.basename(src)[:-3].replace('_', '-')
+        REG[f'{area}/{slug}'] = dict(kind=kind, folder=os.path.basename(os.path.dirname(os.path.dirname(src))), area=area, slug=slug, scene=scene, bad=bad, good=good, h=h, f=f, **k); return f
     return d
 def still(slug, scene, bad, good, h=H): return _reg('still', slug, scene, bad, good, h)
 def anim(slug, scene, bad, good, h=450, dur=2.4, fps=25, colors=200): return _reg('anim', slug, scene, bad, good, h, dur=dur, fps=fps, colors=colors)
@@ -138,7 +138,7 @@ def save(key):
     e = REG[key]
     for l, n in ((e['bad'], 50), (e['good'], 49)):
         if len(l) > n: print(f'LONG CAPTION {key}: {l} ({len(l)})')
-    out = f"{ROOT}/game-dev/images/{key}"; os.makedirs(os.path.dirname(out), exist_ok=True)
+    out = f"{ROOT}/{e['folder']}/images/{key}"; os.makedirs(os.path.dirname(out), exist_ok=True)
     if e['kind'] == 'still':
         im = Image.fromarray(to8(sheet(e, e['f'](False), e['f'](True)))); p = out + '.png'
         im.quantize(palette=im.quantize(256, method=Image.Quantize.MEDIANCUT, kmeans=2), dither=Image.Dither.FLOYDSTEINBERG).save(p, optimize=True)

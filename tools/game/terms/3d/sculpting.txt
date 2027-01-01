@@ -1,0 +1,108 @@
+@sculpting Sculpting
+# Form hierarchy | form-hierarchy
+L: the head as a whole. Squint: the left one is still a potato, and the right one is still an ogre.
+I: Sculpting in order: the biggest masses first, then the features, then the fine skin.
+W: Use it on every sculpt. It is the first thing to check when a detailed model still looks wrong.
+S: one sculptor's guide gives the same order: simple primary forms, medium secondary forms, and small tertiary forms last ([[D:https://discover.therookies.co/2024/01/21/a-rookies-guide-to-sculpting-an-anatomy-study/|The Rookies, anatomy study]]).
+R: spend about 60% of the time on the big masses. Shrink the view to thumb size to judge them.
+P: Rework the big masses before any detail: skull, jaw, and neck must read at thumbnail size. Then add features, and add pores last.
+N: *primary forms* (the largest shapes), *blockout* (a rough first version), *silhouette* (the outline against the background)
+# Secondary forms | secondary-forms
+L: the face. The same skull gets a brow, cheekbones, a nose, and ears.
+I: The medium shapes that sit on the big masses and make a subject recognizable.
+W: Add them once the outline is right, and before you touch any skin detail.
+S: on a body, they are the peaks and valleys that show muscles and bones ([[D:https://discover.therookies.co/2024/01/21/a-rookies-guide-to-sculpting-an-anatomy-study/|The Rookies, anatomy study]]).
+R: each one is about one tenth to one third of the size of the head.
+P: Add the secondary forms only: a heavy brow, high cheekbones, a broad nose, full lips, and a strong jaw corner. No wrinkles yet.
+N: *landmark* (a bone that shows under the skin), *plane* (one flat-looking area), *blend* (how one shape melts into the next)
+# Tertiary detail | tertiary-detail
+L: the forehead and the skin under the eyes. Side light shows every fold.
+I: The finest level of sculpting: wrinkles, pores, scars, and cloth threads.
+W: Add it last, and mostly where the camera will look.
+S: these are final touches, added to finish the work ([[D:https://discover.therookies.co/2024/01/21/a-rookies-guide-to-sculpting-an-anatomy-study/|The Rookies, anatomy study]]).
+R: keep it under about 2% of the head's size. Judge it with a light from the side.
+P: Add tertiary detail to the close-up areas only: forehead wrinkles, pores on the nose and cheeks, and two or three warts.
+N: *alpha* (a gray picture used as a stamp), *displacement map* (stored height detail), *grazing light* (light from a low side angle)
+# Plane change | plane-change
+L: the edge where the front of the face turns into the side. On the right, light and shade split there.
+I: The place where a surface turns to face a new direction.
+W: Use it to fix heads, rocks, or cloth that look soft and swollen.
+R: reduce the head to about 100 flat planes as a test. If the light still describes it, the structure is right.
+P: Sharpen the plane changes: a clear front, side, and under plane on the brow, nose, cheek, and jaw. Check them with one hard light.
+N: *planes of the head* (a teaching model with flat areas), *terminator* (the line where light ends), *mushy* (planes that blur together)
+# Asymmetry | asymmetry
+L: the brows, the nose, the mouth, and the ears. Only the right face has lived.
+I: Small differences between the left and right half of a living or worn thing.
+W: Add it after the symmetric stage, on faces, creatures, clothes, and old objects.
+S: sculpting tools can mirror every stroke, so work starts symmetric by default ([[B:sculpt_paint/sculpting/tool_settings/symmetry|Symmetry]]).
+R: move features by about 1% to 3% of the head's width. Use one larger break, such as a scar.
+P: Turn symmetry off. Bend the nose slightly, lower the left brow, lift one corner of the mouth, and notch one ear.
+N: *symmetry* (working on both halves at once), *pose* (turning or tilting the body), *wear* (marks left by use)
+# Gesture | gesture
+L: the line from the base to the snout. The left dragon is a post. The right one is about to strike.
+I: The main flowing line of movement through a whole pose.
+W: Set it first, before anatomy, on creatures, figures, trees, and even cloth.
+S: gesture drawing means laying in the action, form, and pose before anything else ([[D:https://en.wikipedia.org/wiki/Gesture_drawing|Wikipedia, Gesture drawing]]).
+R: you should be able to draw it as one C or S curve.
+P: Repose the dragon along one S-curve from the base to the snout. Tilt the head against the neck, so no part stands straight.
+N: *line of action* (the animator's name), *contrapposto* (weight on one leg), *rhythm* (curves that answer each other)
+# Crease pinch | crease-pinch
+L: the forehead lines. On the left they are wide gutters. On the right they are thin and dark.
+I: Pulling the surface tight on both sides of a fold, so the fold becomes a thin line.
+W: Use it for wrinkles, lips, eyelids, seams, and leather folds.
+S: Blender's Crease brush cuts a line and pulls the points together in one stroke ([[B:sculpt_paint/sculpting/brushes/crease|Crease]]).
+R: the line should be thin, while the skin next to it swells gently.
+P: Pinch the forehead wrinkles into thin lines with soft, full skin between them. No wrinkle should look like a groove cut with a tool.
+N: *pinch brush* (pulls points together), *inflate* (swells the surface), *fold* (where skin doubles over)
+# Detail scale | detail-scale
+L: the pores next to the tiny hiker. Large pores make the giant look like a small rubber mask.
+I: Matching the size of surface detail to the real size of the subject.
+W: Use it on giants, miniatures, planets, and food close-ups.
+R: the larger the subject, the smaller its detail looks on screen. Measure it against a known object.
+P: This ogre is 12 m tall. Make pores and wrinkles so fine that they almost vanish at this distance, and place a person beside it for scale.
+N: *scale cue* (something of known size), *frequency* (how tightly detail is packed), *texel density* (texture pixels per meter)
+# Surface breakup | surface-breakup
+L: the forehead, eyelids, and nose. On the left all have the same bumps.
+I: Changing the texture from area to area instead of spreading one pattern over everything.
+W: Use it on skin, bark, stone, and worn metal.
+R: use at least three zones: rough, smooth, and shiny. Leave some areas almost empty.
+P: Vary the skin by zone: coarse on the forehead and jaw, fine pores on the nose and cheeks, smooth eyelids, and shiny skin on the nose.
+N: *noise* (a random pattern), *masking* (protecting an area), *rest area* (a calm part for the eye)
+# Sculpt resolution | sculpt-resolution
+L: the eyelids and lips. On the left the mesh has too few points to hold them.
+I: How many points a sculpt has to carry detail.
+W: Check it whenever a brush leaves steps, or when lines refuse to get thin.
+S: a voxel remesh rebuilds the sculpt with even faces, and the voxel size sets the resolution ([[B:sculpt_paint/sculpting/introduction/adaptive|Adaptive Resolution]]).
+R: the voxel should be about a third of the smallest form you want. Halving it gives about four times the faces.
+P: Remesh the head with a voxel size of 3 mm for the features. Then go to 1 mm for the wrinkles.
+N: *voxel* (a tiny cube of space), *dynamic topology* (adds points only where you sculpt), *multiresolution* (several levels stored in one mesh)
+# Cavity mask | cavity-mask
+L: the folds and the raised skin. Dark metal sits low, and bright metal shows on top.
+I: A black and white map that separates the low parts of a surface from the high parts.
+W: Use it for patina on bronze, dirt in cracks, and worn paint on raised edges.
+S: Blender can build a mask straight from the cavities of a sculpt ([[B:sculpt_paint/sculpting/editing/mask|Mask]]).
+R: keep it subtle on skin (about 20% to 30%) and strong on old metal (up to 80%).
+P: Use a cavity mask on the bronze: near-black patina in the folds, bare polished metal on the nose, brow, and cheekbones.
+N: *curvature map* (a similar baked map), *ambient occlusion* (soft shade in tight places), *patina* (the dark layer on old metal)
+# Tension folds | tension-folds
+L: where the folds begin. On the right they start at the hooks and fall from there.
+I: Folds that run out from the points where cloth is held or pulled.
+W: Use them on curtains, capes, sleeves, and bags. First ask what holds the cloth.
+R: mark the support points first. Every large fold should start or end at one of them.
+P: Hang the curtain from two hooks. Folds must start at the hooks and sag in the middle, with soft pipes near the bottom.
+N: *pipe fold* (a tube-shaped fold that hangs straight), *diaper fold* (sagging cloth between two supports), *compression fold* (cloth pushed together)
+# Planar cuts | planar-cuts
+L: the faces of the rock. On the right, light lands on flat breaks with hard edges.
+I: Slicing a shape with flat cuts, so it breaks like stone.
+W: Use it for rocks, cliffs, ice, chipped wood, and broken concrete.
+R: use a few large cuts, then some medium ones, then small chips only along the edges.
+P: Rebuild the boulder from planar cuts: about five large faces, ten medium ones, and small chips on the edges only. No bubbly noise.
+N: *chipping* (small broken bits on an edge), *strata* (layers in stone), *trim brush* (the tool that cuts flat)
+# Undercut | undercut
+L: the edge of the leaf. On the right it lifts away from the slab and drops a dark shadow.
+I: Carving behind a shape, so its edge stands free of the background.
+W: Use it on reliefs, leaves, hair, and folds that look pasted on.
+S: high relief can have undercut areas, and low relief usually has none ([[D:https://en.wikipedia.org/wiki/Relief|Wikipedia, Relief]]).
+R: undercut only the edges that should attract the eye. Molds and 3D printers need extra care there.
+P: Undercut the rim of the leaf so it stands about 10 mm off the slab and casts a clear shadow. Keep the stem attached.
+N: *bas-relief* (shallow carving), *high relief* (more than half the depth shows), *overhang* (a part with nothing under it)
