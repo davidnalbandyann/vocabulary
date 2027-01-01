@@ -1,0 +1,235 @@
+# Query by role | query-by-role | =ts
+bad: Finds a class name nobody sees
+good: Finds the button as a person would
+L: how the button is found.
+I: Finding elements in a test by what they are and what they're called.
+W: Use it as the first choice. Use test IDs only when there's nothing visible to search for.
+S: Testing Library puts getByRole at the top of its list of queries ([[D:https://testing-library.com/docs/queries/about|Testing Library, About Queries]]).
+P: Use getByRole with the accessible name in all tests. Replace CSS selectors and test IDs.
+N: *accessible name* (what a screen reader says), *test ID* (a hidden label for tests), *brittle test* (breaks without a real bug)
+---
+await page
+  .locator(".btn-primary.css-x81f:nth-child(2)")
+  .click();
+=====
+await page
+  .getByRole("button", { name: "Book now" })
+  .click();
+
+# Test behavior, not implementation | behavior-testing | =tsx
+bad: Checks the inner state
+good: Checks what the person sees
+L: the expect line.
+I: Testing what a component does for people, not how it's built inside.
+W: Always. A good test survives a rewrite that changes nothing for people.
+S: Testing Library's guiding principle: tests should resemble the way software is used ([[D:https://testing-library.com/docs/guiding-principles|Testing Library, Guiding Principles]]).
+P: Rewrite the tests to check visible results. They must still pass if I replace useState with a reducer.
+N: *implementation detail* (how it works inside), *refactoring* (changing the inside only), *black-box test* (knows only inputs and results)
+---
+const { result } = renderHook(() => useCart());
+act(() => result.current.add(tea));
+
+expect(result.current.items).toHaveLength(1);
+expect(result.current.isDirty).toBe(true);
+=====
+render(<Shop />);
+await user.click(
+  screen.getByRole("button", { name: "Add tea" })
+);
+
+expect(
+  screen.getByText("1 item in your basket")
+).toBeVisible();
+
+# Flaky test | flaky-test | =ts
+bad: Waits 2 seconds and hopes
+good: Waits exactly until it's there
+L: the waiting line.
+I: A test that sometimes passes and sometimes fails without any change.
+W: Repair or remove it on the same day. People stop believing in tests that lie.
+S: Playwright's assertions retry by themselves until they pass or time out ([[D:https://playwright.dev/docs/test-assertions|Playwright, Assertions]]).
+P: Remove all fixed waits. Use assertions that retry, and wait for a visible result.
+N: *auto-waiting* (the tool waits for you), *race condition* (timing decides), *quarantine* (setting a flaky test aside)
+---
+await page.getByText("Send").click();
+await page.waitForTimeout(2000);
+const text =
+  await page.locator(".toast").textContent();
+expect(text).toBe("Sent");
+=====
+await page
+  .getByRole("button", { name: "Send" })
+  .click();
+
+await expect(
+  page.getByRole("status")
+).toHaveText("Sent");
+
+# Network mocking | network-mocking | =ts
+bad: Replaces your own fetch function
+good: Answers at the network's edge
+L: what is replaced: your code or only the server.
+I: Giving prepared answers to network requests, while all of your own code runs for real.
+W: Use it for errors, slow answers, and empty lists that are hard to get from a real server.
+P: Mock at the network level with request handlers. Add cases for 500, an empty list, and a 3-second delay.
+R: keep the prepared answers in line with the real API by using its schema or types.
+N: *mock* (a replacement that checks calls), *stub* (a replacement with fixed answers), *fixture* (prepared data)
+---
+vi.mock("./api", () => ({
+  getTrips: () => [{ id: 1, name: "Oslo" }],
+}));
+
+// A typo in the real URL goes unnoticed
+=====
+server.use(
+  http.get("/api/trips", () =>
+    HttpResponse.json([
+      { id: 1, name: "Oslo" },
+    ])
+  )
+);
+
+// URL, headers, and parsing are tested too
+
+# Visual regression test | visual-regression | 300
+bad: All tests green. Nobody looked.
+good: The comparison marks each changed spot
+scene: The ticket of a small theater after a style change
+L: the pink areas.
+I: Comparing screenshots before and after a change, pixel by pixel.
+W: Use it for shared components and for changes to global styles.
+R: fix the font, time, and data, switch off animations, and allow only a tiny difference.
+P: Add screenshot tests for every Button and Card state in both themes, with animations off and fixed data.
+N: *baseline* (the approved picture), *pixel diff* (the marked differences), *masking* (covering parts that always change)
+<style>.k{margin:30px 28px;background:#fff3d6;border:2px solid #222;border-radius:12px;padding:20px 22px;position:relative;height:208px}.k b{font:600 30px/34px var(--fra);display:block}.k .p2{position:absolute;right:22px;bottom:20px;font:700 30px var(--dm);color:#fff3d6;-webkit-text-stroke:.6px #d9c89c}.k .btn{position:absolute;left:22px;bottom:14px;height:44px}.bad .d{display:none}.d{position:absolute;background:#ff00aa4d;border:3px solid #ff00aa;border-radius:6px}</style>
+<div class="k"><b>The Man Who Sold Fog</b>Friday, 8:00 p.m., row 3<span class="btn">Show the code</span><span class="p2">€14</span><div class="d" style="right:14px;bottom:10px;width:78px;height:52px"></div><div class="d" style="left:14px;bottom:6px;width:156px;height:60px"></div></div>
+
+# Snapshot overuse | snapshot-test | =tsx
+bad: 400 lines that everyone just updates
+good: Two facts that matter
+L: how much you have to read when it fails.
+I: Saving a component's whole output and failing at every change, whether it matters or not.
+W: Keep snapshots for small, stable text, such as error messages. Check facts for everything else.
+R: if a snapshot is longer than about 20 lines, nobody reads it.
+P: Replace the large snapshots with assertions on the two or three things that would hurt people if they broke.
+N: *inline snapshot* (stands in the test itself), *assertion* (one checked fact), *false positive* (an alarm without a fire)
+---
+const { container } = render(<Invoice {...data} />);
+
+expect(container).toMatchSnapshot();
+// 400 lines of HTML in another file
+=====
+render(<Invoice {...data} />);
+
+expect(
+  screen.getByText("Total: €118.00")
+).toBeVisible();
+expect(
+  screen.getByRole("link", { name: "Pay" })
+).toHaveAttribute("href", "/pay/2041");
+
+# End-to-end critical path | e2e-critical-path | =mermaid
+bad: 300 browser tests: 50 minutes, often red
+good: A few whole journeys, many small tests
+L: the number of tests at each level.
+I: Testing the few journeys that the business lives on, in a real browser from start to finish.
+W: Use it for signing up, signing in, buying, and canceling.
+R: 5 to 15 journeys that finish in under 10 minutes.
+P: Write end-to-end tests only for sign-up, checkout, and cancel. Cover all other cases with component tests.
+N: *test pyramid* (many small, few large), *smoke test* (does it start at all?), *happy path* (everything goes well)
+---
+flowchart TD
+  E[End-to-end: 300] --> C[Component: 20]
+  C --> U[Unit: 15]
+  style E fill:#f8d0cc,stroke:#b42318,color:#111
+=====
+flowchart TD
+  E[End-to-end: 9 journeys] --> C[Component: 180]
+  C --> U[Unit: 400]
+  style E fill:#cdeed8,stroke:#1a7f4b,color:#111
+
+# Automated accessibility check | axe-check | =ts
+bad: "We'll check accessibility before launch"
+good: Every test run finds missing names
+L: the last two lines.
+I: Letting a tool look for accessibility errors that a machine can recognize.
+W: Run it on every page and every open dialog. Then still test with a keyboard and a screen reader.
+S: Playwright's docs remind you that automated tests find only some common problems ([[D:https://playwright.dev/docs/accessibility-testing|Playwright, Accessibility testing]]).
+P: Add an axe scan to each page test, including open menus and error states, and fail on any violation.
+N: *axe-core* (the usual engine), *violation* (a broken rule), *manual audit* (people testing by hand)
+---
+test("checkout", async ({ page }) => {
+  await page.goto("/checkout");
+  await expect(page).toHaveTitle(/Checkout/);
+});
+=====
+test("checkout", async ({ page }) => {
+  await page.goto("/checkout");
+  const scan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa"])
+    .analyze();
+  expect(scan.violations).toEqual([]);
+});
+
+# Test isolation | test-isolation | =ts
+bad: Test 2 needs what test 1 left behind
+good: Each test brings its own world
+L: where the user in the second test comes from.
+I: Each test can run alone, in any order, and at the same time as the others.
+W: Always. It makes tests faster and failures easier to find.
+S: Playwright gives every test a fresh browser context ([[D:https://playwright.dev/docs/browser-contexts|Playwright, Isolation]]).
+P: Make each test create its own data through the API, and remove all order dependencies. Run them in random order.
+N: *fixture* (a prepared starting point), *parallel run* (many at once), *teardown* (cleaning up)
+---
+let user;
+
+test("signs up", async () => {
+  user = await signUp("ada@example.com");
+});
+
+test("renames", async () => {
+  await rename(user, "Ada L.");
+});
+=====
+test("renames", async ({ api, page }) => {
+  const user = await api.createUser();
+  await page.goto(`/users/${user.id}/edit`);
+
+  await page.getByLabel("Name").fill("Ada L.");
+  await page
+    .getByRole("button", { name: "Save" })
+    .click();
+
+  await expect(page.getByText("Ada L."))
+    .toBeVisible();
+});
+
+# Fake timers | fake-timers | =tsx
+bad: The test really sleeps 30 seconds
+good: 30 seconds pass in a millisecond
+L: how the time passes.
+I: Replacing the clock in a test, so you decide when time moves.
+W: Use it for countdowns, automatic logout, debouncing, and dates.
+P: Use fake timers for the logout test, set the date to a fixed day, and restore the real clock after each test.
+R: always set a fixed date as well, or tests will fail on 29 February.
+N: *system time* (the computer's clock), *deterministic* (same result each time), *debounce* (waiting for a pause)
+---
+test("logs out when idle", async () => {
+  render(<App />);
+  await new Promise((r) =>
+    setTimeout(r, 30_000)
+  );
+  expect(screen.getByText("Signed out"))
+    .toBeVisible();
+});
+=====
+test("logs out when idle", async () => {
+  vi.useFakeTimers();
+  render(<App />);
+
+  act(() => vi.advanceTimersByTime(30_000));
+
+  expect(screen.getByText("Signed out"))
+    .toBeVisible();
+  vi.useRealTimers();
+});

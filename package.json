@@ -6,7 +6,7 @@
     "render:stills": "node tools/render-stills.cjs",
     "render:motion": "node tools/render-motion.cjs",
     "index": "node tools/build-index.cjs && python3 tools/coverage.py",
-    "check": "python3 tools/check.py"
+    "check": "python3 tools/check.py && node tools/check-code.cjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.2",
@@ -39,5 +39,9 @@
     "react-dom": "^19.3.1",
     "remotion": "^4.0.553",
     "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "mermaid": "^13.0.0"
   }
 }

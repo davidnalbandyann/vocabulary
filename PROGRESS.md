@@ -82,18 +82,18 @@ Rules: about 300 terms per folder, but never pad. If a term fits two folders, de
 - [x] [World building](game-dev/world-building.md): 22 terms
 - [x] [Performance](game-dev/performance.md): 18 terms
 
-## Frontend (0 terms)
+## Frontend (115 terms)
 
-- [ ] [Semantic HTML and accessibility](frontend/semantic-html-and-accessibility.md): 0 terms
-- [ ] [CSS layout](frontend/css-layout.md): 0 terms
-- [ ] [Responsive design](frontend/responsive-design.md): 0 terms
-- [ ] [Components](frontend/components.md): 0 terms
-- [ ] [State and data fetching](frontend/state-and-data-fetching.md): 0 terms
-- [ ] [Rendering strategies](frontend/rendering-strategies.md): 0 terms
-- [ ] [Performance](frontend/performance.md): 0 terms
-- [ ] [Web animation](frontend/web-animation.md): 0 terms
-- [ ] [Forms and errors](frontend/forms-and-errors.md): 0 terms
-- [ ] [Testing](frontend/testing.md): 0 terms
+- [x] [Semantic HTML and accessibility](frontend/semantic-html-and-accessibility.md): 14 terms
+- [x] [CSS layout](frontend/css-layout.md): 15 terms
+- [x] [Responsive design](frontend/responsive-design.md): 11 terms
+- [x] [Components](frontend/components.md): 12 terms
+- [x] [State and data fetching](frontend/state-and-data-fetching.md): 11 terms
+- [x] [Rendering strategies](frontend/rendering-strategies.md): 9 terms
+- [x] [Performance](frontend/performance.md): 12 terms
+- [x] [Web animation](frontend/web-animation.md): 10 terms
+- [x] [Forms and errors](frontend/forms-and-errors.md): 11 terms
+- [x] [Testing](frontend/testing.md): 10 terms
 
 ## Video content (0 terms)
 

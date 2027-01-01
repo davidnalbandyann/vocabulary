@@ -1,0 +1,186 @@
+# Compositor-only animation | compositor-only | 260 | 2000 50
+bad: Animating left: it stutters
+good: Animating transform: always smooth
+scene: A menu slides in while the page is busy
+L: how evenly the panel moves.
+I: Moving and fading with transform and opacity, which the browser can do without calculating the layout again.
+W: Use it for everything that moves. Avoid animating width, height, top, left, and margin.
+S: transform and opacity are the cheapest properties to animate, because they can skip layout and paint ([[X:https://web.dev/articles/animations-guide|web.dev, High-performance CSS animations]]).
+P: Animate only transform and opacity. Replace left and width with translate and scale.
+N: *compositor* (the part that puts layers together), *layout* (calculating positions), *jank* (visible stutter)
+<style>.pair-panel{background:#e9eef7!important}.m{position:absolute;left:0;top:0;bottom:0;width:230px;background:#1c2b4a;color:#fff;padding:28px 26px;font:600 21px/44px var(--dm)}.t{position:absolute;right:26px;top:36px;width:190px;text-align:right;font:600 27px/32px var(--fra);color:#1c2b4a}</style>
+<div class="t">Kites for strong wind</div><div class="m">Kites<br>Lines<br>Repairs<br>Field map</div>
+<script>let q=t;if(!G){const H=[0,40,80,200,220,380,400,420,640,660,900,1100,1300,1320,1500,1520,1680,1700];q=H.filter(h=>h<=t).pop()}const u=E.soft(clamp((q-150)/800))*(1-E.io(clamp((q-1300)/450)));T('.m',`translateX(${(u-1)*235}px)`)</script>
+
+# Scroll-driven animation | scroll-driven | 290 | 2800 25
+bad: The bar jumps after each section
+good: The bar is tied to the scrollbar
+scene: Reading a long article about moths
+L: the orange line at the top while the text moves.
+I: An animation that moves with the scroll position instead of time.
+W: Use it for reading progress, shrinking headers, and pictures that appear while scrolling.
+S: animation-timeline: scroll() ties keyframes to a scroll container ([[M:Web/CSS/Reference/Properties/animation-timeline|animation-timeline]]).
+R: keep it subtle, and switch it off for people who ask for less motion.
+P: Build the progress bar with animation-timeline: scroll(root) and scaleX from 0 to 1, without any scroll listener.
+N: *scroll() timeline* (the whole page), *view() timeline* (one element passing by), *scrollytelling* (a story told while scrolling)
+<style>.pair-panel{background:#fbf7ef!important}.b0{position:absolute;left:0;top:0;height:12px;width:476px;background:#e8590c;transform-origin:0 0;z-index:2}.x{position:absolute;left:34px;right:34px;top:36px;font:400 19px/29px var(--src)}.x h4{font:600 32px/36px var(--pla);margin:0 0 12px}.x svg{display:block;margin:10px auto}</style>
+<div class="b0"></div><div class="x"><h4>The moth that hears bats</h4>It has no mouth and lives for nine days. It still knows exactly when to fall out of the sky.<svg width="220" height="130" viewBox="0 0 220 130"><path fill="#7a5c3a" d="M110 40Q50-10 14 30q-6 50 60 56-20 30 12 40 20-10 24-40 4 30 24 40 32-10 12-40 66-6 60-56-36-40-96 10z"/><circle cx="56" cy="48" r="11" fill="#f2b134"/><circle cx="164" cy="48" r="11" fill="#f2b134"/><path stroke="#3b2a18" stroke-width="7" stroke-linecap="round" d="M110 36v66"/></svg>Two small ears on its chest listen for clicks. At the first one it folds its wings. Below, the grass is full of moths pretending to be leaves. In the morning the survivors climb up again, and nobody tells them how lucky they were.</div>
+<script>const u=E.sine(clamp((t-200)/2200));T('.x',`translateY(${-u*300}px)`);T('.b0',`scaleX(${G?u:Math.floor(u*3+.001)/3})`)</script>
+
+# FLIP | flip-technique | 290 | 2400 50
+bad: New order at once: who moved where?
+good: Each card glides from its old place
+scene: The ranking in a snail race
+L: the snail that takes the lead.
+I: A trick for smooth layout changes: measure first and last place, jump to the end, and play the way there with transform.
+W: Use it for sorted lists, filters, and cards that change places.
+R: First, Last, Invert, Play. 200 to 400 ms with ease-out or a spring without bounce.
+P: Animate the reordering with FLIP: measure before and after, apply the inverse transform, and play to zero in 350 ms.
+N: *layout animation* (the general idea), *view transition* (the browser does the work), *getBoundingClientRect* (measures the place)
+<style>.pair-panel{background:#eaf5e4!important}.r{position:absolute;left:28px;width:420px;height:58px;border-radius:13px;color:#fff;font:700 21px/58px var(--dm);padding-left:78px}.r svg{position:absolute;left:12px;top:8px}.r i{position:absolute;right:18px;font-style:normal}</style>
+<div class="r" style="background:#c2255c"><svg width="54" height="42" viewBox="0 0 54 42"><path fill="#ffe8b0" d="M4 38q24 2 46-2V18h-5v10q-8 6-12 6z"/><circle cx="23" cy="21" r="15" fill="#fff"/><circle cx="23" cy="21" r="8" fill="none" stroke="#c2255c" stroke-width="4"/></svg>Turbo Ulf<i></i></div><div class="r" style="background:#1971c2"><svg width="54" height="42" viewBox="0 0 54 42"><path fill="#ffe8b0" d="M4 38q24 2 46-2V18h-5v10q-8 6-12 6z"/><circle cx="23" cy="21" r="15" fill="#fff"/><circle cx="23" cy="21" r="8" fill="none" stroke="#1971c2" stroke-width="4"/></svg>Madame Slow<i></i></div><div class="r" style="background:#2b8a3e"><svg width="54" height="42" viewBox="0 0 54 42"><path fill="#ffe8b0" d="M4 38q24 2 46-2V18h-5v10q-8 6-12 6z"/><circle cx="23" cy="21" r="15" fill="#fff"/><circle cx="23" cy="21" r="8" fill="none" stroke="#2b8a3e" stroke-width="4"/></svg>Gary<i></i></div>
+<script>const A0=[0,1,2],B0=[1,2,0],u=G?E.soft(clamp((t-500)/700))-E.soft(clamp((t-1600)/700)):(t>500&&t<1600?1:0);$$('.r').forEach((r,i)=>{const pos=M(A0[i],B0[i],u);r.style.top=36+pos*76+'px';r.style.zIndex=i==2?3:1;$('i',r)||0;r.querySelector('i').textContent=Math.round(pos)+1+'.'})</script>
+
+# Auto height animation | auto-height | 300 | 2400 50
+bad: The answer pops open, text jumps
+good: The space opens, then it's readable
+scene: Questions about a night in an igloo
+L: the second question while the first one opens.
+I: Opening an area smoothly although its height isn't known in advance.
+W: Use it for accordions, "read more", and error messages that appear.
+S: interpolate-size: allow-keywords lets height animate to auto ([[M:Web/CSS/Reference/Properties/interpolate-size|interpolate-size]]). Check browser support.
+R: 200 to 300 ms. The grid-template-rows trick from 0fr to 1fr works as a fallback.
+P: Animate the accordion from grid-template-rows: 0fr to 1fr in 250 ms, with overflow hidden on the inner box.
+N: *max-height hack* (the old way, with wrong timing), *calc-size()* (calculations with auto), *disclosure* (the pattern's name)
+<style>.pair-panel{background:#dfeffa!important}.q{margin:0 26px;border-bottom:2px solid #9cc4de;font:600 21px/56px var(--dm);color:#123a56;position:relative}.q i{position:absolute;right:4px;font-style:normal}.a{margin:0 26px;overflow:hidden;font-size:17px;line-height:26px}.a div{padding:12px 0 14px}</style>
+<div style="height:16px"></div><div class="q">Is it cold?<i>+</i></div><div class="a"><div>About zero degrees inside, even at minus thirty outside. You sleep on reindeer skins, and the candle helps more than you think.</div></div><div class="q">Can it collapse?<i>+</i></div><div class="q">Where's the toilet?<i>+</i></div>
+<script>const u=G?E.soft(clamp((t-400)/500))*(1-E.soft(clamp((t-1700)/500))):(t>400&&t<1700?1:0);$('.a').style.height=104*u+'px';$('.a div').style.opacity=u;T('.q i',`rotate(${u*45}deg)`)</script>
+
+# Starting style | starting-style | 280 | 2200 50
+bad: Appears without warning
+good: Fades in while it rises from below
+scene: A message in an aquarium's ticket shop
+L: the first moment of the message.
+I: CSS that says what an element looks like just before its first drawing, so it can animate in.
+W: Use it for dialogs, popovers, and messages that come from display: none.
+S: @starting-style defines the values to start from ([[M:Web/CSS/Reference/At-rules/@starting-style|@starting-style]]).
+R: 150 to 250 ms in, 100 to 150 ms out.
+P: Add @starting-style with opacity 0 and translateY(12px), and transition display with allow-discrete for the exit.
+N: *transition-behavior: allow-discrete* (lets display take part), *entry animation* (coming in), *popover attribute* (a layer without JavaScript)
+<style>.pair-panel{background:radial-gradient(at 30% 20%,#2a9db0,#0a3b52)!important}.f1{position:absolute;inset:0}.d{position:absolute;left:58px;right:58px;top:64px;background:#fff;border-radius:18px;padding:24px 26px;font-size:17px}.d b{display:block;font:600 27px/32px var(--fra);margin-bottom:6px}</style>
+<svg class="f1" viewBox="0 0 476 280"><path fill="#ffffff22" d="M60 60q40-34 80 0 20-16 30-16-6 16 0 32-10 0-30-16-40 34-80 0zM330 220q30-26 60 0 16-12 24-12-5 12 0 24-8 0-24-12-30 26-60 0z"/></svg><div class="d"><b>The octopus is awake</b>Feeding starts in ten minutes, tank 4. Hold on to your hat.</div>
+<script>const i=G?E.soft(clamp((t-450)/600)):(t>450?1:0),o=G?1-E.quadIn(clamp((t-1700)/350)):(t<1800?1:0);T('.d',`translateY(${(1-i)*70}px)`,i*o)</script>
+
+# Transform origin | transform-origin | 290 | 2200 50
+bad: Grows from its own middle
+good: Grows out of the button
+scene: A menu of an ice cream stand
+L: the corner where the menu starts to grow.
+I: The point from which an element grows, shrinks, or turns.
+W: Set it for menus, tooltips, and bubbles, so people see where they came from.
+S: the default is the center, 50% 50% ([[M:Web/CSS/Reference/Properties/transform-origin|transform-origin]]).
+R: start at 90 to 95% of the size, not at 0.
+P: Set transform-origin to the corner next to the button and scale from 0.92 to 1 in 160 ms.
+N: *pivot point* (the game word), *anchor* (the element it belongs to), *origin-based stagger* (order from one point)
+<style>.pair-panel{background:#ffe3ec!important}.btn{position:absolute;left:30px;top:26px;background:#a61e4d;height:48px;font-size:17px}.m{position:absolute;left:30px;top:84px;width:250px;background:#fff;border-radius:14px;box-shadow:0 12px 34px #a61e4d44;padding:10px 0;font:600 18px/42px var(--dm)}.good .m{transform-origin:18% 0}.m div{padding:0 20px;display:flex;align-items:center;gap:12px}.m i{width:20px;height:20px;border-radius:50%}</style>
+<span class="btn">Flavors ▾</span><div class="m"><div><i style="background:#7a4a2a"></i>Burnt honey</div><div><i style="background:#a9d18e"></i>Basil</div><div><i style="background:#f4d35e"></i>Saffron</div><div><i style="background:#444"></i>Black sesame</div></div>
+<script>const i=E.soft(clamp((t-350)/480)),o=1-E.quadIn(clamp((t-1750)/220)),u=i*o;T('.m',`scale(${M(.2,1,u)})`,clamp(u*2.5))</script>
+
+# Animated custom property | at-property | 270 | 2400 25
+bad: The browser can't blend it: it jumps
+good: @property: the color runs around
+scene: The border of a "live" card
+L: the bright part of the border.
+I: Telling the browser the type of a CSS variable, so it can calculate the steps in between.
+W: Use it for gradients, angles, and numbers that CSS couldn't animate before.
+S: @property needs syntax and inherits, and an initial value for typed syntaxes ([[M:Web/CSS/Reference/At-rules/@property|@property]]).
+P: Register --angle with @property as <angle> and animate it from 0 to 360deg inside a conic-gradient border.
+R: these animations need repainting, so use them on small areas.
+N: *Houdini* (the family of these features), *conic gradient* (colors around a point), *discrete animation* (jumps halfway)
+<style>.pair-panel{background:#12081f!important}.k{position:absolute;left:48px;top:44px;width:380px;height:182px;border-radius:26px}.n{position:absolute;inset:8px;border-radius:19px;background:#1f1233;color:#fff;padding:26px 28px;font-size:18px}.n b{display:block;font:600 33px/38px var(--fra);margin-bottom:8px}</style>
+<div class="k"><div class="n"><b>Live from the cave</b>Whale song, 40 meters below the chapel. 212 people are listening.</div></div>
+<script>const a=G?t/2400*360:(t<1200?0:180);$('.k').style.background=`conic-gradient(from ${a}deg,#40204f 0 50%,#ff3d9a 70%,#ffd166 88%,#40204f 100%)`</script>
+
+# Will-change | will-change | =css
+bad: Every element gets its own layer
+good: Only just before it moves
+L: which elements get it and for how long.
+I: A hint that tells the browser what is about to change, so it can prepare.
+W: Use it as a last step when an animation still stutters at its start.
+S: MDN calls it a last resort for existing performance problems, and warns against using it on too many elements ([[M:Web/CSS/Reference/Properties/will-change|will-change]]).
+R: fewer than about 10 elements at the same time. Each layer costs memory.
+P: Remove will-change from the base styles. Add it only on :hover of the parent for the card that will move.
+N: *compositor layer* (a separately drawn piece), *translateZ(0)* (the old trick), *GPU memory* (what layers use up)
+---
+* {
+  will-change: transform, opacity;
+}
+=====
+/* Pointer is near: prepare */
+.deck:hover .card.is-next {
+  will-change: transform;
+}
+
+.card {
+  transition: transform 250ms;
+}
+
+# View transition | view-transition | =js
+bad: The old page is swapped out hard
+good: The cover flies to its new place
+L: the two lines around the page change.
+I: The browser takes a picture of before and after and animates between them.
+W: Use it for page changes and for elements that exist on both pages.
+S: elements with the same view-transition-name are animated as a pair ([[M:Web/API/View_Transition_API|View Transition API]]).
+R: 200 to 300 ms. Each name may exist only once per page.
+P: Wrap the DOM update in document.startViewTransition and give the cover the same view-transition-name on both pages.
+N: *shared element transition* (one thing on two pages), *container transform* (a card becomes a page), *snapshot* (the picture that's taken)
+---
+function openAlbum(id) {
+  renderAlbum(id);
+}
+=====
+function openAlbum(id, cover) {
+  if (!document.startViewTransition) {
+    return renderAlbum(id);
+  }
+  cover.style.viewTransitionName = "cover";
+  document.startViewTransition(() => {
+    renderAlbum(id);
+  });
+}
+
+/* .album-hero {
+     view-transition-name: cover;
+   } */
+
+# Fill mode | animation-fill-mode | =css
+bad: Visible, gone, then it fades in
+good: Invisible from the first moment
+L: what you see during the delay.
+I: Decides how an element looks before an animation begins and after it ends.
+W: Use backwards with a delay, so nothing flashes before the start.
+S: backwards applies the first keyframe during the delay, forwards keeps the last one ([[M:Web/CSS/Reference/Properties/animation-fill-mode|animation-fill-mode]]).
+R: avoid forwards for lasting states. Put the end state into the normal style instead.
+P: Add animation-fill-mode: backwards to all delayed entrances, so the cards don't flash.
+N: *keyframes* (the steps of an animation), *animation-delay* (waiting before the start), *flash of content* (visible for a blink)
+---
+.card {
+  animation: rise 400ms ease-out;
+  animation-delay: 300ms;
+  /* visible for 300 ms, then jumps
+     to opacity 0 and fades in */
+}
+=====
+.card {
+  animation: rise 400ms ease-out;
+  animation-delay: 300ms;
+  animation-fill-mode: backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}

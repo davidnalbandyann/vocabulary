@@ -1,0 +1,267 @@
+# Component anatomy | component-anatomy | 320
+bad: One block: nobody can name the parts
+good: Named parts, each with a clear job
+scene: An event card with its parts
+L: the labels and the lines to the parts.
+I: The list of named parts that a component is made of.
+W: Write it down before you build, so designers and developers use the same words.
+R: 3 to 7 parts. Mark which ones are required and which are optional.
+P: Describe the card's anatomy first: media, eyebrow, title, meta, action. Say which are optional, then build it with these names.
+N: *slot* (a place where content goes), *API* (the props of a component), *variant* (a ready-made version)
+<style>.k{position:absolute;left:24px;top:24px;width:270px;background:#fff;border:1px solid #dcd6ec;border-radius:14px;overflow:hidden}.k .m{height:84px;display:block;width:100%}.k div{padding:12px 16px}.k small{font-size:13px;font-weight:700;color:#8b2fc9}.k b{display:block;font:600 22px/26px var(--fra);margin:2px 0 6px}.k span{display:block;font-size:14px;color:#555}.bad .l{display:none}svg.l{position:absolute;inset:0}</style>
+<div class="k"><svg class="m" viewBox="0 0 270 84" preserveAspectRatio="none"><path fill="#241046" d="M0 0h270v84H0z"/><path fill="#ff8fab" d="M0 84l60-60 40 40 50-64 60 70 60-40v54z"/><circle cx="220" cy="22" r="12" fill="#ffe08a"/></svg><div><small>OPEN AIR</small><b>Organ on the glacier</b><span>Sat 14 August, 6:00</span><span style="margin-top:12px;color:#8b2fc9;font-weight:700;font-size:16px">Get a place →</span></div></div><svg class="l" width="476" height="300" font-family="JetBrains Mono Variable" font-weight="600" font-size="16" fill="#1a7f4b" stroke-width="2"><g stroke="#1a7f4b" fill="none"><path d="M284 64h58M112 130h230M262 156h80M182 186h160M150 222h192"/></g><text x="350" y="69">media</text><text x="350" y="135">eyebrow</text><text x="350" y="161">title</text><text x="350" y="191">meta</text><text x="350" y="227">action</text></svg>
+
+# Variant | component-variant | 300
+bad: Five buttons, each one of a kind
+good: Three variants with clear jobs
+scene: The buttons of a pottery shop
+L: how many looks there are and what each one means.
+I: A named, ready-made version of a component, chosen by purpose.
+W: Use variants for meaning (primary, secondary, danger) and a separate size property for size.
+R: 3 to 4 variants and 2 to 3 sizes. If you need a fifth, ask what it means first.
+P: Give Button variant="primary | secondary | danger" and size="sm | md". Name variants by purpose, never by color.
+N: *modifier* (a small change to a base), *size prop* (separate from the look), *design token* (the values behind it)
+<style>.w{padding:26px 24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.w .btn{height:54px;font-size:16px;background:#7a3b1d;border-radius:10px}.good .s{background:#fff;color:#7a3b1d;box-shadow:inset 0 0 0 2px #7a3b1d}.d{background:#b42318!important}.bad .a1{border-radius:40px;background:#e67a2e}.bad .a2{border-radius:0;background:#3a5a40;font-family:var(--fra)}.bad .a3{background:linear-gradient(#ffd27a,#e09a2b);color:#3a2100}.bad .a4{background:#fff;color:#333;border:2px dashed #999}.bad .a5{background:#ff5d8f!important;border-radius:22px 4px}</style>
+<div class="w"><span class="btn a1">Add to basket</span><span class="btn s a2">Save for later</span><span class="btn a3">Pay now</span><span class="btn s a4">See the glaze</span><span class="btn d a5">Delete order</span><span class="btn s">Ask the potter</span></div>
+
+# Design token | design-token | =css
+bad: The same blue typed by hand 60 times
+good: One named decision, used everywhere
+L: the names. They say what a color is for.
+I: A design decision, such as a color or a distance, saved under a name.
+W: Use tokens for color, spacing, radius, type, shadow, and duration.
+R: two layers work well: raw values (blue-600) and purpose names (action-bg). Components use only purpose names.
+P: Replace hard-coded values with tokens in two layers: primitives, and semantic tokens that point to them. Components may only use semantic ones.
+N: *primitive token* (the raw value), *semantic token* (the purpose), *theme* (another set of values for the same names)
+---
+.button {
+  background: #2447d8;
+  border-radius: 7px;
+}
+.link {
+  color: #2548d9; /* almost the same */
+}
+=====
+:root {
+  --blue-600: #2447d8;          /* value */
+  --action-bg: var(--blue-600); /* purpose */
+  --radius-control: 8px;
+}
+.button {
+  background: var(--action-bg);
+  border-radius: var(--radius-control);
+}
+.link { color: var(--action-bg); }
+
+# Composition | composition | =tsx
+bad: A new prop for every wish
+good: Small parts you can arrange
+L: the number of props on Card.
+I: Building a component from smaller parts that you put together, instead of switching parts on with props.
+W: Use it when a component collects many showThis and hideThat props.
+S: React's docs recommend passing JSX as children instead of passing props through many layers ([[D:https://react.dev/learn/passing-data-deeply-with-context|React, Passing Data Deeply with Context]]).
+R: more than about 3 on/off props is a sign.
+P: Refactor Card from boolean props into composed parts: Card, Card.Media, Card.Body, and Card.Actions.
+N: *children* (what stands between the tags), *slot* (a named place), *prop drilling* (passing props through many layers)
+---
+<Card
+  title="Fog signal"
+  showImage
+  imagePosition="left"
+  showFooter
+  footerButtonText="Listen"
+  hideDivider
+/>
+=====
+<Card>
+  <Card.Media src="/fog.avif" alt="" />
+  <Card.Body>
+    <h3>Fog signal</h3>
+  </Card.Body>
+  <Card.Actions>
+    <Button>Listen</Button>
+  </Card.Actions>
+</Card>
+
+# Compound component | compound-component | =tsx
+bad: Everything squeezed into arrays and indexes
+good: Parts share their state silently
+L: how the tabs and their content are written.
+I: A group of components that belong together and share hidden state.
+W: Use it for tabs, menus, accordions, and selects.
+R: the parent holds the state, the parts read it from context, and a part used outside the parent throws a clear error.
+P: Build Tabs as a compound component: Tabs, Tabs.List, Tabs.Tab, and Tabs.Panel, sharing the active value through context.
+N: *context* (shared data for a subtree), *headless component* (behavior without a look), *render prop* (a function as content)
+---
+<Tabs
+  labels={["Score", "Lyrics"]}
+  contents={[<Score />, <Lyrics />]}
+  activeIndex={i}
+  onChangeIndex={setI}
+/>
+=====
+<Tabs defaultValue="score">
+  <Tabs.List>
+    <Tabs.Tab value="score">Score</Tabs.Tab>
+    <Tabs.Tab value="lyrics">Lyrics</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="score"><Score /></Tabs.Panel>
+  <Tabs.Panel value="lyrics"><Lyrics /></Tabs.Panel>
+</Tabs>
+
+# Controlled component | controlled-component | =tsx
+bad: Two owners: field and parent disagree
+good: The parent owns the value
+L: where the value is stored.
+I: A component whose value comes from its parent, which hears about every change.
+W: Use it when another part of the page needs the value at once. Use an uncontrolled one for simple forms.
+S: an input with a value prop is controlled and needs onChange to update it ([[D:https://react.dev/reference/react-dom/components/input|React, <input>]]).
+P: Make the slider controlled with value and onValueChange, and support defaultValue for uncontrolled use.
+N: *uncontrolled component* (keeps its own value), *single source of truth* (one owner), *lifting state up* (moving it to the parent)
+---
+function Volume({ initial }) {
+  // A copy that the parent can't change
+  const [value, setValue] = useState(initial);
+  return (
+    <Slider
+      value={value}
+      onChange={setValue}
+    />
+  );
+}
+=====
+function Volume({ value, onValueChange }) {
+  return (
+    <Slider
+      value={value}
+      onChange={onValueChange}
+    />
+  );
+}
+
+# Headless component | headless-component | =tsx
+bad: Fighting the library's styles
+good: Behavior from the library, look from you
+L: where the styles come from.
+I: A component that brings behavior, keyboard use, and accessibility, but no look at all.
+W: Use it for comboboxes, menus, dialogs, and date pickers, when the design is your own.
+R: don't build these yourself. A good combobox needs dozens of keyboard and screen reader rules.
+P: Use headless primitives for the menu and style them with our tokens. Don't write our own focus handling.
+N: *primitive* (the smallest part of such a library), *unstyled* (another word), *design system* (your look on top)
+---
+<FancyMenu theme="light" />
+
+/* menu.css: fighting the library
+   .fancy-menu > div > ul.fancy-list li {
+     padding: 8px !important;
+     color: #222 !important;
+   } */
+=====
+<Menu.Root>
+  <Menu.Trigger className="btn">
+    Share
+  </Menu.Trigger>
+  <Menu.Popup className="panel">
+    <Menu.Item className="row">
+      Copy link
+    </Menu.Item>
+  </Menu.Popup>
+</Menu.Root>
+
+# Impossible states | discriminated-union | =ts
+bad: Loading, failed, and done at once
+good: Exactly one state at a time
+L: how many combinations the type allows.
+I: Describing state so that senseless combinations can't be written down.
+W: Use it for requests, checkouts, players, and everything with steps.
+S: TypeScript narrows a union by a shared property with literal types ([[X:https://www.typescriptlang.org/docs/handbook/2/narrowing.html|TypeScript, Narrowing]]).
+R: three booleans allow 8 combinations. Usually only 3 or 4 make sense.
+P: Replace isLoading, isError, and data with one discriminated union on status, and handle every case in a switch.
+N: *discriminated union* (the TypeScript name), *state machine* (states and allowed steps), *exhaustive check* (the compiler finds missing cases)
+---
+type Upload = {
+  isUploading: boolean;
+  isDone: boolean;
+  error?: string;
+  url?: string;
+};
+// { isDone: true, error: "No space" } ?
+=====
+type Upload =
+  | { status: "idle" }
+  | { status: "uploading"; percent: number }
+  | { status: "done"; url: string }
+  | { status: "failed"; error: string };
+
+// "done" always has a url,
+// "failed" always has an error
+
+# Content stress test | stress-content | 310
+bad: Built for "Anna Lee" only
+good: Survives long names and big numbers
+scene: A profile card with an awkward real name
+L: the name and the number at the right.
+I: Checking a component with the longest, shortest, and strangest content it may get.
+W: Do it for every component before calling it finished.
+R: test no content, 1 character, 3 times the normal length, a word without spaces, and numbers with 7 digits.
+P: Add stories with empty, very long, and right-to-left content, an 11-letter word without a break, and the number 1,284,503.
+N: *edge case* (rare but possible), *happy path* (everything goes well), *Storybook* (a tool that shows each state)
+flags: clip
+<style>.k{margin:22px;height:258px;background:#fff;border:1px solid #d7dbe5;border-radius:16px;padding:22px}.r{display:flex;gap:14px;align-items:center}.nm{font:700 23px/28px var(--dm)}.bad .nm{white-space:nowrap}.good .nm{overflow-wrap:anywhere}.g{display:flex;margin-top:22px;gap:12px}.g div{width:118px;background:#f0f3fa;border-radius:10px;padding:12px;font-size:14px}.g b{display:block;font:700 28px/34px var(--dm)}.bad .g div{width:96px}.good .g b{font-size:24px}.good .g{gap:10px}</style>
+<div class="k"><div class="r"><div class="av" style="width:64px;height:64px;font-size:22px">WW</div><div class="w1"><div class="nm">Wilhelmina Featherstonehaugh-Wolfeschlegelstein</div><div class="mu">Accordion repairs</div></div></div><div class="g"><div><b>1,284,503</b>Followers</div><div><b>0</b>Following</div><div><b>7</b>Shows</div></div></div>
+
+# Polymorphic component | polymorphic-as | =tsx
+bad: A link inside a button: broken HTML
+good: Button look, real link underneath
+L: the HTML that comes out.
+I: A component that can become another HTML element while it keeps its look.
+W: Use it when a link must look like a button, or a heading needs another level.
+S: HTML doesn't allow interactive content, such as links, inside a button ([[M:Web/HTML/Reference/Elements/button|button]]).
+P: Let Button take an asChild or render prop, so it can be a real <a> with button styles.
+N: *as prop* (the classic name), *asChild* (styles passed to the child), *nesting error* (elements that can't be inside each other)
+---
+<Button>
+  <a href="/tickets">Buy tickets</a>
+</Button>
+
+// <button><a href="...">…</a></button>
+=====
+<Button asChild>
+  <a href="/tickets">Buy tickets</a>
+</Button>
+
+// <a class="btn" href="...">…</a>
+
+# Error boundary | error-boundary | 320
+bad: One broken chart, white page
+good: Only the chart says sorry
+scene: A beekeeper's dashboard
+L: what is left of the page.
+I: A component that catches errors from the parts inside it and shows something else instead.
+W: Put one around each independent part: each widget, each route, each embed.
+S: without one, React removes the whole UI when rendering throws an error ([[D:https://react.dev/reference/react/Component|React, Component]]).
+P: Wrap each dashboard widget in an error boundary with a short message and a "Try again" button, and report the error.
+N: *fallback UI* (what people see instead), *graceful degradation* (losing a part, not everything), *retry* (trying again)
+<style>.w{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.w .card{font-size:15px}.w b{display:block;font-size:28px;line-height:36px}.bad .w{display:none}.e{grid-column:1/3;background:#fff6e5;border-color:#eccb86}.h{grid-column:1/3;font:700 20px var(--bri)}</style>
+<div class="w"><div class="h">Hives on the roof</div><div class="card">Hive temperature<b>34.8 °C</b></div><div class="card">Honey this year<b>61 kg</b></div><div class="card e f sb ac"><span><span class="b">The weight chart didn't load</span><br>Everything else is up to date.</span><span class="btn o">Try again</span></div></div>{{<div style="position:absolute;inset:0;background:#fff"></div>|}}
+
+# Stable key | stable-key | =tsx
+bad: key={index}: notes swap owners
+good: key={id}: each row keeps its state
+L: the key. What happens if you delete the first row?
+I: A name that tells the framework which list item is which between two renders.
+W: Use the item's own ID for every list that can be sorted, filtered, or edited.
+S: React advises against index keys when items can be inserted, deleted, or reordered ([[D:https://react.dev/learn/rendering-lists|React, Rendering Lists]]).
+P: Use the record's ID as the key. Never use the array index or Math.random().
+N: *reconciliation* (comparing old and new), *key reset* (a new key starts a component fresh), *list diffing* (finding moved items)
+---
+{guests.map((g, index) => (
+  <GuestRow key={index} guest={g} />
+))}
+
+// Delete guest 0, and the half-typed
+// note of guest 0 moves to guest 1
+=====
+{guests.map((g) => (
+  <GuestRow key={g.id} guest={g} />
+))}

@@ -1,0 +1,241 @@
+# Largest Contentful Paint (LCP) | lcp | 320
+bad: After 2 seconds: still no main picture
+good: After 2 seconds: picture and headline
+scene: The start page of a ballooning company, 2 seconds after opening
+L: the large picture.
+I: The time until the largest picture or block of text in the first screen is visible.
+W: Watch it on landing pages, articles, and product pages.
+S: good is 2.5 s or less, for at least 75% of visits ([[X:https://web.dev/articles/lcp|web.dev, LCP]]).
+P: Get LCP under 2.5 s on mobile: put the hero image in the HTML, compress it to AVIF, add fetchpriority="high", and never lazy-load it.
+N: *TTFB* (the server's first byte), *hero image* (the large one at the top), *field data* (measured with real people)
+<style>.im{height:200px;position:relative;overflow:hidden;background:#e7eaf0}.im svg{width:100%;height:200px;display:block}.bad .im svg{display:none}.b2{padding:18px 22px;font:600 28px/33px var(--fra)}.bad .b2{color:#0000}.bad .b2 span{background:#e7eaf0;border-radius:6px}</style>
+<div class="im"><svg viewBox="0 0 476 200" preserveAspectRatio="xMidYMid slice"><path fill="#ffd9a8" d="M0 0h476v200H0z"/><path fill="#c98ba0" d="M0 150q120-50 240-8t236-20v78H0z"/><path fill="#6d5a8c" d="M0 176q140-36 260-4t216-16v44H0z"/><path fill="#d6402b" d="M190 76a58 58 0 0 1 116 0q0 34-40 66h-36q-40-32-40-66z"/><path fill="#ffe08a" d="M230 76q0-58 18-58t18 58q0 34-8 66h-20q-8-32-8-66z"/><path fill="#6b3a1e" d="M236 156h24v16h-24z"/><path stroke="#6b3a1e" stroke-width="2" d="M232 142l6 14M264 142l-6 14"/></svg></div><div class="b2"><span>Breakfast at 900 meters, landing included</span></div>
+
+# Cumulative Layout Shift (CLS) | cls | 310 | 2600 25
+bad: An ad pushes the button away
+good: The space was reserved
+scene: Someone wants to tap "Read on" in a magazine
+L: the button under the finger.
+I: How much visible things jump around while a page is loading.
+W: Watch it on pages with pictures, ads, banners, and web fonts.
+S: good is a score of 0.1 or less ([[X:https://web.dev/articles/cls|web.dev, CLS]]).
+P: Bring CLS under 0.1: set width and height on all media, and reserve space for the ad and the cookie notice.
+N: *aspect-ratio* (reserves the height), *font metrics override* (stops text from jumping), *layout stability* (the general goal)
+<style>.pair-panel{background:#fff!important}.h{position:absolute;left:26px;top:22px;font:600 30px/35px var(--pla);right:26px}.ad{position:absolute;left:26px;right:26px;height:92px;border-radius:10px;background:#ffd43b;color:#111;font:800 27px/92px var(--bri);text-align:center}.s{background:#eef0f4}.btn{position:absolute;left:26px;height:54px;width:200px;font-size:19px}.fi{position:absolute}</style>
+<div class="h">The island with more piano tuners than pianos</div><div class="ad s" style="top:106px"></div><div class="ad a" style="top:106px">Mattresses! Minus 70%!</div><span class="btn">Read on</span><svg class="fi" width="60" height="80" viewBox="0 0 60 80"><path fill="#f0b48c" stroke="#8a5233" stroke-width="2.500" d="M20 78V40L8 46q-8 0-4-8l16-16V8q0-7 6-7t6 7v22l18 4q8 2 7 11l-4 33z"/></svg>
+<script>const ad=t>1000,y=G?214:(ad?214:106);$('.btn').style.top=y+'px';$('.s').style.display=G?'':'none';$('.a').style.opacity=ad?1:0;const ty=G?236:128,k=E.soft(clamp((t-150)/800)),pr=t>1180&&t<1400?8:0;T('.fi',`translate(${M(330,118,k)}px,${M(260,ty,k)-4+pr}px)`);if(pr){const g=$('.btn');if(G)g.style.background='#152b8a';else $('.a').style.outline='5px solid #d92d20'}</script>
+
+# Interaction to Next Paint (INP) | inp | 280 | 2400 25
+bad: 700 ms after the tap: still nothing
+good: Answers within 50 ms
+scene: The filter of a cheese shop
+L: the time between the tap ring and the change.
+I: How long it takes until the screen changes after a tap, click, or key press.
+W: Watch it on pages with much JavaScript, large lists, and filters.
+S: good is 200 ms or less ([[X:https://web.dev/articles/inp|web.dev, INP]]).
+P: Bring INP under 200 ms: show the pressed state first, then do the heavy filtering in a transition or a worker.
+N: *main thread* (does everything in the browser), *long task* (blocks it for over 50 ms), *input delay* (waiting before the code starts)
+<style>.pair-panel{background:#fff8df!important}.c{position:absolute;top:30px;height:50px;padding:0 24px;border-radius:26px;font:700 19px/46px var(--dm);border:2px solid #b08900;color:#6b5200;background:#fff}.l{position:absolute;top:112px;left:28px;font:600 27px/42px var(--lit);color:#3d2f00}.ri{position:absolute;width:70px;height:70px;left:214px;top:22px;border-radius:50%;border:5px solid #d6336c}</style>
+<div class="c" style="left:28px">All</div><div class="c g" style="left:116px;width:190px;text-align:center">Goat's milk</div><div class="l"></div><div class="ri"></div>
+<script>const on=t>500+(G?50:700)&&t<2200,g=$('.g');if(on){g.style.background='#b08900';g.style.color='#fff'}$('.l').innerHTML=on?'Crottin, 4 weeks<br>Valençay, ash rind<br>Garrotxa':'Comté, 18 months<br>Gouda with cumin<br>Roquefort';const u=clamp((t-500)/350);T('.ri',`scale(${.4+u*.9})`,t>500?1-u:0)</script>
+
+# Code splitting | code-splitting | =tsx
+bad: Everyone downloads the map and the editor
+good: Loaded at the moment it's needed
+L: when the map's code is fetched.
+I: Cutting JavaScript into pieces that load only when a page or feature needs them.
+W: Use it per route, and for heavy parts such as maps, editors, charts, and video players.
+S: React's lazy loads a component's code when it's first rendered ([[D:https://react.dev/reference/react/lazy|React, lazy]]).
+R: split parts above about 30 KB compressed. Too many small pieces make loading slower.
+P: Load the map with a dynamic import when people open the Map tab, and start the import already on hover.
+N: *chunk* (one piece of code), *dynamic import* (the code that loads it), *prefetch* (loading before it's needed)
+---
+import { MapView } from "./map-view"; // 240 KB
+
+function Trip({ tab }) {
+  return tab === "map"
+    ? <MapView />
+    : <Itinerary />;
+}
+=====
+const MapView = lazy(() => import("./map-view"));
+
+function Trip({ tab }) {
+  return tab === "map" ? (
+    <Suspense fallback={<MapSkeleton />}>
+      <MapView />
+    </Suspense>
+  ) : (
+    <Itinerary />
+  );
+}
+
+# Lazy loading | lazy-loading | =html
+bad: First picture late, 60 others at once
+good: First picture first, the rest on the way
+L: which picture has loading="lazy".
+I: Loading pictures and videos only when they're about to come into view.
+W: Use it for everything below the first screen. Never for the main picture at the top.
+S: loading="lazy" waits until the picture is near the visible area ([[M:Web/HTML/Reference/Elements/img|img]]).
+P: Add loading="lazy" and decoding="async" to all images below the fold. Give the hero fetchpriority="high" instead.
+N: *below the fold* (not visible at first), *eager* (at once), *intersection observer* (notices when something comes into view)
+---
+<img src="hero.avif" loading="lazy" alt="…">
+<img src="photo-01.avif" alt="…">
+<img src="photo-02.avif" alt="…">
+<!-- 58 more -->
+=====
+<img src="hero.avif" fetchpriority="high"
+     width="1600" height="900" alt="…">
+<img src="photo-01.avif" loading="lazy"
+     width="800" height="600" alt="…">
+<img src="photo-02.avif" loading="lazy"
+     width="800" height="600" alt="…">
+
+# Render-blocking resource | render-blocking | =html
+bad: Three files must arrive before anything shows
+good: Only the needed styles stop the page
+L: the head of the page.
+I: A file that the browser must load before it can draw anything.
+W: Look for it when the screen stays white although the HTML is there.
+S: scripts with defer run after the page has been parsed, in order ([[M:Web/HTML/Reference/Elements/script|script]]).
+P: Add defer to all scripts in the head, load the chat widget after the page is idle, and keep the blocking CSS under 50 KB.
+R: blocking CSS below about 50 KB compressed, and no blocking scripts.
+N: *critical CSS* (styles for the first screen), *defer* (runs later, in order), *async* (runs as soon as it's loaded)
+---
+<head>
+  <script src="/chat-widget.js"></script>
+  <script src="/app.js"></script>
+  <link rel="stylesheet" href="/all.css">
+</head>
+=====
+<head>
+  <link rel="stylesheet" href="/base.css">
+  <script src="/app.js" defer></script>
+  <script src="/chat-widget.js" async></script>
+</head>
+
+# Font swap | font-display | 300
+bad: Font still loading: no text at all
+good: Readable at once in a similar font
+scene: A poem's page while its web font is loading
+L: whether you can read already.
+I: What the browser shows until a web font has arrived.
+W: Use swap for headlines, and optional for body text when jumps would annoy.
+S: swap shows the fallback font immediately and changes when the font is ready ([[M:Web/CSS/Reference/At-rules/@font-face/font-display|font-display]]).
+R: at most 2 font files for the first screen, as WOFF2, preloaded from your own server.
+P: Use font-display: swap, preload the one WOFF2 file of the headline, and match the fallback with size-adjust.
+N: *FOIT* (invisible text while loading), *FOUT* (the visible change of fonts), *size-adjust* (makes the fallback equally wide)
+<style>.w{padding:28px 30px;font:400 27px/39px Georgia,"Times New Roman",serif}.w b{display:block;font-size:36px;line-height:42px;margin-bottom:12px}.bad .w{color:#0000}</style>
+<div class="w"><b>Instructions for snow</b>Arrive at night.<br>Forgive the roofs first.<br>Leave the river for last.</div>
+
+# Long task | long-task | =js
+bad: 900 ms of work in one piece
+good: Small pieces with pauses for taps
+L: the await line inside the loop.
+I: Work that keeps the browser busy for more than 50 ms, so it can't react.
+W: Look for it when typing or tapping feels stuck.
+S: a long task is one over 50 ms ([[M:Web/API/PerformanceLongTaskTiming|PerformanceLongTaskTiming]]).
+R: give the browser a break about every 50 ms, or move the work into a web worker.
+P: Split the import into batches, yield to the main thread with scheduler.yield() between them, and show progress.
+N: *yielding* (giving way), *web worker* (a second thread), *main thread* (the one that draws and reacts)
+---
+function importRows(rows) {
+  for (const row of rows) {
+    parse(row);
+    save(row);
+  }
+}
+=====
+async function importRows(rows) {
+  let last = performance.now();
+  for (const row of rows) {
+    parse(row);
+    save(row);
+    if (performance.now() - last > 50) {
+      await scheduler.yield();
+      last = performance.now();
+    }
+  }
+}
+
+# List virtualization | virtualization | 320
+bad: 20,000 rows exist, 6 are visible
+good: Only the visible rows exist
+scene: A list of all ferry passengers with the rows that really exist
+L: the blue rows. Each one costs time and memory.
+I: Drawing only the list rows that are visible, plus a few above and below.
+W: Use it for lists with more than a few hundred rows.
+R: keep 5 to 10 extra rows on each side. Note that Ctrl+F finds only what's drawn.
+P: Virtualize the table with fixed 44 px rows and an overscan of 8, and keep row count and position readable for screen readers.
+N: *windowing* (another name), *overscan* (the extra rows), *content-visibility* (a CSS alternative)
+<style>svg{display:block}</style>
+<svg width="476" height="320" viewBox="0 0 476 320" font-family="Inter Variable" font-weight="650" font-size="15"><g class="r"></g><rect x="40" y="92" width="250" height="136" rx="12" fill="none" stroke="#111" stroke-width="6"/><text x="312" y="128" font-size="17" fill="#111">What you see</text><text x="312" y="186" font-size="34" font-weight="750" fill="{{#b42318|#1a7f4b}}">{{20,000|10}}</text><text x="312" y="210" fill="#444">rows in memory</text></svg>
+<script>each((panel,good)=>{const N=['Abel, Rosa','Aziz, Karim','Berg, Nils','Chen, Lina','Costa, Rui','Duarte, Inês','Eide, Kari','Farkas, Béla','Gill, Asha','Haas, Otto','Ito, Ren','Jung, Mara','Kim, Ji-ho','Lund, Eva'];let h='';for(let i=0;i<14;i++){const y=6+i*22.4,on=!good||(i>1&&i<12);h+=`<rect x="48" y="${y}" width="234" height="19" rx="4" fill="${on?'#cfe0ff':'none'}" stroke="${on?'none':'#d5d9e2'}" stroke-dasharray="4 4"/>`+(on?`<text x="58" y="${y+14.5}" font-size="13" fill="#123">${N[i]}</text>`:'')}panel.querySelector('.r').innerHTML=h})</script>
+
+# Layout thrashing | layout-thrashing | =js
+bad: Read, write, read, write: 200 layouts
+good: Read everything, then write: 1 layout
+L: the order of measuring and changing.
+I: Forcing the browser to calculate the layout again and again by mixing measuring and changing.
+W: Look for it in loops that use offsetHeight or getBoundingClientRect.
+S: geometry values such as offsetHeight force layout when something has changed before ([[X:https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing|web.dev, Avoid layout thrashing]]).
+P: Batch all reads first and all writes after them, inside one requestAnimationFrame.
+N: *forced reflow* (a layout at the wrong moment), *batching* (doing things together), *reflow* (calculating positions)
+---
+for (const card of cards) {
+  const h = card.offsetHeight;
+  card.style.height = h * 1.2 + "px";
+}
+=====
+const heights =
+  cards.map((c) => c.offsetHeight);
+
+cards.forEach((c, i) => {
+  c.style.height = heights[i] * 1.2 + "px";
+});
+
+# Content hashing | content-hash-cache | =http
+bad: Same name: old code for a whole day
+good: New content, new name, cached for a year
+L: the file name and the max-age value.
+I: Putting a fingerprint of the content into the file name, so each version has its own address.
+W: Use it for scripts, styles, fonts, and pictures from the build.
+S: immutable says that the file will never change while it's fresh ([[M:Web/HTTP/Reference/Headers/Cache-Control|Cache-Control]]).
+R: one year (31,536,000 s) for hashed files, and no-cache for the HTML that points to them.
+P: Serve hashed assets with max-age=31536000, immutable, and the HTML with no-cache.
+N: *cache busting* (making browsers load the new file), *immutable* (never changes), *fingerprint* (another name for the hash)
+---
+GET /app.js
+
+Cache-Control: max-age=86400
+=====
+GET /index.html
+Cache-Control: no-cache
+
+GET /app.9f2c41.js
+Cache-Control: max-age=31536000, immutable
+
+# Performance budget | performance-budget | =json
+bad: "It should be fast"
+good: Limits that stop a merge
+L: the numbers.
+I: Fixed limits for size and speed that nobody may exceed without a discussion.
+W: Set one at the start of a project and check it automatically on each pull request.
+R: under 170 KB compressed JavaScript for the first page, LCP under 2.5 s on a mid-range phone.
+P: Add a budget check to CI: fail if the first-load JS grows above 170 KB compressed or LCP above 2.5 s.
+N: *regression* (getting worse), *bundle analyzer* (shows what's inside), *lab data* (measured on a test machine)
+---
+{
+  "goal": "fast",
+  "priority": "high"
+}
+=====
+{
+  "firstLoadJsKb": 170,
+  "heroImageKb": 120,
+  "lcpMs": 2500,
+  "cls": 0.1,
+  "device": "mid-range phone, 4G",
+  "onFail": "block merge"
+}

@@ -1,0 +1,193 @@
+# Hydration | hydration | =mermaid
+bad: Visible but dead: the first taps are lost
+good: The important part wakes up first
+L: how long the page is visible but doesn't react.
+I: The browser's code connects itself to HTML that the server has already drawn, so buttons begin to work.
+W: Know it when a page looks finished and ignores your taps.
+S: React's hydrateRoot attaches to HTML made on the server and expects exactly the same content ([[D:https://react.dev/reference/react-dom/client/hydrateRoot|React, hydrateRoot]]).
+P: Shorten the time between first paint and working buttons: send less JavaScript and hydrate the search box first.
+N: *hydration mismatch* (the two versions differ), *selective hydration* (important parts first), *uncanny valley* (looks ready, isn't)
+---
+flowchart TD
+  A[HTML is visible, 0.6 s] --> B[Loads 900 KB of code]
+  B --> C[Hydrates the whole page]
+  C --> D[First tap works, 4.2 s]
+  A -. taps are lost .-> D
+  style D fill:#f8d0cc,stroke:#b42318,color:#111
+=====
+flowchart TD
+  A[HTML is visible, 0.6 s] --> B[Loads 60 KB for the search box]
+  B --> C[First tap works, 1.1 s]
+  C --> D[The rest hydrates when it scrolls into view]
+  style C fill:#cdeed8,stroke:#1a7f4b,color:#111
+
+# Hydration mismatch | hydration-mismatch | =tsx
+bad: Server says 9:00, browser says 11:00
+good: Same first picture, then the local time
+L: what the server and the browser draw first.
+I: The server's HTML and the browser's first drawing differ.
+W: Suspect dates, time zones, random numbers, screen width, and localStorage.
+S: React asks you to treat mismatches as bugs and fix them ([[D:https://react.dev/reference/react-dom/client/hydrateRoot|React, hydrateRoot]]).
+P: Find the hydration mismatch. Render the same value on both sides and switch to the local one after mounting.
+N: *isomorphic code* (runs on both sides), *suppressHydrationWarning* (the exception for one element), *layout flash* (a visible jump)
+---
+function Departure({ at }) {
+  // Server: UTC. Browser: local time.
+  return (
+    <time>
+      {new Date(at).toLocaleTimeString()}
+    </time>
+  );
+}
+=====
+function Departure({ at, zone }) {
+  const text = new Intl.DateTimeFormat("en-GB", {
+    timeStyle: "short",
+    timeZone: zone, // the station's own zone
+  }).format(new Date(at));
+  return <time dateTime={at}>{text}</time>;
+}
+
+# Server-side rendering | ssr | 300
+bad: Only in the browser: an empty page first
+good: From the server: you can read at once
+scene: The same news page, 1 second after opening it
+L: what you can read after one second.
+I: The server builds the finished HTML for each request.
+W: Use it for pages that must show fresh or personal content quickly, and that search engines should read.
+R: aim for the first byte in under 800 ms. Cache what's the same for everyone.
+P: Render this page on the server with its data, so the headline is in the HTML and not behind a spinner.
+N: *CSR* (the browser builds everything), *TTFB* (time until the first byte), *static generation* (built ahead of time)
+<style>.w{height:100%;padding:24px;font-family:var(--src)}.bad .w{display:flex;align-items:center;justify-content:center}.w h3{font:600 33px/37px var(--pla);margin:0 0 10px}.w p{margin:0 0 10px;font-size:17px;line-height:25px}.sp{width:58px;height:58px;border:7px solid #dfe3ea;border-top-color:#2447d8;border-radius:50%}</style>
+<div class="w">{{<div class="sp"></div>|<div style="font:700 14px Inter;color:#b42318;margin-bottom:8px">HARBOR</div><h3>Lost lighthouse bell rings again</h3><p>Divers found it under 11 meters of mud. At six on Sunday evening, half the town stood on the pier and nobody spoke.</p><p class="mu">By Oda Lindqvist</p>}}</div>
+
+# Static generation | ssg | =mermaid
+bad: The same page cooked for every guest
+good: Cooked once, served to everyone
+L: how often the database is asked.
+I: Building the HTML once before anyone asks, and serving it as a file.
+W: Use it for docs, blogs, and marketing pages that are the same for everyone.
+R: good if the content changes less than about once per hour.
+P: Generate these pages at build time and serve them from the CDN. Rebuild only the page that changed.
+N: *incremental regeneration* (rebuilding single pages), *CDN* (servers close to the reader), *build time* (before anyone visits)
+---
+flowchart TD
+  V1[Visitor 1] --> S[Server]
+  V2[Visitor 2] --> S
+  V3[Visitor 10,000] --> S
+  S --> D[(Database: 10,000 queries)]
+  style D fill:#f8d0cc,stroke:#b42318,color:#111
+=====
+flowchart TD
+  B[Build, once] --> D[(Database: 1 query)]
+  B --> C[CDN with finished files]
+  V1[Visitor 1] --> C
+  V2[Visitor 2] --> C
+  V3[Visitor 10,000] --> C
+  style C fill:#cdeed8,stroke:#1a7f4b,color:#111
+
+# Streaming HTML | streaming-ssr | 320
+bad: Waits for the slowest part
+good: Sends the page, the slow part follows
+scene: A hotel page after one second, where prices take three
+L: what's visible while the prices are still loading.
+I: The server sends the page in pieces, as soon as each piece is ready.
+W: Use it when one part of a page is much slower than the rest.
+S: React shows the fallback of a Suspense boundary until its content is ready ([[D:https://react.dev/reference/react/Suspense|React, Suspense]]).
+P: Stream the page: send header, photos, and text at once, and put the price list in a Suspense boundary with a skeleton of the same height.
+N: *Suspense boundary* (the line around a slow part), *fallback* (shown while waiting), *chunk* (one piece of the page)
+<style>.im{width:100%;height:120px}.b2{padding:14px 22px}.b2 b{font:600 25px/30px var(--fra)}.k{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.k i{height:62px;border-radius:9px;background:linear-gradient(100deg,#e5e8ee 30%,#f6f7fa 50%,#e5e8ee 70%)}.bad .b2,.bad .im{display:none}.w{position:absolute;inset:0;background:#fff}</style>
+<img class="im" src="photos/lake.jpg"><div class="b2"><b>Pension Alpenruhe</b><br>Eleven rooms, one stove, and a goat called Herr Huber.<div class="k"><i></i><i></i><i></i></div></div>{{<div class="w"></div>|}}
+
+# Islands architecture | islands | 320
+bad: The whole page is JavaScript: 410 KB
+good: Only the two living parts: 38 KB
+scene: A recipe page with its interactive parts
+L: the orange areas. Only they need code.
+I: A static page with a few interactive islands that load their own code.
+W: Use it for content pages with little interaction: blogs, docs, shops' product pages.
+R: if less than about a third of the page reacts to people, islands pay off.
+P: Ship static HTML and hydrate only the portion slider and the timer, when they scroll into view.
+N: *partial hydration* (the idea behind it), *client directive* (says when an island wakes up), *zero JS by default* (no code unless asked)
+<style>.w{padding:18px 22px;height:100%}.w h3{font:600 27px/31px var(--lit);margin:0 0 8px}.w p{margin:0 0 12px;font-size:15px}.i{border:3px solid #e8590c;background:#fff1e6;border-radius:10px;padding:13px 15px;font-weight:650;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-size:16px}.bad .w{background:#ffe3cc;box-shadow:inset 0 0 0 5px #e8590c}.bar{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#e8590c 40%,#f3c9a8 40%);margin:0 14px}</style>
+<div class="w"><h3>Grandmother's dal</h3><p>Rinse the lentils until the water is clear. Toast the cumin until the kitchen smells of it.</p><div class="i">For 4<span class="bar"></span>12</div><p>Let it simmer. Don't stir too much.</p><div class="i">⏱ Simmer<span>24:00&nbsp; ▶</span></div></div>
+
+# Server component | server-component | =tsx
+bad: 70 KB of Markdown code for every reader
+good: The server does it, only HTML arrives
+L: the "use client" line and what it drags along.
+I: A component that runs only on the server and sends none of its code to the browser.
+W: Use it for parts that read data or format text and don't react to people.
+S: server components can read from a data source directly, without an API in between ([[D:https://react.dev/reference/rsc/server-components|React, Server Components]]).
+P: Keep this a server component. Move "use client" down to the smallest part that needs clicks or state.
+N: *client boundary* (where browser code begins), *serializable props* (data that can be sent), *bundle size* (how much code is loaded)
+---
+"use client";
+import { marked } from "marked";
+
+export function Article({ id }) {
+  const { data } = useArticle(id);
+  const html = marked(data?.text ?? "");
+  return (
+    <div dangerouslySetInnerHTML={{
+      __html: html,
+    }} />
+  );
+}
+=====
+import { marked } from "marked";
+import { LikeButton } from "./like-button";
+
+export async function Article({ id }) {
+  const a = await db.articles.find(id);
+  return (
+    <article>
+      <SafeHtml html={marked(a.text)} />
+      <LikeButton id={id} />
+    </article>
+  );
+}
+
+# Incremental regeneration | isr | =mermaid
+bad: One typo: 4,000 pages are built again
+good: One typo: one page is built again
+L: how many pages are built.
+I: Static pages that are rebuilt one by one, after some time or when their content changes.
+W: Use it for large shops, wikis, and news sites with many pages.
+R: rebuild on change where you can, and use a time limit, such as 1 hour, as a safety net.
+P: Regenerate a product page when its data changes, through a webhook with the product's tag, and at most hourly otherwise.
+N: *on-demand revalidation* (rebuild after a change), *cache tag* (a name for related pages), *full rebuild* (everything again)
+---
+flowchart TD
+  T[Typo fixed] --> B[Build all 4,000 pages]
+  B --> W[26 minutes later: online]
+  style W fill:#f8d0cc,stroke:#b42318,color:#111
+=====
+flowchart TD
+  T[Typo fixed] --> H[Webhook: product 812 changed]
+  H --> B[Build 1 page]
+  B --> W[2 seconds later: online]
+  style W fill:#cdeed8,stroke:#1a7f4b,color:#111
+
+# Edge rendering | edge-rendering | =mermaid
+bad: Code near the reader, data far away
+good: Code next to its data, results cached near
+L: how often a request crosses the ocean.
+I: Running code on servers close to the visitor.
+W: Use it for redirects, language choice, and light personalization. Not for pages that ask a faraway database many times.
+R: one trip between Sydney and Frankfurt takes about a quarter of a second. Four in a row are a full second.
+P: Run rendering in the same region as the database, and cache the result at the edge. Use edge code only for redirects and A/B tests.
+N: *region* (where a server stands), *round trip* (there and back), *cold start* (the delay when code wakes up)
+---
+flowchart TD
+  P[Reader in Sydney] --> E[Edge code in Sydney]
+  E -- 4 queries, 250 ms each --> D[(Database in Frankfurt)]
+  D --> R[1,000 ms]
+  style R fill:#f8d0cc,stroke:#b42318,color:#111
+=====
+flowchart TD
+  P[Reader in Sydney] --> E[Edge cache in Sydney]
+  E -- 1 trip, only if not cached --> S[Server in Frankfurt]
+  S -- 4 queries, 1 ms each --> D[(Database in Frankfurt)]
+  S --> R[about 260 ms, then cached]
+  style R fill:#cdeed8,stroke:#1a7f4b,color:#111

@@ -1,0 +1,257 @@
+# Derived state | derived-state | =tsx
+bad: A copy that can go out of step
+good: Worked out fresh on every render
+L: how many things have to be kept in step.
+I: A value that is calculated from other values instead of being stored.
+W: Use it for totals, filtered lists, counts, and "is valid".
+S: React advises against storing state that can be computed from props or other state ([[D:https://react.dev/learn/you-might-not-need-an-effect|React, You Might Not Need an Effect]]).
+P: Don't store the total. Calculate it from the items during rendering, and use useMemo only if it's measurably slow.
+N: *single source of truth* (one place owns a fact), *memoization* (remembering a result), *redundant state* (the thing to remove)
+---
+const [items, setItems] = useState([]);
+const [total, setTotal] = useState(0);
+
+useEffect(() => {
+  setTotal(sum(items));
+}, [items]);
+=====
+const [items, setItems] = useState([]);
+
+const total = sum(items);
+
+# Server state | server-state | =tsx
+bad: A hand-made copy of the database
+good: A cache that knows how old it is
+L: what happens when two components need the same booking.
+I: Data that belongs to the server, of which the browser only holds a copy that gets older.
+W: Keep it apart from interface state such as "menu open". Use a data library for it.
+R: if the same data is fetched in two places, you need a shared cache.
+P: Move server data into a query cache keyed by resource and ID. Keep only real UI state in the store.
+N: *client state* (belongs to the browser), *query key* (the name of a cache entry), *cache invalidation* (marking a copy as old)
+---
+const [booking, setBooking] = useState(null);
+
+useEffect(() => {
+  fetch(`/api/bookings/${id}`)
+    .then((r) => r.json())
+    .then(setBooking);
+}, [id]);
+// No cache, no errors, no refresh
+=====
+const { data, error, isPending } = useQuery({
+  queryKey: ["booking", id],
+  queryFn: () => getBooking(id),
+  staleTime: 60_000,
+});
+
+# Stale-while-revalidate | stale-while-revalidate | =mermaid
+bad: Everyone waits for the fresh answer
+good: Old answer now, fresh answer quietly after
+L: when the person sees something.
+I: Show the saved copy at once and fetch a new one in the background.
+W: Use it for lists, profiles, and news. Not for prices at checkout or seats that are almost gone.
+S: HTTP has it as a Cache-Control value: stale-while-revalidate=seconds ([[M:Web/HTTP/Reference/Headers/Cache-Control|Cache-Control]]).
+R: fresh for 30 to 60 s, then usable as an old copy for some minutes.
+P: Use stale-while-revalidate: show the cached list at once, refetch in the background, and update without moving the page.
+N: *stale* (older than its fresh time), *revalidate* (check again with the server), *background refetch* (loading nobody sees)
+---
+sequenceDiagram
+  actor P as Person
+  participant A as App
+  participant S as Server
+  P->>A: Opens the list
+  A->>S: Get list
+  Note over P,A: 800 ms of nothing
+  S-->>A: New list
+  A-->>P: Shows list
+=====
+sequenceDiagram
+  actor P as Person
+  participant A as App
+  participant S as Server
+  P->>A: Opens the list
+  A-->>P: Shows saved list at once
+  A->>S: Get list
+  S-->>A: New list
+  A-->>P: Updates two rows
+
+# Optimistic update | optimistic-update | 290
+bad: Tap. Wait for the server. Then red.
+good: Red at once, undone if it fails
+scene: Liking a photo with a slow connection, 50 ms after the tap
+L: the heart and the number.
+I: Showing the result before the server has confirmed it.
+W: Use it for actions that almost always succeed: like, move, rename, tick off. Never for payments.
+S: React offers useOptimistic for it ([[D:https://react.dev/reference/react/useOptimistic|React, useOptimistic]]).
+R: keep the old value, so you can go back and say why if the request fails.
+P: Update the like optimistically, keep a snapshot, roll back on error with a toast, and refetch afterward.
+N: *rollback* (returning to the old value), *reconcile* (taking over the server's answer), *latency* (the wait)
+<style>.w{display:flex;height:100%}.w img{width:270px;height:100%}.r{flex:1;padding:30px 22px;text-align:center}.r svg{width:92px;height:92px;margin:22px auto 8px;display:block}.r b{font-size:30px}.s{margin-top:16px;font-size:14px;color:#5b6170}</style>
+<div class="w"><img src="photos/radio.jpg"><div class="r"><div class="b">Dad's old radio</div><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z" fill="{{none|#e5254b}}" stroke="{{#8a91a0|#e5254b}}" stroke-width="1.600" opacity="{{.45|1}}"/></svg><b>{{127|128}}</b><div class="s">{{Waiting…|Sending…}}</div></div></div>
+
+# Request waterfall | request-waterfall | 290
+bad: One after the other: 1,200 ms
+good: All at once: 400 ms
+scene: Three requests of a concert page
+L: where the green line stands.
+I: Requests that wait for each other although they don't need to.
+W: Look for it in the network panel: bars that form a staircase.
+R: start everything that doesn't depend on something else at the same time.
+P: Load event, band, and seats in parallel with Promise.all in the route loader, not inside nested components.
+N: *parallel fetching* (all at once), *preloading* (starting early), *render-as-you-fetch* (showing parts as they arrive)
+<style>svg{display:block}</style>
+<svg width="476" height="290" viewBox="0 0 476 290" font-family="Inter Variable" font-weight="650" font-size="16"><g stroke="#dfe3ea"><path d="M110 30v200M223 30v200M336 30v200M449 30v200"/></g><g fill="#5b6170" font-size="13" text-anchor="middle"><text x="110" y="250">0</text><text x="223" y="250">400</text><text x="336" y="250">800</text><text x="440" y="250">1,200 ms</text></g><g fill="#222"><text x="24" y="66">Event</text><text x="24" y="126">Band</text><text x="24" y="186">Seats</text></g><rect x="110" y="44" width="113" height="36" rx="6" fill="#5b3cc4"/><rect x="{{223|110}}" y="104" width="{{113|96}}" height="36" rx="6" fill="#e4572e"/><rect x="{{336|110}}" y="164" width="{{113|106}}" height="36" rx="6" fill="#e0a526"/><path d="M{{449|223}} 24v212" stroke="#1a7f4b" stroke-width="4"/><text x="{{440|232}}" y="{{24|36}}" text-anchor="{{end|start}}" fill="#1a7f4b">Page is complete</text></svg>
+
+# Out-of-order responses | fetch-race | =tsx
+bad: The slow old answer wins
+good: Old requests are canceled
+L: the return line of the effect.
+I: An older request answers after a newer one and overwrites the right result.
+W: Guard against it in search fields, tabs, and everything where people switch quickly.
+S: AbortController cancels a running fetch ([[M:Web/API/AbortController|AbortController]]).
+P: Cancel the previous search with an AbortController whenever the query changes, and ignore AbortError.
+N: *race condition* (the result depends on timing), *debounce* (fewer requests), *cleanup function* (runs before the next effect)
+---
+useEffect(() => {
+  fetch(`/search?q=${query}`)
+    .then((r) => r.json())
+    .then(setResults);
+}, [query]);
+
+// "ber" answers after "berlin"
+// and shows the wrong list
+=====
+useEffect(() => {
+  const ctrl = new AbortController();
+  fetch(`/search?q=${query}`, {
+    signal: ctrl.signal,
+  })
+    .then((r) => r.json())
+    .then(setResults)
+    .catch((e) => {
+      if (e.name !== "AbortError") setError(e);
+    });
+  return () => ctrl.abort();
+}, [query]);
+
+# URL as state | url-state | =ts
+bad: Filters vanish on reload
+good: The address holds the whole view
+L: what someone sees if you send them the address.
+I: Keeping filters, sorting, and the open tab in the address of the page.
+W: Use it for everything that people want to share, bookmark, or reach with the Back button.
+R: use replace while people adjust a filter, and push for a real step. Never put private data into an address.
+P: Store filters, sort, and page in the query string, read them on load, and make Back undo the last filter.
+N: *query string* (the part after the ?), *deep link* (an address that opens an exact view), *history entry* (one step for Back)
+---
+const [city, setCity] = useState("Oslo");
+const [sort, setSort] = useState("price");
+
+// https://rooms.example/search
+=====
+const [params, setParams] = useSearchParams();
+const city = params.get("city") ?? "Oslo";
+const sort = params.get("sort") ?? "price";
+
+// https://rooms.example/search
+//   ?city=Bergen&sort=rating
+
+# Normalized state | normalized-state | =ts
+bad: The same person saved three times
+good: Each person once, everything else points to them
+L: how many places change when Mia gets a new name.
+I: Storing each thing once under its ID, like in a database.
+W: Use it when the same thing shows up in many lists and can be edited.
+S: Redux's docs recommend a table for each type of data, with items stored by ID ([[X:https://redux.js.org/usage/structuring-reducers/normalizing-state-shape|Redux, Normalizing State Shape]]).
+P: Normalize messages and users into tables by ID, and keep only IDs in lists.
+N: *entity* (one thing with an ID), *denormalized* (copies on purpose), *selector* (a function that puts data together)
+---
+const state = {
+  messages: [
+    { text: "Hi", author: { id: 7, name: "Mia" } },
+    { text: "Ok", author: { id: 7, name: "Mia" } },
+  ],
+};
+=====
+const state = {
+  users: {
+    7: { id: 7, name: "Mia" },
+  },
+  messages: {
+    1: { id: 1, text: "Hi", authorId: 7 },
+    2: { id: 2, text: "Ok", authorId: 7 },
+  },
+  messageIds: [1, 2],
+};
+
+# State colocation | state-colocation | =tsx
+bad: A global store for one open menu
+good: State lives where it's used
+L: how many files know about the menu.
+I: Keeping state as close as possible to the component that uses it.
+W: Start local. Move state up only when a second component really needs it.
+R: global state is for the few things everyone needs: the signed-in person, language, and theme.
+P: Move this state into the component that uses it, and delete it from the global store.
+N: *lifting state up* (moving it to a shared parent), *global store* (reachable everywhere), *re-render scope* (how much is drawn again)
+---
+// store.ts
+export const useStore = create((set) => ({
+  isShareMenuOpen: false,
+  setShareMenuOpen: (v) =>
+    set({ isShareMenuOpen: v }),
+}));
+=====
+function ShareMenu() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <ShareOptions />
+    </Popover>
+  );
+}
+
+# Immutable update | immutable-update | =tsx
+bad: Changed in place: the screen doesn't notice
+good: A new array: the change is seen
+L: whether the old array was touched.
+I: Making a changed copy instead of changing the old object.
+W: Use it for everything in React state, and wherever changes are found by comparing references.
+S: React says to treat state as read-only ([[D:https://react.dev/learn/updating-objects-in-state|React, Updating Objects in State]]).
+P: Never mutate state. Use map, filter, and spread, or Immer for deep changes.
+N: *reference equality* (is it the same object?), *structural sharing* (unchanged parts are reused), *mutation* (changing in place)
+---
+function finish(id) {
+  const t = tasks.find((t) => t.id === id);
+  t.done = true;
+  setTasks(tasks);
+}
+=====
+function finish(id) {
+  setTasks((old) =>
+    old.map((t) =>
+      t.id === id ? { ...t, done: true } : t
+    )
+  );
+}
+
+# Cursor pagination in lists | infinite-query | =tsx
+bad: Page numbers: entries appear twice
+good: "Give me what comes after this one"
+L: what is sent to get the next part.
+I: Loading the next part of a list from the last item you have, instead of from a page number.
+W: Use it for feeds and chats, where new entries arrive while people read.
+P: Load the feed with cursor pagination: pass the last item's cursor, 20 per request, and remove duplicates by ID.
+R: 20 to 50 items per request, and start loading when about one screen is left.
+N: *offset pagination* (page numbers), *cursor* (a bookmark in the list), *infinite scroll* (loads while you scroll)
+---
+const load = (page) =>
+  api.get(`/feed?page=${page}&size=20`);
+
+// Someone posts while you read page 1:
+// its last entry slides to page 2
+=====
+const load = (after) =>
+  api.get(`/feed?after=${after}&limit=20`);
+
+const last = entries.at(-1);
+await load(last.cursor);

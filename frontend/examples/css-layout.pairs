@@ -1,0 +1,242 @@
+# Min-width auto | min-width-auto | 250
+bad: The long name pushes the button out
+good: min-width: 0 lets the name shrink
+scene: A file row with a very long file name
+L: the Share button on the right.
+I: The hidden rule that a flex item refuses to get narrower than its longest unbreakable content.
+W: Set min-width: 0 on the flexible child whenever text should be cut off or wrap inside a flex row. In a grid, use minmax(0, 1fr).
+S: the automatic minimum size of a flex item is its min-content size, unless it's a scroll container ([[M:Web/CSS/Reference/Properties/min-width|min-width]]).
+P: Give the text column flex: 1 and min-width: 0, then cut the name with text-overflow: ellipsis. The button must never move.
+N: *flex blowout* (the bug's nickname), *min-content* (the narrowest possible width), *ellipsis* (the three dots)
+flags: clip
+<style>.r{margin:34px 24px;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #d5d9e2;border-radius:14px;padding:18px}.x{flex:1}.good .x{min-width:0}.n{font-weight:650;font-size:18px;white-space:nowrap}.good .n{overflow:hidden;text-overflow:ellipsis}.i{width:52px;height:62px;border-radius:7px;background:#e4572e;color:#fff;font:700 15px/62px Inter;text-align:center;flex:none}</style>
+<div class="r"><div class="i">PDF</div><div class="x"><div class="n">2026-09-harbor-crane-inspection-report-final-v7.pdf</div><div class="mu">4.2 MB, edited by Ilse</div></div><span class="btn">Share</span></div>
+
+# Intrinsic grid | auto-fit-grid | 400
+bad: Three fixed columns: squeezed cards
+good: As many 190 px columns as fit
+scene: Plant cards in a narrow side area
+L: the width of each card.
+I: A grid that works out its own number of columns from the smallest useful card width.
+W: Use it for galleries and card lists, so you need no breakpoint at all.
+S: auto-fit fits in as many tracks as possible and collapses the empty ones ([[M:Web/CSS/Reference/Values/repeat|repeat()]]).
+R: 180 to 280 px as the smallest card width.
+P: Use grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)) with a 16 px gap and no media queries.
+N: *auto-fill* (keeps empty columns), *minmax()* (smallest and largest size), *RAM* (repeat, auto, minmax: the pattern's nickname)
+<style>.g{padding:22px;display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.good .g{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.k{background:#fff;border:1px solid #d9e2d4;border-radius:12px;overflow:hidden}.k svg{display:block;width:100%;height:72px}.k div{padding:10px 12px;font-size:14px;line-height:1.3}.k b{font-size:16px;display:block}</style>
+<div class="g"><div class="k"><svg viewBox="0 0 200 72" preserveAspectRatio="xMidYMid slice"><path fill="#b7d9a8" d="M0 0h200v72H0z"/><path fill="#2f6b3c" d="M100 72Q60 40 66 8q34 14 34 64Q104 30 140 12q4 40-40 60z"/></svg><div><b>Philodendron</b>Half shade, weekly</div></div><div class="k"><svg viewBox="0 0 200 72" preserveAspectRatio="xMidYMid slice"><path fill="#f4cfa5" d="M0 0h200v72H0z"/><path fill="#3f8f5a" d="M82 72V24q18-22 36 0v48zM60 72V44q11-10 18 0v28zM122 72V38q12-10 18 0v34z"/></svg><div><b>Cereus cactus</b>Full sun, monthly</div></div><div class="k"><svg viewBox="0 0 200 72" preserveAspectRatio="xMidYMid slice"><path fill="#cfd8f5" d="M0 0h200v72H0z"/><path fill="#5d4aa8" d="M100 72l-44-60 30 22 14-30 14 30 30-22z"/></svg><div><b>Agave</b>Sun, every 2 weeks</div></div><div class="k"><svg viewBox="0 0 200 72" preserveAspectRatio="xMidYMid slice"><path fill="#f8d3dc" d="M0 0h200v72H0z"/><circle cx="100" cy="30" r="20" fill="#c2255c"/><path stroke="#2f6b3c" stroke-width="5" d="M100 48v24"/></svg><div><b>Ranunculus</b>Cool and bright</div></div></div>
+
+# Stacking context | stacking-context | 290
+bad: z-index: 9999, and still behind
+good: Header lifted: the menu is on top
+scene: A menu hangs out of a bakery's page header
+L: the lower half of the open menu.
+I: A closed group of layers. A child can never rise above something outside its group, whatever its z-index.
+W: Check it when a z-index "doesn't work". Look for a parent with opacity, transform, filter, or its own z-index.
+S: opacity below 1, transform, filter, and isolation: isolate all create one ([[M:Web/CSS/Guides/Positioned_layout/Stacking_context|Stacking context]]).
+R: use 4 or 5 named levels, such as base, sticky, overlay, dialog, and toast. Never invent large numbers.
+P: Find the ancestor that creates the stacking context and raise that one. Show me the property that caused it.
+N: *isolation: isolate* (makes a group on purpose), *top layer* (above everything, for dialogs and popovers), *z-index* (order inside a group)
+<style>.h{position:relative;height:64px;background:#3b2417;color:#fff;padding:20px 24px;font:600 19px var(--fra);z-index:1}.good .h{z-index:3}.m{position:absolute;z-index:9999;right:24px;top:54px;width:190px;background:#fff;color:#222;border-radius:12px;box-shadow:0 10px 30px #0005;padding:10px 0;font:500 16px Inter}.m div{padding:9px 18px}.o{position:relative;z-index:2;height:226px;background:linear-gradient(120deg,#f2b56b,#d9772f);padding:44px 24px;color:#3b2417;font:600 42px/44px var(--fra)}</style>
+<div class="h">Korn &amp; Kruste<div class="m"><div>Breads</div><div>Cakes</div><div>Opening hours</div><div>Courses</div></div></div><div class="o">Rye with<br>walnuts is<br>back</div>
+
+# Margin collapsing | margin-collapse | 280
+bad: Top margin falls out of the box
+good: display: flow-root keeps it inside
+scene: A quote box in a travel diary
+L: the space above the heading, inside the yellow box.
+I: Two vertical margins that touch become one, and a child's margin can slip out of its parent.
+W: Know it when a box has no space at the top although you gave its heading a margin.
+S: margins of a parent and its first child collapse if no border, padding, or new formatting context separates them ([[M:Web/CSS/Guides/Box_model/Margin_collapsing|Margin collapsing]]).
+R: use gap or padding for inner space, and margins only between blocks of text.
+P: Replace margins on first and last children with padding on the box, or make the box a flow-root.
+N: *block formatting context* (a box that keeps its margins and floats), *flow-root* (makes one), *gap* (spacing that never collapses)
+<style>.q{padding:20px 28px}.p{font-size:16px}.b1{background:#ffe08a;border-radius:0}.good .b1{display:flow-root}.b1 h4{font:600 26px/32px var(--lit);margin:32px 22px 6px}.b1 p{margin:0 22px 32px;font-size:16px}</style>
+<div class="q"><div class="p">Day 4. We missed the last boat.</div><div class="b1"><h4>“The island decides, not you.”</h4><p>The harbor master, handing us soup</p></div><div class="p">So we stayed until Sunday.</div></div>
+
+# Gap | gap-property | 240
+bad: Margins: uneven second row, crooked edge
+good: gap: equal space only between items
+scene: Topic tags in a podcast app
+L: the left edge of the second row and the space between rows.
+I: A property that puts space between the items of a flex box or grid, and never on the outside.
+W: Use it for every row, list, and grid of components.
+S: gap sets the gutters between rows and columns ([[M:Web/CSS/Reference/Properties/gap|gap]]).
+R: 8 px for tags, 12 to 16 px for controls, 24 px for cards.
+P: Space the tags with display: flex; flex-wrap: wrap; gap: 10px, and remove all margins from the tags.
+N: *gutter* (the space itself), *row-gap* (only between rows), *lobotomized owl* (the old margin trick, * + *)
+<style>.t{padding:26px 24px;display:flex;flex-wrap:wrap}.good .t{gap:10px}.t span{padding:9px 15px;border-radius:20px;background:#241a4d;color:#fff;font-weight:600}.bad .t span+span{margin-left:14px}</style>
+<div class="t"><span>Shipwrecks</span><span>Slow science</span><span>Mushrooms</span><span>Night trains</span><span>Field recordings</span><span>Old maps</span><span>Volcanoes</span></div>
+
+# Object-fit | object-fit | 250
+bad: Photo stretched to the box
+good: object-fit: cover crops instead
+scene: Product pictures in an antique shop
+L: the shape of the bottle and the wheel.
+I: Decides how a picture fills a box with a different shape.
+W: Use cover for photos in cards, contain for logos and products. Set object-position when the subject isn't in the middle.
+S: the default is fill, which stretches the picture ([[M:Web/CSS/Reference/Properties/object-fit|object-fit]]).
+P: Set width: 100%, aspect-ratio: 4 / 3, and object-fit: cover on card images, with object-position: 50% 30%.
+N: *object-position* (which part stays visible), *letterboxing* (empty bars from contain), *focal crop* (crop around the subject)
+<style>.g{padding:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.g img{width:100%;height:190px;border-radius:12px;object-fit:fill}.good .g img{object-fit:cover}</style>
+<div class="g"><img src="photos/bottle.jpg"><img src="photos/wheel.jpg"><img src="photos/radio.jpg"></div>
+
+# Logical properties | logical-properties | 250
+bad: margin-left: wrong side in Arabic
+good: margin-inline-start follows the language
+scene: A list item in an Arabic weather app
+L: on which side of the text the colored bar stands.
+I: CSS properties that say "start" and "end" of the reading direction instead of left and right.
+W: Use them in everything that may be translated into Arabic, Hebrew, or Persian.
+S: inline-start is left in English and right in Arabic ([[M:Web/CSS/Guides/Logical_properties_and_values|Logical properties and values]]).
+R: replace left and right in spacing, borders, and alignment. Keep them only for things that are truly physical, such as shadows.
+P: Use margin-inline, padding-inline-start, border-inline-start, inset-inline-end, and text-align: start. Test with dir="rtl".
+N: *RTL* (right-to-left writing), *writing mode* (the direction of lines), *mirroring* (flipping layout and arrows)
+<style>.l{padding:26px 24px;display:grid;gap:14px;font:500 22px/34px "Noto Naskh Arabic"}.l div{background:#eaf3fb;padding:14px 20px;border-left:7px solid #1769aa}.good .l div{border-left:0;border-inline-start:7px solid #1769aa}</style>
+<div class="l" dir="rtl"><div>مطر خفيف في المساء</div><div>رياح قوية على الساحل</div></div>
+
+# Auto margin | auto-margin | 210
+bad: Everything in one crowd on the left
+good: margin-left: auto pushes the last two away
+scene: The navigation of a cinema
+flags: nofit
+L: the space before "Sign in".
+I: A margin that swallows all free space in a flex row.
+W: Use it to split one row into two groups without an extra wrapper.
+S: free space goes to auto margins before justify-content gets any ([[M:Web/CSS/Guides/Flexible_box_layout/Aligning_items|Aligning items in a flex container]]).
+P: Keep one flex row and give the first item of the right group margin-inline-start: auto.
+N: *justify-content* (spreads the free space between all items), *spacer* (an empty element for the same job), *free space* (what's left in the row)
+<style>.n{margin:60px 0;height:76px;background:#7a0f1e;color:#fff;display:flex;align-items:center;gap:20px;padding:0 24px;font-weight:600;font-size:16px;white-space:nowrap}.n b{font:600 24px var(--fra)}.good .s{margin-left:auto}.t{background:#ffd34d;color:#3a0610;padding:9px 13px;border-radius:8px}</style>
+<div class="n"><b>Lumen</b><span>Today</span><span>Films</span><span class="s">Sign in</span><span class="t">Tickets</span></div>
+
+# Line clamp | line-clamp | 300
+bad: Texts of any length: ragged cards
+good: Two lines each, then dots
+scene: Recipe cards with short and long descriptions
+L: the lower edge of the three cards and the position of the time.
+I: Cutting text after a fixed number of lines and adding three dots.
+W: Use it for previews that lead to the full text. Never for prices, errors, or legal text.
+S: -webkit-line-clamp is supported by all major browsers, together with display: -webkit-box ([[M:Web/CSS/Reference/Properties/line-clamp|line-clamp]]).
+R: 2 lines for titles and 2 to 3 lines for descriptions.
+P: Clamp descriptions to 2 lines and titles to 1, and let people reach the full text with one click.
+N: *ellipsis* (the three dots), *truncation* (cutting text), *subgrid* (lines up rows across cards without cutting)
+<style>.g{padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}.k{background:#fff8ec;border:1px solid #ecd9b4;border-radius:12px;padding:13px;font-size:14px;line-height:1.4}.k b{display:block;font-size:16px;margin-bottom:4px}.good .k p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:40px}.k p{margin:0 0 10px}.k i{font-style:normal;font-weight:650;color:#a4420d}</style>
+<div class="g"><div class="k"><b>Shakshuka</b><p>Eggs in tomato.</p><i>25 min</i></div><div class="k"><b>Pelmeni</b><p>Small dumplings with beef and onion. Fold them tight, freeze a tray for January, and serve with sour cream and dill.</p><i>90 min</i></div><div class="k"><b>Congee</b><p>Rice cooked until it gives up, with ginger and crisp shallots.</p><i>60 min</i></div></div>
+
+# Grid stacking | grid-stacking | 290
+bad: position: absolute: text leaves the picture
+good: Same grid cell: the box grows with it
+scene: A large title over a mountain photo
+L: the last line of the text and the lower edge of the photo.
+I: Putting several elements into the same grid cell, so they lie on top of each other but still need space.
+W: Use it for text over pictures and for views that replace each other. It's safer than absolute positioning when text gets longer.
+S: grid items may be placed in overlapping cells ([[M:Web/CSS/Guides/Grid_layout/Line-based_placement|Line-based placement]]).
+P: Put photo and text in grid-area: 1 / 1 of one grid, align the text with align-self: end, and let the height follow the content.
+N: *grid-area* (the place in the grid), *z-index* (who's on top), *absolute positioning* (takes an element out of the layout)
+flags: nofit clip
+<style>.o{margin:16px;position:relative;color:#fff}.o img{width:100%;height:150px;border-radius:12px}.t{position:absolute;left:18px;top:20px;right:18px;font:600 34px/40px var(--fra)}.good .o{display:grid}.good .o>*{grid-area:1/1}.good .o img{height:0;min-height:100%}.good .t{position:relative;left:0;top:0;right:0;padding:20px 18px;align-self:end}.t small{display:block;font:500 17px/24px Inter;margin-top:8px}.bad small{color:#c8ccd6}</style>
+<div class="o"><img src="photos/lake-dusk.jpg"><div class="t">Seven nights in the huts above the lake<small>With a guide, soup, and no phone signal. Departures every Monday in August.</small></div></div>
+
+# Scrollbar gutter | scrollbar-gutter | 270
+bad: Long list: the scrollbar shoves the text
+good: Space reserved from the beginning
+scene: Two pages of a settings window, one long and one short
+L: the right edge of the switches in the two lists.
+I: Empty space kept free for the scrollbar, so the layout doesn't move when it appears.
+W: Use it for areas whose content grows, and for pages that open dialogs which stop scrolling.
+S: scrollbar-gutter: stable reserves the space even when nothing overflows ([[M:Web/CSS/Reference/Properties/scrollbar-gutter|scrollbar-gutter]]).
+P: Set scrollbar-gutter: stable on the scrolling panel, so content doesn't jump by 15 px between short and long lists.
+N: *layout shift* (content that jumps), *overlay scrollbar* (lies on top and takes no space), *classic scrollbar* (takes space)
+<style>.w{padding:20px;display:grid;gap:14px}.l{position:relative;height:104px;background:#fff;border:1px solid #cfd4de;border-radius:8px;overflow:hidden;padding:6px 14px}.l div{display:flex;justify-content:space-between;align-items:center;height:36px;font-size:16px}.l i{width:42px;height:24px;border-radius:12px;background:#1a7f4b;box-shadow:inset -18px 0 0 -2px #1a7f4b}.l i:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;margin:3px 3px 3px 21px}.s{position:absolute;right:0;top:0;bottom:0;width:20px;height:auto!important;background:#e8eaef;display:block!important}.s:after{content:"";position:absolute;left:4px;right:4px;top:6px;height:52px;background:#8b91a0;border-radius:6px}.long{padding-right:34px}.good .l{padding-right:34px}</style>
+<div class="w"><div class="l"><div>Wi-Fi<i></i></div><div>Night light<i></i></div></div><div class="l long"><div>Sounds<i></i></div><div>Bell at dinner<i></i></div><div>Rain<i></i></div><div class="s"></div></div></div>
+
+# Anchor positioning | anchor-positioning | 290
+bad: Fixed side: the menu is cut off
+good: No space below? It opens above
+scene: A "more" menu at the lower edge of a chat
+L: the menu entries at the bottom edge.
+I: CSS that ties a floating box to another element and moves it to the other side when space runs out.
+W: Use it for menus, tooltips, and date pickers, instead of measuring positions in JavaScript.
+S: position-try-fallbacks lists the places to try, such as flip-block ([[M:Web/CSS/Reference/Properties/position-try-fallbacks|position-try-fallbacks]]).
+R: keep 8 px away from the edges of the screen. Check browser support first, and keep a library as a fallback.
+P: Anchor the menu to its button with position-area: bottom span-right, 8 px away, and position-try-fallbacks: flip-block.
+N: *popover* (the matching HTML attribute), *collision detection* (the library word for it), *flip* (changing the side)
+flags: clip nofit
+<style>.m{position:absolute;left:24px;right:24px;background:#dff3e4;border-radius:14px 14px 4px 14px;padding:12px 16px;font-size:16px}.b2{position:absolute;right:24px;top:206px;width:44px;height:44px;border-radius:50%;background:#14532d;color:#fff;font:700 24px/34px Inter;text-align:center}.p2{position:absolute;right:24px;top:258px;width:190px;background:#fff;border-radius:12px;box-shadow:0 8px 26px #0004;padding:8px 0;font-size:16px}.good .p2{top:26px}.p2 div{padding:9px 18px}</style>
+<div class="m" style="top:30px;right:150px">Did the goat come back?</div><div class="m" style="top:120px;left:120px;right:90px">She brought two others.</div><div class="b2">…</div><div class="p2"><div>Reply</div><div>Copy text</div><div>Pin to the top</div><div style="color:#b42318">Delete</div></div>
+
+# Shrink-to-fit | fit-content | 300
+bad: The note is as wide as the page
+good: width: fit-content: as wide as its text
+scene: A short message in a parking app
+L: the right edge of the green box.
+I: A box that is only as wide as its content, up to the space it has.
+W: Use it for tags, notes, and chat bubbles.
+S: fit-content uses the available space but never more than max-content ([[M:Web/CSS/Reference/Values/fit-content|fit-content]]).
+P: Give chat bubbles width: fit-content and max-width: 75%, so short ones stay small and long ones wrap.
+N: *max-content* (width without any line break), *min-content* (width of the longest word), *intrinsic size* (a size that comes from the content)
+<style>.w{padding:26px 24px;display:grid;gap:14px}.w div{background:#d7f5df;border:1px solid #9bd5ab;border-radius:12px;padding:12px 16px;font-size:17px}.good .w div{width:fit-content;max-width:75%}</style>
+<div class="w"><div>Paid</div><div>Level 2, place 47</div><div>You have 90 minutes left. We'll remind you 10 minutes before the end.</div></div>
+
+# Sticky containment | sticky-overflow | =css
+bad: The header never sticks
+good: The scrolling parent is the right one
+L: the overflow line on the wrapper.
+I: A sticky element sticks only inside its nearest scrolling ancestor, even if that one was made by accident.
+W: Check it when position: sticky "does nothing". The usual culprit is overflow: hidden on a wrapper.
+S: a sticky element sticks to its nearest ancestor with a scrolling mechanism, which overflow hidden, scroll, auto, or overlay creates ([[M:Web/CSS/Reference/Properties/position|position]]).
+P: The sticky table header doesn't stick. Find the ancestor with overflow and replace hidden with clip.
+N: *scroll container* (the box that scrolls), *overflow: clip* (cuts without making one), *containing block* (the box it's measured against)
+---
+.page {
+  /* Hides one small overflow, and turns
+     the wrapper into a scroll container */
+  overflow-x: hidden;
+}
+
+.table-head {
+  position: sticky;
+  top: 0;
+}
+=====
+.page {
+  /* Cuts the overflow without
+     creating a scroll container */
+  overflow-x: clip;
+}
+
+.table-head {
+  position: sticky;
+  top: 0;
+}
+
+# Cascade layers | cascade-layers | =css
+bad: A fight of ever stronger selectors
+good: Order decides, selectors stay simple
+L: the button rule at the end. It's short and still wins.
+I: Named groups of CSS rules where a later group beats an earlier one, no matter how specific the selectors are.
+W: Use them when a library, a design system, and your own styles meet.
+S: specificity isn't compared between layers, and styles outside any layer beat layered ones ([[M:Web/CSS/Reference/At-rules/@layer|@layer]]).
+R: 4 or 5 layers are enough: reset, vendor, base, components, utilities.
+P: Put the vendor CSS into @layer vendor and our components into a later layer, then remove every !important.
+N: *specificity* (how strong a selector is), *!important* (the emergency exit), *:where()* (a selector with no strength)
+---
+/* vendor.css */
+#app .card .btn.primary {
+  background: blue;
+}
+
+/* ours: has to shout louder */
+body #app .card .btn.primary {
+  background: #0a7d4f !important;
+}
+=====
+@layer vendor, components;
+
+@import "vendor.css" layer(vendor);
+
+@layer components {
+  .btn {
+    background: #0a7d4f;
+  }
+}

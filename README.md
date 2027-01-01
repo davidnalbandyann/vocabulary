@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-670 terms so far.
+785 terms so far.
 
 ### [Design](design/README.md)
 
@@ -28,7 +28,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [Frontend](frontend/README.md)
 
-0 terms: [Semantic HTML and accessibility](frontend/semantic-html-and-accessibility.md) · [CSS layout](frontend/css-layout.md) · [Responsive design](frontend/responsive-design.md) · [Components](frontend/components.md) · [State and data fetching](frontend/state-and-data-fetching.md) · [Rendering strategies](frontend/rendering-strategies.md) · [Performance](frontend/performance.md) · [Web animation](frontend/web-animation.md) · [Forms and errors](frontend/forms-and-errors.md) · [Testing](frontend/testing.md)
+115 terms: [Semantic HTML and accessibility](frontend/semantic-html-and-accessibility.md) · [CSS layout](frontend/css-layout.md) · [Responsive design](frontend/responsive-design.md) · [Components](frontend/components.md) · [State and data fetching](frontend/state-and-data-fetching.md) · [Rendering strategies](frontend/rendering-strategies.md) · [Performance](frontend/performance.md) · [Web animation](frontend/web-animation.md) · [Forms and errors](frontend/forms-and-errors.md) · [Testing](frontend/testing.md)
 
 ### [Video content](video-content/README.md)
 

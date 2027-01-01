@@ -1,0 +1,287 @@
+# Accessible name | accessible-name | 300
+bad: Screen reader: "button, button, button"
+good: "Mute, button. Leave call, button."
+scene: The controls of a video call, with the spoken words
+L: the spoken line under each button.
+I: The text that a screen reader says for a control.
+W: Give one to every icon button, field, and link. Visible text is best, aria-label is the second choice.
+S: each control needs a name that software can read ([[W:name-role-value|Name, Role, Value]]).
+R: 1 to 3 words that say what happens: "Mute", not "Microphone icon".
+P: Give every icon-only button an accessible name with aria-label, and hide the SVG with aria-hidden="true".
+N: *role* (what kind of control it is), *aria-label* (a name nobody sees), *accessibility tree* (what screen readers receive)
+<style>.w{background:#171a24;height:100%;padding:38px 20px;display:flex;justify-content:space-around;color:#fff;text-align:center}.w>div{width:31%}.w i{display:flex;width:84px;height:84px;border-radius:50%;background:#3a4154;align-items:center;justify-content:center;margin:0 auto 24px}.w .r{background:#d92d20}.q{background:#ffe08a;color:#2b2100;border-radius:9px;padding:9px 11px;font-size:15px;font-weight:600}.pair-panel{background:#171a24!important}</style>
+<div class="w"><div><i><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><div class="q">“{{button|Mute, button}}”</div></div><div><i><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l6-4v10l-6-4"/></svg></i><div class="q">“{{button|Stop video, button}}”</div></div><div><i class="r"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M2 15q10-9 20 0l-3 3-4-2v-3q-3-1-6 0v3l-4 2z"/></svg></i><div class="q">“{{button|Leave call, button}}”</div></div></div>
+
+# Alternative text | alt-text | 330
+bad: "IMG 4471 dot J P G"
+good: Says what the picture tells you
+scene: A dark photo in an article, with the spoken words
+L: the yellow line that the screen reader speaks.
+I: Words that take the place of a picture for people who can't see it.
+W: Describe what the picture adds to the page. Use alt="" for pure decoration.
+S: all content that isn't text needs a text alternative with the same purpose ([[W:non-text-content|Non-text Content]]).
+R: one sentence, up to about 125 characters, without "picture of".
+P: Write alt text that says what matters for this article, in under 125 characters. Use alt="" for decorative pictures.
+N: *decorative image* (adds nothing, gets an empty alt), *long description* (for charts), *caption* (text for everyone)
+<style>.w{padding:18px 22px}.w img{width:100%;height:210px;border-radius:10px}.q{margin-top:12px;background:#ffe08a;color:#2b2100;border-radius:9px;padding:10px 13px;font-size:16px;font-weight:600}</style>
+<div class="w"><img src="photos/lantern.jpg"><div class="q">{{“IMG underscore 4471, image”|“A figure in red walks past a lit lantern at night, image”}}</div></div>
+
+# Heading outline | heading-outline | 360
+bad: Chosen by size: H1, H4, H2, H5
+good: Chosen by meaning: a real table of contents
+scene: A first aid page with its heading levels
+L: the small numbers and their order.
+I: Headings that form a table of contents, where each level means "part of the one above".
+W: Choose the level by structure, then set the size with CSS. Screen reader users jump from heading to heading.
+S: structure that people can see must also be readable by software ([[W:info-and-relationships|Info and Relationships]]).
+R: one H1 per page, and don't skip a level on the way down.
+P: Fix the heading levels so they form an outline: one h1, h2 for sections, h3 inside them. Keep the sizes with CSS classes.
+N: *document outline* (the list of headings), *landmark* (the big regions of a page), *screen reader* (software that reads aloud)
+<style>.w{padding:22px;display:grid;gap:9px}.w div{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e0d5d5;border-radius:8px;padding:10px 14px;font:600 18px var(--dm)}.w i{font:700 15px/30px var(--mono);width:38px;text-align:center;border-radius:6px;background:#1a7f4b;color:#fff;flex:none}.bad i{background:#b42318}.good .b2{margin-left:36px}.good .b3{margin-left:72px}</style>
+<div class="w"><div><i>H1</i>Burns</div><div class="b2"><i>{{H4|H2}}</i>First minutes</div><div class="b3"><i>{{H2|H3}}</i>Cool with running water</div><div class="b3"><i>{{H5|H3}}</i>Remove rings early</div><div class="b2"><i>{{H3|H2}}</i>When to call for help</div></div>
+
+# Landmark regions | landmarks | 400
+bad: Five divs: "group, group, group"
+good: Header, nav, main, aside, footer
+scene: The regions of a train website
+L: the labels of the regions.
+I: The big named parts of a page that screen reader users can jump to directly.
+W: Use the HTML elements header, nav, main, aside, and footer. Put all content inside one of them.
+S: these elements have matching landmark roles, and two regions of the same kind need different labels ([[M:Web/Accessibility/ARIA/Reference/Roles/landmark_role|landmark role]]).
+R: exactly one main per page, and at most about 7 landmarks.
+P: Replace the layout divs with header, nav, main, aside, and footer, and label the second nav with aria-label="Footer".
+N: *main* (the unique content), *aria-label* (names a region), *skip link* (the keyboard shortcut to main)
+<style>.w{padding:20px;display:grid;gap:8px;grid-template-columns:1fr 130px;font:700 16px var(--mono)}.w div{border-radius:8px;padding:12px;border:2px dashed #b42318;color:#b42318;background:#fff}.good .w div{border:2px solid #1a7f4b;background:#e7f6ec;color:#14532d}.s2{grid-column:1/3}.w span{display:block;font:500 15px Inter;color:#222;margin-top:3px}.m{height:104px}</style>
+<div class="w"><div class="s2">{{div|header}}<span>Night Rail</span></div><div class="s2">{{div|nav}}<span>Routes · Cabins · Breakfast</span></div><div class="m">{{div|main}}<span>Vienna to Genoa, 21:32</span></div><div class="m">{{div|aside}}<span>Platform 4</span></div><div class="s2">{{div|footer}}<span>Lost property, contact</span></div></div>
+
+# Skip link | skip-link | 280
+bad: 31 Tab presses before the article
+good: First Tab: "Skip to content"
+scene: A news page used with the keyboard
+L: the top left corner.
+I: A link that is the first thing the Tab key reaches and jumps over the menu.
+W: Use it on every page with more than a few links before the content.
+S: there must be a way to skip blocks that repeat on many pages ([[W:bypass-blocks|Bypass Blocks]]).
+P: Add a skip link as the first focusable element, hidden until focused, that moves focus to <main tabindex="-1" id="main">.
+N: *visually hidden* (off screen but still read), *focus order* (the way of the Tab key), *bypass block* (the WCAG term)
+<style>.h{background:#111;color:#fff;padding:46px 20px 12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:600}.bad .h span:first-child{outline:3px solid #ffbf47;outline-offset:3px}.a{display:none}.good .a{display:block;position:absolute;left:14px;top:8px;background:#ffbf47;color:#111;padding:6px 14px;font-weight:700;font-size:16px;border-radius:4px}.t{padding:22px 20px;font:600 32px/37px var(--pla)}</style>
+<div class="a">Skip to content ↵</div><div class="h"><span>World</span><span>Cities</span><span>Climate</span><span>Trade</span><span>Science</span><span>Books</span><span>Film</span><span>Sports</span><span>Food</span><span>Weather</span><span>Chess</span><span>Letters</span><span>Archive</span></div><div class="t">The glacier that learned to whistle</div>
+
+# Button or link | button-vs-link | =html
+bad: A div that only a mouse can use
+good: Real elements with built-in keyboard use
+L: which element is used for going somewhere and which for doing something.
+I: Links go somewhere, buttons do something, and both bring keyboard, focus, and role for free.
+W: Ask "does the address change?" Yes: a link. No: a button.
+S: a click handler on a div gives no role, no focus, and no Enter or Space key ([[M:Web/HTML/Reference/Elements/button|button]]).
+P: Replace clickable divs with <button type="button"> for actions and <a href> for navigation. Keep the look.
+N: *native element* (brings its behavior along), *role* (what a screen reader calls it), *progressive enhancement* (works before JavaScript)
+---
+<div class="btn" onclick="save()">
+  Save recipe
+</div>
+
+<div class="link"
+     onclick="location = '/soups'">
+  All soups
+</div>
+=====
+<button type="button" onclick="save()">
+  Save recipe
+</button>
+
+<a href="/soups">
+  All soups
+</a>
+
+# Live region | live-region | =html
+bad: "Added" appears, and nobody hears it
+good: The screen reader says it at once
+L: the role="status" line, which is there before the message.
+I: A part of the page whose changes are read aloud without moving the focus.
+W: Use it for "Saved", search result counts, and errors after sending.
+S: status messages must reach screen readers without getting focus ([[W:status-messages|Status Messages]]).
+R: polite for almost everything, assertive only for urgent errors. The empty element must exist before its text changes.
+P: Put an empty <div role="status"> in the page from the start and write "3 books found" into it after each search.
+N: *aria-live* (the attribute behind it), *role="alert"* (interrupts at once), *toast* (the visible message)
+---
+<button onclick="add()">Add</button>
+
+<script>
+  function add() {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      "<div class='toast'>Added</div>"
+    );
+  }
+</script>
+=====
+<button onclick="add()">Add</button>
+<div role="status" id="msg"></div>
+
+<script>
+  function add() {
+    const msg =
+      document.getElementById("msg");
+    msg.textContent = "Added to basket";
+  }
+</script>
+
+# Focus order | focus-order | 320
+bad: Tab jumps: 1 top, 2 bottom, 3 middle
+good: Tab follows the reading order
+scene: A form for a library card, with the order of the Tab key
+L: the numbers and the line between them.
+I: The path that the Tab key takes through the page.
+W: Keep the HTML in the same order as the picture. Be careful with flex order, grid placement, and positive tabindex.
+S: focus must move in an order that keeps the meaning ([[W:focus-order|Focus Order]]).
+R: only use tabindex 0 and -1, never a higher number.
+P: Make the DOM order match the visual order and remove all positive tabindex values.
+N: *tabindex* (puts something into the order), *DOM order* (the order in the HTML), *roving tabindex* (one stop for a whole group)
+<style>.w{padding:24px 24px 24px 84px;display:grid;gap:16px;position:relative}.w .inp,.w .btn{width:100%;height:52px;font-size:16px}svg{position:absolute;left:0;top:0}</style>
+<div class="w"><div class="inp">Name</div><div class="inp">Street</div><div class="inp">Town</div><span class="btn">Get my card</span></div><svg width="84" height="300" viewBox="0 0 84 300" font-family="Inter Variable" font-weight="700" font-size="18" text-anchor="middle" fill="#fff"><path d="{{M44 50C4 90 4 210 44 254C74 210 70 150 44 118C20 140 20 160 44 186|M44 50V254}}" fill="none" stroke="{{#d92d20|#1a7f4b}}" stroke-width="4"/><g fill="{{#d92d20|#1a7f4b}}"><circle cx="44" cy="50" r="17"/><circle cx="44" cy="118" r="17"/><circle cx="44" cy="186" r="17"/><circle cx="44" cy="254" r="17"/></g><text x="44" y="56">1</text><text x="44" y="124">{{3|2}}</text><text x="44" y="192">{{4|3}}</text><text x="44" y="260">{{2|4}}</text></svg>
+
+# Roving tabindex | roving-tabindex | =js
+bad: Twelve Tab stops for one toolbar
+good: One Tab stop, arrows move inside
+L: the tabindex values. Only one button has 0.
+I: A group of controls takes one stop of the Tab key, and arrow keys move inside it.
+W: Use it for toolbars, tabs, radio groups, menus, and grids.
+S: the ARIA guide describes it: the active item gets tabindex="0", all others get -1 ([[X:https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/|W3C, Developing a Keyboard Interface]]).
+P: Make the toolbar one Tab stop with a roving tabindex: left and right arrows move, Home and End jump to the edges.
+N: *aria-activedescendant* (the same idea without moving focus), *composite widget* (a control made of controls), *arrow-key navigation* (moving inside)
+---
+// Every button is a Tab stop
+buttons.forEach((b) => {
+  b.tabIndex = 0;
+});
+=====
+buttons.forEach((b, i) => {
+  b.tabIndex = i === 0 ? 0 : -1;
+});
+
+toolbar.addEventListener("keydown", (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 };
+  if (!(e.key in step)) return;
+  const i = buttons.indexOf(e.target);
+  const n = buttons.length;
+  const next = buttons[(i + step[e.key] + n) % n];
+  e.target.tabIndex = -1;
+  next.tabIndex = 0;
+  next.focus();
+});
+
+# Target size | target-size | 300
+bad: 18 px icons, side by side
+good: 44 px targets with space between
+scene: The actions of a message, with a thumb
+L: how many icons lie under the thumb.
+I: The area that reacts to a tap, which may be larger than the icon you see.
+W: Check it for icon buttons, checkboxes, close buttons, and links in lists.
+S: at least 24 by 24 CSS px, or enough space around it ([[W:target-size-minimum|Target Size (Minimum)]]). The strict level asks for 44 by 44 ([[W:target-size-enhanced|Target Size (Enhanced)]]).
+P: Give every icon button a 44 by 44 px target with padding, and keep the icon itself at 20 px.
+N: *hit area* (another name), *touch target* (the same for fingers), *fat-finger error* (hitting the neighbor)
+<style>.w{padding:24px}.card{font-size:16px}.a{display:flex;gap:4px;margin-top:16px}.good .a{gap:8px;margin-top:8px}.a span{width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:#344054}.good .a span{width:44px;height:44px;border-radius:10px;background:#eef1f6}.a svg{width:18px;height:18px;flex:none}.th{position:absolute;width:62px;height:76px;border-radius:32px;background:#f0a98388;border:2px solid #c9714f;left:52px;top:122px}.good .th{left:87px;top:120px}</style>
+<div class="w"><div class="card"><b>Oskar</b><br>The piano fits through the window. Bring four people and a rope on Saturday.<div class="a"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5L3 11l6 6M3 11h11q7 0 7 8"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l3 6 6 1-4.500 4.500 1 6.500-5.500-3-5.500 3 1-6.500L3 10l6-1z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></div></div></div><div class="th"></div>
+
+# Inert background | inert | =html
+bad: Tab wanders behind the open dialog
+good: Everything behind it is switched off
+L: how the dialog is opened.
+I: Content that can't be clicked, focused, or read aloud while something else is in front.
+W: Use it behind dialogs and for panels that are off the screen. A real modal dialog does it for you.
+S: showModal() makes the rest of the page inert ([[M:Web/API/HTMLDialogElement/showModal|showModal()]]).
+P: Use <dialog> with showModal() and return the focus to the button that opened it. Don't build a focus trap by hand.
+N: *focus trap* (the hand-made version), *backdrop* (the dark layer), *aria-modal* (only tells, doesn't block)
+---
+<div class="overlay" id="ask">
+  Delete the album?
+  <button>Delete</button>
+</div>
+
+<script>
+  ask.style.display = "block";
+  // Tab still reaches the page behind
+</script>
+=====
+<dialog id="ask" aria-labelledby="t">
+  <h2 id="t">Delete the album?</h2>
+  <form method="dialog">
+    <button value="no">Keep it</button>
+    <button value="yes">Delete</button>
+  </form>
+</dialog>
+
+<script>
+  ask.showModal();
+</script>
+
+# Forced colors | forced-colors | 280
+bad: The chosen size exists only as a color
+good: A border and a tick survive
+scene: Shoe sizes in Windows contrast mode
+L: which size is chosen.
+I: A mode where people replace all colors of a page with their own few colors.
+W: Test it for everything that is shown only by background color or shadow.
+S: backgrounds and shadows are overridden, and system colors such as Highlight are available ([[M:Web/CSS/Reference/At-rules/@media/forced-colors|forced-colors]]).
+P: Add a transparent 2 px border to every button that relies on a background, and use Highlight for the selected one in forced-colors mode.
+N: *system colors* (names like ButtonText), *contrast theme* (the Windows setting), *use of color* (the rule against color alone)
+<style>.pair-panel{background:#000!important;color:#fff}.w{padding:28px 24px;font-size:18px;font-weight:600}.g{display:flex;gap:12px;margin:18px 0 24px}.g span{width:76px;height:64px;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #fff;border-radius:8px}.good .on{border:4px solid #1aebff;color:#1aebff}.good .on:before{content:"✓ "}</style>
+<div class="w">Your size<div class="g"><span>41</span><span>42</span><span class="on">43</span><span>44</span></div><span style="border:2px solid #fff;border-radius:8px;padding:12px 18px;color:#ffff00">Add to bag</span></div>
+
+# Language attribute | lang-attribute | =html
+bad: French read with English sounds
+good: Each language with its own voice
+L: the two lang attributes.
+I: Tells software in which language a page or a word is written.
+W: Put it on the html element, and again on longer parts in another language.
+S: the language of the page must be readable by software ([[W:language-of-page|Language of Page]]).
+P: Set lang on <html>, and mark foreign quotes and names of dishes with their own lang attribute.
+N: *hyphenation* (needs the right language), *BCP 47* (the standard for codes like pt-BR), *dir* (the reading direction)
+---
+<html>
+  <body>
+    <p>Today's special:</p>
+    <p>Crème brûlée à la lavande</p>
+  </body>
+</html>
+=====
+<html lang="en">
+  <body>
+    <p>Today's special:</p>
+    <p lang="fr">
+      Crème brûlée à la lavande
+    </p>
+  </body>
+</html>
+
+# Table semantics | table-headers | =html
+bad: "47": a number without a meaning
+good: "Thursday, high tide, 4.7 meters"
+L: the th elements and their scope.
+I: Table markup that ties each value to its row and its column.
+W: Use real tables for data, and never for layout.
+S: scope says whether a header belongs to its row or its column ([[M:Web/HTML/Reference/Elements/th|th]]).
+P: Build it as a real <table> with a caption, <th scope="col"> for columns, and <th scope="row"> for the first cell of each row.
+N: *caption* (the table's title), *scope* (row or column), *data grid* (a table you can edit with arrow keys)
+---
+<div class="row">
+  <div>Day</div>
+  <div>High tide</div>
+</div>
+<div class="row">
+  <div>Thursday</div>
+  <div>4.7 m</div>
+</div>
+=====
+<table>
+  <caption>Tides in Cancale</caption>
+  <tr>
+    <th scope="col">Day</th>
+    <th scope="col">High tide</th>
+  </tr>
+  <tr>
+    <th scope="row">Thursday</th>
+    <td>4.7 m</td>
+  </tr>
+</table>

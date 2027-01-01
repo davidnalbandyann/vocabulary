@@ -1,0 +1,179 @@
+# Visible label | visible-label | 300
+bad: Placeholder gone: which field was this?
+good: The label stays above the field
+scene: A half-filled form for a ferry ticket
+L: the filled fields. What did they ask for?
+I: A text above a field that stays there while people type.
+W: Use one for every field. Placeholders are only for short examples.
+S: fields need labels or instructions ([[W:labels-or-instructions|Labels or Instructions]]).
+R: 1 to 3 words, 6 to 8 px above the field.
+P: Put a visible label above every field and connect it with for and id. Don't use placeholders as labels.
+N: *placeholder* (gray text that disappears), *floating label* (moves up while typing), *hint* (extra help under the label)
+<style>.w{padding:24px;display:grid;gap:14px}.bad .lab{display:none}.w .inp{height:48px;font-size:17px}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style>
+<div class="w"><div><div class="lab">Passenger name on passport</div><div class="inp">Ines Okafor</div></div><div class="g"><div><div class="lab">Car height (m)</div><div class="inp">2.1</div></div><div><div class="lab">Car length (m)</div><div class="inp">4.6</div></div></div><span class="btn">Continue</span></div>
+
+# Validation timing | validation-timing | 290
+bad: Red while you're still typing
+good: Checked when you leave the field
+scene: Someone types an email address
+L: the state of the field while the cursor is still inside.
+I: The moment when a form tells you that something is wrong.
+W: Check after people leave a field. Once an error is shown, check again with each key, so it goes away at once.
+R: first check on blur, then on every input. Empty required fields only after pressing Send.
+P: Validate on blur, not while typing. After the first error, revalidate on each keystroke so the message disappears when fixed.
+N: *blur* (leaving a field), *inline validation* (messages next to the field), *debounce* (waiting until typing stops)
+<style>.w{padding:30px 24px}.w .inp{height:52px;font-size:18px}.bad .inp{border:2px solid #d92d20;background:#fff4f2}.good .inp{border:2px solid #2447d8}.cu{width:2px;height:24px;background:#111;margin-left:2px}.e{color:#b42318;font-weight:600;font-size:15px;margin-top:9px;min-height:22px}.hi{color:#5b6170;font-size:15px;margin-top:9px}</style>
+<div class="w"><div class="lab" style="font-size:16px">Email</div><div class="inp">tuva@nord<span class="cu"></span></div>{{<div class="e">✕ Invalid email address!</div>|<div class="hi">We send the ticket here.</div>}}</div>
+
+# Error summary | error-summary | 420
+bad: Two errors far down, out of sight
+good: A list at the top, linked to the fields
+scene: The top of a long form after sending it
+L: the top of the form.
+I: A box at the top of the page that lists every error and links to its field.
+W: Use it in long forms, together with a message at each field.
+S: GOV.UK shows it at the top, moves the focus to it, and uses the same words as next to the field ([[K:components/error-summary|Error summary]]).
+P: After a failed submit, show an error summary at the top, move focus to it, and link each message to its field.
+N: *inline error* (next to the field), *focus management* (moving the focus by code), *anchor link* (jumps within the page)
+<style>.w{padding:22px 24px}.bad .s{display:none}.s{border:4px solid #b42318;padding:14px 18px;margin-bottom:18px;font-size:16px}.s b{font-size:20px;display:block;margin-bottom:6px}.s u{color:#b42318;font-weight:600;display:block;line-height:27px}.w h3{margin:0 0 14px;font:700 25px var(--arc)}.w .inp{margin-bottom:14px}</style>
+<div class="w"><div class="s"><b>There is a problem</b><u>Enter the boat's registration number</u><u>Mooring date must be in the future</u></div><h3>Apply for a mooring</h3><div class="lab">Boat name</div><div class="inp">Second Breakfast</div><div class="lab">Owner</div><div class="inp">Leif Arnesen</div></div>
+
+# Keep the input | preserve-input | 340
+bad: Error: and the long text is gone
+good: Error: the text is still there
+scene: A letter to the editor that couldn't be sent
+L: the large text field.
+I: After an error, everything that people typed stays in the form.
+W: Always, except for passwords and card security codes.
+R: also save a draft every few seconds for anything that takes more than a minute to write.
+P: If sending fails, keep every value, show the reason above the button, and save the draft to localStorage.
+N: *draft* (an unfinished text), *autosave* (saving without a button), *idempotency key* (stops double sending on a retry)
+<style>.w{padding:22px 24px}.ta{height:130px;border:1px solid #b9bec9;border-radius:8px;padding:13px;font:400 17px/25px var(--src);background:#fff}.bad .ta span{display:none}.al{background:#fef0ee;color:#912018;border-radius:8px;padding:11px 14px;font-weight:600;margin:14px 0}</style>
+<div class="w"><div class="lab">Your letter</div><div class="ta"><span>Dear editors, the owl in your photo is not a barn owl. I have lived under the same roof with one for nine years, and she would be insulted. Please look at the ears again.</span></div><div class="al">No connection. Your letter wasn't sent.</div><span class="btn">Send again</span></div>
+
+# Autofill tokens | autocomplete | =html
+bad: The browser has to guess
+good: Two taps fill the whole form
+L: the autocomplete values.
+I: Standard names that tell browsers and password managers which data belongs in a field.
+W: Use them for names, addresses, cards, passwords, and one-time codes.
+S: fields about the user need a purpose that software can read ([[W:identify-input-purpose|Identify Input Purpose]]).
+P: Add the right autocomplete token to every personal field, including one-time-code and new-password.
+N: *password manager* (fills in logins), *one-time code* (the number from a text message), *WCAG 1.3.5* (the rule behind it)
+---
+<input name="f1" type="text">
+<input name="f2" type="text">
+<input name="pw" type="password">
+<input name="code" type="text"
+       autocomplete="off">
+=====
+<input name="name" autocomplete="name">
+<input name="email" type="email"
+       autocomplete="email">
+<input name="pw" type="password"
+       autocomplete="new-password">
+<input name="code" inputmode="numeric"
+       autocomplete="one-time-code">
+
+# Input mode | inputmode | 330
+bad: Letters, though only digits are allowed
+good: inputmode="numeric": large number keys
+scene: Entering a code from a text message on a phone
+L: the keyboard.
+I: Tells a phone which keyboard to open for a field.
+W: Use numeric for codes, decimal for amounts, tel for phone numbers, and email for addresses.
+S: inputmode changes only the keyboard, not what's allowed ([[M:Web/HTML/Reference/Global_attributes/inputmode|inputmode]]).
+R: don't use type="number" for codes or card numbers, because it can drop zeros at the start.
+P: Use type="text" inputmode="numeric" autocomplete="one-time-code" for the code field.
+N: *virtual keyboard* (the one on the screen), *enterkeyhint* (the word on the Enter key), *spinner* (the small arrows of number fields)
+flags: nofit clip
+<style>.ph{position:absolute;left:118px;top:14px;width:240px;height:302px;border:7px solid #15181f;border-radius:26px;overflow:hidden;background:#fff}.co{display:flex;gap:7px;justify-content:center;margin:12px 0}.co i{width:36px;height:44px;border:2px solid #b9bec9;border-radius:8px;font:700 22px/40px Inter;text-align:center}.ph p{margin:20px 0 0;text-align:center;font-weight:650;font-size:16px}.kb{position:absolute;left:0;right:0;bottom:0;background:#d3d7e0;padding:7px 5px;display:grid;gap:5px;height:164px}.kb div{display:flex;gap:4px;justify-content:center}.kb span{flex:1;max-width:19px;background:#fff;border-radius:4px;text-align:center;font-size:13px;line-height:33px}.good .kb span{max-width:70px;font-size:21px;font-weight:600}</style>
+<div class="ph"><p>Code from our message</p><div class="co"><i>4</i><i>0</i><i></i><i></i></div><div class="kb">{{<div><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div><span>⇧</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>⌫</span></div><div><span style="max-width:40px">123</span><span style="max-width:110px">space</span><span style="max-width:50px">return</span></div>|<div><span>1</span><span>2</span><span>3</span></div><div><span>4</span><span>5</span><span>6</span></div><div><span>7</span><span>8</span><span>9</span></div><div><span style="background:0"></span><span>0</span><span>⌫</span></div>}}</div></div>
+
+# Forgiving format | forgiving-format | 290
+bad: "Only digits, no spaces"
+good: Takes spaces and dashes, cleans them itself
+scene: A phone number typed the way people write it
+L: what happens to the same number.
+I: A field that accepts data in every usual way of writing and tidies it up afterward.
+W: Use it for phone numbers, card numbers, post codes, dates, and amounts.
+S: GOV.UK advises letting people enter phone numbers in whatever format is familiar to them ([[K:patterns/phone-numbers|Phone numbers]]).
+P: Accept spaces, dashes, dots, and brackets, normalize on the server, and never reject input because of its format.
+N: *normalization* (bringing data into one form), *Postel's law* (be generous in what you accept), *input mask* (forces a format while typing)
+<style>.w{padding:30px 24px}.w .inp{height:54px;font-size:19px}.bad .inp{border:2px solid #d92d20}.good .inp{border:2px solid #1a7f4b}.m{margin-top:10px;font-weight:600;font-size:15px}.bad .m{color:#b42318}.good .m{color:#14683c}</style>
+<div class="w"><div class="lab" style="font-size:16px">Phone</div><div class="inp">+47 (22) 85-50 50</div><div class="m">{{✕ Only digits allowed. No spaces or symbols.|✓ We'll call +47 22 85 50 50}}</div></div>
+
+# Required and optional | mark-optional | 330
+bad: Red stars everywhere, rule unexplained
+good: Only the rare optional field is marked
+scene: A form to adopt a dog
+L: how many marks there are.
+I: Showing which fields can be left empty.
+W: Ask for as little as possible, then mark the smaller group.
+S: GOV.UK asks only for needed information and adds "(optional)" to the labels of optional questions ([[K:patterns/question-pages|Question pages]]).
+P: Remove fields we don't need. Mark the remaining optional ones with "(optional)" in the label and drop the red stars.
+N: *required attribute* (the HTML switch), *progressive profiling* (asking later), *asterisk* (the star)
+<style>.w{padding:22px 24px;display:grid;gap:12px}.w .lab{font-size:15px}.r{color:#d92d20;font-size:19px}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style>
+<div class="w"><div><div class="lab">Your name{{ <span class="r">*</span>|}}</div><div class="inp"></div></div><div class="g"><div><div class="lab">Email{{ <span class="r">*</span>|}}</div><div class="inp"></div></div><div><div class="lab">Garden{{ <span class="r">*</span>|}}</div><div class="inp">Yes, small ▾</div></div></div><div><div class="lab">Name of your last dog{{|<span class="mu" style="font-weight:400"> (optional)</span>}}</div><div class="inp"></div></div></div>
+
+# Field width as a hint | field-width | 380
+bad: All fields equally long
+good: The width says how much to type
+scene: An address form
+L: the field for the post code.
+I: Making a field about as wide as the expected answer.
+W: Use it for codes, dates, house numbers, and amounts. Keep long fields for names and streets.
+S: GOV.UK gives fixed-width inputs to content with a known length ([[K:components/text-input|Text input]]).
+P: Size each input for its content: post code 8 characters, house number 5, year 4. Street and city stay wide.
+N: *affordance* (a shape that shows how to use it), *fixed-width input* (the GOV.UK name), *field grouping* (related fields together)
+<style>.w{padding:22px 24px;display:grid;gap:12px}.good .n{width:88px}.good .z{width:112px}</style>
+<div class="w"><div><div class="lab">Street</div><div class="inp">Rue des Trois Conils</div></div><div><div class="lab">House number</div><div class="inp n">14 B</div></div><div><div class="lab">Post code</div><div class="inp z">33000</div></div><div><div class="lab">City</div><div class="inp">Bordeaux</div></div></div>
+
+# Radio or select | radio-vs-select | 320
+bad: Three options hidden in a menu
+good: All three visible: one tap
+scene: Choosing how to get a repaired violin back
+L: how much you can compare without clicking.
+I: Choosing between visible options and a drop-down list.
+W: Show options as radio buttons when there are few. Use a select only for long, familiar lists.
+S: GOV.UK advises using the select component only as a last resort ([[K:components/select|Select]]).
+R: up to about 6 options as radios, 7 to 15 as a select, and more with a search field.
+P: Replace the three-option dropdown with radio cards that show price and time directly.
+N: *combobox* (a list you can search), *segmented control* (for 2 to 4 short options), *radio card* (a radio with details)
+<style>.w{padding:24px}.w .lab{font-size:18px;margin-bottom:12px}.o{display:flex;align-items:center;gap:13px;border:2px solid #cfd4de;border-radius:11px;padding:13px 15px;margin-bottom:9px;font-size:16px;background:#fff}.o i{width:22px;height:22px;border-radius:50%;border:2px solid #667;flex:none}.o.on{border-color:#2447d8}.o.on i{border:7px solid #2447d8}.o span{margin-left:auto;font-weight:650}</style>
+<div class="w"><div class="lab">How do you want it back?</div>{{<div class="inp f sb" style="height:54px;font-size:17px">Please choose<b>▾</b></div>|<div class="o on"><i></i>Pick it up in the workshop<span>Free</span></div><div class="o"><i></i>Courier, tomorrow<span>€18</span></div><div class="o"><i></i>Insured post, 4 days<span>€9</span></div>}}</div>
+
+# Double submit | double-submit | =tsx
+bad: Impatient clicks: two orders
+good: The second click does nothing
+L: what happens between the click and the answer.
+I: Protection against sending the same form twice.
+W: Use it for payments, orders, messages, and everything that creates something.
+R: protect it in two places: block the button while sending, and give the server a unique key.
+P: Disable resubmission while pending, show "Sending…", and send an idempotency key created when the form opened.
+N: *pending state* (between click and answer), *idempotency key* (the server's protection), *race condition* (two things at the same time)
+---
+<form onSubmit={async (e) => {
+  e.preventDefault();
+  await api.post("/orders", order);
+  router.push("/thanks");
+}}>
+  <button>Order</button>
+</form>
+=====
+const key = useRef(crypto.randomUUID());
+const [pending, setPending] = useState(false);
+
+async function submit(e) {
+  e.preventDefault();
+  if (pending) return;
+  setPending(true);
+  try {
+    await api.post("/orders", order, {
+      headers: { "Idempotency-Key": key.current },
+    });
+    router.push("/thanks");
+  } finally {
+    setPending(false);
+  }
+}

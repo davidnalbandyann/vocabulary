@@ -1,0 +1,180 @@
+# Viewport meta tag | viewport-meta | 330
+bad: Without it: a tiny desktop page
+good: With it: made for the phone's width
+scene: A surf school's page on a phone
+L: the size of the text.
+I: One line of HTML that tells a phone to use its real width instead of pretending to be a desktop.
+W: Put it on every page. Never add maximum-scale or user-scalable=no, because people need to zoom.
+S: browsers without it lay out the page about 980 px wide and shrink it ([[M:Web/HTML/Reference/Elements/meta/name/viewport|viewport meta element]]).
+P: Add <meta name="viewport" content="width=device-width, initial-scale=1"> and nothing that limits zoom.
+N: *layout viewport* (the width the CSS sees), *initial scale* (the first zoom level), *pinch zoom* (enlarging with two fingers)
+flags: nofit
+<style>.ph{position:absolute;left:148px;top:16px;width:180px;height:298px;border:7px solid #15181f;border-radius:24px;overflow:hidden;background:#eafaff}.in{width:166px}.bad .in{width:560px;transform:scale(.296);transform-origin:0 0}.h{background:#0077a8;color:#fff;padding:14px;font:700 17px var(--bri);display:flex;justify-content:space-between}.good .nv{display:none}.in h3{font:700 27px/29px var(--bri);margin:16px 14px 8px}.in p{margin:0 14px 12px;font-size:14px}.in .btn{margin:0 14px}</style>
+<div class="ph"><div class="in"><div class="h">Swell<span class="nv" style="font-size:14px">Courses · Boards · Team · Tides · Contact</span></div><h3>Stand up on day one</h3><p>Small groups and warm suits.</p><span class="btn">Book a lesson</span></div></div>
+
+# Container query | container-query | 320
+bad: The card asks the screen: wide = two columns
+good: The card asks its own box
+scene: The same album card in a wide and a narrow column
+L: the narrow card on the right.
+I: A style rule that reacts to the size of the parent box instead of the whole screen.
+W: Use it for components that appear in wide and narrow places.
+S: the parent needs container-type: inline-size, and @container then asks for its width ([[M:Web/CSS/Guides/Containment/Container_queries|Container queries]]).
+R: switch a media card from stacked to side by side at about 250 to 400 px of its own width.
+P: Make the card's wrapper a container and switch to a horizontal layout at @container (width > 260px), not at a screen width.
+N: *media query* (asks the screen), *container units* (cqi: 1% of the box's width), *intrinsic layout* (layout without any query)
+flags: clip
+<style>.w{padding:22px;display:grid;grid-template-columns:272px 1fr;gap:16px;align-items:start}.k{background:#fff;border:1px solid #d9dbe3;border-radius:12px;overflow:hidden;display:flex}.k .a{width:104px;flex:none;background:#3c1f6e}.k .a svg{display:block;width:104px;height:100%}.k div.t{padding:12px;min-width:0}.k b{font-size:17px;line-height:1.2;display:block;margin-bottom:5px}.good .n{display:block}.good .n .a,.good .n svg{width:100%;height:112px}</style>
+<div class="w"><div class="k"><div class="a"><svg viewBox="0 0 104 130" preserveAspectRatio="xMidYMid slice"><path fill="#3c1f6e" d="M0 0h104v130H0z"/><circle cx="52" cy="58" r="32" fill="#ff7ab8"/><path fill="#ffd166" d="M0 92q26-18 52 0t52 0v38H0z"/></svg></div><div class="t"><b>Tide Tables</b>Marta Oyelaran<br><span class="mu">11 songs, 42 min</span><br><br><span class="b">▶ Play</span></div></div><div class="k n"><div class="a"><svg viewBox="0 0 104 130" preserveAspectRatio="xMidYMid slice"><path fill="#3c1f6e" d="M0 0h104v130H0z"/><circle cx="52" cy="58" r="32" fill="#ff7ab8"/><path fill="#ffd166" d="M0 92q26-18 52 0t52 0v38H0z"/></svg></div><div class="t"><b>Tide Tables</b>Marta Oyelaran<br><span class="mu">11 songs, 42 min</span><br><br><span class="b">▶ Play</span></div></div></div>
+
+# Fluid type | fluid-type | 300
+bad: One large size: broken on the phone
+good: clamp() grows with the screen
+scene: A museum's headline on a phone and a laptop
+L: the headline on the phone.
+I: Text that grows smoothly with the screen between a smallest and a largest size.
+W: Use it for large headlines. Body text needs almost no change.
+S: clamp(min, preferred, max) picks the middle value unless it crosses a limit ([[M:Web/CSS/Reference/Values/clamp|clamp()]]).
+R: body 16 to 18 px. Headlines up to 2.5 times larger on a desktop than on a phone. Always mix rem into the middle value so zoom works.
+P: Set the headline to font-size: clamp(2.25rem, 1.2rem + 5vw, 4.5rem) with line-height 1.05.
+N: *viewport units* (vw: 1% of the screen's width), *type scale* (the steps between sizes), *breakpoint jump* (a sudden change instead)
+flags: clip nofit
+<style>.a,.b1{position:absolute;overflow:hidden;background:#f6e9d7;border:6px solid #1b1b1f;color:#5a1414}.a{left:20px;top:26px;width:132px;height:248px;border-radius:20px}.b1{left:172px;top:56px;width:284px;height:188px;border-radius:12px}.a h3,.b1 h3{font:600 40px/40px var(--fra);margin:18px 12px 10px;letter-spacing:-.02em}.good .a h3{font-size:22px;line-height:24px}.a p,.b1 p{margin:0 12px;font-size:12px;line-height:1.45}</style>
+<div class="a"><h3>Anatomy of Light</h3><p>Glass from Murano, 1540 to today.</p><p style="margin-top:10px"><b>Until 12 April</b></p></div><div class="b1"><h3>Anatomy of Light</h3><p>Glass from Murano, 1540 to today.<br><b>Until 12 April</b></p></div>
+
+# Content breakpoint | content-breakpoint | 320
+bad: Breakpoint at "tablet": four thin columns
+good: Breakpoint where the lines get too short
+scene: The columns of a local newspaper
+L: how many words fit in one line.
+I: A point where the layout changes because the content needs it, not because a certain device exists.
+W: Make the window slowly narrower and add a breakpoint where something begins to look bad.
+R: change the number of columns when a line has fewer than about 45 characters, or 25 in a newspaper column. Most pages need 2 to 4 breakpoints.
+P: Choose breakpoints from the content: go to two columns when a column gets narrower than 25 characters. Don't use device names.
+N: *device breakpoint* (based on phone sizes), *measure* (characters per line), *mobile first* (starting from the small layout)
+<style>.w{padding:20px 22px}.w h3{font:600 30px/32px var(--pla);margin:0 0 12px;border-bottom:3px double #222;padding-bottom:10px}.t{columns:4;column-gap:14px;font:400 15px/21px var(--src);hyphens:none}.good .t{columns:2;column-gap:24px}</style>
+<div class="w"><h3>Storks return to the brewery chimney</h3><div class="t">The pair landed on Tuesday at noon, two weeks earlier than last year. Brewer Anneke Vos stopped the boiler at once. “They were here before us,” she says. The council has promised a new platform, and the school will watch the nest by camera. Until the young can fly, the beer comes from the next town.</div></div>
+
+# Priority navigation | priority-plus | 250
+bad: The bar wraps into a second line
+good: The rest moves into "More"
+scene: The menu of a city library
+L: the navigation bar.
+I: A menu that shows as many links as fit and puts the others behind "More".
+W: Use it for 5 to 10 links of clearly different importance. It shows more than a hamburger menu does.
+R: order links by use, and keep at least 2 or 3 visible on a phone.
+P: Use a priority-plus menu: keep links in order of importance, move the ones that don't fit into a "More" menu, and never wrap.
+N: *hamburger menu* (hides everything), *overflow menu* (the "More" part), *tab bar* (fixed links at the bottom of an app)
+<style>.n{background:#12355b;color:#fff;padding:16px 22px;display:flex;flex-wrap:wrap;gap:14px 22px;font-weight:600;font-size:16px}.b2{padding:24px 22px;font:600 31px/36px var(--lit);color:#12355b}.bad .mo{display:none}.good .x{display:none}</style>
+<div class="n"><span>Catalog</span><span>My loans</span><span>Events</span><span>Rooms</span><span class="x">Children</span><span class="x">Local history</span><span class="x">About us</span><span class="x">Jobs</span><span class="mo">More ▾</span></div><div class="b2">200,000 books, and one cat named Dewey</div>
+
+# Art direction | art-direction | 320
+bad: The wide photo, only made smaller
+good: A closer crop for the small screen
+scene: A lonely castle visitor on a phone page
+L: the person in red.
+I: Showing a different crop or picture on small screens, not just a smaller one.
+W: Use it when the subject gets too small on a phone.
+S: the picture element chooses a source by media query ([[M:Web/HTML/Reference/Elements/picture|picture]]).
+R: 16:9 or wider on desktop, 4:5 or 1:1 on phones, with the subject at least a third of the height.
+P: Use <picture> with a 21:9 landscape crop above 700 px and a 4:5 crop around the person below that.
+N: *srcset* (the same picture in several sizes), *focal point* (what must stay visible), *resolution switching* (only sharpness changes)
+<style>.ph{position:absolute;left:138px;top:16px;width:200px;height:290px;border:7px solid #15181f;border-radius:24px;overflow:hidden;background:#fff}.im{height:80px;background:url(photos/castle.jpg) center/cover}.good .im{height:160px;background-size:640px;background-position:68% 70%}.ph h4{font:600 21px/25px var(--fra);margin:12px 14px 6px}.ph p{margin:0 14px;font-size:14px;line-height:1.4}</style>
+<div class="ph"><div class="im"></div><h4>The last guard of Veld</h4><p>31 years at one gate.</p></div>
+
+# Dynamic viewport height | dvh | 330
+bad: 100vh: the button is under the browser bar
+good: 100dvh: fits the space you really see
+scene: The first screen of a meditation app on a phone
+L: the Start button at the bottom.
+I: A height unit that follows the visible area while the phone's browser bars come and go.
+W: Use it for full-height screens on phones. Use svh if nothing may move while scrolling.
+S: svh is the small, lvh the large, and dvh the current visible height ([[M:Web/CSS/Reference/Values/length|length units]]).
+P: Replace 100vh with min-height: 100dvh, with 100vh above it as a fallback for old browsers.
+N: *svh* (height with all bars shown), *lvh* (height with bars hidden), *browser chrome* (the bars of the browser)
+flags: clip nofit
+<style>.ph{position:absolute;left:143px;top:14px;width:190px;height:304px;border:7px solid #15181f;border-radius:26px;overflow:hidden;background:#1d2b53;color:#fff}.s{position:absolute;left:0;right:0;top:0;height:290px;text-align:center;padding-top:46px}.good .s{height:244px}.s b{font:600 27px/31px var(--fra)}.s .btn{position:absolute;left:18px;right:18px;bottom:14px;background:#ffc857;color:#1d2b53}.br{position:absolute;left:0;right:0;bottom:0;height:46px;background:#e9ebf0;color:#444;font-size:12px;text-align:center;line-height:46px}</style>
+<div class="ph"><div class="s"><b>Breathe<br>with the<br>tide</b><br><br>4 minutes<span class="btn">Start</span></div><div class="br">🔒 tide.example &nbsp; ⟳</div></div>
+
+# Safe area inset | safe-area-inset | 330
+bad: Tab labels under the home bar
+good: env(safe-area-inset-bottom) adds space
+scene: The tab bar of a bird app on a phone
+L: the lowest line of the screen.
+I: The space that the phone itself needs for the notch, round corners, and the home bar.
+W: Add it to fixed bars at the top and bottom when the page fills the whole screen.
+S: the values come from env(), and viewport-fit=cover switches on the full screen ([[M:Web/CSS/Reference/Values/env|env()]]).
+P: Add padding-bottom: max(12px, env(safe-area-inset-bottom)) to the tab bar, with viewport-fit=cover in the meta tag.
+N: *notch* (the cut-out at the top), *home indicator* (the bar at the bottom), *edge-to-edge* (content to every edge)
+flags: clip nofit
+<style>.ph{position:absolute;left:133px;top:14px;width:210px;height:304px;border:7px solid #15181f;border-radius:34px;overflow:hidden;background:#f3f6ee}.im{height:150px;background:#9ac6d8}.ph h4{margin:10px 16px 2px;font:600 20px var(--lit)}.ph p{margin:0 16px;font-size:14px}.tb{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccd3c4;display:flex;justify-content:space-around;padding:8px 6px 3px;font-size:12px;text-align:center;font-weight:600}.good .tb{padding-bottom:26px}.tb i{display:block;width:20px;height:20px;margin:0 auto 2px;border-radius:50%;background:#2f6b3c}.hb{position:absolute;left:54px;right:54px;bottom:7px;height:6px;border-radius:3px;background:#111}</style>
+<div class="ph"><svg class="im" width="196" viewBox="0 0 196 150"><path fill="#9ac6d8" d="M0 0h196v150H0z"/><path d="M0 118q98-18 196 6" stroke="#5a3d28" stroke-width="8" fill="none"/><path fill="#e4572e" d="M70 104q-8-52 34-54 26 0 26 30 0 26-60 24z"/><path fill="#2b3a55" d="M70 104q-20 4-38 20 30 2 56-18 20-14 18-34-30 4-36 32z"/><circle cx="114" cy="66" r="4" fill="#111"/><path fill="#f2b134" d="M130 68l16 5-16 5z"/></svg><h4>Bullfinch</h4><p>Heard 2 min ago</p><div class="tb"><span><i></i>Nearby</span><span><i style="background:#c9cfc0"></i>My list</span><span><i style="background:#c9cfc0"></i>Record</span></div><div class="hb"></div></div>
+
+# Reflow | reflow | 300
+bad: Zoomed in: you scroll sideways to read
+good: Zoomed in: one column, all readable
+scene: A bus notice at 400% zoom
+L: the right edge of the text.
+I: Content rearranges into one column when people zoom in, so nobody scrolls in two directions.
+W: Test every page at 400% zoom in a window 1,280 px wide.
+S: content must work at a width of 320 CSS px without scrolling in two directions, except for things like maps and data tables ([[W:reflow|Reflow]]).
+P: Make the page work at 320 px width without horizontal scrolling. Replace fixed widths with max-width and let rows wrap.
+N: *zoom* (enlarging the whole page), *horizontal scroll* (moving sideways), *CSS pixel* (the unit that zoom changes)
+flags: clip nofit
+<style>.w{padding:22px;width:760px;font-size:25px;line-height:1.4}.good .w{width:auto}.w h3{font:700 33px/38px var(--arc);margin:0 0 10px;color:#8a1c1c}</style>
+<div class="w"><h3>Line 7 stops at Mill Lane only until 30 June</h3>The bridge is being painted. Walk to Tanner Street, four minutes away, or call the night taxi for free.</div>
+
+# Hover capability | hover-media-query | =css
+bad: Touch screens get stuck hover effects
+good: Hover only where a mouse exists
+L: the line around the hover rule.
+I: A media query that asks whether the main input can really point at something without touching it.
+W: Wrap hover-only effects in it, and never hide needed actions behind hover.
+S: (hover: hover) and (pointer: fine) describe a mouse or trackpad ([[M:Web/CSS/Reference/At-rules/@media/hover|hover]]).
+P: Show the card actions always. Add the lift effect only inside @media (hover: hover) and (pointer: fine).
+N: *pointer: coarse* (fingers), *sticky hover* (the effect stays after a tap), *focus-visible* (the keyboard's version)
+---
+.card .actions {
+  opacity: 0;
+}
+
+.card:hover .actions {
+  opacity: 1;
+}
+/* On a phone nobody finds the actions */
+=====
+.card .actions {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card .actions { opacity: 0; }
+  .card:is(:hover, :focus-within) .actions {
+    opacity: 1;
+  }
+}
+
+# Responsive images | srcset-sizes | =html
+bad: A phone downloads the 2,400 px file
+good: The browser picks the right size
+L: the sizes line. It says how wide the picture will be shown.
+I: Offering one picture in several widths, so each screen loads only what it needs.
+W: Use it for every photo wider than about 300 px.
+S: srcset lists the files with their widths, and sizes says how much space the picture gets ([[M:Web/HTML/Guides/Responsive_images|Responsive images]]).
+R: 4 to 6 widths, for example 400, 800, 1,200, 1,600, and 2,400 px.
+P: Add srcset with 400w, 800w, 1600w, and 2400w, the right sizes value, and width and height so that nothing jumps.
+N: *density descriptor* (1x, 2x for small icons), *art direction* (a different crop), *AVIF* (a format with small files)
+---
+<img
+  src="harbor-2400.jpg"
+  alt="Two red cranes in the fog">
+=====
+<img
+  src="harbor-800.jpg"
+  srcset="harbor-400.jpg 400w,
+          harbor-800.jpg 800w,
+          harbor-1600.jpg 1600w,
+          harbor-2400.jpg 2400w"
+  sizes="(width < 700px) 100vw, 50vw"
+  width="1600" height="1000"
+  alt="Two red cranes in the fog">
