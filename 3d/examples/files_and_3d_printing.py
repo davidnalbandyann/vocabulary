@@ -27,19 +27,19 @@ def _(g):
 def _(g):
     def ex():
         e = bpy.data.objects.new('r', None); b3d.C.scene.collection.objects.link(e); b4 = set(D_().objects); a = mat('#3fa58f', .22, Coat_Weight=.8); b = metal('#aab2ba', .3); k = mat('#1c2026', .4); w = mat('#f2ead8', .3, Coat_Weight=.5); box((0, 0, 1.05), (.78, .5, .70), a, bevel=.08); box((0, -.26, 1.10), (.42, .04, .28), w, bevel=.02); [cyl((x, -.29, 1.10), .045, .03, glow(c, 2.5), rot=(pi/2, 0, 0)) for x, c in ((-.11, '#ffca3a'), (0, '#ff5a3a'), (.11, '#5ac8ff'))]; cyl((0, 0, 1.45), .10, .12, b); box((0, 0, 1.72), (.62, .48, .46), w, bevel=.10); box((0, -.245, 1.73), (.48, .04, .20), k, bevel=.03); [ball((s*.12, -.265, 1.73), .05, glow('#63f0ff', 5), 24) for s in (-1, 1)]; cyl((0, 0, 2.03), .015, .2, b); ball((0, 0, 2.14), .05, glow('#ff5a3a', 3), 24)
-        for s in (-1, 1): ball((s*.48, 0, 1.28), .15, b, 32); tube([(s*.50, 0, 1.26), (s*.66, -.03, .98), (s*.62, -.20, .76)], .075, k); ball((s*.62, -.22, .74), .12, a, 32); cyl((s*.20, 0, .58), .09, .36, k); box((s*.22, -.06, .14), (.32, .52, .28), a, bevel=.06)
+        for s in (-1, 1): ball((s*.48, 0, 1.28), .15, b, 32); tube([(s*.50, 0, 1.26), (s*.66, -.03, .98), (s*.62, -.20, .76)], .075, k); ball((s*.62, -.22, .74), .12, a, 32); cyl((s*.20, 0, .50), .09, .50, k); box((s*.22, -.06, .14), (.32, .52, .28), a, bevel=.06)
         [setattr(o, 'parent', e) for o in D_().objects if o not in b4 and o is not e]
-        if not g: e.rotation_euler = (-pi/2, 0, 0); e.location = (0, 1.0, .27)
-        for v, c in (((1, 0, 0), '#ff4a4a'), ((0, -1, 0), '#4acb5a'), ((0, 0, 1), '#3f8cff')): o_ = np.array((-1.55, -.6, .03)); tube([tuple(o_), tuple(o_+np.array(v)*.45)], .02, glow(c, 1.4), res=12); ball(tuple(o_+np.array(v)*.48), .045, glow(c, 1.4), 16)
-    stage(ex, '#8c86a8', loc=(-1.6, -4.9, 2.1), target=(0, .1, .98), lens=54)
-@pair3d('geometry-quantization', 'A ceramic cat for a web shop. Both files have the same points', '6 bits: points snap to a grid, the glaze ripples', '14 bits: smooth, and the file is still small', e=1.)
+        if not g: e.rotation_euler = (-pi/2, 0, 0); e.location = (0, -1.05, .27)
+        for v, c in (((1, 0, 0), '#ff4a4a'), ((0, -1, 0), '#4acb5a'), ((0, 0, 1), '#3f8cff')): o_ = np.array((-1.0, .55, .03)); tube([tuple(o_), tuple(o_+np.array(v)*.45)], .02, glow(c, 1.4), res=12); ball(tuple(o_+np.array(v)*.48), .045, glow(c, 1.4), 16)
+    stage(ex, '#8c86a8', loc=(-3.7, -3.7, 2.4), target=(0, 0, .96), lens=58)
+@pair3d('geometry-quantization', 'A ceramic cat for a web shop. Both files have the same points', '8 bits: points snap to a grid, the glaze ripples', '14 bits: smooth, and the file is still small', e=1.)
 def _(g):
     def ex():
         lo, hi = (-1.0, -1.0, 0), (1.3, .9, 2.35); P, d = space(lo, hi, 130); x, y, z = P; X = np.abs(x); F = ell(P, (0, .1, .55), (.60, .55, .62)); F = smin(F, ell(P, (0, .0, 1.05), (.40, .38, .55)), .2); F = smin(F, ell(P, (0, -.14, 1.55), (.46, .40, .38)), .08); F = smin(F, seg((X, y, z), (.26, -.05, 1.82), (.34, -.02, 2.16), .15, .025), .05); F = smin(F, ell((X, y, z), (.12, -.46, 1.46), (.14, .12, .10)), .05); F = smin(F, ell((X, y, z), (.22, -.38, .16), (.15, .24, .15)), .08); T = np.minimum.reduce([seg(P, a, b, r1, r2) for a, b, r1, r2 in (((.35, .35, .14), (.85, .1, .14), .13, .13), ((.85, .1, .14), (.95, -.25, .2), .13, .11), ((.95, -.25, .2), (.78, -.45, .32), .11, .08))]); F = smin(F, T, .08); F = np.maximum(F, .01-z); F = ndi.gaussian_filter(F, 1.); o = skin(F, lo, d, mat('#3f86a8', .06, Coat_Weight=1.), (0, 0, 0))
-        if not g: n = len(o.data.vertices); v = np.empty(n*3, np.float32); o.data.vertices.foreach_get('co', v); st = 2.35/63; v = np.round(v/st)*st*.55+v*.45 if 0 else np.round(v/st)*st; o.data.vertices.foreach_set('co', v); o.data.update()
+        if not g: n = len(o.data.vertices); v = np.empty(n*3, np.float32); o.data.vertices.foreach_get('co', v); st = 2.35/255; v = np.round(v/st)*st*.55+v*.45 if 0 else np.round(v/st)*st; o.data.vertices.foreach_set('co', v); o.data.update()
         w = mat('#f5efe0', .15, Coat_Weight=1.); k = mat('#15202a', .1, Coat_Weight=1.); [ball((s*.17, -.50, 1.63), .055, k, 24, (1, .5, 1.2)) for s in (-1, 1)]; ball((0, -.60, 1.50), .035, mat('#e58a8a', .2), 16, (1.3, .7, .9))
     stage(ex, '#d9b48c', loc=(-.7, -5.0, 1.8), target=(.1, 0, 1.06), lens=62)
-@pair3d('layer-height', 'A printed ogre bust, 8 cm tall', '0.8 mm layers: steps all over the skull', '0.15 mm layers: the lines almost disappear', e=1.)
+@pair3d('layer-height', 'A printed ogre bust, 2.5 cm tall', '0.8 mm layers: steps all over the skull', '0.2 mm layers: the face is easy to read', e=1.)
 def _(g):
     def ex(): bed(); F, lo, d, P = ogre(2, 260, raw=True); layers(F, lo, d, .022 if g else .085, PLA('#e0702f'), (0, 0, 1.44)); [ball((s*.285, -.60, 1.565), .112, PLA('#e0702f'), 32) for s in (-1, 1)]
     stage(ex, '#b9c4cc', loc=(-1.2, -5.0, 2.3), target=(0, 0, 1.38), lens=60, fill=12)
@@ -72,9 +72,9 @@ def _(g):
     def ex():
         bed(); a, b = PLA('#f0b52e'), PLA('#33475f'); lay = lambda pr, h: [(r+.010*(1 if r > .1 else 0)*math.cos(z/h*2*pi), z) for r, z in pr]; z = np.arange(0, 1.15, .006); body = [(1e-3, 0)]+[(.70+.011*math.cos(q/.045*2*pi)-(.07 if q > .95 else 0), q) for q in z]+[(.52, 1.15), (.52, .1), (1e-3, .1)]; lathe((0, 0, 0), body, a, 128); z = np.arange(0, .34, .006); lid = [(.655, 0)]+[(.755+.011*math.cos(q/.045*2*pi), q) for q in z]+[(1e-3, .34)]; o = lathe((0, 0, .90), lid, b, 128); ball((0, 0, 1.30), .10, b, 32) if g else None
         if not g: o.location = (.05, 0, 1.12); o.rotation_euler = (0, .16, 0); ball((.11, 0, 1.52), .10, b, 32)
-        text('SUGAR', (0, -.725, .42), .22, b, ext=.01)
+        text('SUGAR', (0, -.745, .42), .22, b, ext=.03)
     stage(ex, '#b7c7d6', loc=(-.7, -4.9, 1.9), target=(0, 0, .74), lens=62)
-@pair3d('infill', 'A printed egg, cut open', 'Solid: heavy, and it takes three times as long', 'Gyroid at 15%: light, and the shell is carried', e=1.)
+@pair3d('infill', 'A printed egg, cut open', 'Solid: heavy and slow to print', 'Gyroid at 15%: light, and the shell is carried', e=1.)
 def _(g):
     def ex():
         bed(); lo, hi = (-.95, -.95, 0), (.95, .95, 2.1); (x, y, z), d = space(lo, hi, 230); E_ = ell((x, y, z), (0, 0, .98), (.78-.0, .78, .98)); E_ = E_+.10*(z-.98)*np.clip(z-.98, 0, 1); E_ = np.maximum(E_, .04-z); w = 2*pi/.36; G = np.abs(np.sin(x*w)*np.cos(y*w)+np.sin(y*w)*np.cos(z*w)+np.sin(z*w)*np.cos(x*w))/w*.75-.014; sh = np.maximum(E_, -(E_+.055)); F = np.minimum(sh, np.maximum(E_, G)) if g else E_; F = np.maximum(F, -y-.02); F[:, :, 0] = .05; c = PLA('#57b894'); layers(F, lo, d, .030, c, r=.35)

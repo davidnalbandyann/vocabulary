@@ -12,7 +12,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ## Index
 
-1199 terms so far.
+1223 terms so far.
 
 ### [Design](design/README.md)
 
@@ -28,7 +28,7 @@ Each value is marked **Sourced**, with a link, or **Rule of thumb**, which means
 
 ### [3D](3d/README.md)
 
-103 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md) · [UVs and baking](3d/uvs-and-baking.md) · [Materials and look development](3d/materials-and-look-development.md) · [Studio lighting](3d/studio-lighting.md) · [Camera and rendering](3d/camera-and-rendering.md) · [Rigging and deformation](3d/rigging-and-deformation.md)
+127 terms: [Modeling and topology](3d/modeling-and-topology.md) · [Hard surface and product form](3d/hard-surface-and-product-form.md) · [Sculpting](3d/sculpting.md) · [UVs and baking](3d/uvs-and-baking.md) · [Materials and look development](3d/materials-and-look-development.md) · [Studio lighting](3d/studio-lighting.md) · [Camera and rendering](3d/camera-and-rendering.md) · [Rigging and deformation](3d/rigging-and-deformation.md) · [Hair, scattering, and 3D type](3d/hair-scatter-and-motion-graphics.md) · [Stylized looks and presentation](3d/stylized-and-presentation.md) · [Files and 3D printing](3d/files-and-3d-printing.md)
 
 ### [Frontend](frontend/README.md)
 

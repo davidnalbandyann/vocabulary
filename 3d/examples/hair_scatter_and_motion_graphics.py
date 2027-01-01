@@ -79,17 +79,17 @@ def _(g):
                 e.location = (x+(r.uniform(-.02, .02) if g else 0), y+(r.uniform(-.02, .02) if g else 0), .13); e.rotation_euler = (r.uniform(-.14, .14) if g else 0, r.uniform(-.14, .14) if g else 0, a); e.scale = (s,)*3
     stage(ex, '#cbb9a5', loc=(-.7, -3.6, 3.7), target=(0, -.05, .1), lens=48)
 
-@pair3d('extrusion-depth', '3D letters for a sale banner', 'Depth as long as the letter: it becomes a tunnel', 'Depth at 30% of the height: solid and readable', e=1.)
+@pair3d('extrusion-depth', '3D letters for a solo album', 'Depth as long as the letter: it becomes a tunnel', 'Depth at 30% of the height: solid and readable', e=1.)
 def _(g):
     def ex():
-        d = .17 if g else .95; o = text('SALE', (0, 0, .62), 1.15, mat('#f4c430', .25, Coat_Weight=.8), ext=d, bev=.02); m2 = mat('#d9372b', .35)
+        d = .17 if g else .95; o = text('SOLO', (0, 0, .62), 1.15, mat('#f4c430', .42), ext=d, bev=.02, font='Inter-700'); m2 = mat('#d9372b', .35)
         o.rotation_euler = (pi/2, 0, .42); light('AREA', (3, -4, 2), (0, 0, .8), 120, '#fff', 2)
-    stage(ex, '#2f8f83', loc=(0, -6.4, 2.5), target=(.0, .1 if g else .2, .66), lens=52)
+    stage(ex, '#2f8f83', loc=(0, -6.4, 2.5), target=(-.05, .1 if g else .2, .98 if g else 1.0), lens=82 if g else 70)
 @pair3d('type-bevel', 'Gold numbers for an anniversary card', 'No bevel: the edges are dead and the gold is flat', 'Rounded bevel: every edge draws a bright line', e=1.)
 def _(g):
     def ex(): text('50', (0, 0, .95), 1.75, metal('#e0a83a', .14), ext=.16 if g else .24, bev=.08 if g else 0., rot=(pi/2, 0, .22)); [softbox((x, -3.5, 2.5), (0, 0, 1), .4, 2.6, 130) for x in (-2.6, 2.8)]
-    stage(ex, '#6b1f33', loc=(0, -5.4, 1.5), target=(0, 0, .98), lens=54)
-@pair3d('balloon-inflation', 'The word WOW as foil balloons', 'Round tubes: pool noodles, not balloons', 'Pillow shape with puckered seams: real foil', e=1.)
+    stage(ex, '#6b1f33', loc=(0, -5.4, 1.5), target=(0, 0, 1.52), lens=84)
+@pair3d('balloon-inflation', 'The word WOW as foil balloons', 'Plain bevel: cast metal, not a balloon', 'Pillow shape with puckered seams: real foil', e=1.)
 def _(g):
     def ex():
         from PIL import ImageFont, ImageDraw
@@ -99,4 +99,4 @@ def _(g):
         else: r_ = np.minimum(D_t, 9)/9; H_ = .085*np.sqrt(np.clip(1-(1-r_)**2, 0, 1))
         H_ = ndi.gaussian_filter(H_, .8); pad = np.where(M_, 0, -ndi.distance_transform_edt(~M_)*px); F = np.abs(zs)[None, None, :]-(H_+np.maximum(pad, -.3))[..., None]; F = ndi.gaussian_filter(F, (.7, .7, .7)); from skimage import measure
         v, fc, _, _ = measure.marching_cubes(np.pad(F, 1, constant_values=.2), 0.); v -= 1; V = np.stack([(v[:, 1]-w/2)*px, v[:, 2]*(.8/(n-1))-.40, (h/2-v[:, 0])*px+1.05], 1); o = fastmesh(V, fc, metal('#ff5fa2', .10)); o = outward(o) or o; [setattr(p, 'use_smooth', True) for p in o.data.polygons]; [tube([(x, .0, .45), (x+.05, .05, .0), (x-.04, .1, -.3)], .008, mat('#fff', .5), res=6) for x in (-1.05, 0, 1.05)]; [softbox((x, -3.6, 3.2), (0, 0, 1), .7, 1.8, 130) for x in (-2.4, 2.6)]
-    stage(ex, '#9fd0e8', loc=(-.5, -5.0, 1.6), target=(0, 0, 1.05), lens=50)
+    stage(ex, '#9fd0e8', loc=(-.5, -5.0, 1.6), target=(0, 0, .98), lens=63)
