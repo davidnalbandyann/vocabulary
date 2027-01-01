@@ -68,11 +68,11 @@ R: place it about 120 to 150 degrees around from the camera. Keep the line thin.
 P: Add a kicker behind the grinder on the right, and make a thin bright line on that edge only. Don't let it spill onto the front.
 N: *rim light* (light all around the edge), *hair light* (the same idea for people), *separation* (subject apart from background)
 # HDRI rotation | hdri-rotation
-L: the chrome shell. It is the same sky in both pictures, only turned.
+L: the front of the helmet. It is the same sky in both pictures, only turned.
 I: Turning a surrounding photo of a place until its sun or window lights the object well.
 W: Do it right after you load any environment picture.
 R: turn it in steps of 30 degrees. Start with the brightest spot about 45 degrees to one side of the camera.
-P: Rotate the HDRI so the sun sits 45 degrees to the left of the camera. I want one bright side, one shaded side, and a clear horizon line in the chrome.
+P: Rotate the HDRI so the sun sits 45 degrees to the left of the camera. I want one bright side, one shaded side, and a clear horizon line in the visor.
 N: *HDRI* (a photo that stores real brightness), *environment light* (light from all around), *key direction* (where the main light comes from)
 # Practical light | practical-light
 L: the floor lamp. On the right it explains all the light in the room.
