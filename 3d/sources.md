@@ -6,15 +6,18 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 
 | Source | Used for | Checked |
 | --- | --- | --- |
+| [Autodesk Standard Surface](https://raw.githubusercontent.com/Autodesk/standard-surface/master/index.html) | Materials and look development: Car paint flakes | Read |
 | [Blender Manual, Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html) | Sculpting: Sculpt resolution | Read |
 | [Blender Manual, Boolean Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html) | Modeling and topology: Boolean | Read |
 | [Blender Manual, Crease](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/crease.html) | Sculpting: Crease pinch | Read |
 | [Blender Manual, Curve Geometry](https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html) | Modeling and topology: Sweep | Read |
+| [Blender Manual, Displacement](https://docs.blender.org/manual/en/latest/render/materials/components/displacement.html) | Materials and look development: Displacement vs. bump | Read |
 | [Blender Manual, Glossary](https://docs.blender.org/manual/en/latest/glossary/index.html) | Modeling and topology: N-gon, Manifold mesh | Read |
 | [Blender Manual, Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html) | Hard surface and product form: Recess | Read |
 | [Blender Manual, Lattice Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/lattice.html) | Modeling and topology: Lattice deform | Read |
 | [Blender Manual, Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/mask.html) | Sculpting: Cavity mask | Read |
 | [Blender Manual, Normal Map Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/normal_map.html) | UVs and baking: Normal map handedness | Read |
+| [Blender Manual, Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html) | Materials and look development: Subsurface radius | Read |
 | [Blender Manual, Render Baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) | UVs and baking: Edge padding, High to low bake, Bake cage, Bake skew | Read |
 | [Blender Manual, Retopology](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html) | Modeling and topology: Retopology, Even edge spacing | Read |
 | [Blender Manual, Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html) | UVs and baking: UV seam, UV stretching | Read |
@@ -25,13 +28,18 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Blender Manual, Symmetry](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/symmetry.html) | Sculpting: Asymmetry | Read |
 | [Blender Manual, UDIMs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/udims.html) | UVs and baking: UDIM | Read |
 | [Blender Manual, UV Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/editing.html) | UVs and baking: UV packing | Read |
+| [Blender Manual, Volume Absorption](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_absorption.html) | Materials and look development: Glass absorption | Read |
 | [Car Design News, glossary](https://www.cardesignnews.com/designers/a-is-fora-comprehensive-glossary-of-automotive-design-terms/506932) | Hard surface and product form: Shut line, Crowned surface, Character line | Read |
 | [Designing Buildings, Shadow gap](https://www.designingbuildings.co.uk/wiki/Shadow_gap) | Hard surface and product form: Shadow gap | Read |
+| [Inigo Quilez, Domain Warping](https://iquilezles.org/articles/warp/) | Materials and look development: Domain warping | Read |
 | [Khronos, glTF 2.0 Specification](https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc) | Modeling and topology: Face orientation | Read |
 | [McNeel, Loft](https://docs.mcneel.com/rhino/8/help/en-us/commands/loft.htm) | Hard surface and product form: Loft | Read |
 | [McNeel, Zebra](https://docs.mcneel.com/rhino/8/help/en-us/commands/zebra.htm) | Hard surface and product form: Curvature continuity (G2) | Read |
+| [OpenPBR specification](https://academysoftwarefoundation.github.io/OpenPBR/) | Materials and look development: Dispersion, Thread weave | Read |
+| [Physically Based](https://physicallybased.info/) | Materials and look development: Albedo range | Read |
 | [Pixar, OpenSubdiv Modeling Tips](https://github.com/PixarAnimationStudios/OpenSubdiv/blob/release/documentation/mod_notes.rst) | Modeling and topology: Quad topology, Pole | Read |
 | [Pixar, Subdivision Surfaces](https://github.com/PixarAnimationStudios/OpenSubdiv/blob/release/documentation/subdivision_surfaces.rst) | Modeling and topology: Crease weight, Subdivision surface | Read |
+| [The Book of Shaders, Fractal Brownian Motion](https://thebookofshaders.com/13/) | Materials and look development: Noise octaves | Read |
 | [The Rookies, anatomy study](https://discover.therookies.co/2024/01/21/a-rookies-guide-to-sculpting-an-anatomy-study/) | Sculpting: Form hierarchy, Secondary forms, Tertiary detail | Read |
 | [Wikipedia, CMF design](https://en.wikipedia.org/wiki/CMF_design) | Hard surface and product form: Material break | Read |
 | [Wikipedia, Entasis](https://en.wikipedia.org/wiki/Entasis) | Hard surface and product form: Taper | Read |
@@ -39,4 +47,5 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Wikipedia, Gesture drawing](https://en.wikipedia.org/wiki/Gesture_drawing) | Sculpting: Gesture | Read |
 | [Wikipedia, Greeble](https://en.wikipedia.org/wiki/Greeble) | Hard surface and product form: Greebles | Read |
 | [Wikipedia, Knurling](https://en.wikipedia.org/wiki/Knurling) | Hard surface and product form: Knurling | Read |
+| [Wikipedia, List of refractive indices](https://en.wikipedia.org/wiki/List_of_refractive_indices) | Materials and look development: Index of refraction | Read |
 | [Wikipedia, Relief](https://en.wikipedia.org/wiki/Relief) | Sculpting: Undercut | Read |

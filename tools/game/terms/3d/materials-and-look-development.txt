@@ -78,7 +78,7 @@ R: vary roughness by about 0.05 to 0.2. Change the gloss only, not the color.
 P: Break up the gloss on the piano lid: base roughness 0.06, a few fingerprints near the edge, and two wiped smears. Leave the color pure black.
 N: *smudge map* (a picture of fingerprints), *surface imperfections* (the whole family), *gloss* (the opposite of roughness)
 # Albedo range | albedo-range
-L: the sides of the mug and the coal. Pure white and pure black have no shape left.
+L: the coal. Pure black has no shape left. The white mug is also brighter than any real cup.
 I: Keeping base colors within the brightness that real materials have.
 W: Check it before you light a scene. Wrong base colors make every light look wrong.
 S: measured values are 0.85 for snow and 0.02 for charcoal ([[D:https://physicallybased.info/|Physically Based]]).

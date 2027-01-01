@@ -67,7 +67,7 @@ def _(g):
         box((0, .55, .9), (3.4, .3, 2.0), cloth('#3f5d55', 40), bevel=.12); box((0, 0, -.05), (3.4, 1.8, .22), cloth('#3f5d55', 40), bevel=.08)
     stage(ex, '#8b877d', loc=(-.5, -3.6, 1.5), target=(0, 0, .98), lens=62)
 
-@pair3d('brushed-metal', 'A brushed steel pan lid', 'Plain rough metal: a gray blob of light', 'Anisotropic brushing: light fans out from the knob', e=1.)
+@pair3d('brushed-metal', 'A brushed steel pan lid', 'Plain rough metal: a gray blob of light', 'Anisotropic brushing: light fans out in two rays', e=1.)
 def _(g):
     def ex():
         def n(q):
@@ -112,7 +112,7 @@ def _(g):
         a = np.repeat(np.clip(R, 0, 1)[..., None], 3, 2); im = image(a, True); m = mat('#050506', nodes=lambda q: dict(rough=q('ShaderNodeTexImage', {0: TC(q, 'UV')}, image=im).outputs[0]), IOR=1.6); uvs(mesh([(-2.4, -1.5, .5), (2.4, -1.5, .5), (2.4, 1.8, .5), (-2.4, 1.8, .5)], [(0, 1, 2, 3)], m), [(0, 0), (1.4, 0), (1.4, 1), (0, 1)]); candle((-.95, .7, .5), .5, True, 10); candle((-.55, .95, .5), .36, True, 8); lathe((1.15, .8, .5), [(1e-3, 0), (.22, 0), (.26, .1), (.2, .45), (.1, .6), (.14, .72), (.1, .72), (1e-3, .6)], mat('#9c2f3a', .15, Coat_Weight=1.), 48); [box((x, 1.7, z), (.50, .02, .42), glow('#cfe0ff', 1.6), bevel=0) for x in (-.05, .50) for z in (.86, 1.33)]; light('AREA', (0, 3.0, 1.7), (0, 0, .5), 260, '#cfe0ff', 1.4)
     stage(ex, '#4a3f38', key=40, rim=40, fill=5, env=.12, loc=(0, -2.9, 1.75), target=(0, .25, .55), lens=40)
 
-@pair3d('albedo-range', 'A white mug and a lump of coal by a window', 'Albedo 1.0 and 0.0: the mug burns, coal is a hole', 'Albedo 0.8 and 0.04: both keep their form', e=1.0, bounces=10)
+@pair3d('albedo-range', 'A white mug and a lump of coal by a window', 'Albedo 1.0 and 0.0: the coal becomes a black hole', 'Albedo 0.8 and 0.04: both keep their form', e=1.0, bounces=10)
 def _(g):
     def ex():
         w, b = ((.80, .79, .77, 1), (.04, .038, .036, 1)) if g else ((1., 1., 1., 1), (0., 0., 0., 1)); mw = mat(w, .5); mb = mat(b, .75); 
@@ -120,8 +120,8 @@ def _(g):
         lathe((-.72, 0, 0), [(1e-3, 0), (.42, 0), (.46, .03), (.46, .92), (.43, .94), (.41, .92), (.41, .08), (1e-3, .06)], mw, 96); torus((-.22, 0, .48), .25, .055, mw, (pi/2, 0, 0))
         F, lo, d, P = None, None, None, None; r = np.random.default_rng(4); (x, y, z), d = space((-.75, -.7, -.05), (.75, .7, 1.2), 100); F = ell((x, y, z), (0, 0, .46), (.56, .46, .46))
         for i in range(24): v = r.normal(size=3); v /= np.linalg.norm(v); F = smax(F, x*v[0]+y*v[1]+(z-.46)*v[2]-r.uniform(.30, .44), .008)
-        skin(F, (-.75, -.7, -.05), d, mb, (.68, 0, 0))
-    stage(ex, '#9a958c' , key=520, rim=90, fill=10, loc=(0, -4.8, 1.7), target=(0, 0, .52), lens=66)
+        F = np.maximum(F, .20-z); skin(F, (-.75, -.7, -.05), d, mb, (.68, 0, -.20))
+    stage(ex, '#8f8a80', key=980, rim=60, fill=8, loc=(0, -4.8, 1.7), target=(0, 0, .52), lens=66)
 
 @pair3d('material-layering', 'An old army toolbox', 'One green paint over everything', 'Layers: steel, primer, paint, rust, dust', e=1.)
 def _(g):
