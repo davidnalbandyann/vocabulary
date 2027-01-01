@@ -24,7 +24,7 @@ R: for a true isometric view, turn the camera 45 degrees and tilt it down 35.3 d
 P: Render the room with an orthographic camera, turned 45 degrees and tilted down 35.3 degrees. Keep the same angle for every icon in the set.
 N: *isometric* (all three axes look equally long), *perspective camera* (far things look smaller), *axonometric* (the whole family of such views)
 # Macro depth of field | macro-depth-of-field
-L: the far end of the leaf and the flowers. On the right only the ladybug's head is sharp.
+L: the back of the shell and the leaf. On the right only the ladybug's head is sharp.
 I: Very thin focus, as in photos of very small things.
 W: Use it to make a subject look a few millimeters wide.
 S: limited depth of field is an important limit in macro photography ([[D:https://en.wikipedia.org/wiki/Macro_photography|Wikipedia, Macro photography]]).
@@ -39,7 +39,7 @@ R: put the camera at 5% to 20% of the subject's height, with a 20 to 28 mm lens.
 P: Shoot the robot from ankle height with a 24 mm lens, close to its feet, so the head sits high in the frame against the sky.
 N: *low angle* (a camera looking up), *forced perspective* (using distance to fake size), *foreshortening* (near parts look larger)
 # Light bounces | light-bounces
-L: the ceiling and the back wall. Without bounces they get no light at all.
+L: the ceiling and the back wall. Without bounces they stay almost black.
 I: How many times a ray of light may hit a surface and go on.
 W: Raise it for white rooms, glass, and mirrors. Lower it to save time outdoors.
 S: Blender lets you limit diffuse, glossy, and transmission bounces separately ([[B:render/cycles/render_settings/light_paths|Light Paths]]).
@@ -60,7 +60,7 @@ I: Cleaning a picture that has too little information, so the cleaner invents sm
 W: Check it on text, hair, fabric, and grain before the final render.
 S: denoising gives a less noisy picture without more samples ([[B:render/cycles/render_settings/sampling|Sampling]]).
 R: the picture should already be readable before denoising. Below about 64 samples, fine texture is at risk.
-P: Render 200 samples before denoising, give the denoiser the color and normal passes, and compare the letter at 100% zoom.
+P: Render 400 samples before denoising, give the denoiser the color and normal passes, and compare the letter at 100% zoom.
 N: *denoiser* (the cleaning tool), *albedo pass* (a flat color guide), *smearing* (detail wiped away)
 # Shadow catcher | shadow-catcher
 L: the floor under the chair. Without the shadow you can't tell where it stands.
@@ -78,7 +78,7 @@ R: 5% to 10% extra on each axis. Use more when the camera moves a lot.
 P: Render with 10% overscan on all sides. Apply the shake and the lens distortion in compositing, then crop to 1920 by 1080.
 N: *crop* (cutting the edges), *safe area* (the part everyone sees), *handles* (spare frames before and after a shot)
 # Cryptomatte | cryptomatte
-L: the balloon with orange and cream stripes, and the small one at the back. On the left, they turn blue too.
+L: the striped balloon and the hills. On the left they turn blue too.
 I: A render layer that stores an exact mask for every object.
 W: Turn it on for every final render, so that you can recolor or fix one thing later.
 S: it makes masks for single objects or materials, with support for motion blur and depth of field ([[D:https://en.wikipedia.org/wiki/Cryptomatte|Wikipedia, Cryptomatte]]).

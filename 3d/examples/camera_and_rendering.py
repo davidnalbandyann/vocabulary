@@ -50,7 +50,7 @@ def _(g):
     stage(ex, '#7fae72', loc=(-2.5, -3.2, 1.35), target=(-.05, 0, .35), lens=62)
     if g: c = b3d.C.scene.camera.data; c.dof.use_dof = True; c.dof.focus_distance = float(np.linalg.norm(np.array((-2.5, -3.2, 1.35))-np.array((-.5, -.2, .4)))); c.dof.aperture_fstop = .10
 
-@pair3d('hero-angle', 'A small robot toy on a box cover', 'Eye-level from above: a toy on a table', 'Camera at its feet, wide lens: a giant', e=1.05)
+@pair3d('hero-angle', 'A small robot toy on a box cover', 'Camera from above: a toy on a table', 'Camera at its feet, wide lens: a giant', e=1.05)
 def _(g):
     def ex():
         a = mat('#e2482d', .22, Coat_Weight=.8); b = metal('#aab2ba', .3); k = mat('#1c2026', .4); w = mat('#f2ead8', .3, Coat_Weight=.5); box((0, 0, 1.28), (.82, .52, .72), a, bevel=.07); box((0, -.27, 1.34), (.46, .05, .32), w, bevel=.02); [cyl((x, -.31, 1.36), .05, .03, glow(c, 2.5), rot=(pi/2, 0, 0)) for x, c in ((-.12, '#ffca3a'), (0, '#8ae05a'), (.12, '#5ac8ff'))]; cyl((0, 0, 1.70), .12, .12, b); box((0, 0, 1.96), (.56, .46, .44), w, bevel=.08); box((0, -.235, 1.98), (.44, .04, .16), k, bevel=.02); [ball((s*.11, -.25, 1.98), .05, glow('#63f0ff', 5), 24) for s in (-1, 1)]; cyl((0, 0, 2.28), .015, .24, b); ball((0, 0, 2.42), .05, glow('#ff5a3a', 3), 24)
@@ -82,7 +82,7 @@ def _(g):
     def q(s): s.cycles.samples = 400 if g else 1; s.cycles.denoising_input_passes = 'RGB'
     b3d.SET.append(q)
 
-@pair3d('shadow-catcher', 'A 3D armchair placed on a photo-like floor', 'No shadow: the chair floats like a sticker', 'Shadow catcher: only its shadow shows', e=1.)
+@pair3d('shadow-catcher', 'A 3D armchair placed on a tiled floor', 'No shadow: the chair floats like a sticker', 'Shadow catcher: only its shadow shows', e=1.)
 def _(g):
     def ex():
         y = cloth('#e2a72e', 45); before = set(D_().objects); box((0, 0, .44), (1.0, .9, .26), y, bevel=.10); box((0, .40, .92), (1.0, .22, .9), y, bevel=.10); [box((s*.56, 0, .62), (.2, .92, .5), y, bevel=.09) for s in (-1, 1)]; [cyl((a*.45, b*.34, .15), .03, .3, wood(), 16) for a in (-1, 1) for b in (-1, 1)]; new = [o for o in D_().objects if o not in before]

@@ -9,17 +9,23 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [Autodesk Standard Surface](https://raw.githubusercontent.com/Autodesk/standard-surface/master/index.html) | Materials and look development: Car paint flakes | Read |
 | [Blender Manual, Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html) | Sculpting: Sculpt resolution | Read |
 | [Blender Manual, Boolean Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html) | Modeling and topology: Boolean | Read |
+| [Blender Manual, Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html) | Camera and rendering: Orthographic camera | Read |
 | [Blender Manual, Crease](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/crease.html) | Sculpting: Crease pinch | Read |
 | [Blender Manual, Curve Geometry](https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html) | Modeling and topology: Sweep | Read |
 | [Blender Manual, Displacement](https://docs.blender.org/manual/en/latest/render/materials/components/displacement.html) | Materials and look development: Displacement vs. bump | Read |
 | [Blender Manual, Glossary](https://docs.blender.org/manual/en/latest/glossary/index.html) | Modeling and topology: N-gon, Manifold mesh | Read |
 | [Blender Manual, Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html) | Hard surface and product form: Recess | Read |
 | [Blender Manual, Lattice Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/lattice.html) | Modeling and topology: Lattice deform | Read |
+| [Blender Manual, Light Linking](https://docs.blender.org/manual/en/latest/render/lights/light_linking.html) | Studio lighting: Light linking | Read |
+| [Blender Manual, Light Paths](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html) | Camera and rendering: Light bounces | Read |
 | [Blender Manual, Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/mask.html) | Sculpting: Cavity mask | Read |
 | [Blender Manual, Normal Map Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/normal_map.html) | UVs and baking: Normal map handedness | Read |
+| [Blender Manual, Object Data](https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html) | Camera and rendering: Shadow catcher | Read |
+| [Blender Manual, Passes](https://docs.blender.org/manual/en/latest/render/layers/passes.html) | Camera and rendering: Light groups | Read |
 | [Blender Manual, Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html) | Materials and look development: Subsurface radius | Read |
 | [Blender Manual, Render Baking](https://docs.blender.org/manual/en/latest/render/cycles/baking.html) | UVs and baking: Edge padding, High to low bake, Bake cage, Bake skew | Read |
 | [Blender Manual, Retopology](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html) | Modeling and topology: Retopology, Even edge spacing | Read |
+| [Blender Manual, Sampling](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html) | Camera and rendering: Noise threshold, Over-denoising | Read |
 | [Blender Manual, Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html) | UVs and baking: UV seam, UV stretching | Read |
 | [Blender Manual, Shrinkwrap Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/shrinkwrap.html) | Modeling and topology: Shrinkwrap | Read |
 | [Blender Manual, Solidify Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html) | Modeling and topology: Wall thickness | Read |
@@ -42,10 +48,18 @@ Every picture was made for this repo with Blender, Python, and SVG. Many run the
 | [The Book of Shaders, Fractal Brownian Motion](https://thebookofshaders.com/13/) | Materials and look development: Noise octaves | Read |
 | [The Rookies, anatomy study](https://discover.therookies.co/2024/01/21/a-rookies-guide-to-sculpting-an-anatomy-study/) | Sculpting: Form hierarchy, Secondary forms, Tertiary detail | Read |
 | [Wikipedia, CMF design](https://en.wikipedia.org/wiki/CMF_design) | Hard surface and product form: Material break | Read |
+| [Wikipedia, Cryptomatte](https://en.wikipedia.org/wiki/Cryptomatte) | Camera and rendering: Cryptomatte | Read |
 | [Wikipedia, Entasis](https://en.wikipedia.org/wiki/Entasis) | Hard surface and product form: Taper | Read |
 | [Wikipedia, Fillet](https://en.wikipedia.org/wiki/Fillet_(mechanics)) | Hard surface and product form: Fillet, Polished chamfer | Read |
 | [Wikipedia, Gesture drawing](https://en.wikipedia.org/wiki/Gesture_drawing) | Sculpting: Gesture | Read |
+| [Wikipedia, Gobo](https://en.wikipedia.org/wiki/Gobo_(lighting)) | Studio lighting: Gobo | Read |
 | [Wikipedia, Greeble](https://en.wikipedia.org/wiki/Greeble) | Hard surface and product form: Greebles | Read |
+| [Wikipedia, Inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law) | Studio lighting: Light falloff | Read |
 | [Wikipedia, Knurling](https://en.wikipedia.org/wiki/Knurling) | Hard surface and product form: Knurling | Read |
 | [Wikipedia, List of refractive indices](https://en.wikipedia.org/wiki/List_of_refractive_indices) | Materials and look development: Index of refraction | Read |
+| [Wikipedia, Macro photography](https://en.wikipedia.org/wiki/Macro_photography) | Camera and rendering: Macro depth of field | Read |
+| [Wikipedia, Miniature faking](https://en.wikipedia.org/wiki/Miniature_faking) | Camera and rendering: Tilt-shift miniature | Read |
+| [Wikipedia, Perspective control](https://en.wikipedia.org/wiki/Perspective_control) | Camera and rendering: Two-point perspective | Read |
 | [Wikipedia, Relief](https://en.wikipedia.org/wiki/Relief) | Sculpting: Undercut | Read |
+| [Wikipedia, Softbox](https://en.wikipedia.org/wiki/Softbox) | Studio lighting: Softbox size | Read |
+| [Wikipedia, Three-point lighting](https://en.wikipedia.org/wiki/Three-point_lighting) | Studio lighting: Kicker | Read |

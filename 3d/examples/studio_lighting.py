@@ -14,7 +14,11 @@ def watch(loc=(0, 0, 1), m=None):
     for s in (-1, 1): mod(box((x, y+.10, z+s*1.15), (.66, .10, .75), le, bevel=.03), 'SUBSURF', levels=0)
 def black_set(extra, loc, target, lens, bg='#000000'):
     """A black studio with a glossy floor. Lamps stay out of the picture."""
-    b3d.reset(); world(bg, 1. if bg != '#000000' else 0.); extra(); box((0, 0, -.05), (14, 14, .1), mat('#050506', .12), bevel=0); camera(loc, target, lens)
+    b3d.reset(); world(bg, 1. if bg != '#000000' else 0.); extra(); box((0, 0, -.05), (14, 14, .1), mat('#050506', .8), bevel=0); camera(loc, target, lens)
+def round_off(p, n=3):
+    """Cuts the corners of a profile again and again until it is a smooth curve."""
+    for _ in range(n): p = [p[0]]+[tuple(.75*a+.25*b if k == 0 else .25*a+.75*b for a, b in zip(u, v)) for u, v in zip(p, p[1:]) for k in (0, 1)]+[p[-1]]
+    return p
 def hide(f, *a):
     b4 = set(D_().objects); f(*a); [setattr(o, 'visible_camera', False) for o in D_().objects if o not in b4]
 
@@ -37,15 +41,15 @@ def _(g):
 @pair3d('dark-field-lighting', 'A crystal glass against black', 'Front light: the glass almost disappears', 'Dark field: light from behind draws bright edges', e=1.05, spp=70, bounces=14)
 def _(g):
     def ex():
-        gl = mat('#ffffff', 0., Transmission_Weight=1., IOR=1.5); lathe((0, 0, .02), [(1e-3, .03), (.10, .035), (.42, .0), (.44, .015), (.12, .07), (.05, .14), (.04, .5), (.05, .92), (.2, 1.02), (.46, 1.30), (.52, 1.62), (.44, 2.1), (.425, 2.1), (.50, 1.62), (.44, 1.32), (.18, 1.07), (1e-3, 1.04)], gl, 128)
+        gl = mat('#ffffff', 0., Transmission_Weight=1., IOR=1.5); lathe((0, 0, .02), round_off([(1e-3, .03), (.10, .035), (.42, .0), (.44, .015), (.12, .07), (.05, .14), (.04, .5), (.05, .92), (.2, 1.02), (.46, 1.30), (.52, 1.62), (.44, 2.1), (.425, 2.1), (.50, 1.62), (.44, 1.32), (.18, 1.07), (1e-3, 1.04)]), gl, 128)
         if g: [hide(softbox, (s*1.9, 1.1, 1.2), (0, 0, 1.1), 1.0, 2.8, 90) for s in (-1, 1)]
         else: softbox((.6, -4.2, 2.4), (0, 0, 1.1), 1.0, 1.0, 160)
     black_set(ex, (0, -5.4, 1.4), (0, 0, 1.06), 58, '#020203')
 
 @pair3d('bright-field-lighting', 'Two glasses for a shop catalog', 'White room: pale edges melt into the backdrop', 'Black cards at the sides: dark, clear outlines', e=.92, spp=70, bounces=14)
 def _(g):
-    b3d.reset(); world('#ffffff', .9 if not g else .02); gl = mat('#ffffff', 0., Transmission_Weight=1., IOR=1.5); lathe((-.50, 0, .0), [(1e-3, 0), (.36, 0), (.40, .05), (.46, 1.45), (.43, 1.45), (.37, .16), (1e-3, .14)], gl, 128); lathe((.62, .1, .0), [(1e-3, .03), (.10, .035), (.38, .0), (.40, .015), (.12, .07), (.05, .14), (.04, .5), (.05, .84), (.2, .92), (.42, 1.16), (.47, 1.42), (.41, 1.85), (.395, 1.85), (.45, 1.42), (.40, 1.18), (.18, .97), (1e-3, .94)], gl, 128)
-    box((0, 2.2, 1.0), (3.6 if g else 30, .05, 6), glow('#ffffff', .9), bevel=0); fl = box((0, 0, -.02), (30, 30, .03), mat('#ffffff', .25, emit=None), bevel=0); light('AREA', (0, -1, 4), (0, 0, 0), 190 if g else 20, '#ffffff', 2.5)
+    b3d.reset(); world('#ffffff', .9 if not g else .02); gl = mat('#ffffff', 0., Transmission_Weight=1., IOR=1.5); lathe((-.50, 0, .0), [(1e-3, 0), (.36, 0), (.40, .05), (.46, 1.45), (.43, 1.45), (.37, .16), (1e-3, .14)], gl, 128); lathe((.62, .1, .0), round_off([(1e-3, .03), (.10, .035), (.38, .0), (.40, .015), (.12, .07), (.05, .14), (.04, .5), (.05, .84), (.2, .92), (.42, 1.16), (.47, 1.42), (.41, 1.85), (.395, 1.85), (.45, 1.42), (.40, 1.18), (.18, .97), (1e-3, .94)]), gl, 128)
+    box((0, 2.2, 1.0), (5.2 if g else 30, .05, 6), glow('#ffffff', .9), bevel=0); fl = box((0, 0, -.02), (30, 30, .03), mat('#ffffff', .25, emit=None), bevel=0); light('AREA', (0, -1, 4), (0, 0, 0), 190 if g else 20, '#ffffff', 2.5)
     if g: [setattr(box((s*2.0, 0, 1.2), (.04, 3.2, 4.0), mat('#010101', 1.), bevel=0), 'visible_camera', False) for s in (-1, 1)]
     camera((0, -5.2, 1.15), (.02, 0, .88), 62)
 
@@ -76,7 +80,7 @@ def _(g):
             r = np.random.default_rng(8); D0 = np.array([-5, -5.2, 4.2]); D0 = D0/np.linalg.norm(D0); m = mat('#111', 1.)
             for st in range(5):
                 o = np.array([-1.7+st*.95, 1.1, 2.9-.35*(st % 2)])+D0*2.9; a0 = r.uniform(-2.2, -1.2)
-                for i in range(15): t = i/14; c = o+np.array([math.cos(a0)*t*1.9, 0, math.sin(a0)*t*1.9]); s = 1 if i % 2 else -1; an = a0+s*(.95-.45*t); L_ = .62*(1-.6*t); ux = np.array([math.cos(an), 0, math.sin(an)]); vx = np.array([-math.sin(an), 0, math.cos(an)]); mesh([tuple(c+ux*L_*q+vx*L_*.13*z) for q, z in ((0, 0), (.3, 1), (.65, .8), (1, 0), (.65, -.8), (.3, -1))], [tuple(range(6))], m)
+                for i in range(15): t = i/14; c = o+np.array([math.cos(a0)*t*1.9, 0, math.sin(a0)*t*1.9]); s = 1 if i % 2 else -1; an = a0+s*(.95-.45*t); L_ = .62*(1-.6*t); ux = np.array([math.cos(an), 0, math.sin(an)]); vx = np.array([-math.sin(an), 0, math.cos(an)]); mesh([tuple(c+ux*L_*q+vx*L_*.13*z) for q, z in ((0, 0), (.3, 1), (.65, .8), (1, 0), (.65, -.8), (.3, -1))], [tuple(range(6))], m).visible_camera = False
     dark(ex, '#e3b591', loc=(0, -5.2, 1.5), target=(0, 0, 1.05), lens=42, env=.35)
 
 @pair3d('gradient-light', 'A matte black phone back with a glossy camera bar', 'Even panel: reflections are flat white blocks', 'Panel that fades: reflections roll off softly', e=1.)
